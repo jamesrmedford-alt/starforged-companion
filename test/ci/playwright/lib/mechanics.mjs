@@ -57,7 +57,9 @@ const pcOf = (table, id) => table?.pcs?.find(p => p.id === id) ?? (table?.pcs?.l
 // ── overhaul 2's own words (the design's, not the module's) ──────────────────
 
 /** Words no question is about. */
-const PLAIN = new Set(["that", "this", "there", "their", "them", "they", "what", "when", "where", "which", "while", "with", "will", "would",
+// "whether" frames every scene question ("whether X will …"): no evidence of what one is about (the suite's
+// scenario-connection a11, 2026-11-28, took "whether Tamsin will stand with Mira for good" for a let-go one).
+const PLAIN = new Set(["that", "this", "there", "their", "them", "they", "what", "when", "where", "which", "while", "whether", "with", "will", "would",
   "could", "should", "from", "into", "about", "have", "has", "been", "were", "does", "your", "still", "just", "else", "here", "then", "than"]);
 /** A text's words, four letters or more, each by its first five letters — "lights" is "light". */
 const stemsOf = (text) => new Set((String(text ?? "").toLowerCase().match(/[a-z][a-z'’-]{3,}/g) ?? [])

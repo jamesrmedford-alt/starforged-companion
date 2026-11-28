@@ -1,0 +1,74 @@
+[
+  {
+    "id": "S6",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "course": "a3"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S6.request.notyet",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S6.record.costAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S6.record.clean",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S6.facts.clean",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 4,
+    "broke": 0
+  },
+  {
+    "id": "S21",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "course": "a3",
+      "choose": "a4",
+      "next": "a5"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S21.request.since",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S21.prose.retold",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]

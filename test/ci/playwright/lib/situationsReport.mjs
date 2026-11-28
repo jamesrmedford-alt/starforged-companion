@@ -64,9 +64,12 @@ function depth3Cell(sit, summary) {
   // A known fault is said as the run showed it: there, or not shown in this run (its check held).
   const shown = (s.checks ?? []).filter(c => c.known && !c.ok && c.shown !== null).map(c => `${c.id} (${c.known})`);
   const unshown = (s.checks ?? []).filter(c => c.known && c.ok).map(c => `${c.id} (${c.known})`);
-  if (broke.length) return { status: "broke", text: `broke in ${s.scenario}: ${broke.join(", ")}` };
+  // A check whose own premise failed (`guards`) is not staged: unread, said so, never held.
+  const unstaged = (s.unstaged ?? []).length
+    ? ` · not staged: ${s.unstaged.join(", ")} (${(s.notStaged ?? []).filter(p => p.guards).map(p => p.id).join(", ")})` : "";
+  if (broke.length) return { status: "broke", text: `broke in ${s.scenario}: ${broke.join(", ")}${unstaged}` };
   return { status: shown.length ? "known" : "held",
-    text: `held in ${s.scenario}${shown.length ? ` · known: ${shown.join(", ")}` : ""}${unshown.length ? ` · known, not shown in this run: ${unshown.join(", ")}` : ""}` };
+    text: `held in ${s.scenario}${shown.length ? ` · known: ${shown.join(", ")}` : ""}${unshown.length ? ` · known, not shown in this run: ${unshown.join(", ")}` : ""}${unstaged}` };
 }
 
 /**

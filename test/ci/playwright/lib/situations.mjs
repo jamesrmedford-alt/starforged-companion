@@ -83,7 +83,10 @@ export function checksAt(sit, depth) {
  * not of the module: depth 1 asserts each (the test stages the situation);
  * at depth 3 a premise that fails makes the situation "not staged", its
  * checks unread — never a pass (issue #405's review: S4 and S1 held with
- * nothing to fail). `premise` is a list of checks, or "none: <why>".
+ * nothing to fail). A premise that names the checks it is the start of
+ * (`guards`) leaves only those unread, and the rest are read: S14's rename
+ * reaches the request whether or not a fact naming her binds. `premise` is
+ * a list of checks, or "none: <why>".
  */
 export function premisesAt(sit, depth) {
   return Array.isArray(sit?.premise) ? sit.premise.filter(c => VIEWS[c.view]?.depths.includes(depth) && !(c.notAt ?? []).includes(depth)) : [];
@@ -268,6 +271,11 @@ export function listProblems(list, { exists = () => true } = {}) {
       if ((c?.holds === undefined) === (c?.lacks === undefined)) problems.push(`${cat}: one of holds or lacks`);
       if (typeof c?.why !== "string" || !c.why.trim()) problems.push(`${cat}: no why`);
       try { needleOf(c?.holds ?? c?.lacks ?? "", liveNames); } catch (err) { problems.push(`${cat}: ${err.message}`); }
+      // `guards`: the checks a premise is the start of — failing, it leaves those unread and the rest are read.
+      if (c?.guards !== undefined) {
+        if (!Array.isArray(c.guards) || !c.guards.length) problems.push(`${cat}: "guards" names the checks it is the start of`);
+        else for (const g of c.guards) if (!(s.contract ?? []).some(x => x?.id === g)) problems.push(`${cat}: it guards "${g}", no check of the contract`);
+      }
     }
     for (const [name, v] of Object.entries(s.liveValues ?? {})) {
       if (typeof v === "string") continue;

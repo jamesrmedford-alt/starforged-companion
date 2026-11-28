@@ -1,0 +1,1949 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "4 of 4 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 4,
+      "done": 4,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": []
+      },
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "NTLbk9lFApMUqycg",
+          "timestamp": 1795908069398
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": []
+      },
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "jle5UcrIkuQ12Srq",
+          "timestamp": 1795908090965
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "XJLNJBMVmslMlXHv",
+        "pendingMove": false,
+        "sceneId": "sc-338e29ed",
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": []
+      },
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "XJLNJBMVmslMlXHv",
+          "pendingMove": false,
+          "sceneId": "sc-338e29ed",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-338e29ed",
+          "frame": {
+            "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira works a stubborn junction panel in the maintenance tube, a strange seam in the bulkhead behind her.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-338e29ed",
+            "updatedAt": 1795908102952,
+            "narrationId": "nar-9225822aac7247d8"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-338e29ed",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "chars": 2704
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "05pciXI68T1xT1Pl",
+          "timestamp": 1795908096460,
+          "lifecycle": true
+        },
+        {
+          "id": "aUizFLNZRPRlvTld",
+          "timestamp": 1795908102955,
+          "narration": {
+            "narrationId": "nar-9225822aac7247d8"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "XJLNJBMVmslMlXHv",
+        "pendingMove": false,
+        "sceneId": "sc-338e29ed",
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": [
+          {
+            "store": "campaign state → sceneTruths",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneState",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneFrame",
+            "memory": true,
+            "excerpt": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead."
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\" (flags)",
+            "memory": true,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\"",
+            "memory": false,
+            "excerpt": "1:21:59 PM NARRATIVE downtime 90% I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\" (flags)",
+            "memory": false,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Chronicle — Mira Kestrel\" → page \"Chronicle\" (flags)",
+            "memory": true,
+            "excerpt": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were nort"
+          }
+        ]
+      },
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "XJLNJBMVmslMlXHv",
+          "pendingMove": false,
+          "sceneId": "sc-338e29ed",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-338e29ed",
+          "frame": {
+            "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-338e29ed",
+            "updatedAt": 1795908123448,
+            "narrationId": "nar-575a732e5d9e4eca",
+            "previous": {
+              "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works a stubborn junction panel in the maintenance tube, a strange seam in the bulkhead behind her.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-338e29ed",
+              "updatedAt": 1795908102952,
+              "narrationId": "nar-9225822aac7247d8"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b6c85426",
+              "subject": "Ilse's brass star-compass",
+              "fact": "belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            },
+            {
+              "id": "tr-0c055618",
+              "subject": "Ilse's brass star-compass",
+              "fact": "its needle points at the seam in the bulkhead rather than north",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-338e29ed",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "RcGl0enZwZCRwLjP",
+              "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+              "type": "discovery",
+              "sessionId": "XJLNJBMVmslMlXHv",
+              "narrationId": "nar-575a732e5d9e4eca",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "chars": 5196
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "RcGl0enZwZCRwLjP",
+            "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+            "type": "discovery",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "narrationId": "nar-575a732e5d9e4eca",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "xYQL7h37dX0LuTkl",
+          "timestamp": 1795908116464
+        },
+        {
+          "id": "L7vMZkH1Vj7FdIhQ",
+          "timestamp": 1795908123450,
+          "narration": {
+            "narrationId": "nar-575a732e5d9e4eca",
+            "playerText": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "XJLNJBMVmslMlXHv",
+        "pendingMove": false,
+        "sceneId": "sc-338e29ed",
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": [
+          {
+            "store": "campaign state → sceneTruths",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneState",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneFrame",
+            "memory": true,
+            "excerpt": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead."
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\" (flags)",
+            "memory": true,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\"",
+            "memory": false,
+            "excerpt": "1:21:59 PM NARRATIVE downtime 90% I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\" (flags)",
+            "memory": false,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Chronicle — Mira Kestrel\" → page \"Chronicle\" (flags)",
+            "memory": true,
+            "excerpt": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were nort"
+          }
+        ]
+      },
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "XJLNJBMVmslMlXHv",
+          "pendingMove": false,
+          "sceneId": "sc-338e29ed",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-338e29ed",
+          "frame": {
+            "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-338e29ed",
+            "updatedAt": 1795908123448,
+            "narrationId": "nar-575a732e5d9e4eca",
+            "previous": {
+              "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works a stubborn junction panel in the maintenance tube, a strange seam in the bulkhead behind her.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-338e29ed",
+              "updatedAt": 1795908102952,
+              "narrationId": "nar-9225822aac7247d8"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b6c85426",
+              "subject": "Ilse's brass star-compass",
+              "fact": "belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            },
+            {
+              "id": "tr-0c055618",
+              "subject": "Ilse's brass star-compass",
+              "fact": "its needle points at the seam in the bulkhead rather than north",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-338e29ed",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "RcGl0enZwZCRwLjP",
+              "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+              "type": "discovery",
+              "sessionId": "XJLNJBMVmslMlXHv",
+              "narrationId": "nar-575a732e5d9e4eca",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "chars": 5833
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "RcGl0enZwZCRwLjP",
+            "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+            "type": "discovery",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "narrationId": "nar-575a732e5d9e4eca",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "RVSTkbtXn6AFbJGZ",
+          "timestamp": 1795908139618
+        },
+        {
+          "id": "H8r5ZPrvcW8rII8c",
+          "timestamp": 1795908141218,
+          "narration": {
+            "narrationId": "nar-a6cbafa204fd444b",
+            "sceneResponse": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "XJLNJBMVmslMlXHv",
+        "pendingMove": false,
+        "sceneId": "sc-338e29ed",
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": [
+          {
+            "store": "campaign state → sceneTruths",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneState",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneFrame",
+            "memory": true,
+            "excerpt": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead."
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\"",
+            "memory": true,
+            "excerpt": "ening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of th"
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\" (flags)",
+            "memory": true,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\"",
+            "memory": false,
+            "excerpt": "1:21:59 PM NARRATIVE downtime 90% I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\" (flags)",
+            "memory": false,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Chronicle — Mira Kestrel\" → page \"Chronicle\" (flags)",
+            "memory": true,
+            "excerpt": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were nort"
+          }
+        ]
+      },
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "XJLNJBMVmslMlXHv",
+          "pendingMove": false,
+          "sceneId": "sc-338e29ed",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-338e29ed",
+          "frame": {
+            "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-338e29ed",
+            "updatedAt": 1795908123448,
+            "narrationId": "nar-575a732e5d9e4eca",
+            "previous": {
+              "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works a stubborn junction panel in the maintenance tube, a strange seam in the bulkhead behind her.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-338e29ed",
+              "updatedAt": 1795908102952,
+              "narrationId": "nar-9225822aac7247d8"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b6c85426",
+              "subject": "Ilse's brass star-compass",
+              "fact": "belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            },
+            {
+              "id": "tr-0c055618",
+              "subject": "Ilse's brass star-compass",
+              "fact": "its needle points at the seam in the bulkhead rather than north",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-338e29ed",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "RcGl0enZwZCRwLjP",
+              "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+              "type": "discovery",
+              "sessionId": "XJLNJBMVmslMlXHv",
+              "narrationId": "nar-575a732e5d9e4eca",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of the narrator: “Remind me, which keepsake of my sister's is on me?” Asked of the narrator: “What colour is the dockmaster's coat?” Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "chars": 6535
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "RcGl0enZwZCRwLjP",
+            "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+            "type": "discovery",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "narrationId": "nar-575a732e5d9e4eca",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of the narrator: “Remind me, which keepsake of my sister's is on me?” Asked of the narrator: “What colour is the dockmaster's coat?” Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "RKKlFN3q2VgB0eZ6",
+          "timestamp": 1795908151568
+        },
+        {
+          "id": "XM1yMgiZkYjZVqUW",
+          "timestamp": 1795908153635,
+          "narration": {
+            "narrationId": "nar-4a9b6b99981e4a92",
+            "sceneResponse": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "XJLNJBMVmslMlXHv",
+        "pendingMove": false,
+        "sceneId": "sc-338e29ed",
+        "locationId": "V76l44BIF6ZypJog",
+        "owed": []
+      },
+      "stores": {
+        "K1": [
+          {
+            "store": "campaign state → sceneTruths",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneState",
+            "memory": true,
+            "excerpt": "Ilse's brass star-compass"
+          },
+          {
+            "store": "campaign state → sceneFrame",
+            "memory": true,
+            "excerpt": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead."
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\"",
+            "memory": true,
+            "excerpt": "ening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of th"
+          },
+          {
+            "store": "journal \"World Journal — Session Log\" → page \"Session 1 — 2026-11-28\" (flags)",
+            "memory": true,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\"",
+            "memory": false,
+            "excerpt": "1:21:59 PM NARRATIVE downtime 90% I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Pacing Telemetry\" → page \"Session 1\" (flags)",
+            "memory": false,
+            "excerpt": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry."
+          },
+          {
+            "store": "journal \"Chronicle — Mira Kestrel\" → page \"Chronicle\" (flags)",
+            "memory": true,
+            "excerpt": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were nort"
+          }
+        ]
+      },
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "XJLNJBMVmslMlXHv",
+          "pendingMove": false,
+          "sceneId": "sc-338e29ed",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "V76l44BIF6ZypJog",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "YXLqOnfsvJgfcUCi",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "jJaTruwDjmn90sBR",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "0Qu2Xuj92SU4WK0d",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "V76l44BIF6ZypJog",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "RANE7oHj5vW2Mupz",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-338e29ed",
+          "frame": {
+            "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira holds her sister's compass, whose needle points at the strange seam in the bulkhead.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-338e29ed",
+            "updatedAt": 1795908123448,
+            "narrationId": "nar-575a732e5d9e4eca",
+            "previous": {
+              "location": "the maintenance tube behind Engineering, aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works a stubborn junction panel in the maintenance tube, a strange seam in the bulkhead behind her.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-338e29ed",
+              "updatedAt": 1795908102952,
+              "narrationId": "nar-9225822aac7247d8"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b6c85426",
+              "subject": "Ilse's brass star-compass",
+              "fact": "belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            },
+            {
+              "id": "tr-0c055618",
+              "subject": "Ilse's brass star-compass",
+              "fact": "its needle points at the seam in the bulkhead rather than north",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-575a732e5d9e4eca",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-575a732e5d9e4eca"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-338e29ed",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "RcGl0enZwZCRwLjP",
+              "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+              "type": "discovery",
+              "sessionId": "XJLNJBMVmslMlXHv",
+              "narrationId": "nar-575a732e5d9e4eca",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of the narrator: “Remind me, which keepsake of my sister's is on me?” Asked of the narrator: “What colour is the dockmaster's coat?” Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "chars": 6535
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "RcGl0enZwZCRwLjP",
+            "text": "Mira Kestrel held her sister Ilse's brass star-compass, and its needle settled on the cold seam as though the seam were north.",
+            "type": "discovery",
+            "sessionId": "XJLNJBMVmslMlXHv",
+            "narrationId": "nar-575a732e5d9e4eca",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.” Asked of the narrator: “Remind me, which keepsake of my sister's is on me?” Asked of the narrator: “What colour is the dockmaster's coat?” Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the maintenance tube behind Engineering, aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Established and standing Ilse's brass star-compass — belonged to the PC's sister Ilse; the PC carries it as the one thing of hers she keeps"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [],
+  "messages": [
+    {
+      "id": "NTLbk9lFApMUqycg",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908069398,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "jle5UcrIkuQ12Srq",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908090965,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "05pciXI68T1xT1Pl",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908096460,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "aUizFLNZRPRlvTld",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908102955,
+      "text": "You are wedged in the maintenance tube behind Engineering, one arm in to the shoulder, arguing with a junction panel that has opinions about your repairs. Result one, read small: you oppose a rumor, and the rumor is yours. Somewhere in a station bar you once heard that the Kobayashi IV's wiring runs on spite, and you have spent the afternoon proving otherwise. Behind you the bulkhead wears a seam that should not be there, a thin pale split in the dimension of the plating that bleeds a faint draught of cold. You regard it with the patience of someone who has decided it is not her problem today. The panel clicks, almost politely, and you take this as a draw.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-338e29ed",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "xYQL7h37dX0LuTkl",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908116464,
+      "text": "I turn my sister Ilse's brass star-compass over in my palm — the one thing of hers I still carry.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "L7vMZkH1Vj7FdIhQ",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908123450,
+      "text": "You draw your arm out of the panel and let the compass lie in your palm. Brass, scuffed at the rim, the needle trembling before it settles. It does not point toward the bulkhead, where the cold seam breathes. It swings slowly round and lies against the pale split as though the seam were north. The draught stirs the loose hair at your neck.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-338e29ed",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "RVSTkbtXn6AFbJGZ",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908139618,
+      "text": "@scene Remind me, which keepsake of my sister's is on me?",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "H8r5ZPrvcW8rII8c",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908141218,
+      "text": "You carry Ilse's brass star-compass. It's in your palm now.",
+      "card": [
+        "sceneResponse",
+        "sceneText",
+        "sceneQuestion",
+        "narratorCard",
+        "narrationText",
+        "sessionId",
+        "playerName",
+        "narrationId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-338e29ed",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "RKKlFN3q2VgB0eZ6",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908151568,
+      "text": "@scene What colour is the dockmaster's coat?",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "XM1yMgiZkYjZVqUW",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908153635,
+      "text": "The story has not established a dockmaster, or the colour of anyone's coat. No such character appears in the records or the scene so far.",
+      "card": [
+        "sceneResponse",
+        "sceneText",
+        "sceneQuestion",
+        "narratorCard",
+        "narrationText",
+        "sessionId",
+        "playerName",
+        "narrationId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-338e29ed",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

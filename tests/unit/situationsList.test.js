@@ -32,6 +32,16 @@ describe('the situations list (issue #405)', () => {
     expect(LIST.situations.map(s => s.id)).toEqual(Array.from({ length: LIST.situations.length }, (_, i) => `S${i + 1}`));
   });
 
+  it('a premise that guards checks names checks of its contract', () => {
+    const s = LIST.situations.find(x => x.id === 'S14');
+    const premise = (guards) => [{ ...s.premise[0], guards }];
+    expect(listProblems({ situations: [{ ...s, premise: premise(['S14.request.binds']) }] }, { exists: () => true })).toEqual([]);
+    expect(listProblems({ situations: [{ ...s, premise: premise(['S14.request.nothing']) }] }, { exists: () => true }))
+      .toContain('S14 S14.premise.truth: it guards "S14.request.nothing", no check of the contract');
+    expect(listProblems({ situations: [{ ...s, premise: premise([]) }] }, { exists: () => true }))
+      .toContain('S14 S14.premise.truth: "guards" names the checks it is the start of');
+  });
+
   it('a depth past the first may be none, with its why, as it may be owed — neither is assigned', () => {
     const s = LIST.situations.find(x => x.id === 'S1');
     const none = { ...s, id: 'S1', ask: [], depths: { 1: s.depths[1], 2: 'none: nothing to ask', 3: 'none: no scenario can stage it' } };

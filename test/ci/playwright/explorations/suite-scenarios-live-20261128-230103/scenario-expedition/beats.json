@@ -1,0 +1,109 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+    "forced": null,
+    "status": "done",
+    "actions": 4,
+    "steps": [
+      "a3",
+      "a4",
+      "a5",
+      "a6"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a6",
+    "detail": "the troublesome expedition \"Source of the distress call\" was begun at a3 and marked to 3 of 10 boxes, a waypoint explored at a5 (a weak hit) — and finished (a strong hit), the ship at Source of the Distress Call",
+    "progress": 5,
+    "sinceProgress": 2,
+    "lines": 3,
+    "linesAtProgress": 2,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "undertake_an_expedition",
+        "outcome": "strong_hit"
+      },
+      {
+        "step": "a4",
+        "moveId": "explore_a_waypoint",
+        "outcome": "miss"
+      },
+      {
+        "step": "a5",
+        "moveId": "explore_a_waypoint",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a6",
+        "moveId": "finish_an_expedition",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 2,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Where the journey ended",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a7"
+    ],
+    "enteredAt": "a6",
+    "doneAt": "a7",
+    "detail": "the scene question at a7 was answered in 2 sentence(s), and nothing of the answer was written back: \"You set the Kobayashi IV down on firm ground at the source of the distress call, on the desert surface beside a seam of buried plating, and shut the engines off\"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

@@ -1422,7 +1422,9 @@ next number.
   not a check: S16's harm check matched "cutter" in every reply.
 - **A situation's start is checked before its contract** (`premise`, required with depth 3):
   depth 1 asserts it, and at depth 3 a premise that fails makes the situation **not staged** —
-  never held, never broken: the scenario is to be restaged.
+  never held, never broken: the scenario is to be restaged. A premise that names the checks it
+  is the start of (`guards`) leaves only those unread (not staged) and the rest are read: S14's
+  rename reaches the request whether or not a fact naming her in its words still binds.
 - **A known fault is shown only by its signature** (`knownShows`): a known check that fails
   without it in its failure's detail is broken, and one that holds is "not shown".
 - **Views:** a beat's `request`; the consistency `audit`'s request after it (S23); the

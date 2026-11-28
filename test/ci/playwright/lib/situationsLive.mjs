@@ -165,24 +165,34 @@ export function liveViews(sit, { recording, marks = [] }) {
  * fault does (`knownShows`), not shown when it holds — neither counts as held
  * or broke; failing any other way, it is broken.
  *
+ * A premise that names its checks (`guards`) leaves only those unread —
+ * `unstaged`, never held or broke — and the situation is read for the rest.
+ *
  * @returns {{ id: string, reached: boolean, notReached: string[], steps: Object, staged: boolean|null,
- *   notStaged: Array<{ id: string, detail: string|null }>,
+ *   notStaged: Array<{ id: string, detail: string|null, guards: string[]|null }>, unstaged: string[],
  *   checks: Array<{ id: string, ok: boolean, known: string|null, shown: boolean|null, detail: string|null }>, held: number, broke: number }}
  */
 export function liveResult(sit, run) {
   const { views, reached, notReached } = liveViews(sit, run);
   const out = { id: sit.id, reached: notReached.length === 0 && Object.keys(reached).length > 0, notReached, steps: reached,
-    staged: null, notStaged: [], checks: [], held: 0, broke: 0 };
+    staged: null, notStaged: [], unstaged: [], checks: [], held: 0, broke: 0 };
   if (!out.reached) return out;
   // A live run's own names — the scenario's people, places and vows, or values read from the run itself — over round 11's.
   const values = liveValuesOf(sit, views);
+  const unstaged = new Set();
   for (const p of premisesAt(sit, 3)) {
     const r = evaluate(p, views, values);
-    if (!r.ok) out.notStaged.push({ id: p.id, detail: r.detail });
+    if (r.ok) continue;
+    const guards = Array.isArray(p.guards) && p.guards.length ? p.guards : null;
+    out.notStaged.push({ id: p.id, detail: r.detail, guards });
+    for (const g of guards ?? []) unstaged.add(g);
   }
-  out.staged = out.notStaged.length === 0;
+  const checks = checksAt(sit, 3);
+  // Not staged whole: a premise of the whole situation failed, or every check it has here is a failed premise's.
+  out.staged = !out.notStaged.some(p => !p.guards) && checks.some(c => !unstaged.has(c.id));
   if (!out.staged) return out;
-  for (const c of checksAt(sit, 3)) {
+  for (const c of checks) {
+    if (unstaged.has(c.id)) { out.unstaged.push(c.id); continue; }
     const r = evaluate(c, views, values);
     const shown = c.known ? (r.ok ? false : showsKnown(c, r, values) ? true : null) : null;
     out.checks.push({ id: c.id, ok: r.ok, known: c.known ?? null, shown, detail: r.detail });
