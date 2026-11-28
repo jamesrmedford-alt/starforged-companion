@@ -268,3 +268,8 @@ were never the card's reading (neither is a narrator card), and stay as they
 were.
 
 Every summary of play issue #382 named is now a view of the record.
+
+### Issue #404 (2026-11-28)
+
+- What the dice decided, in the outcome's words: a weak hit files its hit line with its claim of a clean success out and the cost said (`provenance.js atACost`), and a fight with no stakes files its end.
+- A Repair's hit is told in the record's line as "the work begun, its repair points still to spend" (`phrasing.js moveText`), and the session summary is written from it.

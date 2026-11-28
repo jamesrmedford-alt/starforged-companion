@@ -162,7 +162,36 @@ export function statedPrice(stakes, targets = null) {
     ? { move: s.move, amount: s.amount, ...(s.move === "companion_takes_a_hit" ? { soloFallback: "endure_harm" } : {}),
       ...routeTarget(s.move, targets, s) }
     : null;
-  return { price: stakes.miss, sufferRoutes: route ? [route] : [] };
+  // Whether the roller saw it before the roll rides with it to the price's card (stakesSeenByRoller).
+  return { price: stakes.miss, sufferRoutes: route ? [route] : [], ...(stakes.seen === false ? { seen: false } : {}) };
+}
+
+/**
+ * Whether the one who rolls saw the stakes before the roll (issue #404,
+ * STAKES-NEVER-SHOWN): a Batch Mode round's reading shows them in the
+ * player's own window; otherwise only the GM's Confirm dialog shows them, and
+ * the GM is the roller only for a character no player owns. Round 11's a9
+ * and a36 were rolled from the player's line, their stakes on the GM's dialog
+ * alone, and their Pay the Price cards said "As stated before the roll".
+ *
+ * @param {Actor|null} actor — the roller
+ * @param {{ round?: boolean }} [opts]
+ * @returns {boolean}
+ */
+export function stakesSeenByRoller(actor, { round = false } = {}) {
+  if (round) return true;
+  return actor?.hasPlayerOwner !== true;
+}
+
+/**
+ * The words a Pay the Price card puts before a stated miss: "As stated before
+ * the roll" when the roller saw it so (stakesSeenByRoller), else "The price".
+ *
+ * @param {{ seen?: boolean }|null} stated
+ * @returns {string}
+ */
+export function statedPricePreface(stated) {
+  return stated?.seen === false ? "The price" : "As stated before the roll";
 }
 
 /**

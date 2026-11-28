@@ -1,0 +1,18 @@
+Defect: issue #405 situation S2 — a won fight that serves a vow owes its milestone's clue to no narration, as before issue #404's FIRST-MILESTONE-UNTOLD: the victory card's ⚑ narrates nothing, and the winning blow is told no clue (round 11's a39–a40)
+Tests: tests/unit/situationMilestoneClue.test.js
+Catches: its contract holds
+
+diff --git a/src/index.js b/src/index.js
+index 3a9c3e9..e0adc37 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -3156,9 +3156,6 @@ async function applyOutcomeEffects({
+         resolution.endingTrackIds = [...(Array.isArray(resolution.endingTrackIds) ? resolution.endingTrackIds : []), fin.track.id];
+         // …and the vow it served, whose milestone the victory offers: the
+         // narration tells that milestone's clue (issue #404, FIRST-MILESTONE-UNTOLD).
+-        if (fin.track.linkedVowId || fin.track.linkedVowName) {
+-          resolution.fightServes = { vowId: fin.track.linkedVowId ?? null, vowName: fin.track.linkedVowName ?? null };
+-        }
+         // "Fight over" follows the roll that ended the fight (afterMoveCard).
+         out.afterMoveCard.push(() => postCombatFinishCard(fin).catch(err =>
+           console.warn(`${MODULE_ID} | combat finish card failed:`, err?.message ?? err)));

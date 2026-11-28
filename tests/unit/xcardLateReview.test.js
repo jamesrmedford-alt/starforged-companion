@@ -9,6 +9,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('../../src/api-proxy.js', () => ({ apiPost: vi.fn() }));
+// The review-card path, kept for an audit kind that earns its card back
+// (issue #404, AUDIT-FALSE-CARDS): every kind may card in these tests.
+vi.mock('../../src/moves/contracts/checks.js', async (importOriginal) => ({ ...(await importOriginal()), auditKindMayCard: () => true }));
 vi.mock('../../src/pacing/telemetry.js', () => ({ logConsistencyDecision: vi.fn(async () => {}) }));
 
 import { apiPost } from '../../src/api-proxy.js';

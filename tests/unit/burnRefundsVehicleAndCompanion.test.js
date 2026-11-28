@@ -190,7 +190,7 @@ describe("issue #354 P2-09 — a price that damaged the ship", () => {
     const card = await faceDangerMiss({ hit: "You thread the corridor.", miss: "A shard tears through the hull plating.",
       missSuffer: { move: "withstand_damage", amount: 2 }, priceStated: true });
     expect(integrity(), "the stated miss cost 2 integrity").toBe(3);
-    expect(html(priceCards()[0]._id)).toMatch(/As stated before the roll/);
+    expect(html(priceCards()[0]._id)).toMatch(/The price: /);
 
     await click(card, '[data-action="sf-burn-momentum"]');
 

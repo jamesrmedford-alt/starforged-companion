@@ -514,7 +514,9 @@ line, every other attribute before a character's location / vessel /
 condition, the oldest first within each (issue #286 A6) → (never) WHAT
 BINDS → (never) CORRECTED → (never) PLAY LET THESE GO (§7.3) → (never) THE
 SCENE (its place, ship and frame lines) → (never) the command vehicle. Soft
-cap `factContinuity.maxLedgerTokens`.
+cap `factContinuity.maxLedgerTokens` — on the shedding tiers alone since issue
+#404 (NARRATOR-FACTS-NOT-SHOWN-BACK): counted with the never-dropped tiers,
+round 11's scene blocks shed every described line on most requests.
 
 **What binds, and what is colour** (overhaul 2, slice 3 — §5; D5, D6, D7,
 D13). Every truth and state entry carries its `basis`: `player` (the
@@ -789,7 +791,7 @@ relevance (as the move pass) — whatever the round's widest class
 | `factContinuity.enabled` | true | Fact Continuity | master switch: sidecar instruction + parse + ledger |
 | `factContinuity.ledgerInContext` | true | Fact Continuity | §6.5 block injection |
 | `factContinuity.sceneFrame` | true | Fact Continuity | frame emission + block + scoping/relevance unions |
-| `factContinuity.maxLedgerTokens` | 400 | Fact Continuity | §6.5 soft cap (state lines shed first; location / vessel / condition last) |
+| `factContinuity.maxLedgerTokens` | 400 | Fact Continuity | §6.5 soft cap on the shedding tiers — the described colour, then standing state (location / vessel / condition last); the never-dropped tiers do not count (issue #404) |
 | `factContinuity.consistencyCheck` | **true** (2026-07) | Fact Continuity | post-narration Haiku audit vs the full ledger block (frame, truths, retractions, state, ship) |
 | `narrativeSkeletons` | true | Narrator (World Journal) | the narrative skeleton (surface 7): plans are made, shown as UNREVEALED, and the sidecar's `openQuestions` rule is in the instruction (issue #353) |
 | `narrativeSkeletonsShowRolls` | false | Narrator (World Journal) | a new plan's hidden oracle rolls are posted to the table at once, not when its truth is revealed |

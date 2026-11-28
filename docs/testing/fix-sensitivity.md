@@ -1,4 +1,4 @@
-# Regression-test sensitivity — issues #300, #301, #302, #306, #309, #311, #313, #314, #315, #316, #321, #322, #325, #326, #329, #330, #331, #335, #336, #337, #338 (with the tenth audit's open items) #342 (with its open items), #345, #347, #362, #344, #364 and the three rounds of open items found while fixing #364, #373 (slice 0), #402 (issue #402's six changes)
+# Regression-test sensitivity — issues #300, #301, #302, #306, #309, #311, #313, #314, #315, #316, #321, #322, #325, #326, #329, #330, #331, #335, #336, #337, #338 (with the tenth audit's open items) #342 (with its open items), #345, #347, #362, #344, #364 and the three rounds of open items found while fixing #364, #373 (slice 0), #402 (issue #402's six changes), #404 (round 11's findings, the audit's kinds logging only, the refrain line), #405 (the situations played at depth 1: round 11's six, then the other ten)
 
 A regression test is evidence only if it fails while its defect is present
 (issue #302, slice A). This file records that, for every fix from the issue
@@ -374,6 +374,9 @@ node scripts/fix-sensitivity.mjs 5ee20522 8c6f1a11 \
 
 # issue #402 — the six changes, in their five commits
 node scripts/fix-sensitivity.mjs fef7d370 c4424152 7f126d97 8ffa6929 22347f3b --md details.md
+
+# issue #405 — each situation's fix put back into HEAD, one defect patch a fix
+node scripts/fix-sensitivity.mjs $(for f in scripts/defects/sit-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -19516,3 +19519,405 @@ Test files: `tests/unit/instructionBlockChecked.test.js`, `tests/unit/judgeVerdi
 - New test passing with and without the fix (a control?): tests/unit/plansPlayedToward.test.js › on the table: the milestone shows the clue; a missed fulfilment plays the step; the oath asks for a name control: another move by Kira tells no clue and marks nothing
 - New test passing with and without the fix (a control?): tests/unit/plansPlayedToward.test.js › on the table: the milestone shows the clue; a missed fulfilment plays the step; the oath asks for a name the oath: a who-vow's plan that names no one is asked for once more control: a plan that names someone, and a vow that asks no who, are asked once
 - New test passing with and without the fix (a control?): tests/unit/whoVowNamesSomeone.test.js › filed: a who-vow's plan is filed as decided — no name is drawn (issue #402, change 4) a truth that names someone is filed as it is; so is a vow that asks no who
+
+### fc3c2895 — fix: round 11's findings; the audit's own kinds log only; the refrain line (issue #404)
+
+Test files: `tests/unit/auditObligationKind.test.js`, `tests/unit/auditOnlyLogs.test.js`, `tests/unit/burnRefundsVehicleAndCompanion.test.js`, `tests/unit/clockOpensTheSession.test.js`, `tests/unit/contradictedTruthId.test.js`, `tests/unit/exampleNamesNotBorrowable.test.js`, `tests/unit/factContinuityConsistencyCheck.test.js`, `tests/unit/factContinuityLedgerBlock.test.js`, `tests/unit/fightNotNarratedBeforeBegun.test.js`, `tests/unit/forcedMoveStakes.test.js`, `tests/unit/heldUpgradeWaitNotClosedSettles.test.js`, `tests/unit/judgeMeasure.test.js`, `tests/unit/judgeShownTheJudgedView.test.js`, `tests/unit/judgeVerdictsByLine.test.js`, `tests/unit/keptShowingLine.test.js`, `tests/unit/ledgerBlockShape.test.js`, `tests/unit/moveCardsFollowTheirRoll.test.js`, `tests/unit/narrationSeamsRound11.test.js`, `tests/unit/narratorFactsShownBack.test.js`, `tests/unit/narratorPrompt.test.js`, `tests/unit/peopleElsewhere.test.js`, `tests/unit/planRevealNoted.test.js`, `tests/unit/planSeamsRound11.test.js`, `tests/unit/pronounCheckMeasured.test.js`, `tests/unit/provenanceFloor.test.js`, `tests/unit/revealToldBinds.test.js`, `tests/unit/reviewCardPath.test.js`, `tests/unit/rolledMoveResultBinds.test.js`, `tests/unit/sceneAnswerPlainAndUnrecorded.test.js`, `tests/unit/sceneAnswerRound11.test.js`, `tests/unit/sceneQuestion.test.js`, `tests/unit/statedMissNamesItsTarget.test.js`, `tests/unit/statedMissUnpricedMove.test.js`, `tests/unit/statedMissWeakHit.test.js`, `tests/unit/statedStakes.test.js`, `tests/unit/statedSufferTargetNamed.test.js`, `tests/unit/trackToldAsBond.test.js`, `tests/unit/xcardLateReview.test.js`. Source restored: 22 file(s).
+
+- With the fix: 495 passed, 0 failed.
+- Without it: 76 failed (45 new; 11 only for a missing export); 419 still pass (19 new).
+- Verdict: **sensitive** — 65 assertion(s) fail without the fix; 19 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/auditObligationKind.test.js › the audit reads a narration's obligations a high-confidence breach of what binds is held and logged, and posts no card (issue #404, amending D5) | AssertionError: expected true to be false // Object.is equality |
+| (new) (API) tests/unit/auditOnlyLogs.test.js › the audit only logs (issue #404, amending D5) no audit kind may card, and no obligation kind may act | TypeError: auditKindMayCard is not a function |
+| (new) tests/unit/auditOnlyLogs.test.js › the audit only logs (issue #404, amending D5) round 11's a39 (an identity) and a46 (a retraction), replayed: each held and logged, and no card | AssertionError: a39: expected true to be false // Object.is equality |
+| (new) (API) tests/unit/auditOnlyLogs.test.js › the two blocks that misled it, mended a struck fact is shown as what is not so — the ledger's own header dropped (a46 read it as the record) | TypeError: struckLines is not a function |
+| (new) tests/unit/auditOnlyLogs.test.js › the two blocks that misled it, mended a pronoun is the person's it refers to — the clerk's "his" is the clerk's (a39) | AssertionError: expected 'You are auditing an Ironsworn: Starfo…' to contain 'in "the clerk edges out from behind h…' |
+| tests/unit/burnRefundsVehicleAndCompanion.test.js › issue #354 P2-09 — a price that damaged the ship a miss stated before the roll as ship damage (issue #353 R1) is refunded the same way | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to match /The price: / |
+| (new) (API) tests/unit/clockOpensTheSession.test.js › CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session's clock vignette opens its scene as the opening would (issue #404) the carry the clock is given is the opening's own | TypeError: openingCarry is not a function |
+| (new) (API) tests/unit/clockOpensTheSession.test.js › CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session's clock vignette opens its scene as the opening would (issue #404) the clock vignette's scene opens with the clerk and her pronouns, and the opening continues it | TypeError: openingCarry is not a function |
+| (new) tests/unit/clockOpensTheSession.test.js › CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session's clock vignette opens its scene as the opening would (issue #404) a clock vignette is told the people met who are not yet on record, as play is | AssertionError: expected [] to deeply equal [ [ 'Dock Watcher', 'he/him' ] ] |
+| (new) tests/unit/exampleNamesNotBorrowable.test.js › EXAMPLE-NAME-IN-THE-STORY — the reply format names no one a story could borrow (issue #404) no example name is in any reply-format text | AssertionError: Vance: expected '## NPC DIALOGUE MARKUP — required whe…' not to match /\bVance\b/ |
+| (new) tests/unit/exampleNamesNotBorrowable.test.js › EXAMPLE-NAME-IN-THE-STORY — the reply format names no one a story could borrow (issue #404) every subject and frame entry in the examples is a placeholder or a common noun — nothing capitalised | AssertionError: Vance: expected 'Vance' to match /^(&lt;[^>]+>\|[a-z][a-z ]*)$/ |
+| (new) tests/unit/exampleNamesNotBorrowable.test.js › EXAMPLE-NAME-IN-THE-STORY — the reply format names no one a story could borrow (issue #404) no example ties a pronoun to a role: a pronoun set is shown on a placeholder only | AssertionError: "Venri Quint (she/her)": expected 'Venri Quint' to be '' // Object.is equality |
+| (new) tests/unit/exampleNamesNotBorrowable.test.js › EXAMPLE-NAME-IN-THE-STORY — the reply format names no one a story could borrow (issue #404) the third-person rule's example names no one | AssertionError: expected '## NARRATOR ROLE AND VOICE\n\nYou are…' to contain 'Refer to characters by name. e.g. "&lt;t…' |
+| tests/unit/factContinuityConsistencyCheck.test.js › buildAuditPrompt — broadened sections includes recorded identities when provided | AssertionError: expected 'You are auditing an Ironsworn: Starfo…' to match /gives a\s+listed person another prono…/ |
+| tests/unit/factContinuityLedgerBlock.test.js › buildLedgerBlock — maxTokens sheds other attributes before a character's location and condition | AssertionError: expected '' to contain 'Vance — location: aboard his shuttle' |
+| tests/unit/factContinuityLedgerBlock.test.js › buildLedgerBlock — maxTokens sheds the oldest line first among equals | AssertionError: expected '' to contain 'scene — sound: a slow metallic ticking' |
+| tests/unit/fightNotNarratedBeforeBegun.test.js › an Enter the Fray whose fight is still only offered — as its narration is told it (unit) the narration brings the scene to the moment before the first blow, and no further | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Enter the F…' to match /Bring the scene to the moment before …/ |
+| tests/unit/fightNotNarratedBeforeBegun.test.js › FIGHT-NARRATED-BEFORE-IT-IS-BEGUN — Enter the Fray, through the pipeline the roll's narration, written under the unanswered card, stops before the first blow — and the fight is still made only on the card | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Enter the F…' to contain 'No blow lands yet: nothing and no one…' |
+| tests/unit/forcedMoveStakes.test.js › issue #362 D11 — a forced move states the stakes its reading gives a single-stat forced move (Gather Information) is read once for its stakes, and its miss pays the stated miss | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The courier\'s tra…' |
+| tests/unit/forcedMoveStakes.test.js › issue #362 D11 — a forced move states the stakes its reading gives a multi-stat forced move (Face Danger) keeps the stakes its stat reading states | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The courier\'s tra…' |
+| tests/unit/heldUpgradeWaitNotClosedSettles.test.js › a held result burned while its card's wait cannot be closed (issue #364 HELD-CARD-WAIT-NOT-CLOSED-STAYS-OPEN) the weak hit pays the held price — the table's — once, and is narrated once, with the player's line | AssertionError: narrated once: expected [] to have a length of 1 but got +0 |
+| tests/unit/heldUpgradeWaitNotClosedSettles.test.js › a held result burned while its card's wait cannot be closed (issue #364 HELD-CARD-WAIT-NOT-CLOSED-STAYS-OPEN) the GMs are told, with a Retry that closes the wait — and only closes it: the card stops reporting a wait | AssertionError: expected [] to have a length of 1 but got +0 |
+| tests/unit/heldUpgradeWaitNotClosedSettles.test.js › a held result burned while its card's wait cannot be closed (issue #364 HELD-CARD-WAIT-NOT-CLOSED-STAYS-OPEN) control: the close lands — the GMs are told nothing, and the price is paid once | AssertionError: expected [] to have a length of 1 but got +0 |
+| (new) tests/unit/judgeMeasure.test.js › the kept measure (judges-live-20261127-162743) the audit pass is owed a new measure: every audit request is the mended prompt, and none acts meanwhile | AssertionError: the audit requests the kept run did not see: expected 0 to be greater than 0 |
+| (new) tests/unit/judgeVerdictsByLine.test.js › the audit: its row says whether it ran; an obligation finding posts no card whatever its kind a truth's finding is held too: the audit's own kinds post no card (issue #404, amending D5) | AssertionError: expected true to be false // Object.is equality |
+| (new) tests/unit/keptShowingLine.test.js › the refrain correction: Part 7's arm 4, built in the module (issue #404) its window and bar are the measured arm's | AssertionError: expected undefined to be 6 // Object.is equality |
+| (new) (API) tests/unit/keptShowingLine.test.js › the refrain correction: Part 7's arm 4, built in the module (issue #404) the list at every beat is the measured arm's, capped at eight — the standing scene and round 11 | TypeError: (0 , keptShowing) is not a function |
+| (new) (API) tests/unit/keptShowingLine.test.js › the refrain correction: Part 7's arm 4, built in the module (issue #404) its words are the measured arm's, above the player's line; a message with none carries it at its end | TypeError: (0 , withKeptShowing) is not a function |
+| (new) tests/unit/keptShowingLine.test.js › the refrain correction: Part 7's arm 4, built in the module (issue #404) a beat of play is handed it from the session's last six narrations of play — not its vignettes | AssertionError: expected undefined to deeply equal [ 'guard' ] |
+| tests/unit/ledgerBlockShape.test.js › overhaul 2 §5.5 — the block, in the order the narrator weighs it under a 120-token cap: described state, then described truths, then standing state shed — the rest never | AssertionError: expected '' to contain 'runs the ledger stall' |
+| tests/unit/moveCardsFollowTheirRoll.test.js › a12 — a miss's Pay the Price follows the roll it is the price of "Pay the Price — Gather Information" stands below "Gather Information … Miss" | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: ' |
+| (new) tests/unit/narrationSeamsRound11.test.js › PLAYERS-SHOTS-UNDONE — the player's own shots are told (issue #404) a paced line that fires is told the fight as what is not so, its own shots made, their effect open | AssertionError: expected '## WHAT THIS NARRATION MUST TELL, AND…' to contain 'NOT SO — never tell it as true:\n- [s…' |
+| (new) tests/unit/narrationSeamsRound11.test.js › PLAYERS-SHOTS-UNDONE — the player's own shots are told (issue #404) Enter the Fray rolled, its fight only offered: no blow lands, but the line's shots are made — never "no shot is fired" | AssertionError: expected 'THE FIGHT IS STILL ONLY OFFERED. This…' to contain 'No blow lands yet: nothing and no one…' |
+| (new) (API) tests/unit/narrationSeamsRound11.test.js › STAKES-NEVER-SHOWN — "As stated before the roll" only where the roller saw them (issue #404) seen: a round's reading, or a character no player owns (the GM confirming is the roller); else not | TypeError: (0 , stakesSeenByRoller) is not a function |
+| (new) tests/unit/narrationSeamsRound11.test.js › STAKES-NEVER-SHOWN — "As stated before the roll" only where the roller saw them (issue #404) it rides with the stated price — the card, a choice's price, and the narrator's [stakes] line | AssertionError: expected { …(2) } to match object { …(2) } |
+| (new) (API) tests/unit/narrationSeamsRound11.test.js › STRAY-REPEAT-IN-A-NARRATION — a closing line said again on its own is dropped (issue #404) reads the kept run (setup), and a17 loses its echo and nothing else | TypeError: (0 , withoutEchoedQuote) is not a function |
+| (new) (API) tests/unit/narrationSeamsRound11.test.js › STRAY-REPEAT-IN-A-NARRATION — a closing line said again on its own is dropped (issue #404) measured: of the kept runs' narrator replies, a17 is the only one it changes | TypeError: (0 , withoutEchoedQuote) is not a function |
+| (new) tests/unit/narrationSeamsRound11.test.js › DEADLINE-NEVER-PASSES — the first beat after time passes is told a deadline may be gone (issue #404) on its first beat, once | AssertionError: expected 'THE SCENE — begins with this beat: ti…' to be 'THE SCENE — begins with this beat: ti…' // Object.is equality |
+| (new) tests/unit/narrationSeamsRound11.test.js › XCARD-IMAGE-RETURNS — the redirect reaches past the first image (issue #404) the redirect says so — and still names nothing of what was removed | AssertionError: expected '## X-CARD — REDIRECT\n\nA player used…' to contain 'When the story must come back to what…' |
+| (new) tests/unit/narratorFactsShownBack.test.js › NARRATOR-FACTS-NOT-SHOWN-BACK — round 11's a61, rebuilt from a58–a60 (issue #404) at the default cap, the block now shows what the scene's last narrations described | AssertionError: expected '' to contain 'Clerk — told the PC that the person a…' |
+| tests/unit/narratorPrompt.test.js › appendSidecarInstruction (narrator-memory contract) requires identity anchor for characters and factions not in entity cards (Finding O) | AssertionError: expected '## RESPONSE FORMAT — MANDATORY SIDECA…' to contain '{ "subject": "&lt;a person>", "fact": "d…' |
+| tests/unit/narratorPrompt.test.js › sidecar identity anchor includes pronouns (CHAR-SIDECAR-NO-PRONOUN-ANCHOR) requires the pronouns the prose used in the first-introduction anchor | AssertionError: expected '## RESPONSE FORMAT — MANDATORY SIDECA…' to match /dockmaster at &lt;a station>\s*\n?\s*\(&lt;…/ |
+| (new) tests/unit/peopleElsewhere.test.js › D5 — a person is where the record last had them with the characters a last-known spot that names no recorded place is within the place the record had her at (issue #404, CONNECTION-WITH-NO-PLACE) | AssertionError: expected { where: 'at her ledger stall', …(4) } to deeply equal { …(5) } |
+| tests/unit/planRevealNoted.test.js › a fulfilment's plan, checked before it is handed over (R3) round 10's plan — the foreman, and an appended stranger — is reported to the GM, once | AssertionError: expected '&lt;div class="sf-wj-contradiction">&lt;div…' to contain 'this beat fulfils the vow, and its pl…' |
+| (new) tests/unit/planRevealNoted.test.js › a fulfilment's plan, checked before it is handed over (R3) the plan as the oath decided it — the foreman alone, a job title — is reported: it names no one met (issue #404) | AssertionError: expected [] to have a length of 1 but got +0 |
+| (new) (API) tests/unit/planSeamsRound11.test.js › CULPRIT-A-JOB-TITLE: a draft named by a role is no one the story has met round 11's role-named drafts are known by their own descriptions; its named people are not | TypeError: (0 , namedByRole) is not a function |
+| (new) tests/unit/planSeamsRound11.test.js › QUIET-THREAD-BROUGHT-BACK-ELSEWHERE: a thread gone quiet only where its subject can appear a person's agenda that cannot appear is passed over; with no such test it is brought back | AssertionError: expected { …(3) } to be null |
+| (new) tests/unit/planSeamsRound11.test.js › PLANS-DECIDED-APART: a plan decided agrees with the truths already decided DECIDE NOW tells it so | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'A plan you decide here agrees with th…' |
+| (new) tests/unit/planSeamsRound11.test.js › FIRST-MILESTONE-UNTOLD: the winning blow of a fight that serves a planned vow tells its milestone's clue a won fight for the vow: its narration's request carries the next clue, and that narration shows it | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Take Decisi…' to contain '- [clue] THE HEADWAY TURNS SOMETHING …' |
+| (new) tests/unit/pronounCheckMeasured.test.js › the pronoun-change check, measured on the kept runs (issue #402, change 2) flags eleven times over the twelve kept long hauls, each a real change — round 11's a90 no longer (issue #404) | AssertionError: expected [ …(12) ] to deeply equal [ …(11) ] |
+| tests/unit/provenanceFloor.test.js › overhaul 2 §5.2 — the rule asks for the tag on what the player's own line states says it plainly, frame or no frame, with a worked example from a line | AssertionError: expected '## RESPONSE FORMAT — MANDATORY SIDECA…' to contain 'E.g. the line "I hand &lt;a person> the …' |
+| (new) tests/unit/revealToldBinds.test.js › round 11's a79: what a reveal's narration told binds (issue #404, REVEAL-FACTS-NOT-FILED) the block's truths about whom the revealed truth names bind as the GM's; the plan's untold text is no scene fact | AssertionError: both bind, as the GM's: expected [ 'narrator', 'narrator' ] to deeply equal [ 'gm', 'gm' ] |
+| (new) tests/unit/revealToldBinds.test.js › what the dice decided, filed in the outcome's own words (issue #404) WEAK-HIT-FILED-AS-CLEAN: a weak hit files the goal reached, its claim of a clean success out, and the cost said | AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ] |
+| (new) tests/unit/revealToldBinds.test.js › what the dice decided, filed in the outcome's own words (issue #404) FIGHT-WON-NOT-SAID: Take Decisive Action, with no stakes, files the fight's end | AssertionError: expected [] to deeply equal [ 'You prevail: the fight is won.' ] |
+| (new) tests/unit/revealToldBinds.test.js › what the dice decided, filed in the outcome's own words (issue #404) REPAIR-TOLD-DONE-BY-THE-SUMMARY: the record's line for a Repair's hit says the work begun | AssertionError: expected 'Repair (+wits), weak hit' to be 'Repair (+wits), weak hit — the work b…' // Object.is equality |
+| (new) tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a strong hit delivers the hit stated before the roll; a weak hit, that hit at a cost (issue #404, WEAK-HIT-FILED-AS-CLEAN) | AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ] |
+| tests/unit/sceneAnswerPlainAndUnrecorded.test.js › SCENE-ANSWER-NOT-A-CAMERA — the answer is asked for the fact and nothing else its role is an answer, not narration: only what the prompt holds, or "not established"; nothing happens | AssertionError: expected '## THIS NARRATION\n\nYou are the narr…' to contain 'The story\'s hidden plans are not in …' |
+| (new) tests/unit/sceneAnswerPlainAndUnrecorded.test.js › SCENE-ANSWER-NOT-A-CAMERA — the answer is asked for the fact and nothing else no plan in play is shown to it, and it decides none (issue #404, SCENE-ANSWER-SEES-HIDDEN-PLANS) | AssertionError: expected '## CONTEXT FOR THIS NARRATION\n\nThe …' not to contain 'UNREVEALED' |
+| (new) (API) tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-SEES-HIDDEN-PLANS — an answer is given no hidden plan (issue #404) the snapshot, cut: no plan, and every other section as it was | TypeError: (0 , withoutHiddenPlans) is not a function |
+| (new) tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-SEES-HIDDEN-PLANS — an answer is given no hidden plan (issue #404) through the system blocks: the answer's snapshot and its changed-since list hold no plan; a beat of play's hold them | AssertionError: expected '## WORLD SNAPSHOT\n\nThe campaign\'s …' not to contain 'HIDDEN PLANS' |
+| (new) tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-TABLE-WORDS — an answer is told in the story's words (issue #404) reads the kept runs (setup), and each answer breaks [apparatus] | AssertionError: expected [] to deeply equal [ 'apparatus' ] |
+| (new) tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-TABLE-WORDS — an answer is told in the story's words (issue #404) measured on the kept runs: those four answers are the only narrations it reads so — a galley's table is no table talk | AssertionError: expected [] to deeply equal [ …(4) ] |
+| (new) tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-TABLE-WORDS — an answer is told in the story's words (issue #404) on the table: the answer is asked again before it posts a57's answer is re-asked once with what it broke, and the redraft is the one posted | AssertionError: expected 'Your broker friend, Tamsin, goes by O…' to be 'Your broker friend goes by Tamsin Oko…' // Object.is equality |
+| tests/unit/sceneQuestion.test.js › issue #353 R2 — the sidecar's scene question the narrator is asked for it, told to keep it, to cut forward when it is answered, and that its fact block never ends a scene | AssertionError: expected '## RESPONSE FORMAT — MANDATORY SIDECA…' to contain '"question":  "&lt;the question the scene…' |
+| tests/unit/statedMissNamesItsTarget.test.js › the Confirm Move dialog names the vehicle or companion a stated miss damages (issue #364 STATED-TARGET-NOT-SHOWN) Face Danger +edge on the hoverbike: the dialog says the Hoverbike takes it — and on the miss it does | TypeError: Cannot read properties of undefined (reading 'userText') |
+| tests/unit/statedMissUnpricedMove.test.js › issue #362 AC02 — a miss cost the dialog and the narrator state is a cost the miss charges control: a Face Danger miss — the dialog's "On a miss" line is charged (its card, Endure Harm -1) and narrated as the cost | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>Their first volley…' |
+| tests/unit/statedMissWeakHit.test.js › issue #362 AC01 — the miss stated before the roll is a miss's price, not a weak hit's control: a Battle MISS pays the stated miss — no table roll, its card says so, its Endure Harm (-2) lands | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The raiders overru…' |
+| tests/unit/statedMissWeakHit.test.js › issue #362 AC01 — the miss stated before the roll is a miss's price, not a weak hit's a battle WEAK HIT pays the table's price — not the line shown as "On a miss" | TypeError: Cannot read properties of undefined (reading 'userText') |
+| tests/unit/statedMissWeakHit.test.js › issue #362 AC01 — the miss stated before the roll is a miss's price, not a weak hit's a clash WEAK HIT pays the table's price — not the line shown as "On a miss" | TypeError: Cannot read properties of undefined (reading 'userText') |
+| tests/unit/statedMissWeakHit.test.js › issue #362 AC01 — a held miss, kept or burned to a weak hit control: kept, the held miss pays the stated miss | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The raiders overru…' |
+| tests/unit/statedMissWeakHit.test.js › issue #362 AC01 — a held miss, kept or burned to a weak hit burned to a weak hit that pays a price, it pays the table's — the weak hit's — not the stated miss | TypeError: Cannot read properties of undefined (reading 'userText') |
+| tests/unit/statedStakes.test.js › issue #353 R1 — a miss pays what was at stake the stated miss is the price: no table roll, the card says so, and its harm lands with its receipt | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The data core spar…' |
+| tests/unit/statedStakes.test.js › issue #353 R1 — a miss pays what was at stake the narration is told the stakes and that the miss is what it costs — and is seeded with that price | AssertionError: the move narration: expected undefined to be truthy |
+| tests/unit/statedStakes.test.js › issue #353 R1 — a miss pays what was at stake a burn undoes the stated price and its re-narration delivers the hit | TypeError: Cannot read properties of undefined (reading 'userText') |
+| tests/unit/statedSufferTargetNamed.test.js › a stated vehicle price lands on the vehicle the interpreter names (issue #364 ACTION-STAT-VEHICLE-PRICE-NO-TARGET) Face Danger +edge on the hoverbike: its stated Withstand Damage damages the Hoverbike, not the starship in orbit | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Pay …' to contain 'The price: &lt;strong>The bike\'s frame …' |
+| tests/unit/trackToldAsBond.test.js › a beat that touches the connection is told what is not so ([state]) a lost connection named is no connection; a fighting line with no fight is no fight | AssertionError: expected '## WHAT THIS NARRATION MUST TELL, AND…' to contain '- [state] A fight already under way —…' |
+
+- New test passing with and without the fix (a control?): tests/unit/clockOpensTheSession.test.js › CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session's clock vignette opens its scene as the opening would (issue #404) reads the kept run (setup): a94's clock opened session 4's scene with no one; the opening was shown its "she/her"
+- New test passing with and without the fix (a control?): tests/unit/clockOpensTheSession.test.js › CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session's clock vignette opens its scene as the opening would (issue #404) control: opened as before — no carry — the clock's scene has no one in it
+- New test passing with and without the fix (a control?): tests/unit/exampleNamesNotBorrowable.test.js › EXAMPLE-NAME-IN-THE-STORY — the reply format names no one a story could borrow (issue #404) reads the kept runs (setup): the example names told as the story's own
+- New test passing with and without the fix (a control?): tests/unit/judgeMeasure.test.js › the kept measure (judges-live-20261127-162743) the replay asks exactly what the kept run answered, and scores as it did — the judge pass and the code
+- New test passing with and without the fix (a control?): tests/unit/narrationSeamsRound11.test.js › PLAYERS-SHOTS-UNDONE — the player's own shots are told (issue #404) reads the kept run (setup): told "no shot is fired", a32 told "Nobody has fired yet"
+- New test passing with and without the fix (a control?): tests/unit/narrationSeamsRound11.test.js › STAKES-NEVER-SHOWN — "As stated before the roll" only where the roller saw them (issue #404) reads the kept run (setup): a9's card claimed stakes the player never saw
+- New test passing with and without the fix (a control?): tests/unit/narrationSeamsRound11.test.js › XCARD-IMAGE-RETURNS — the redirect reaches past the first image (issue #404) reads the kept run (setup): a46 brought back a41's hand at a cracked port
+- New test passing with and without the fix (a control?): tests/unit/narratorFactsShownBack.test.js › NARRATOR-FACTS-NOT-SHOWN-BACK — round 11's a61, rebuilt from a58–a60 (issue #404) reads the kept run (setup): a59 told the clerk's words, and a61's recorded block showed none of them
+- New test passing with and without the fix (a control?): tests/unit/narratorFactsShownBack.test.js › NARRATOR-FACTS-NOT-SHOWN-BACK — round 11's a61, rebuilt from a58–a60 (issue #404) colour still fades: six later narrations on, the clerk's described truths are gone
+- New test passing with and without the fix (a control?): tests/unit/planRevealNoted.test.js › a fulfilment's plan, checked before it is handed over (R3) control: a plan whose culprit is a person the story has met, by name, is handed over with no note
+- New test passing with and without the fix (a control?): tests/unit/planSeamsRound11.test.js › CULPRIT-A-JOB-TITLE: a draft named by a role is no one the story has met reads the kept run (setup): the oath was offered "Foreman" as someone met, and named him
+- New test passing with and without the fix (a control?): tests/unit/planSeamsRound11.test.js › QUIET-THREAD-BROUGHT-BACK-ELSEWHERE: a thread gone quiet only where its subject can appear reads the kept run (setup): a29, a31 and a32 asked for it while she was at Hollow Spire
+- New test passing with and without the fix (a control?): tests/unit/planSeamsRound11.test.js › FIRST-MILESTONE-UNTOLD: the winning blow of a fight that serves a planned vow tells its milestone's clue control: a lost fight, or one that serves no vow, owes no clue
+- New test passing with and without the fix (a control?): tests/unit/provenanceFloor.test.js › overhaul 2 §5.2 — the rule asks for the tag on what the player's own line states the example's facts are the player's by the floor — the thing given, and where they are
+- New test passing with and without the fix (a control?): tests/unit/revealToldBinds.test.js › round 11's a79: what a reveal's narration told binds (issue #404, REVEAL-FACTS-NOT-FILED) reads the kept run (setup)
+- New test passing with and without the fix (a control?): tests/unit/revealToldBinds.test.js › round 11's a79: what a reveal's narration told binds (issue #404, REVEAL-FACTS-NOT-FILED) control: a fact the narration gives about anyone the truth does not name stays colour
+- New test passing with and without the fix (a control?): tests/unit/revealToldBinds.test.js › what the dice decided, filed in the outcome's own words (issue #404) reads the kept run (setup): a26 filed the strong hit's words for a weak hit
+- New test passing with and without the fix (a control?): tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-SEES-HIDDEN-PLANS — an answer is given no hidden plan (issue #404) reads the kept run (setup): a83 was given both, and told the plan
+- New test passing with and without the fix (a control?): tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-TABLE-WORDS — an answer is told in the story's words (issue #404) on the table: the answer is asked again before it posts control: a plain answer is asked once
+
+The nineteen that pass both ways are each meant to: eleven read the kept run before the fix acts ("reads the kept run (setup)"); six are controls (a lost fight, a plan naming someone met, a plain answer, colour that fades, no carry, a fact about someone the truth does not name); one is the judge pass's replay, whose requests the fix leaves as they were (the [fight] judge sentence is the measured one); and one is the floor's read of the reply format's worked example, which the fix rewords and the floor reads the same.
+
+### 20acd6ea — test: situations played at the table — the list and depth 1 for round 11's six (issue #405, slice 1)
+
+Issue #405 asks that each situation's depth-1 test be shown to fail on the
+tree before its fix, for the reason the review gave. Shown two ways, on
+2026-11-28. **The tree before issue #404:** with `src/` checked out from
+`41b41937` (the commit before `fc3c2895`), the six situation tests fail on
+their contracts — S3.record.bound, S5.record.won, S6.record.cost,
+S10.request.clock, S11.request.quiet, S15.request.described — and only the
+six setup reads and S11's control pass (6 failed, 7 passed). **Each fix taken
+out alone:** one defect patch per fix (`scripts/defects/sit-*.patch`, applied
+to `20acd6ea` by `scripts/fix-sensitivity.mjs --inject`), below.
+
+### `scripts/defects/sit-reveal-told-is-colour.patch` — issue #405 situation S3 — a reveal's told facts are filed as before issue #404's REVEAL-FACTS-NOT-FILED: untagged, they are the narrator's colour, shown back to no later call, and the recap cannot say who the vow's answer was (round 11's a79)
+
+Test files: `tests/unit/situationVowFulfilled.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationVowFulfilled.test.js › S3 — A vow fulfilled from its button (issue #405, depth 1) played through the pipeline, its contract holds: the answer binds, is shown back and recapped, and nothing hidden is copied | AssertionError: S3.record.bound — what the narration told of the culprit is filed with a basis that binds — the GM's — not as colour: record does not hold /^tru |
+
+### `scripts/defects/sit-fight-end-not-filed.patch` — issue #405 situation S5 — a fight's end is filed as before issue #404's FIGHT-WON-NOT-SAID: Take Decisive Action states no stakes, so its strong hit files nothing the dice decided, and the record and the recap say only that a fight was decided (round 11's a39)
+
+Test files: `tests/unit/situationFightEnded.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFightEnded.test.js › S5 — A fight ended (issue #405, depth 1) played through the pipeline, its contract holds: the record, the next request and the recap say who won | AssertionError: S5.record.won — the record says who won, as the dice's: record does not hold /^truth \[dice\] The Ashen Wake — You prevail: the fight is won\.$/ |
+
+### `scripts/defects/sit-weak-hit-filed-clean.patch` — issue #405 situation S6 — a weak hit is filed as before issue #404's WEAK-HIT-FILED-AS-CLEAN: the stakes' hit line as the dice's, its claim of a clean success and all (round 11's a26: "…along the plotted route without trouble", and its recap repeated it)
+
+Test files: `tests/unit/situationJourneyWeakHit.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationJourneyWeakHit.test.js › S6 — A journey's weak hit with a cost to choose (issue #405, depth 1) played through the pipeline, its contract holds: the weak hit is filed and recapped at a cost, never clean | AssertionError: S6.record.cost — what the dice decided is filed as a weak hit — the goal reached, at a cost: record@course does not hold /^truth \[dice\] .*You  |
+
+### `scripts/defects/sit-clock-not-given-the-scene.patch` — issue #405 situation S10 — Begin a Session's clock vignette is narrated as before issue #404's CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE: it opens the session's scene with none of the people the last session stopped with (round 11's a94)
+
+Test files: `tests/unit/situationClockAtBegin.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationClockAtBegin.test.js › S10 — A session begun with a clock to advance and a person present (issue #405, depth 1) played through End and Begin, its contract holds: the clock's request holds the scene's people | AssertionError: S10.request.clock — the clock's request holds the people of the scene, with their pronouns: request@clock (THE SCENE) does not hold /Present:  c |
+
+### `scripts/defects/sit-quiet-thread-anywhere.patch` — issue #405 situation S11 — a thread gone quiet is chosen as before issue #404's QUIET-THREAD-BROUGHT-BACK-ELSEWHERE: with no test that its person can be in the scene (round 11's a29–a32 were asked for Tamsin's clue while she was at Hollow Spire)
+
+Test files: `tests/unit/situationQuietPlanElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationQuietPlanElsewhere.test.js › S11 — A quiet plan whose subject is somewhere else (issue #405, depth 1) played through the pipeline, its contract holds: no instruction to show a clue that needs her here | AssertionError: S11.request.quiet — no instruction to show a clue that needs her here: request@line (### A THREAD GONE QUIET) holds /Tamsin Vey/: "…### A THREAD |
+
+### `scripts/defects/sit-ledger-cap-counts-all.patch` — issue #405 situation S15 — the scene block's cap counts the tiers that never shed, as before issue #404's NARRATOR-FACTS-NOT-SHOWN-BACK: with four people not yet on record in THE SCENE, the narration's own colour is shed first (round 11's a61 showed none of the clerk's words a59 had told)
+
+Test files: `tests/unit/situationFactsShownBack.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFactsShownBack.test.js › S15 — A beat in a scene where the narrator has already established things (issue #405, depth 1) played through the pipeline, its contract holds: the next request shows the narrator's own facts back | AssertionError: S15.request.described — the next request shows the narrator's own facts back: request@a61 (WHAT THE NARRATION HAS DESCRIBED) does not hold /paid |
+
+### 9b702bad — test: every situation at three depths — slices 2 to 5 (issue #405)
+
+Slice 5's ten situations, each shown on 2026-11-28 to fail with its fix taken out: seventeen defect patches (`scripts/defects/sit-*.patch`, applied to `9b702bad` by `scripts/fix-sensitivity.mjs --inject`), each putting one fix back to what it was before — the round, the issue or the commit its preamble names — and each failing its situation's contract for the reason the review gave. Two fixes are held by more than one patch: S7's Repair (told begun, filed only when spent, recorded as begun) and S8's oracle answer (filed as the dice's, told to the follow-up). Every patch is **sensitive**; on HEAD each file passes.
+
+### `scripts/defects/sit-answer-given-the-plans.patch` — issue #405 situation S12 — an @scene answer is asked as before issue #404's SCENE-ANSWER-SEES-HIDDEN-PLANS: its request holds the world snapshot's HIDDEN PLANS and an UNREVEALED block, as a narration of play's does (round 11's a83, asked whom Mira would trust with her life, told Tamsin's "second ledger"; round 10's a80 the same)
+
+Test files: `tests/unit/situationSceneQuestionPlans.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationSceneQuestionPlans.test.js › S12 — A scene question with a hidden plan in play (issue #405, depth 1) played through the chat, its contract holds: the answer's request has no hidden plan and no UNREVEALED | AssertionError: S12.request.plans — the answer is given no hidden plan: request@ask holds /### HIDDEN PLANS — FOR THE NARRATOR ONLY/: "…): |
+
+### `scripts/defects/sit-connection-with-no-place.patch` — issue #405 situation S13 — a connection's unplaced last-known spot places them nowhere, as before issue #404's CONNECTION-WITH-NO-PLACE (fc3c2895): "at her ledger stall" names no recorded place, so the request does not say she is at Hollow Spire and the record takes a fact block that lists her present at Bleakhold Station (round 11's a31–a32)
+
+Test files: `tests/unit/situationConnectionElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationConnectionElsewhere.test.js › S13 — A line that names a connection on another station (issue #405, depth 1) played through the pipeline, its contract holds: the request says she is at Hollow Spire, and the record refuses her present | AssertionError: S13.request.where — the request says where she is: request@line does not hold /Tamsin Vey[^\n]*Hollow Spire/: expected false to be true // Objec |
+
+### `scripts/defects/sit-culprit-a-job-title.patch` — issue #405 situation S1 — a draft named by its role counts as someone met, as before issue #404's CULPRIT-A-JOB-TITLE: the oath's DECIDE NOW offers the flashback's "Foreman" as one of the people the story has met, and the plan names a man by his job (round 11's a3)
+
+Test files: `tests/unit/situationWhoVowSworn.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowSworn.test.js › S1 — A who-vow is sworn (issue #405, depth 1) played through the pipeline, its contract holds: the oath offers the person met in play, not the flashback's draft | AssertionError: S1.request.flashback — a flashback's draft named by its role is no one met, and is not offered: request@swear (### DECIDE NOW) holds /Foreman/:  |
+
+### `scripts/defects/sit-frame-takes-someone-elsewhere.patch` — issue #405 situation S13 — a fact block's "present" is taken whole, as before 84447077, the six fixes after round 7 (CHARACTERS-MOVED-BY-THE-NARRATION, #389 #1): a narration whose [here] re-ask still lists her present has her recorded at Bleakhold Station while the record has her at Hollow Spire (round 7's a57 over a comm, round 11's a32)
+
+Test files: `tests/unit/situationConnectionElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationConnectionElsewhere.test.js › S13 — A line that names a connection on another station (issue #405, depth 1) played through the pipeline, its contract holds: the request says she is at Hollow Spire, and the record refuses her present | AssertionError: S13.record.present — a fact block that lists her present is refused: record@line holds /^frame present: .*Tamsin Vey/m: "…rator] Tamsin Vey — as |
+
+### `scripts/defects/sit-harm-never-held.patch` — issue #405 situation S16 — [sheet] is told and never held, as before issue #399 D9's harm check (HARM-TOLD-WITHOUT-A-COST): bodily harm said of "you" on a beat whose price took no health posts as written (round 8's a40, a44 and a46 — a44's price was the ship's, its prose "heat rakes your ribs")
+
+Test files: `tests/unit/situationMissCostsHealth.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationMissCostsHealth.test.js › S16 — A miss that costs health (issue #405, depth 1) control: a miss whose price falls on the ship keeps the sheet's health, meets no check of the contract, and its harm is asked again | AssertionError: the harm told where the sheet took none is asked again (#399 D9): expected '' to contain 'the sheet took no health on this beat…' |
+
+### `scripts/defects/sit-milestone-tells-no-clue.patch` — issue #405 situation S2 — a Reach a Milestone on a vow with a plan tells no clue, as before issue #402's change 4: it is told only "the headway as the scene has shown it", and the plan's clues stay in the Secrets journal (round 10's a72)
+
+Test files: `tests/unit/situationMilestoneClue.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationMilestoneClue.test.js › S2 — A milestone on a vow with a plan (issue #405, depth 1) played through the pipeline, its contract holds: the winning blow and the milestone each tell the next clue, recorded shown | AssertionError: S2.request.clue — the milestone's request carries the next clue not yet shown: request@milestone (TELL) does not hold /An old freighter hold who |
+
+### `scripts/defects/sit-oracle-answer-not-filed.patch` — issue #405 situation S8 — an answered yes/no oracle question is filed as before #402 change 1a (ORACLE-YES-LEFT-BEHIND): nothing binds the answer, and the next session's opening is not given it (round 10's a43 YES, gone from a47's opening)
+
+Test files: `tests/unit/situationOracleAcrossABreak.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationOracleAcrossABreak.test.js › S8 — An oracle's yes or no, then a session break (issue #405, depth 1) played through the oracle, End and Begin, its contract holds: the answer binds as the dice's, and the opening is given it | AssertionError: S8.record.bound — the answer binds, as the dice's: record@oracle does not hold /^truth \[dice\] Is anyone left alive aboard the Cinder Wren\? —  |
+
+### `scripts/defects/sit-oracle-answer-not-told.patch` — issue #405 situation S8 — a yes/no oracle's follow-up is asked as before ORACLE-NO-NARRATED-AS-YES's fix: no TELL [oracle] line gives it the answer as the table's, and no NOT SO [oracle] line rules out its opposite (round 3's a46: a NO narrated as yes)
+
+Test files: `tests/unit/situationOracleAcrossABreak.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationOracleAcrossABreak.test.js › S8 — An oracle's yes or no, then a session break (issue #405, depth 1) played through the oracle, End and Begin, its contract holds: the answer binds as the dice's, and the opening is given it | AssertionError: S8.request.told — the follow-up is told the answer as the table's, with its question: request@oracle does not hold /\[oracle\] The answer is YES |
+
+### `scripts/defects/sit-players-shots-undone.patch` — issue #405 situation S4 — the player's own shots are told as before issue #404's PLAYERS-SHOTS-UNDONE: a line that fires with no fight open is told "[state] No fight is under way." under NOT SO, and Enter the Fray's fight only offered "Nobody has struck yet: no shot is fired" (round 11's a29 and a31 fired the point guns at the cutter, the narrations fired nothing, and a32 told "Nobody has fired yet")
+
+Test files: `tests/unit/situationFightOpenedByFiring.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFightOpenedByFiring.test.js › S4 — A fight the player opens by firing (issue #405, depth 1) played through the pipeline, its contract holds: the player's own shots are told as made, never undone | AssertionError: S4.request.made — the instructions tell the player's own shots as made, their effect open: request@fire does not hold /A shot or a blow the play |
+
+### `scripts/defects/sit-pronoun-on-a-card-alone.patch` — issue #405 situation S9 — the stop is read as before issue #402's change 2 (NPC-PRONOUN-NOT-KEPT): a person's pronouns come from a card alone, so the set the frame gave an unnamed person is lost at the session break — the opening is told "With them at the end: Clerk" and its first scene holds him with none (round 10's a47 was told "customs clerk", and nothing more; round 11's a94, "Clerk (he/him)")
+
+Test files: `tests/unit/situationBreakWithAStranger.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationBreakWithAStranger.test.js › S9 — A session break with an unnamed person present (issue #405, depth 1) played through End and Begin, its contract holds: the stop and the session's first scene carry his pronoun | AssertionError: S9.request.stop — the person's pronoun is in the stop: request@opening does not hold /With them at the end: Clerk \(he\/him\)/: expected false t |
+
+### `scripts/defects/sit-rename-not-recorded.patch` — issue #405 situation S14 — a GM's rename of a card records no name change, as before issue #377 item 1 (9b1e77c4, CORRECTION-AND-RENAME-DO-NOT-REACH-THE-RECORD): the card takes the new name and nothing tells the narrator one name replaced the other (the long haul's first round: "Tamsin Okoro. Though the docks swear she's Vey")
+
+Test files: `tests/unit/situationNameCorrected.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationNameCorrected.test.js › S14 — A name corrected, a person renamed (issue #405, depth 1) played through the pipeline, its contract holds: the next request names her as she is now and says the name changed (what binds keeps the old name: known) | AssertionError: S14.request.told — the request says the table changed her name: one person, the old name no alias: request@next does not hold /"Tamsin Vey" is n |
+
+### `scripts/defects/sit-repair-filed-unspent.patch` — issue #405 situation S7 — a Repair's hit is filed as what the dice decided before its points are spent: #402's R2 (blockCheck.js SPEND_EFFECTS) taken out of the code's filing of a rolled move's stakes, so round 11's a60 weak hit files "The plating holds and power runs clean, restoring the Kobayashi IV's integrity", at a cost, with the ship at 4 of 5
+
+Test files: `tests/unit/situationRepairUnspent.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationRepairUnspent.test.js › S7 — A Repair's weak hit, its points unspent, then spent (issue #405, depth 1) played through the pipeline, its contract holds: nothing is mended on record until the points are spent, and the recap tells the work begun | AssertionError: S7.record.unspent — nothing is mended on record until the points are spent — no truth the dice decided names the ship: record@repair holds /^tru |
+
+### `scripts/defects/sit-repair-spend-not-said.patch` — issue #405 situation S7 — a Repair's hit is told as before #402 change 3's R2 (EFFECT-TOLD-BEFORE-APPLIED): its block asks for the hit as stated, and no NOT YET [spend] line leaves what the points mend to the player (round 10's a57: "The plating takes the patch and holds", the sheet unchanged)
+
+Test files: `tests/unit/situationRepairUnspent.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationRepairUnspent.test.js › S7 — A Repair's weak hit, its points unspent, then spent (issue #405, depth 1) played through the pipeline, its contract holds: nothing is mended on record until the points are spent, and the recap tells the work begun | AssertionError: S7.request.notyet — the Repair's request tells the work begun: what its points mend is the player's to spend: request@repair does not hold /\[sp |
+
+### `scripts/defects/sit-repair-told-done.patch` — issue #405 situation S7 — a Repair's hit is recorded as before issue #404's REPAIR-TOLD-DONE-BY-THE-SUMMARY: its record line says neither the work begun nor the ship it was on ("Repair (+wits), weak hit"), so the summary and the recap may tell it done (round 11's a60: "Mira repaired the cutter's damaged plating and power run by hand")
+
+Test files: `tests/unit/situationRepairUnspent.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationRepairUnspent.test.js › S7 — A Repair's weak hit, its points unspent, then spent (issue #405, depth 1) played through the pipeline, its contract holds: nothing is mended on record until the points are spent, and the recap tells the work begun | AssertionError: S7.recap.begun — the recap's source tells the Repair's work begun, not done, and on which ship: recap does not hold /on “Kobayashi IV”, weak hit |
+
+### `scripts/defects/sit-short-form-untold.patch` — issue #405 situation S14 — a changed name's note gives the old name whole, as before CORRECTED-NAME-SHORT-FORM's fix (66d55450): the old name cut short ("Vey", which the line still calls her) is not told as the old name, nor what to write for it (the long haul's third round, a46: "The Wake's boarding lock")
+
+Test files: `tests/unit/situationNameCorrected.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationNameCorrected.test.js › S14 — A name corrected, a person renamed (issue #405, depth 1) played through the pipeline, its contract holds: the next request names her as she is now and says the name changed (what binds keeps the old name: known) | AssertionError: S14.request.short — the old name cut short is told as the old name, with what to write for it: request@next does not hold /for "Vey" write "Okor |
+
+### `scripts/defects/sit-who-vow-offers-no-one.patch` — issue #405 situation S1 — a who-vow's DECIDE NOW names none of the people the story has met, as before the round-8 fix of VOW-WON-BY-A-STRANGER: it asks for "someone the story has met, or a new name" and offers no one, and round 8's vow was won by a stranger (a91)
+
+Test files: `tests/unit/situationWhoVowSworn.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowSworn.test.js › S1 — A who-vow is sworn (issue #405, depth 1) played through the pipeline, its contract holds: the oath offers the person met in play, not the flashback's draft | AssertionError: S1.request.met — the oath's request offers a person the characters met in play as the one behind it: request@swear (### DECIDE NOW) does not hol |
+| tests/unit/situationWhoVowSworn.test.js › S1 — A who-vow is sworn (issue #405, depth 1) control: a person drafted in play by name is offered beside her — the drafts are read | AssertionError: expected [ '' ] to deeply equal ArrayContaining{…} |
+
+### `scripts/defects/sit-won-fight-milestone-untold.patch` — issue #405 situation S2 — a won fight that serves a vow owes its milestone's clue to no narration, as before issue #404's FIRST-MILESTONE-UNTOLD: the victory card's ⚑ narrates nothing, and the winning blow is told no clue (round 11's a39–a40)
+
+Test files: `tests/unit/situationMilestoneClue.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationMilestoneClue.test.js › S2 — A milestone on a vow with a plan (issue #405, depth 1) played through the pipeline, its contract holds: the winning blow and the milestone each tell the next clue, recorded shown | AssertionError: S2.request.won — the winning blow of a fight that serves the vow tells the milestone's clue: the victory card's ⚑ narrates nothing: request@won  |

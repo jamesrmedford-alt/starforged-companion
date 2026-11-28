@@ -143,7 +143,7 @@ describe("the Confirm Move dialog names the vehicle or companion a stated miss d
     expect(bike.system.track.value).toBe(2);
     expect(shipIntegrity()).toBe(5);
     // The narrator is told what the player saw.
-    const narration = table.claude.calls.filter(c => /\[stakes\] The player saw these before rolling:/.test(c.userText ?? "")).at(-1);
+    const narration = table.claude.calls.filter(c => /\[stakes\] Set before the roll:/.test(c.userText ?? "")).at(-1);
     expect(narration.userText).toContain(`- On a miss: ${MISS_LINE} (Withstand Damage −1 · Hoverbike)`);
   }, 60_000);
 

@@ -1,0 +1,16 @@
+Defect: issue #405 situation S7 — a Repair's hit is filed as what the dice decided before its points are spent: #402's R2 (blockCheck.js SPEND_EFFECTS) taken out of the code's filing of a rolled move's stakes, so round 11's a60 weak hit files "The plating holds and power runs clean, restoring the Kobayashi IV's integrity", at a cost, with the ship at 4 of 5
+Tests: tests/unit/situationRepairUnspent.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab..6050611 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -7765,7 +7765,6 @@ function moveDiceFacts(resolution, { moveTarget = null } = {}) {
+   const facts = decidedOfMove(resolution);
+   if (!facts.length) return [];
+   const hit = resolution?.outcome === 'strong_hit' || resolution?.outcome === 'weak_hit';
+-  if (hit && SPEND_EFFECTS[resolution?.moveId]) return [];
+   const about = String(moveTarget ?? resolution?.moveTarget ?? '').replace(/\s+/g, ' ').trim() || null;
+   const moveId = typeof resolution?.moveId === 'string' && resolution.moveId ? resolution.moveId : null;
+   return facts.map(fact => ({ about, fact, moveId }));

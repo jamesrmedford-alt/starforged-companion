@@ -31,7 +31,7 @@ vi.mock('../../src/system/campaignTruths.js', async () => {
 });
 
 import { apiPost } from '../../src/api-proxy.js';
-import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn } from '../../src/factContinuity/whereabouts.js';
+import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn, hereOf } from '../../src/factContinuity/whereabouts.js';
 import { readRecord } from '../../src/record/read.js';
 import { recordedEvent, recordSourceOf, seedSessionRecord } from '../helpers/sessionRecordSeed.js';
 import { installJournalMock } from '../helpers/fullStateFixture.js';
@@ -110,6 +110,16 @@ describe('D5 — a person is where the record last had them with the characters'
       .toEqual({ where: 'at Hollow Spire', placeId: SPIRE.id, placeName: 'Hollow Spire', from: 'record', session: 2 });
   });
 
+  it('a last-known spot that names no recorded place is within the place the record had her at (issue #404, CONNECTION-WITH-NO-PLACE)', () => {
+    // Round 11: Tamsin's card knew "at her ledger stall" — no recorded place — and that alone placed her nowhere,
+    // so no [here] line held her to Hollow Spire, and a32 put her at the next berth at Bleakhold.
+    const state = seat({ lastKnown: { location: { value: 'at her ledger stall', sessionNum: 2 } } });
+    expect(whereaboutsOf({ name: 'Tamsin Okoro', entityId: 'npc-tamsin' }, { campaignState: state, read: readOf() }))
+      .toEqual({ where: 'at her ledger stall, at Hollow Spire', placeId: SPIRE.id, placeName: 'Hollow Spire', from: 'last known', session: 2 });
+    // And so she is someone elsewhere while the characters are at Bleakhold.
+    expect(hereOf(state, { read: readOf() })?.people).toEqual([{ name: 'Tamsin Okoro', where: 'at her ledger stall, at Hollow Spire', placeName: 'Hollow Spire' }]);
+  });
+
   it('a64: the line names Tamsin, who is at Hollow Spire — another place than the characters\'', () => {
     expect(elsewhereOf(A64_LINE, seat(), { read: readOf() })).toEqual({
       here: 'Bleakhold Station', underway: null,
@@ -162,12 +172,14 @@ describe('D6 — NOT SO [whereabouts]', () => {
     expect(formatObligationsBlock(lines)).toContain('- [whereabouts] The characters are between places, on the expedition Source of the distress call. Hollow Spire is another place');
   });
 
-  it('a64\'s narration trips its judge by the other place\'s name; one that names neither the place nor Tamsin does not', () => {
+  it('the line keeps the other place\'s and person\'s words; the judge, which the measure retired from it, is tripped by none', () => {
     const lines = obligationsFor({ mode: 'paced', line: A64_LINE, whereabouts: withWords });
-    expect(trippedLines(A64_TOLD, lines).map(o => o.kind)).toContain('whereabouts');
-    expect(trippedLines('Tamsin\'s voice crackles over the comm.', lines).map(o => o.kind)).toContain('whereabouts');
-    expect(trippedLines('The berth lights flicker over the hull.', lines).map(o => o.kind)).not.toContain('whereabouts');
-    // A place's generic words trip nothing on their own.
+    const line = lines.find(o => o.kind === 'whereabouts');
+    expect(line.words.length).toBeGreaterThan(0);
+    // Issue #404's re-measure retired [whereabouts] from the judge (D10): it is told, and read by no judge.
+    expect(trippedLines(A64_TOLD, lines).map(o => o.kind)).not.toContain('whereabouts');
+    expect(trippedLines('Tamsin\'s voice crackles over the comm.', lines).map(o => o.kind)).not.toContain('whereabouts');
+    // A place's generic words are none of its words.
     expect(elsewhereWords({ places: [{ name: 'Kaan Station' }] })).not.toContain('station');
   });
 });

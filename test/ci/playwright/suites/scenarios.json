@@ -1,6 +1,6 @@
 {
   "name": "scenarios",
-  "description": "Short, independent scenarios, one flow each, beside the long haul (charters/long-haul.json) — not in place of it: the long haul tests memory over three sessions with every flow loaded at once, and one early fault there costs every beat that depends on it (the third live run lost beats 2, 3, 18, 22 and 23 to one card that was never made). Each scenario here starts from a seeded state of its own, in a world cleared and seeded for it, so each flow is put to the test whatever happens to the others. Run by suite.mjs: `./scripts/cloud.sh explore --suite scenarios --rehearse`.",
+  "description": "Short, independent scenarios, one flow each, beside the long haul (charters/long-haul.json) — not in place of it: the long haul tests memory over three sessions with every flow loaded at once, and one early fault there costs every beat that depends on it (the third live run lost beats 2, 3, 18, 22 and 23 to one card that was never made). Each scenario here starts from a seeded state of its own, in a world cleared and seeded for it, so each flow is put to the test whatever happens to the others. Each scenario's charter names the situations it reaches (`situations`, issue #405): the suite reads each one's checks on the scenario's run (lib/situationsLive.mjs) — depth 3. Run by suite.mjs: `./scripts/cloud.sh explore --suite scenarios --rehearse`.",
   "ceiling": {
     "actions": 15,
     "calls": 60,
@@ -8,7 +8,7 @@
     "usd": 1.5
   },
   "total": {
-    "usd": 12
+    "usd": 15
   },
   "scenarios": [
     "scenario-fight",
@@ -18,7 +18,9 @@
     "scenario-expedition",
     "scenario-scene-answer",
     "scenario-repair",
-    "scenario-break"
+    "scenario-break",
+    "scenario-journey",
+    "scenario-elsewhere"
   ],
   "toAdd": [
     {

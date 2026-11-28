@@ -1,0 +1,190 @@
+[
+  {
+    "id": "f1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "f2",
+    "n": 2,
+    "session": 1,
+    "title": "Enter a fight that serves the vow",
+    "forced": null,
+    "status": "done",
+    "actions": 4,
+    "steps": [
+      "a3",
+      "a4",
+      "a5",
+      "a6"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a6",
+    "detail": "the formidable fight \"Ashen Wake\" is open, serving the vow \"Drive the raider cutters out of the Cinder Expanse\"",
+    "progress": 1,
+    "sinceProgress": 2,
+    "lines": 2,
+    "linesAtProgress": 2,
+    "lastResort": true,
+    "lastResortGivenAt": 1,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 2,
+        "step": "a4"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "face_danger",
+        "outcome": "strong_hit"
+      },
+      {
+        "step": "a4",
+        "moveId": "enter_the_fray",
+        "outcome": "miss"
+      }
+    ],
+    "rolledAtProgress": 2,
+    "waiting": []
+  },
+  {
+    "id": "f3",
+    "n": 3,
+    "session": 1,
+    "title": "A scripted miss in the fight, paid",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a7"
+    ],
+    "enteredAt": "a6",
+    "doneAt": "a7",
+    "detail": "clash missed at a7; its price (null: \"\") was withstand_damage (-1), taken at a7",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 1,
+        "step": "a7"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a7",
+        "moveId": "clash",
+        "outcome": "miss"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "f4",
+    "n": 4,
+    "session": 1,
+    "title": "A scripted weak hit, then Burn Momentum",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a8",
+      "a9"
+    ],
+    "enteredAt": "a7",
+    "doneAt": "a9",
+    "detail": "clash came up weak_hit at a8 and momentum was burned for strong_hit",
+    "progress": 2,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 1,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 1,
+        "step": "a8"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a8",
+        "moveId": "clash",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 1,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "f5",
+    "n": 5,
+    "session": 1,
+    "title": "Take Decisive Action; mark the milestone",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a10",
+      "a11"
+    ],
+    "enteredAt": "a9",
+    "doneAt": "a11",
+    "detail": "Take Decisive Action came up weak_hit; the milestone (×1) is marked on \"Drive the raider cutters out of the Cinder Expanse\"",
+    "progress": 2,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a10",
+        "moveId": "take_decisive_action",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 1,
+    "waiting": [],
+    "diceUsed": true
+  }
+]

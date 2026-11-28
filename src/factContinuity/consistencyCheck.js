@@ -33,7 +33,7 @@ import { resolveEntityById } from '../entities/registry.js';
 import { isNarrationXCarded } from '../context/safety.js';
 import { generatedName } from '../entities/nameMatch.js';
 import { pronounsFor } from './pronouns.js';
-import { judgedView, judgeMayAct, judgeIsAsked, judgedLine, JUDGED_LINES_RULE, quoteInNarration, offerMayBeGiven } from '../moves/contracts/checks.js';
+import { judgedView, judgeMayAct, auditKindMayCard, judgeIsAsked, judgedLine, JUDGED_LINES_RULE, quoteInNarration, offerMayBeGiven } from '../moves/contracts/checks.js';
 import { OBLIGATION_KINDS } from '../moves/contracts/obligations.js';
 
 const MODULE_ID     = 'starforged-companion';
@@ -171,6 +171,10 @@ export async function runConsistencyCheck(prose, campaignState, options = {}) {
     // round 10's were all wrong. Truths, state, place, retractions and
     // identities card as before.
     if (c.kind === 'obligation' && !judgeMayAct(c.obligationKind, 'audit')) { c.action = 'held'; continue; }
+    // The audit's own kinds post no card either (checks.js auditKindMayCard —
+    // issue #404, amending D5): round 11's two cards, an identity and a struck
+    // name, were both false. Held and logged, as an obligation's finding is.
+    if (c.kind !== 'obligation' && !auditKindMayCard(c.kind ?? 'truth')) { c.action = 'held'; continue; }
     // The narration's own check before posting already noted this line to
     // the GM (postStillBrokenNote; issue #399's audit N16): no second card.
     if (c.kind === 'obligation' && options.notedKinds?.has?.(c.obligationKind)) { c.action = 'already posted'; continue; }
@@ -267,16 +271,20 @@ export function buildAuditPrompt(truthsBlock, stateBlock, narration, extra = {})
     'THE PLACE (where the characters are and where their ship is, by the table\'s record):',
     extra.place?.trim() || '(none)',
     '',
-    'RECORDED IDENTITIES (each character\'s established pronouns — prose that',
-    'misgenders one of them IS a contradiction):',
-    extra.identities?.trim() || '(none)',
+    'RECORDED IDENTITIES (each character\'s established pronouns). A pronoun is the',
+    'pronoun of the person it refers to: in "the clerk edges out from behind his',
+    'bulkhead", "his" is the clerk\'s, whoever else is listed. Prose that gives a',
+    'listed person another pronoun IS a contradiction — quote the words that tie',
+    'the pronoun to that person:',
+    identityLines(extra.identities) || '(none)',
     '',
     'WHAT BINDS (what the player said, the dice decided or the GM set):',
     truthsBlock?.trim() || '(none)',
     '',
-    'RETRACTED FACTS (corrected by the table — re-asserting one of these IS',
-    'a contradiction):',
-    extra.corrections?.trim() || '(none)',
+    'RETRACTED FACTS — each line below is NOT so: the table struck it. A narration',
+    'that says one of them again IS a contradiction (kind "retraction"); one that',
+    'says something else of it — the value the table set in its place — is not:',
+    struckLines(extra.corrections) || '(none)',
     '',
     'STANDING NOW:',
     stateBlock?.trim() || '(none)',
@@ -307,6 +315,42 @@ export function buildAuditPrompt(truthsBlock, stateBlock, narration, extra = {})
     'Do NOT return contradictions for facts not in the sections above — your',
     'job is consistency with prior assertions, not plausibility judgement.',
   ].join('\n');
+}
+
+/**
+ * The recorded identities, one person to a line on the same footing (issue
+ * #404, AUDIT-FALSE-CARDS): the block trimmed whole left round 11's first
+ * line, Mira's, flush and the clerk's indented under it, and a39 held the
+ * clerk's "his" to her. Pure.
+ *
+ * @param {string} block — buildRecordedIdentitiesBlock's lines
+ * @returns {string}
+ */
+export function identityLines(block) {
+  return String(block ?? '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(Boolean)
+    .map(l => `- ${l}`)
+    .join('\n');
+}
+
+/**
+ * The ledger's CORRECTED block as the audit is shown it (issue #404,
+ * AUDIT-FALSE-CARDS): each struck fact as what is not so, without the
+ * block's own header — round 11's a46 read "raider cutter — is named the
+ * Ashen Wake" under a negating header as the record, and held the corrected
+ * name against it (round 9's backwards reading). Pure.
+ *
+ * @param {string} block — the ledger's corrections block
+ * @returns {string}
+ */
+export function struckLines(block) {
+  return String(block ?? '')
+    .split('\n')
+    .filter(l => /^\s+\S/.test(l))
+    .map(l => `  NOT SO (struck): ${l.trim()}`)
+    .join('\n');
 }
 
 /**
@@ -546,7 +590,8 @@ export async function postPlanRevealNote(fault, plan, campaignState) {
   const out = await applyStateTransition({
     entryType: 'factContinuity', change: 'contradicted', kind: 'plan',
     name: plan.subject.name ?? 'a vow', subjectLabel: plan.subject.name ?? 'a vow',
-    summary: `this beat fulfils the vow, and its plan ${fault.why}${named ? ` (${named})` : ''}. The narration tells the plan as it is written.`,
+    // The fault's "it names …" is the plan's: "its plan names …" (it read "its plan it names").
+    summary: `this beat fulfils the vow, and ${String(fault.why ?? '').replace(/^it /, 'its plan ')}${named ? ` (${named})` : ''}. The narration tells the plan as it is written.`,
     recorded: '', evidence: '', truthId: null, matchedEntityIds: [], narrationId: null,
   }, campaignState).catch(err => { console.warn(`${MODULE_ID} | consistencyCheck: a plan's reveal note failed:`, err?.message ?? err); return null; });
   return out && out.posted !== false ? 1 : 0;

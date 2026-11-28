@@ -576,6 +576,11 @@ async function migrateSceneTruth(truth, campaignState, placeOf, sceneId = null) 
       if (settled()) return 'skipped';   // before the archive's write
     }
   }
+  // A fact a reveal's narration told binds, and its Lore home is the plan's
+  // own entry, filed pending the GM (issue #362 AC37: a revealed truth is
+  // filed once; issue #404, REVEAL-FACTS-NOT-FILED — narrator.js marks it
+  // `fromReveal`). Not archived as confirmed beside it; the record keeps it.
+  if (truth.fromReveal) return 'skipped';
   const result = await safeArchiveSceneTruth(truth, campaignState);
   if (!result?.pageId) return 'skipped';
   if (await takenBack()) return 'skipped';

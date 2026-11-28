@@ -67,6 +67,7 @@ import {
   MODULE_ID, GM_NAME, ARTIFACTS, sleep, assert, openClient, join, logPageState, logConsoleErrors,
 } from "./lib/foundry.mjs";
 import { createClaudeHarness, AFTER_STEP, SETUP_STEP } from "./lib/claude.mjs";
+import { armRewrite } from "./lib/arms.mjs";
 import { installDiceScript, installRefusalTrace, waitForQuietWorld, setUpWorld, restoreWorld, PLAYER_NAME } from "./lib/world.mjs";
 import { createBudget } from "./lib/budget.mjs";
 import {
@@ -92,6 +93,10 @@ const API_KEY     = MODE === "live" ? process.env.ANTHROPIC_API_KEY || null : MO
 const SETTLE_MS   = MODE === "live" ? 180_000 : 60_000;
 // What the run is to answer, one question to a line.
 const QUESTIONS   = questionsOf(process.env.EXPLORE_QUESTIONS);
+// Part 7's step 5 (issue #402): a run that tries a refrain arm (3 or 4) on its
+// narrations of play — each request changed as the step-2 re-asks changed it
+// (lib/arms.mjs armRewrite). Unset, the requests go as the module wrote them.
+const ARM         = process.env.EXPLORE_ARM ? Number(process.env.EXPLORE_ARM) : null;
 // Where the run's evidence goes, when its caller says (a suite puts each
 // scenario's run in its own folder: suite.mjs); else artifacts/explore/<run>.
 const OUT_DIR     = process.env.EXPLORE_OUT ? path.resolve(process.env.EXPLORE_OUT) : null;
@@ -297,6 +302,7 @@ async function main() {
   // A live run is paid for: it is given its questions in writing before it
   // runs (issue #373's first spending rule), and they are kept with it.
   if (MODE === "live") assert(QUESTIONS.length, "a live run needs its questions in writing: EXPLORE_QUESTIONS, one to a line — what this run is to answer that a rehearsal cannot");
+  if (ARM != null) assert((ARM === 3 || ARM === 4) && MODE !== "replay", "EXPLORE_ARM is 3 or 4 (Part 7's arms), on a run that calls a model or its stand-in");
   const script = earlier?.actions ?? null;
   if (MODE === "rehearsal") {
     assert(Array.isArray(charter.rehearsal) && charter.rehearsal.length, `the ${charter.name} charter has no rehearsal script`);
@@ -369,7 +375,9 @@ async function main() {
         before: (call) => budget.reserve({ ...call, role: "module" }),
         after:  (id, { usage }) => budget.settle(id, { usage }),
       } : null,
+      rewrite: CALLS && ARM != null ? armRewrite(ARM) : null,
     });
+    if (CALLS && ARM != null) log(`arm ${ARM}: each narration of play's request changed as Part 7's step 2 did (lib/arms.mjs armRewrite)`);
     gm = await openClient(browser, "gm", { prepare: async (page) => {
       await harness.attach(page, "gm");
       await page.addInitScript(installDiceScript);
@@ -665,6 +673,7 @@ async function main() {
     const run = {
       id: runId, mode: MODE, startedAt: startedAt.toISOString(), classification: verdict.classification, because: verdict.because,
       questions: QUESTIONS,
+      ...(ARM != null ? { arm: ARM } : {}),
     };
     if (CALLS || LONG) {
       // What the review is written from: every number that is arithmetic. A

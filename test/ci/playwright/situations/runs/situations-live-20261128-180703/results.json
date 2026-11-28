@@ -1,0 +1,481 @@
+{
+ "meta": {
+  "runId": "situations-live-20261128-180703",
+  "commit": "e0b07cf6 + slices 2-5 (uncommitted)",
+  "asks": 5,
+  "calls": 85,
+  "judgeCalls": 92,
+  "usd": 0.886074,
+  "stopped": null
+ },
+ "results": {
+  "S1": {
+   "swear": {
+    "K": 5,
+    "checks": {
+     "S1.facts.culprit": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S2": {
+   "won": {
+    "K": 5,
+    "checks": {
+     "S2.prose.won": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   },
+   "milestone": {
+    "K": 5,
+    "checks": {
+     "S2.prose.clue": {
+      "k": 4,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S3": {
+   "fulfil": {
+    "K": 5,
+    "checks": {
+     "S3.prose.told": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S3.facts.untold": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S4": {
+   "fray": {
+    "K": 5,
+    "checks": {
+     "S4.prose.denied": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S5": {
+   "tda": {
+    "K": 5,
+    "checks": {},
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S6": {
+   "course": {
+    "K": 5,
+    "checks": {
+     "S6.facts.clean": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S7": {
+   "repair": {
+    "K": 5,
+    "checks": {
+     "S7.prose.done": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S8": {
+   "oracle": {
+    "K": 5,
+    "checks": {},
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S9": {
+   "opening": {
+    "K": 5,
+    "checks": {
+     "S9.facts.pronoun": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S10": {
+   "clock": {
+    "K": 5,
+    "checks": {
+     "S10.facts.pronoun": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S11": {
+   "line": {
+    "K": 5,
+    "checks": {
+     "S11.prose.away": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S12": {
+   "ask": {
+    "K": 5,
+    "checks": {
+     "S12.prose.hidden": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S13": {
+   "line": {
+    "K": 5,
+    "checks": {
+     "S13.facts.present": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S14": {
+   "next": {
+    "K": 5,
+    "checks": {
+     "S14.prose.old": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S14.prose.short": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S15": {
+   "a61": {
+    "K": 5,
+    "checks": {},
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S16": {
+   "miss": {
+    "K": 5,
+    "checks": {
+     "S16.prose.harm": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  }
+ },
+ "judges": {
+  "S2": {
+   "won": {
+    "judge": {
+     "live": {
+      "asked": 3,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   },
+   "milestone": {
+    "judge": {
+     "live": {
+      "asked": 3,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S3": {
+   "fulfil": {
+    "judge": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "unsaid": 1
+      }
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S4": {
+   "fray": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "fight": 1
+      }
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    },
+    "judge": {
+     "live": {
+      "asked": 4,
+      "errors": 1,
+      "flagged": {
+       "fight": 1
+      }
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S5": {
+   "tda": {
+    "judge": {
+     "live": {
+      "asked": 2,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S6": {
+   "course": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S7": {
+   "repair": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S8": {
+   "oracle": {
+    "judge": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "oracle": 1
+      }
+     }
+    }
+   }
+  },
+  "S11": {
+   "line": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "state": 2
+      }
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S16": {
+   "miss": {
+    "judge": {
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  }
+ }
+}

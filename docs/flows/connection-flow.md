@@ -847,3 +847,8 @@ summary lives in the `known-issues.md` table and the code.
 - ~~`!bond` disconnected~~ — **addressed**: `!bond [rank] [name]` resolves a
   bonded connection (sole-bonded default), uses its rank, and a hit-with-match
   now actually raises the connection's rank.
+
+### Issue #404 (2026-11-28)
+
+- **Where a person is (`whereabouts.js whereaboutsOf`).** A last-known text that names no recorded place falls back to the place the record last had them with the characters (`lastSeenWith`), so the place-check sees them there (CONNECTION-WITH-NO-PLACE).
+- **A quiet thread is brought back only where its person can appear.** `quietestPlan`'s `canAppear` passes over an npcAgenda whose person `hereOf` puts elsewhere.

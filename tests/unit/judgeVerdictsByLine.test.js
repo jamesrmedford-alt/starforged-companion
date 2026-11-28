@@ -355,6 +355,8 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
       { kind: 'dice', list: 'NOT SO', text: 'What the dice decided stands — Ashen Wake: has the better angle.', words: ['ashen', 'wake'] },
       { kind: 'place', list: 'NOT SO', text: 'Kobayashi IV is docked at Bleakhold Station by the ship\'s record.' },
       { kind: 'state', list: 'NOT SO', text: 'No fight is under way.' },
+      // Retired by issue #404's re-measure.
+      { kind: 'whereabouts', list: 'NOT SO', text: 'Hollow Spire is another place.', words: ['ashen', 'wake'] },
     ], CTX)).toEqual([]);
   });
 
@@ -416,10 +418,11 @@ describe('the audit: its row says whether it ran; an obligation finding posts no
     expect(applyStateTransition).not.toHaveBeenCalled();
   });
 
-  it('control: a truth\'s finding still posts its card', async () => {
+  it('a truth\'s finding is held too: the audit\'s own kinds post no card (issue #404, amending D5)', async () => {
     replies.push('{"contradictions":[{"subject":"Vance","violated":"walks with a limp","evidence":"Vance waits","kind":"truth","confidence":"high"}]}');
     const out = await runConsistencyCheck('Vance waits.', STATE(), { obligations: lines });
-    expect(out.dispatched).toBe(true);
+    expect(out.dispatched).toBe(false);
+    expect(out.contradictions.map(c => c.action)).toEqual(['held']);
   });
 });
 

@@ -133,7 +133,15 @@ export function whereaboutsOf(person, { campaignState, read = null } = {}) {
     if (knownText) {
       const named = placeNamedBy(knownText, campaignState);
       const place = named && WHERE_TYPES.has(named.type) ? named : null;
-      return { where: knownText, placeId: place?.id ?? null, placeName: place ? placeNameOf(place.id, campaignState) : null,
+      // A last-known spot that names no recorded place ("at her ledger stall")
+      // is within the place the record last had them at (issue #404,
+      // CONNECTION-WITH-NO-PLACE): the spot alone placed round 11's Tamsin
+      // nowhere, no [here] line held her to Hollow Spire, and a32 put her at
+      // the next berth at Bleakhold.
+      const seen = place ? null : lastSeenWith(read, name, { exact: person?.exact === true });
+      const placeId = place?.id ?? seen?.place?.id ?? null;
+      const placeName = place ? placeNameOf(place.id, campaignState) : (seen?.place?.name ?? null);
+      return { where: !place && placeName ? `${knownText}, at ${placeName}` : knownText, placeId, placeName,
         from: 'last known', session: Number.isFinite(known?.sessionNum) ? known.sessionNum : null };
     }
     const seen = lastSeenWith(read, name, { exact: person?.exact === true });

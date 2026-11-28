@@ -1,0 +1,20 @@
+Defect: issue #405 situation S8 — a yes/no oracle's follow-up is asked as before ORACLE-NO-NARRATED-AS-YES's fix: no TELL [oracle] line gives it the answer as the table's, and no NOT SO [oracle] line rules out its opposite (round 3's a46: a NO narrated as yes)
+Tests: tests/unit/situationOracleAcrossABreak.test.js
+Catches: its contract holds
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+index f1f3f17..4b1d0d9 100644
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -1209,11 +1209,6 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer
+     // narrateOracleFollowup): held to the place, as a beat of play is
+     // (PEOPLE-WAITING-AT-THE-ARRIVAL, round 8's a72).
+     out.push(...where());
+-    const answer = oracleAnswerOf(oracle);
+-    if (answer) {
+-      out.push(line("oracle", { oracle: answer, part: "tell" }));
+-      out.push(line("oracle", { oracle: answer, part: "not" }));
+-    }
+     // The table's words are no more the story's here than in a beat of play
+     // (issue #397, Code fix 4: TABLE-WORDS-IN-THE-FICTION).
+     out.push(line("apparatus", {}));

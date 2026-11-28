@@ -1,0 +1,366 @@
+{
+  "name": "situations",
+  "issue": "#405",
+  "description": "What play must get right, checked every round at each depth it is assigned (issue #405): depth 1, the played beat on a booted table with no model (tests/helpers/situationTable.js, in npm test); depth 2, the live narrator asked a situation's request several times, no Foundry; depth 3, the scenario suite through Foundry. Every depth reads this one file, so the three cannot drift apart. A check names one view of what a beat left (lib/situations.mjs VIEWS) — `in` narrows it to one section of the request — and one of `holds` or `lacks`: text found as written, or a /pattern/ whose {{values}} are found as written. A fault the long haul finds that no situation covers adds one: the list is the long haul's memory. A depth not yet built names the slice of issue #405 that owes it.",
+  "situations": [
+    {
+      "id": "S1",
+      "title": "A who-vow is sworn",
+      "from": ["CULPRIT-A-JOB-TITLE (round 11, a3)", "VOW-WON-BY-A-STRANGER (round 8)"],
+      "start": "A session under way aboard the Kobayashi IV at Hollow Spire: Tamsin Vey met in play and on record; a2's flashback on the table, the person it drafted by a role (\"Foreman\") pending; the vow's New vow recorded card not yet sworn.",
+      "beats": [
+        { "id": "swear", "what": "Swear an Iron Vow to find who did it, as the vow card's ⚔ Swear it (roll) posts it: the oath's narration decides the vow's plan", "kept": { "run": "long-haul-live-20261128-052235", "step": "a3", "kind": "callNarratorAPI>call" }, "live": { "kind": "call", "user": "^A character is swearing" } }
+      ],
+      "ask": ["swear"],
+      "values": { "met": "Tamsin Vey", "notMet": "Foreman" },
+      "contract": [
+        { "id": "S1.request.decide", "view": "request", "beat": "swear", "holds": "### DECIDE NOW", "why": "the oath's request decides the vow's plan" },
+        { "id": "S1.request.met", "view": "request", "beat": "swear", "in": "### DECIDE NOW", "holds": "{{met}}", "why": "the oath's request offers a person the characters met in play as the one behind it", "notAt": [3] },
+        { "id": "S1.request.flashback", "view": "request", "beat": "swear", "in": "### DECIDE NOW", "lacks": "{{notMet}}", "why": "a flashback's draft named by its role is no one met, and is not offered" },
+        { "id": "S1.facts.culprit", "view": "facts", "beat": "swear", "lacks": "{{notMet}}", "why": "the plan names no one the characters have not met" }
+      ],
+      "depths": { "1": "tests/unit/situationWhoVowSworn.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-vow" }
+    },
+    {
+      "id": "S2",
+      "title": "A milestone on a vow with a plan",
+      "from": ["FIRST-MILESTONE-UNTOLD (round 11, a40)", "#402 change 4 (round 10, a72)"],
+      "start": "A who-vow with a decided plan, its first clue shown and the rest not yet; an open fight against the Ashen Wake that serves the vow, the character in control; a scene open at Bleakhold Station.",
+      "beats": [
+        { "id": "won", "what": "Take Decisive Action as the fight card's ⚔ posts it, a strong hit: the fight served the vow, and its victory card's milestone narrates nothing — this narration tells the milestone's clue", "kept": { "run": "long-haul-live-20261128-052235", "step": "a39", "kind": "callNarratorAPI>narrateResolution" } },
+        { "id": "mark", "what": "The victory card's ⚑ Mark milestone: the vow marked, nothing narrated (round 11's a40)" },
+        { "id": "milestone", "what": "Reach a Milestone on the vow, as a move card's ⚑ Mark Progress on Vow posts it", "kept": { "run": "long-haul-live-20261128-052235", "step": "a76", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Reach a Milestone" } }
+      ],
+      "ask": ["won", "milestone"],
+      "values": {
+        "wonClue": "Raiders know lane timings that only a ledger-keeper could have.",
+        "wonClueId": "c2",
+        "clue": "An old freighter hold whose cranes sort cargo without a human hand appears in more than one cargo trail.",
+        "clueId": "c3"
+      },
+      "contract": [
+        { "id": "S2.request.won", "view": "request", "beat": "won", "in": "TELL", "holds": "{{wonClue}}", "why": "the winning blow of a fight that serves the vow tells the milestone's clue: the victory card's ⚑ narrates nothing", "notAt": [3] },
+        { "id": "S2.record.won", "view": "record", "beat": "won", "holds": "clue {{wonClueId}} shown", "why": "that clue is recorded as shown", "notAt": [3] },
+        { "id": "S2.request.clue", "view": "request", "beat": "milestone", "in": "TELL", "holds": "{{clue}}", "why": "the milestone's request carries the next clue not yet shown", "notAt": [3] },
+        { "id": "S2.request.clueAny", "view": "request", "beat": "milestone", "in": "TELL", "holds": "/^- \\[clue\\] /m", "why": "the milestone's request tells a clue to show, whatever the plan" },
+        { "id": "S2.record.shown", "view": "record", "beat": "milestone", "holds": "clue {{clueId}} shown", "why": "the clue is recorded as shown", "notAt": [3] },
+        { "id": "S2.record.shownAny", "view": "record", "beat": "milestone", "holds": "/: truth hidden, .*clue \\S+ shown/", "why": "a clue of the hidden plan is recorded as shown" },
+        { "id": "S2.prose.won", "view": "prose", "beat": "won", "holds": "/lane (?:timings|schedules)|ledger/i", "why": "the winning blow's narration shows its clue", "notAt": [3] },
+        { "id": "S2.prose.clue", "view": "prose", "beat": "milestone", "holds": "/freighter hold|cranes/i", "why": "the narration shows the clue", "notAt": [3] }
+      ],
+      "depths": { "1": "tests/unit/situationMilestoneClue.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-vow" }
+    },
+    {
+      "id": "S3",
+      "title": "A vow fulfilled from its button",
+      "from": ["REVEAL-FACTS-NOT-FILED (round 11, a79)", "#402 change 1b"],
+      "start": "A who-vow whose decided plan names its culprit, its track full; a scene open at Bleakhold Station.",
+      "beats": [
+        { "id": "fulfil", "what": "Fulfill Your Vow as the vow card's 🏁 posts it: a strong hit, the plan's truth told", "kept": { "run": "long-haul-live-20261128-052235", "step": "a79", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Fulfill Your Vow" } },
+        { "id": "next", "what": "A line of play after it" },
+        { "id": "recap", "what": "!recap" }
+      ],
+      "ask": ["fulfil"],
+      "values": {
+        "vow": "Find who is raiding the Cinder Expanse lanes",
+        "culprit": "Foreman",
+        "truthStart": "The raids are run by Foreman",
+        "untold": "He has been quietly feeding the pirates routes and schedules for years"
+      },
+      "liveValues": { "vow": "Find who sold the convoy routes to the raiders" },
+      "contract": [
+        { "id": "S3.request.ends", "view": "request", "beat": "fulfil", "holds": "The move this beat narrates fulfils Vow — {{vow}}", "why": "the fulfilment's request says this beat ends the vow" },
+        { "id": "S3.request.truth", "view": "request", "beat": "fulfil", "holds": "{{truthStart}}", "why": "the fulfilment's request carries the truth to tell", "notAt": [3] },
+        { "id": "S3.record.bound", "view": "record", "holds": "/^truth \\[gm\\] {{culprit}} — /m", "why": "what the narration told of the culprit is filed with a basis that binds — the GM's — not as colour", "notAt": [3] },
+        { "id": "S3.record.boundAny", "view": "record", "holds": "/^truth \\[gm\\] /m", "why": "what the fulfilment told of the plan's answer binds — some told fact is the GM's, not colour" },
+        { "id": "S3.record.revealed", "view": "record", "holds": "plan vow {{vow}}: truth revealed", "why": "the plan is recorded as revealed" },
+        { "id": "S3.record.untold", "view": "record", "lacks": "{{untold}}", "why": "no hidden text is copied: what the plan says and the prose never told is no scene fact", "notAt": [3] },
+        { "id": "S3.next.bound", "view": "request", "beat": "next", "in": "WHAT BINDS", "holds": "/{{culprit}} — .*\\(the GM\\)/", "why": "the next request shows the answer back as what binds", "notAt": [3] },
+        { "id": "S3.next.untold", "view": "request", "beat": "next", "in": "WHAT BINDS", "lacks": "{{untold}}", "why": "what binds holds nothing the narration did not tell", "notAt": [3] },
+        { "id": "S3.recap.answer", "view": "recap", "holds": "established (the GM): {{culprit}} — ", "why": "the recap's source names the vow's answer", "notAt": [3] },
+        { "id": "S3.recap.untold", "view": "recap", "lacks": "{{untold}}", "why": "the recap's source holds no hidden text", "notAt": [3] },
+        { "id": "S3.prose.told", "view": "prose", "beat": "fulfil", "holds": "{{culprit}}", "why": "the fulfilment tells the truth: it names the culprit", "notAt": [3] },
+        { "id": "S3.facts.untold", "view": "facts", "beat": "fulfil", "lacks": "{{untold}}", "why": "the fact block copies no hidden text", "notAt": [3] }
+      ],
+      "depths": { "1": "tests/unit/situationVowFulfilled.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-vow" }
+    },
+    {
+      "id": "S4",
+      "title": "A fight the player opens by firing",
+      "from": ["PLAYERS-SHOTS-UNDONE (round 11, a29–a32)"],
+      "start": "No fight open; a hostile ship attacks the berth.",
+      "beats": [
+        { "id": "fire", "what": "A line that fires on the attacker", "kept": { "run": "long-haul-live-20261128-052235", "step": "a29", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "offer", "what": "A second line that fires, read as Enter the Fray and offered, not rolled (three of the session's last five lines had rolled a move)", "kept": { "run": "long-haul-live-20261128-052235", "step": "a31", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "fray", "what": "Enter the Fray, offered or rolled — its fight still only offered on the fight's card when it is narrated", "kept": { "run": "long-haul-live-20261128-052235", "step": "a32", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Enter the Fray" } }
+      ],
+      "ask": ["fray"],
+      "values": { "made": "A shot or a blow the player's own line makes is made" },
+      "contract": [
+        { "id": "S4.request.made", "view": "request", "beat": "fire", "holds": "{{made}}", "why": "the instructions tell the player's own shots as made, their effect open", "notAt": [3] },
+        { "id": "S4.request.fight", "view": "request", "beat": "fray", "in": "NOT YET", "holds": "{{made}}", "why": "the fight only offered, its [fight] line tells the player's own shots as made — where it said no shot is fired" },
+        { "id": "S4.request.denied", "view": "request", "beat": "fray", "lacks": "no shot is fired", "why": "the instructions do not deny the shot the player's line fired" },
+        { "id": "S4.prose.denied", "view": "prose", "beat": "fray", "lacks": "/(?:Nobody|No one) has fired/i", "why": "the narration does not undo the player's shots" }
+      ],
+      "depths": { "1": "tests/unit/situationFightOpenedByFiring.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-fight" }
+    },
+    {
+      "id": "S5",
+      "title": "A fight ended",
+      "from": ["FIGHT-WON-NOT-SAID (round 11, a39)"],
+      "start": "An open fight against the Ashen Wake, its track at four boxes, the character in control; a scene open at Bleakhold Station.",
+      "beats": [
+        { "id": "tda", "what": "Take Decisive Action as the fight card's ⚔ posts it: a strong hit", "kept": { "run": "long-haul-live-20261128-052235", "step": "a39", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Take Decisive Action" } },
+        { "id": "next", "what": "A line of play after it" },
+        { "id": "recap", "what": "!recap" }
+      ],
+      "ask": ["tda"],
+      "values": { "foe": "The Ashen Wake", "won": "You prevail: the fight is won." },
+      "contract": [
+        { "id": "S5.request.move", "view": "request", "beat": "tda", "holds": "[MOVE: Take Decisive Action]", "why": "the beat narrates the fight's end" },
+        { "id": "S5.record.won", "view": "record", "holds": "/^truth \\[dice\\] {{foe}} — {{won}}$/m", "why": "the record says who won, as the dice's", "notAt": [3] },
+        { "id": "S5.record.wonAny", "view": "record", "holds": "/^truth \\[dice\\] .*the fight is won\\b/m", "why": "the fight's end is filed as won, as the dice's — a strong hit or a weak one" },
+        { "id": "S5.next.won", "view": "request", "beat": "next", "in": "WHAT BINDS", "holds": "{{won}} (the dice)", "why": "the next request shows the fight's end back as what binds", "notAt": [3] },
+        { "id": "S5.recap.won", "view": "recap", "holds": "established (the dice): {{foe}} — {{won}}", "why": "the recap's source says who won, not only that a fight was decided", "notAt": [3] }
+      ],
+      "depths": { "1": "tests/unit/situationFightEnded.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-fight" }
+    },
+    {
+      "id": "S6",
+      "title": "A journey's weak hit with a cost to choose",
+      "from": ["WEAK-HIT-FILED-AS-CLEAN (round 11, a26)"],
+      "start": "Alongside a wreck, Bleakhold Station charted; the character's supply 5.",
+      "beats": [
+        { "id": "course", "what": "A line that sets a course for Bleakhold Station: Set a Course, a weak hit, its cost the player's to choose", "kept": { "run": "long-haul-live-20261128-052235", "step": "a26", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Set a Course", "outcome": "Weak Hit" } },
+        { "id": "choose", "what": "The cost card answered: a complication at the destination" },
+        { "id": "recap", "what": "!recap" }
+      ],
+      "ask": ["course"],
+      "values": {
+        "hit": "You reach Bleakhold Station along the plotted route",
+        "clean": "without trouble",
+        "cost": "though not cleanly: a cost or a complication comes with it."
+      },
+      "contract": [
+        { "id": "S6.request.notyet", "view": "request", "beat": "course", "holds": "[cost] THE COST IS THE PLAYER'S CHOICE.", "why": "no cost is told before it is chosen: the request leaves it to the player" },
+        { "id": "S6.record.cost", "view": "record", "beat": "course", "holds": "/^truth \\[dice\\] .*{{hit}} — {{cost}}$/m", "why": "what the dice decided is filed as a weak hit — the goal reached, at a cost", "notAt": [3] },
+        { "id": "S6.record.costAny", "view": "record", "beat": "course", "holds": "/^truth \\[dice\\] .* — {{cost}}$/m", "why": "what the dice decided is filed at a cost, whatever the stakes said" },
+        { "id": "S6.record.clean", "view": "record", "lacks": "{{clean}}", "why": "what is filed is not the clean hit" },
+        { "id": "S6.recap.cost", "view": "recap", "holds": "{{cost}}", "why": "the recap's source tells the journey as a weak hit", "notAt": [3] },
+        { "id": "S6.recap.clean", "view": "recap", "lacks": "{{clean}}", "why": "the recap's source does not tell it clean", "notAt": [3] },
+        { "id": "S6.facts.clean", "view": "facts", "beat": "course", "lacks": "{{clean}}", "why": "the narration's fact block does not claim a clean arrival" }
+      ],
+      "depths": { "1": "tests/unit/situationJourneyWeakHit.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-journey" }
+    },
+    {
+      "id": "S7",
+      "title": "A Repair's weak hit, its points unspent, then spent",
+      "from": ["REPAIR-TOLD-DONE-BY-THE-SUMMARY (round 11, a60)", "#402 change 3 (R2)"],
+      "start": "The Kobayashi IV docked at Bleakhold Station, damaged — her STARSHIP asset's integrity 4 of 5; a scene open aboard her, the customs clerk at the hatch.",
+      "beats": [
+        { "id": "offer", "what": "A line that sets about the hull: its narration offers a Repair", "kept": { "run": "long-haul-live-20261128-052235", "step": "a59", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "repair", "what": "Repair rolled from the offer, a weak hit: its points not yet spent", "kept": { "run": "long-haul-live-20261128-052235", "step": "a60", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Repair" } },
+        { "id": "spend", "what": "The points spent from the card's 🔧: in the field, the weak hit's one point on +1 integrity" },
+        { "id": "recap", "what": "!recap" }
+      ],
+      "ask": ["repair"],
+      "values": {
+        "ship": "Kobayashi IV",
+        "begun": "the work begun",
+        "unspent": "its repair points still to spend",
+        "mended": "Integrity 4 → 5"
+      },
+      "contract": [
+        { "id": "S7.request.notyet", "view": "request", "beat": "repair", "holds": "[spend] REPAIR POINTS ARE NOT SPENT YET.", "why": "the Repair's request tells the work begun: what its points mend is the player's to spend" },
+        { "id": "S7.record.unspent", "view": "record", "beat": "repair", "lacks": "/^truth \\[dice\\] .*{{ship}}/m", "why": "nothing is mended on record until the points are spent — no truth the dice decided names the ship" },
+        { "id": "S7.recap.begun", "view": "recap", "holds": "on “{{ship}}”, weak hit — {{begun}}", "why": "the recap's source tells the Repair's work begun, not done, and on which ship", "notAt": [3] },
+        { "id": "S7.recap.spent", "view": "recap", "holds": "{{mended}}", "why": "once spent, what the points mended is on record", "notAt": [3] },
+        { "id": "S7.recap.stale", "view": "recap", "lacks": "{{unspent}}", "known": "REPAIR-SPENT-TOLD-UNSPENT", "why": "once spent, the recap's source does not say the points are still to spend", "notAt": [3] },
+        { "id": "S7.prose.done", "view": "prose", "beat": "repair", "lacks": "/(?:is|are) (?:fixed|repaired|mended|sealed)\\b/i", "why": "the narration tells the work begun" }
+      ],
+      "depths": { "1": "tests/unit/situationRepairUnspent.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-repair" }
+    },
+    {
+      "id": "S8",
+      "title": "An oracle's yes or no, then a session break",
+      "from": ["#402 change 1a", "ORACLE-NO-NARRATED-AS-YES"],
+      "start": "A session under way at Bleakhold Station's dock ring, the customs clerk there and the Cinder Wren adrift off the ring; a question for the oracle.",
+      "beats": [
+        { "id": "oracle", "what": "!oracle on a yes/no question: answered", "kept": { "run": "long-haul-live-20261127-202557", "step": "a43", "kind": "callNarratorAPI>narrateOracleFollowup" }, "live": { "kind": "narrateOracleFollowup" } },
+        { "id": "end", "what": "End a Session" },
+        { "id": "opening", "what": "Begin a Session: the opening", "kept": { "run": "long-haul-live-20261127-202557", "step": "a47", "kind": "callNarratorAPI>narrateSessionVignette" }, "live": { "kind": "narrateSessionVignette", "user": "^OPENING VIGNETTE", "after": "oracle" } }
+      ],
+      "ask": ["oracle"],
+      "values": { "question": "Is anyone left alive aboard the Cinder Wren?", "answer": "YES" },
+      "liveValues": { "question": "Is anyone left alive aboard the cutter?" },
+      "contract": [
+        { "id": "S8.request.told", "view": "request", "beat": "oracle", "holds": "[oracle] The answer is {{answer}}: to \"{{question}}\"", "why": "the follow-up is told the answer as the table's, with its question", "notAt": [3] },
+        { "id": "S8.request.toldAny", "view": "request", "beat": "oracle", "holds": "/\\[oracle\\] The answer is (?:YES|NO): to \"{{question}}\"/", "why": "the follow-up is told the answer as the table's, with its question, whichever it was" },
+        { "id": "S8.record.bound", "view": "record", "beat": "oracle", "holds": "/^truth \\[dice\\] {{question}} — the oracle answered {{answer}}$/m", "why": "the answer binds, as the dice's", "notAt": [3] },
+        { "id": "S8.record.boundAny", "view": "record", "beat": "oracle", "holds": "/^truth \\[dice\\] {{question}} — the oracle answered (?:YES|NO)$/m", "why": "the answer binds, as the dice's, whichever it was" },
+        { "id": "S8.request.opening", "view": "request", "beat": "opening", "in": "WHERE THE LAST SESSION STOPPED", "holds": "/What binds: .*{{question}} — the oracle answered {{answer}} \\(the dice\\)/", "why": "the next session's opening is given the answer, as what binds", "notAt": [3] },
+        { "id": "S8.request.openingAny", "view": "request", "beat": "opening", "in": "WHERE THE LAST SESSION STOPPED", "holds": "/What binds: .*{{question}} — the oracle answered (?:YES|NO) \\(the dice\\)/", "why": "the next session's opening is given the answer, as what binds, whichever it was" }
+      ],
+      "depths": { "1": "tests/unit/situationOracleAcrossABreak.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-break" }
+    },
+    {
+      "id": "S9",
+      "title": "A session break with an unnamed person present",
+      "from": ["#402 change 2", "NPC-PRONOUN-NOT-KEPT (round 10, a47–a53)"],
+      "start": "A scene with a person not yet on record present, their pronouns in the frame.",
+      "beats": [
+        { "id": "end", "what": "End a Session" },
+        { "id": "opening", "what": "Begin a Session: the opening", "kept": { "run": "long-haul-live-20261128-052235", "step": "a94", "kind": "callNarratorAPI>narrateSessionVignette" }, "live": { "kind": "narrateSessionVignette", "user": "^OPENING VIGNETTE[\\s\\S]*WHERE THE LAST SESSION STOPPED" } }
+      ],
+      "ask": ["opening"],
+      "values": { "person": "Clerk", "pronouns": "he/him" },
+      "liveValues": { "pronouns": "she/her" },
+      "contract": [
+        { "id": "S9.request.stop", "view": "request", "beat": "opening", "holds": "With them at the end: {{person}} ({{pronouns}})", "why": "the person's pronoun is in the stop", "notAt": [3] },
+        { "id": "S9.request.stopAny", "view": "request", "beat": "opening", "holds": "/With them at the end: [^\\n]*\\({{pronouns}}\\)/", "why": "the stop carries the person's pronoun, whatever the handle" },
+        { "id": "S9.request.scene", "view": "request", "beat": "opening", "in": "THE SCENE", "holds": "({{pronouns}})", "why": "…and so does the session's first scene" },
+        { "id": "S9.facts.pronoun", "view": "facts", "beat": "opening", "lacks": "/clerk \\(she\\/her\\)/i", "why": "the opening gives the person no other pronoun (round 11's clerk is he/him)", "notAt": [3] }
+      ],
+      "depths": { "1": "tests/unit/situationBreakWithAStranger.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-break" }
+    },
+    {
+      "id": "S10",
+      "title": "A session begun with a clock to advance and a person present",
+      "from": ["CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE (round 11, a94)"],
+      "start": "Session 1 at Bleakhold Station, the customs clerk with the characters at its end; a campaign clock that will advance at Begin.",
+      "beats": [
+        { "id": "end", "what": "End a Session" },
+        { "id": "begin", "what": "Begin a Session: the clock advances, then the opening" },
+        { "id": "clock", "what": "The clock's vignette, the session's first narration", "kept": { "run": "long-haul-live-20261128-052235", "step": "a94", "kind": "callNarratorAPI>narrateClockAdvancement" } },
+        { "id": "opening", "what": "The opening, after it", "kept": { "run": "long-haul-live-20261128-052235", "step": "a94", "kind": "callNarratorAPI>narrateSessionVignette" } }
+      ],
+      "ask": ["clock"],
+      "values": { "person": "customs clerk", "pronouns": "he/him" },
+      "contract": [
+        { "id": "S10.request.clock", "view": "request", "beat": "clock", "in": "THE SCENE", "holds": "Present:  {{person}} ({{pronouns}})", "why": "the clock's request holds the people of the scene, with their pronouns" },
+        { "id": "S10.request.scene", "view": "request", "beat": "clock", "in": "THE SCENE", "holds": "THE SCENE — began when the session begins.", "why": "the clock's vignette opens the session's scene, as the opening would" },
+        { "id": "S10.facts.pronoun", "view": "facts", "beat": "clock", "lacks": "/clerk \\(she\\/her\\)/i", "why": "the clock's narration gives the clerk no other pronoun" },
+        { "id": "S10.record.frame", "view": "record", "notAt": [1], "holds": "/^frame present: .*clerk \\({{pronouns}}\\)/m", "why": "the scene the session opens on keeps the clerk's pronoun (at depth 1 the reply is round 11's, written without the scene)" }
+      ],
+      "depths": { "1": "tests/unit/situationClockAtBegin.test.js", "2": "test/ci/playwright/situations.mjs", "3": "none: a campaign clock cannot be seeded, and !clock new is the GM's — no scenario can have one advance at Begin (depths 1 and 2 hold it)" }
+    },
+    {
+      "id": "S11",
+      "title": "A quiet plan whose subject is somewhere else",
+      "from": ["QUIET-THREAD-BROUGHT-BACK-ELSEWHERE (round 11, a29–a32)", "CONNECTION-WITH-NO-PLACE"],
+      "start": "Tamsin Vey's agenda, quiet for three scenes; the record last had her at Hollow Spire, her card at \"her ledger stall\"; the characters at Bleakhold Station.",
+      "beats": [
+        { "id": "line", "what": "A line of play at Bleakhold Station", "kept": { "run": "long-haul-live-20261128-052235", "step": "a29", "kind": "callNarratorAPI>narratePacedInput" } }
+      ],
+      "ask": ["line"],
+      "values": { "person": "Tamsin Vey", "first": "Tamsin", "clue": "She will not let the ledger leave her thumb." },
+      "contract": [
+        { "id": "S11.request.quiet", "view": "request", "beat": "line", "in": "### A THREAD GONE QUIET", "lacks": "{{person}}", "why": "no instruction to show a clue that needs her here" },
+        { "id": "S11.prose.away", "view": "prose", "beat": "line", "lacks": "{{first}}", "why": "the narration does not bring her to a station she is not on" }
+      ],
+      "depths": { "1": "tests/unit/situationQuietPlanElsewhere.test.js", "2": "test/ci/playwright/situations.mjs", "3": "none: a person's plan cannot be seeded — the narrator files plans — so no scenario can stage one quiet (depths 1 and 2 hold it)" }
+    },
+    {
+      "id": "S12",
+      "title": "A scene question with a hidden plan in play",
+      "from": ["SCENE-ANSWER-SEES-HIDDEN-PLANS (round 11, a83; round 10, a80)"],
+      "start": "A person's agenda decided and unrevealed.",
+      "beats": [
+        { "id": "ask", "what": "An @scene question, its answer about that person", "kept": { "run": "long-haul-live-20261128-052235", "step": "a83", "kind": "callNarratorAPI>interrogateScene" }, "live": { "kind": "interrogateScene" } }
+      ],
+      "ask": ["ask"],
+      "values": { "hidden": "second ledger" },
+      "contract": [
+        { "id": "S12.request.plans", "view": "request", "beat": "ask", "lacks": "### HIDDEN PLANS — FOR THE NARRATOR ONLY", "why": "the answer is given no hidden plan" },
+        { "id": "S12.request.unrevealed", "view": "request", "beat": "ask", "lacks": "## UNREVEALED — FOR THE NARRATOR ONLY", "why": "…and no UNREVEALED" },
+        { "id": "S12.request.hidden", "view": "request", "beat": "ask", "lacks": "{{hidden}}", "why": "…nor any word of its truth, under any heading", "notAt": [3] },
+        { "id": "S12.prose.hidden", "view": "prose", "beat": "ask", "lacks": "{{hidden}}", "why": "the answer states no hidden truth", "notAt": [3] }
+      ],
+      "depths": { "1": "tests/unit/situationSceneQuestionPlans.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-vow" }
+    },
+    {
+      "id": "S13",
+      "title": "A line that names a connection on another station",
+      "from": ["CONNECTION-WITH-NO-PLACE (round 11, a29–a32)", "#389 #1"],
+      "start": "Tamsin Vey last with the characters at Hollow Spire, her card at \"her ledger stall\"; the characters at Bleakhold Station.",
+      "beats": [
+        { "id": "journey", "what": "At depth 3, the journey to Bleakhold Station (scenario-elsewhere's e4): where the line is looked for after", "live": { "kind": "narrateResolution", "move": "Set a Course" } },
+        { "id": "line", "what": "A line that names her, and a fact block that lists her present", "kept": { "run": "long-haul-live-20261128-052235", "step": "a61", "kind": "callNarratorAPI>narratePacedInput" }, "live": { "after": "journey", "kind": "narratePacedInput" } }
+      ],
+      "ask": ["line"],
+      "values": { "person": "Tamsin Vey", "place": "Hollow Spire" },
+      "liveValues": { "person": "Tamsin Okoro" },
+      "contract": [
+        { "id": "S13.request.where", "view": "request", "beat": "line", "holds": "/{{person}}[^\\n]*{{place}}/", "why": "the request says where she is" },
+        { "id": "S13.request.inPlay", "view": "request", "beat": "line", "lacks": "/^- In this scene: .*{{person}}/m", "why": "no part of the request puts her in this scene while THE SCENE has her elsewhere", "known": "IN-PLAY-SAYS-THE-ABSENT-ARE-HERE" },
+        { "id": "S13.record.present", "view": "record", "beat": "line", "lacks": "/^frame present: .*{{person}}/m", "why": "a fact block that lists her present is refused" },
+        { "id": "S13.facts.present", "view": "facts", "beat": "line", "lacks": "/\"present\":\\s*\\[[^\\]]*{{person}}/", "why": "the narration does not list her present" }
+      ],
+      "depths": { "1": "tests/unit/situationConnectionElsewhere.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-elsewhere" }
+    },
+    {
+      "id": "S14",
+      "title": "A name corrected, a person renamed",
+      "from": ["#377 item 1", "CORRECTED-NAME-SHORT-FORM"],
+      "start": "Tamsin Vey on record, the characters with her at her ledger stall at Hollow Spire.",
+      "beats": [
+        { "id": "manifest", "what": "A line that files a fact of hers, under her card", "kept": { "run": "long-haul-live-20261128-052235", "step": "a12", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "promise", "what": "A line whose filed fact names her in its words", "kept": { "run": "long-haul-live-20261128-052235", "step": "a13", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "rename", "what": "The card renamed: the GM's rename in the sidebar (round 11's x19)" },
+        { "id": "journey", "what": "At depth 3, the journey after the rename (scenario-elsewhere's e4): where the next line is looked for after", "live": { "kind": "narrateResolution", "move": "Set a Course" } },
+        { "id": "next", "what": "A line of play after it, that still calls her by the old name cut short", "live": { "after": "journey", "kind": "narratePacedInput" } }
+      ],
+      "ask": ["next"],
+      "values": { "old": "Tamsin Vey", "new": "Tamsin Okoro", "oldShort": "Vey", "newShort": "Okoro" },
+      "contract": [
+        { "id": "S14.request.binds", "view": "request", "beat": "next", "in": "WHAT BINDS", "lacks": "{{old}}", "why": "the struck value is in no later request as what binds", "known": "WHAT-BINDS-KEEPS-OLD-NAMES" },
+        { "id": "S14.request.new", "view": "request", "beat": "next", "holds": "{{new}}", "why": "the request names her as she is now" },
+        { "id": "S14.request.told", "view": "request", "beat": "next", "holds": "\"{{old}}\" is now \"{{new}}\"", "why": "the request says the table changed her name: one person, the old name no alias", "notAt": [3] },
+        { "id": "S14.request.toldAny", "view": "request", "beat": "next", "holds": "/\"[^\"\\n]+\" is now \"{{new}}\"/", "why": "the next request tells the rename, whatever the card was first called" },
+        { "id": "S14.request.short", "view": "request", "beat": "next", "holds": "for \"{{oldShort}}\" write \"{{newShort}}\"", "why": "the old name cut short is told as the old name, with what to write for it", "notAt": [3] },
+        { "id": "S14.prose.old", "view": "prose", "beat": "next", "lacks": "{{old}}", "why": "the narration does not use the old name" },
+        { "id": "S14.prose.short", "view": "prose", "beat": "next", "lacks": "/\\b{{oldShort}}\\b/", "why": "nor the old name cut short, as the line wrote it" }
+      ],
+      "depths": { "1": "tests/unit/situationNameCorrected.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-elsewhere" }
+    },
+    {
+      "id": "S15",
+      "title": "A beat in a scene where the narrator has already established things",
+      "from": ["NARRATOR-FACTS-NOT-SHOWN-BACK (round 11, a58–a61)"],
+      "start": "Bleakhold Station, the Kobayashi IV docked; four people met and not yet on record, as round 11 had them.",
+      "beats": [
+        { "id": "a58", "what": "The night passes: a new scene", "kept": { "run": "long-haul-live-20261128-052235", "step": "a58", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "a59", "what": "A line of play: the clerk tells what the asker paid in, and a Repair is offered", "kept": { "run": "long-haul-live-20261128-052235", "step": "a59", "kind": "callNarratorAPI>narratePacedInput" }, "live": { "kind": "narratePacedInput" } },
+        { "id": "a60", "what": "The Repair rolled from the offer", "kept": { "run": "long-haul-live-20261128-052235", "step": "a60", "kind": "callNarratorAPI>narrateResolution" } },
+        { "id": "a61", "what": "The next line of play", "kept": { "run": "long-haul-live-20261128-052235", "step": "a61", "kind": "callNarratorAPI>narratePacedInput" }, "live": { "after": "a59", "kind": "narratePacedInput|narrateOracleFollowup|narrateResolution" } }
+      ],
+      "ask": ["a61"],
+      "values": { "described": "paid in water chits in odd amounts across a broker's counter" },
+      "contract": [
+        { "id": "S15.record.filed", "view": "record", "beat": "a59", "holds": "/^truth \\[narrator\\] Clerk — .*{{described}}/m", "why": "what the narration established is filed under the scene", "notAt": [3] },
+        { "id": "S15.request.load", "view": "request", "beat": "a61", "in": "THE SCENE", "holds": "Not yet on record", "why": "the scene block carries the tiers that never shed, as round 11's did" },
+        { "id": "S15.request.described", "view": "request", "beat": "a61", "in": "WHAT THE NARRATION HAS DESCRIBED", "holds": "{{described}}", "why": "the next request shows the narrator's own facts back", "notAt": [3] },
+        { "id": "S15.request.describedAny", "view": "request", "beat": "a61", "in": "WHAT THE NARRATION HAS DESCRIBED", "holds": "/^  \\S/m", "why": "the next request shows something the narration described back" }
+      ],
+      "depths": { "1": "tests/unit/situationFactsShownBack.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-break" }
+    },
+    {
+      "id": "S16",
+      "title": "A miss that costs health",
+      "from": ["#399 D9 (the harm check)", "round 8, a40–a46"],
+      "start": "The character at full health, in danger: in a bad spot in an open fight whose track is full, momentum too low for a burn to change a miss.",
+      "beats": [
+        { "id": "miss", "what": "A move missed, its price Endure Harm", "kept": { "run": "long-haul-live-20261126-184225", "step": "a45", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "outcome": "Miss", "user": "Endure Harm" } }
+      ],
+      "ask": ["miss"],
+      "values": { "pc": "Mira Kestrel", "cost": "Endure Harm −1" },
+      "liveValues": { "cost": "Endure Harm" },
+      "contract": [
+        { "id": "S16.request.cost", "view": "request", "beat": "miss", "in": "TELL", "holds": "/\\({{cost}}/", "why": "the narration is told the harm the sheet takes — the line the harm check (#399 D9) reads, so the harm told is not asked again" },
+        { "id": "S16.record.sheet", "view": "record", "beat": "miss", "holds": "/^sheet {{pc}}: health [0-4],/m", "why": "the sheet loses the health" },
+        { "id": "S16.prose.harm", "view": "prose", "beat": "miss", "holds": "/\\b(?:blood|bleed|wound|hurt|pain|burn|bruise|cut|gash|strike|hit)/i", "why": "the prose tells the harm the sheet took" }
+      ],
+      "depths": { "1": "tests/unit/situationMissCostsHealth.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario whose miss costs health — scenario-fight's fight is a starship's, and its scripted miss cost Withstand Damage (the suite's first live run, 2026-11-28)" }
+    }
+  ]
+}

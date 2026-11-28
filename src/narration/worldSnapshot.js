@@ -51,7 +51,7 @@ import {
 import { listSkeletons, skeletonsEnabled } from '../world/secrets.js';
 import { tableVows, distinctOpenVows, trackVowName } from '../session/openThreads.js';
 import { earlierSessionStories } from '../record/summaryView.js';
-import { formatEntityCard, formatSnapshotPlan, SNAPSHOT_BLOCK_HEADING, loreLine } from './narratorPrompt.js';
+import { formatEntityCard, formatSnapshotPlan, SNAPSHOT_BLOCK_HEADING, SNAPSHOT_PLANS_HEADING, loreLine } from './narratorPrompt.js';
 
 const MODULE_ID = 'starforged-companion';
 
@@ -99,7 +99,7 @@ const SECTIONS = Object.freeze([
   { id: 'memory', heading: 'EARLIER SESSIONS',
     intro: 'Narrative texture only — where a summary conflicts with ACTIVE SCENE or CHARACTER STATE in the ' +
       'context for this narration, those win.' },
-  { id: 'plans', heading: 'HIDDEN PLANS — FOR THE NARRATOR ONLY',
+  { id: 'plans', heading: SNAPSHOT_PLANS_HEADING,
     intro: 'The story holds these truths, but the characters do not know them yet. Never state one outright, and ' +
       'never hint that a plan exists. For each narration, UNREVEALED in its context names the plans in play and ' +
       'says how they are used: use only those. Every other plan here is background — do not draw on it, hint at ' +

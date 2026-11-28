@@ -364,7 +364,7 @@ export const QUIET_SCENES = 3;
  *   `cards`: the narrations, oldest first — each one's id, its scene and when it posted
  * @returns {{ plan: Object, scenes: number, clue: string }|null}
  */
-export function quietestPlan(records, { cards = [], min = QUIET_SCENES } = {}) {
+export function quietestPlan(records, { cards = [], min = QUIET_SCENES, canAppear = null } = {}) {
   const posted = new Map();
   const starts = new Map();
   for (const c of Array.isArray(cards) ? cards : []) {
@@ -377,6 +377,11 @@ export function quietestPlan(records, { cards = [], min = QUIET_SCENES } = {}) {
   let best = null;
   for (const r of Array.isArray(records) ? records : []) {
     if (!r || r.status !== "active" || r.truthRevealed || !(typeof r.truth === "string" && r.truth.trim())) continue;
+    // A thread that cannot come up here is not brought back here (issue #404,
+    // QUIET-THREAD-BROUGHT-BACK-ELSEWHERE): round 11's a29–a32 were asked to
+    // show Tamsin's "She will not let the ledger leave her thumb" while she
+    // was at Hollow Spire, and a32 put her at the next berth.
+    if (typeof canAppear === "function" && !canAppear(r)) continue;
     const clue = (r.clues ?? []).find(c => !c.revealed && c.text);
     if (!clue) continue;
     const marks = [...(r.clues ?? []).map(c => c.revealedBy), ...(r.escalation ?? []).map(e => e.playedBy)]

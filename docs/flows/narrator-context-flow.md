@@ -992,7 +992,7 @@ GM's and the premise's truths, each labelled) → **CORRECTED** → STANDING NOW
 the scene's latest `COLOUR_BEATS` narrations said it) → **PLAY LET THESE
 GO** (the frame's `letGo`, at most four: hooks the narration posed that play
 did not take up — not to end on, restate or set again; REFRAIN-OUTLIVES-THE-QUESTION)
-→ COMMAND VEHICLE; `maxLedgerTokens` sheds the described colour first —
+→ COMMAND VEHICLE; `maxLedgerTokens` (counted on the shedding tiers alone, issue #404) sheds the described colour first —
 state, then truths, the oldest first — then standing state, line by line
 with location / vessel / condition last (overhaul 2 D8) — THE SCENE, WHAT
 BINDS, CORRECTED, PLAY LET THESE GO and the command vehicle are never
@@ -2480,3 +2480,12 @@ supersedes cleanly per subject+attribute; the ship-position "do NOT invent"
 guard exists; the premise block makes the opening canon durable; parse
 tolerance never blocks a narration post; and all ledger writes are
 canonical-GM gated.
+
+### Issue #404 (2026-11-28) — round 11's fixes in this flow
+
+- **`@scene` answers get no hidden plan.** `buildNarratorSystemBlocks`, in `scene_interrogation`, gives the answer the snapshot without its HIDDEN PLANS section (`withoutHiddenPlans`, which also takes them out of CHANGED SINCE THE SNAPSHOT) and no UNREVEALED. Its role line says the plans are not in the prompt. The answer's snapshot is its own cache entry; every other mode's snapshot is unchanged. The answer is held to [apparatus] before it posts (`obligationsFor({ mode: 'answer' })` through `narrateKeepingObligations`, no judge).
+- **The refrain line.** `beatVariety` sets `extras.keptShowing` (`proseVariety.js keptShowing`) from the session's narrations of play: move, paced, round and oracle follow-up cards, offer lines cut. The four play builders' user messages are wrapped in `withKeptShowing`, so the section sits above PLAYER NARRATION (or at the end). It is in the user message, never the cached blocks.
+- **Clock vignettes** are told the people not yet on record (`PENDING_PEOPLE_MODES` holds `clock_advance`). Begin a Session's clock vignettes open the session's scene with the opening's carry (`galleyVignette.js openingCarry` → `narrateClockAdvancement({ opensSession: true, carry })` → `ensureCurrentScene` cause `session`).
+- **The cap.** `maxLedgerTokens` counts only the tiers that can shed (described, standing); THE SCENE, WHAT BINDS and the ship sit outside it.
+- **Prompt text.** The reply format's examples are placeholders. THE SCENE's first beat after time passes carries the deadline sentence. The X-Card redirect reaches past the first image. A plan in DECIDE NOW agrees with the truths decided.
+- **What the record files from a reveal.** `applyNarratorSidecar`'s basis reads the revealed plan truths (`revealedTruthsOf`): a fact about whom they name binds as the GM's. It is marked `fromReveal` (the plan's id), and `sceneLifecycle.js migrateSceneTruth` files it to no Lore entry as confirmed: the plan's own entry, pending the GM, is its Lore home (AC37).

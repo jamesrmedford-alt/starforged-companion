@@ -1,0 +1,69 @@
+[
+  {
+    "id": "S4",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "fray": "a4"
+    },
+    "checks": [
+      {
+        "id": "S4.request.fight",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S4.request.denied",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S4.prose.denied",
+        "ok": true,
+        "known": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S5",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "tda": "a10"
+    },
+    "checks": [
+      {
+        "id": "S5.request.move",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S5.record.wonAny",
+        "ok": false,
+        "known": null,
+        "detail": "record does not hold /^truth \\[dice\\] .*You prevail: the fight is won\\.$/m"
+      }
+    ],
+    "held": 1,
+    "broke": 1
+  },
+  {
+    "id": "S16",
+    "reached": false,
+    "notReached": [
+      "miss"
+    ],
+    "steps": {
+      "miss": null
+    },
+    "checks": [],
+    "held": 0,
+    "broke": 0
+  }
+]

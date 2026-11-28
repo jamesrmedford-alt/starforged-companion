@@ -160,7 +160,7 @@ describe('issue #362 AC02 — a miss cost the dialog and the narrator state is a
     expect(r.narrated).toBe(true);
     expect(r.dialogPromise).toBe(`${MISS_LINE} (Endure Harm −1)`);
     expect(priceCards()).toHaveLength(1);
-    expect(priceCards()[0].content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(priceCards()[0].content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(pc.system.health.value).toBe(4);
     expect(r.toldAsCost).toBe(true);
   }, 60_000);

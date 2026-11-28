@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S6",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "course": "a3"
+    },
+    "checks": [
+      {
+        "id": "S6.request.notyet",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S6.record.costAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S6.record.clean",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S6.facts.clean",
+        "ok": true,
+        "known": null,
+        "detail": null
+      }
+    ],
+    "held": 4,
+    "broke": 0
+  }
+]

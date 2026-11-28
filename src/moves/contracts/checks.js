@@ -106,6 +106,14 @@ const SHAPE_ECHO = /\bfirst sentence\b|\bacting character\b/i;
 // these are the only two it reads ("the draft" alone is a draught of air in
 // round 1's a48).
 const DRAFT_TALK = /\b(?:the|this|my|your) draft (?:says|tells|names|breaks|keeps|reads|has)\b|\bthe break is\b|\bthe player(?:'s|’s)?\b|\bResult \d+:|\bcan be read as\b/i;
+// The table and its records named in the telling (issue #404,
+// SCENE-ANSWER-TABLE-WORDS): "The table renamed her from Vey" (round 11's a57,
+// round 5's a55), "The table changed her name" (round 9's a89), "the lore
+// records Ilse's brass star-compass" (round 11's a89). Narrow on purpose: of
+// the kept runs' 865 narrations those four `@scene` answers are its only
+// matches — "the table" alone is a galley's table 31 times.
+const TABLE_TALK = /\bthe table\s+(?:has\s+|had\s+)?(?:renamed|struck|retracted|corrected|decided|ruled|changed|recorded)\b|\bthe lore\s+(?:records?|recorded|says|holds|notes|lists|has)\b/i;
+const GM_TALK = /\bthe GM\b/;
 
 /**
  * Whether a narration may close on an offer line: it was offered a move —
@@ -180,7 +188,13 @@ export function judgedView(text, { kind = null, offer = false } = {}) {
  * [place] passed neither, and no judge reads them.
  */
 const JUDGE_KINDS_ASKED = Object.freeze({
-  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "price", "unsaid", "whereabouts"])),
+  // Retired by issue #404's re-measure (D10), on the judge pass's runs pooled
+  // (its requests unchanged since #399): [whereabouts] caught 31 of 48
+  // breaches over six, under the bar's two in three — round 11's one live
+  // judge flag was a wrong [whereabouts] — and [price], with it retired, had
+  // 14 of 16 flags right over seven, under nine in ten. The audit pass is
+  // still asked about [price], and passes it.
+  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "unsaid"])),
   audit: Object.freeze(new Set(["cost", "fight", "offer", "premise", "price", "state"])),
 });
 
@@ -200,6 +214,30 @@ const JUDGE_KINDS_THAT_ACT = Object.freeze({
 });
 
 const kindOf = (kind) => String(kind ?? "").replace(/^\[|\]$/g, "");
+
+/**
+ * The audit's own kinds that may post a review card (AUDIT-FALSE-CARDS; issue
+ * #404's first decision, amending #402's D5): none. D5 left the older kinds —
+ * a truth or a state contradicted, an identity, a retraction, the place —
+ * their card, as they had posted none in rounds 9 and 10. Round 11 posted two,
+ * both false: a39 held the clerk's "his" to Mira's she/her, and a46 held the
+ * corrected cutter name to the struck one. Over rounds 9 to 11 one finding in
+ * about twenty was right. Each finding is logged, as a judge verdict is; a kind
+ * is put back here on #399 D7's bar counted on live verdicts read in a review.
+ */
+const AUDIT_KINDS_THAT_CARD = Object.freeze(new Set());
+
+/**
+ * Whether the audit's finding of `kind` ("truth", "state", "place",
+ * "retraction", "identity") may post a review card (AUDIT_KINDS_THAT_CARD):
+ * none may (issue #404). An obligation line's finding is judgeMayAct's.
+ *
+ * @param {string} kind
+ * @returns {boolean}
+ */
+export function auditKindMayCard(kind) {
+  return AUDIT_KINDS_THAT_CARD.has(String(kind ?? "truth").trim().toLowerCase());
+}
 
 /**
  * Whether `pass` — "judge" or "audit" — is asked about a line of `kind`, its
@@ -260,6 +298,8 @@ function apparatusViolations(body) {
   if (drafting) out.push({ tag: "apparatus", quote: quoteAround(body, drafting.index, drafting[0].length), note: "the narration speaks of its own drafting: tell the story alone" });
   const meter = METER_TERM.exec(body);
   if (meter) out.push({ tag: "apparatus", quote: quoteAround(body, meter.index, meter[0].length) });
+  const table = TABLE_TALK.exec(body) ?? GM_TALK.exec(body);
+  if (table) out.push({ tag: "apparatus", quote: quoteAround(body, table.index, table[0].length), note: "the table, its GM and its records are no words of the story's: tell it as the story has it" });
   for (const found of [STAT_NUMBER.exec(body), BOXES_AGO.exec(body), TRACK_WORDS.test(body) ? OF_TEN.exec(body) : null]) {
     if (found) { out.push({ tag: "apparatus", quote: quoteAround(body, found.index, found[0].length) }); break; }
   }
@@ -714,10 +754,8 @@ export const TRIPWIRES = Object.freeze({
   fight:   () => FIGHT_WORDS,
   foe:     () => FOE_DOWN_WORDS,
   cost:    (o) => Object.entries(METER_WORDS).filter(([m]) => new RegExp(m === "supply" ? "supply|resources" : m === "health" ? "health|harm" : m === "spirit" ? "spirit|stress" : m, "i").test(o.text)).flatMap(([, w]) => w),
-  price:   (o) => contentWords(o.text.replace(/^THE PRICE[^.]*\.\s*/, "")).slice(0, 12),
   oracle:  (o, { question = "" } = {}) => (o.list === "NOT SO" ? contentWords(question) : null),
   unsaid:  () => SPEECH_WORDS,
-  whereabouts: (o) => (Array.isArray(o.words) && o.words.length ? o.words : null),
 });
 
 /** The words that trip a line's judge: its kind's TRIPWIRES, for a judge-class line; null for any other. */

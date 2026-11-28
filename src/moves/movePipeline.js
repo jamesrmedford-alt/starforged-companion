@@ -34,7 +34,7 @@ import {
   resolveMove, withPayThePriceSeed, withDecisiveActionCostSeed, missPaysPrice,
   rollActionDie, rollChallengeDice, calcActionScore, calcOutcome, cancelsActionDie, withoutHiddenRolls,
 } from "./resolver.js";
-import { statedPrice } from "./stakes.js";
+import { statedPrice, stakesSeenByRoller } from "./stakes.js";
 import { buildMischiefAside } from "./mischief.js";
 import { persistResolution } from "./persistResolution.js";
 import { buildBurnState } from "./burnMomentum.js";
@@ -1287,6 +1287,11 @@ async function rollAndApply({
   // Aid Your Ally resolves as Gain Ground while a fight is open, else as
   // Secure an Advantage (issue #325 W17).
   const inFight = await aidMadeInFight(interpretation.moveId);
+  // Whether the roller saw the stakes before this roll (issue #404,
+  // STAKES-NEVER-SHOWN): the price's card and the narrator say so only then.
+  if (interpretation.stakes && typeof interpretation.stakes === "object") {
+    interpretation.stakes = { ...interpretation.stakes, seen: stakesSeenByRoller(rollerActor, { round: !!cardFlags?.roundId }) };
+  }
   const resolution = resolveMove(interpretation, campaignState, { combatPosition: resolvedPosition, currentSite, momentum, inFight });
   // The dice are rolled: a failure from here on is not "not rolled" — a card
   // button's press is not handed back (index.js, issue #347 AB06), and a

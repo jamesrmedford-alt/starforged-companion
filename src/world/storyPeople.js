@@ -40,6 +40,26 @@ const PERSON_TYPES = new Set(['connection']);
 const uniq = (names) => [...new Set(names.map(n => String(n ?? '').trim()).filter(Boolean))];
 
 /**
+ * Whether a drafted person's name is a role or a description, not a name
+ * (CULPRIT-A-JOB-TITLE): "Unknown Survivor", "The Man From the Berth", or a
+ * name whose every word its own description writes in lower case — "Foreman"
+ * for "A foreman on the freighter…", "Clerk" for "customs clerk at
+ * Bleakhold". Round 11 drafted five of its eight people so. Pure.
+ *
+ * @param {string} name
+ * @param {string} [description]
+ * @returns {boolean}
+ */
+export function namedByRole(name, description = '') {
+  const n = String(name ?? '').replace(/\s+/g, ' ').trim();
+  if (!n) return false;
+  if (/^(?:unknown|unnamed|the|a|an)\s/i.test(n)) return true;
+  const words = n.split(' ').filter(w => w.length >= 3);
+  const told = String(description ?? '');
+  return words.length > 0 && words.every(w => new RegExp(`(^|[^\\p{L}])${w.toLowerCase()}(?=$|[^\\p{L}])`, 'u').test(told));
+}
+
+/**
  * Who the story has met, and the names that are no one's. Never throws.
  *
  * @param {Object|null} campaignState
@@ -59,7 +79,16 @@ export function storyPeople(campaignState, { entities = null } = {}) {
     if (name) (PERSON_TYPES.has(e?.entityType) ? people : notNames).push(name);
   }
   let drafts = [];
-  try { drafts = (pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []).map(p => p?.name); }
+  try {
+    // A draft named by a role is no one the story has met, and no name a plan
+    // gives (issue #404, CULPRIT-A-JOB-TITLE): round 11's a2 flashback had "a
+    // foreman", the detection drafted "Foreman", and the oath's plan named him
+    // the culprit — a man named by his job at the fulfilment.
+    for (const p of pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []) {
+      if (namedByRole(p?.name, p?.description)) notNames.push(p.name);
+      else drafts.push(p?.name);
+    }
+  }
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the pending drafts were not read:`, err?.message ?? err); }
   try { for (const actor of getPlayerActors() ?? []) if (actor?.name) notNames.push(actor.name); }
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the player characters were not read:`, err?.message ?? err); }

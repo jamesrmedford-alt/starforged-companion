@@ -1405,6 +1405,44 @@ changed since is left out; the report names the run and its commit), so the
 one reader re-measured alone is judged against the two readers' last reading
 without paying to read them again.
 
+### The situations: a fixed list checked at three depths every round (issue #405)
+
+`test/ci/playwright/situations/list.json` is what play must get right — S1 to S16, each with
+its start, its beats and its contract — read by every depth (`lib/situations.mjs`), so they
+cannot drift apart. A fault the long haul finds that no situation covers adds one.
+
+- **Depth 1, the played beat, in `npm test`:** `tests/unit/situation<Name>.test.js` plays a
+  situation on a booted table (`tests/helpers/situationTable.js`) through the real pipeline,
+  the reader and the narrator answered with a kept run's recorded replies, the dice scripted by
+  their callers; nothing in `src/` is mocked. Each also exports, or holds to the kept export,
+  the narrator requests depth 2 asks (`situations/requests/<id>.json`): a request changed since
+  fails there — `SITUATIONS_EXPORT=1 npx vitest run tests/unit/situation*.test.js` exports again.
+- **Depth 2, the narrator asked, no Foundry:** `node test/ci/playwright/situations.mjs` plans;
+  `SITUATIONS_MODE=live ANTHROPIC_API_KEY=… SITUATIONS_QUESTIONS="…"` asks each situation's
+  `ask` beats K times (`SITUATIONS_ASKS`, 5 — D2: held at four of five), each reply held to the
+  situation's prose and fact-block checks, the module's certain checks on the request's lines,
+  and the fact block's shape (none, where the request asks for none: an `@scene` answer);
+  `SITUATIONS_JUDGES=1` asks the judge and the audit on each live
+  reply and K times on the kept run's own. Kept in `situations/runs/situations-live-<stamp>/`;
+  `tests/unit/situationsMeasure.test.js` replays the newest with no key and fails on a request
+  asked that is no longer the kept one — ask again. A check changed since is scored again with
+  no key: `node test/ci/playwright/situations.mjs --rescore <run>`. An overloaded or
+  rate-limited answer is asked again three times before the run stops on it.
+- **Depth 3, the scenario suite:** each scenario's charter names the situations it reaches
+  (`situations`); the suite reads each one's checks on the run (`lib/situationsLive.mjs`: its
+  beats found by their `live` selectors, the record from the observer's marks) into
+  `situations.json` and the summary. A situation not reached is the scenario's to mend, never a
+  pass. A depth a situation cannot have says why (`"none: …"`). A suite run worth keeping is
+  kept under `explorations/` with each scenario's `replay.json`, `observer.json`, `run.json`,
+  `transcript.md` and `situations.json` (the first: `suite-scenarios-live-20261128-181701/`);
+  `situationsDepth3.test.js` reads the newest again with the list as it is now, and fails where a
+  situation assigned depth 3 is not reached or breaks but for a known fault — mend the check, or
+  run the suite again and keep it.
+- **The round's report:** `node test/ci/playwright/situations-report.mjs [--suite <dir>]
+  [--long-haul <run>] [--round <name>]` — every situation by every depth, the same rows every
+  round (`situations/reports/`); depth 3 is read again from the suite's evidence with the list as
+  it is now, and a known fault is said as the run showed it — there, or not shown in this run.
+
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 
 - **A fix lands with a test over kept-run data that fails without it**, recorded in
@@ -1413,6 +1451,12 @@ without paying to read them again.
 - **A review lists each fix under test as held, broke or not reached** — a table of three
   columns in `review-notes.md`, one row a fix, each cell the steps that show it. "Not reached"
   is not "held": round 10's nine fixes had seven the run never reached.
+- **A review names, for each new fault, the situation that should have caught it** (issue
+  #405, slice 4) — `new-faults.json` beside `review-notes.md`: `[{ "id", "title", "situation" }]`,
+  `situation` an id of `test/ci/playwright/situations/list.json`, or `"none: add one"`; a fault
+  with none adds a situation to the list (the list is the long haul's memory). The round's
+  report counts them: `node test/ci/playwright/situations-report.mjs --long-haul <run folder>`.
+  The share with a situation should fall round on round.
 - **A kept run keeps its requests' system prompts**, each section's text once: the recording's
   `systemSections` (by hash) and each exchange's `system` (its sections' ids, in order) —
   `lib/claude.mjs splitSections`, `sectionId`, `systemPromptOf`. A replay kept a call's user turn

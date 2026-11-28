@@ -50,7 +50,7 @@ describe('issue #353 R2 — the sidecar\'s scene question', () => {
 
   it('the narrator is asked for it, told to keep it, to cut forward when it is answered, and that its fact block never ends a scene', () => {
     const text = appendSidecarInstruction({ mode: 'move_resolution' });
-    expect(text).toContain('"question":  "Will Vance let them board?"');
+    expect(text).toContain('"question":  "<the question the scene turns on>"');
     expect(text).toContain('While THE SCENE shows what it turns on, copy it unchanged.');
     expect(text).toContain('"questionAnswered": true and end the beat on a');
     // Overhaul 2 D1: the stores turn a scene (sceneTurns.js); the narration's word never does.

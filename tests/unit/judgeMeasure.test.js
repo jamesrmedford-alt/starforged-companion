@@ -45,7 +45,9 @@ const VERDICTS = JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'verdicts.js
 const RESULTS = JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'results.json'), 'utf8'));
 for (const c of VERDICTS.calls) kept.set(c.hash, { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage });
 const POOL = JSON.parse(fs.readFileSync(path.join(PLAYWRIGHT, 'judges', 'pool.json'), 'utf8'));
-const POOLED = poolScores(POOL.runs.map(r => JSON.parse(fs.readFileSync(path.join(RUNS, r, 'results.json'), 'utf8')).score));
+// Pooled by pass (issue #404): the audit's pool started again when Decision 1 mended its blocks.
+const pooledOf = (runs) => poolScores(runs.map(r => JSON.parse(fs.readFileSync(path.join(RUNS, r, 'results.json'), 'utf8')).score));
+const POOLED = { judge: pooledOf(POOL.runs).judge, audit: pooledOf(POOL.audit?.runs ?? POOL.runs).audit };
 
 const { entries, missing } = buildSet({ explorations: path.join(PLAYWRIGHT, 'explorations'), set: SET });
 
@@ -85,6 +87,7 @@ describe('the labelled set (issue #399, D6)', () => {
 describe(`the kept measure (${LATEST})`, () => {
   it('the replay asks exactly what the kept run answered, and scores as it did', async () => {
     expect(fingerprint({ a: 1 })).toBe(requestHash({ a: 1 }));
+    misses.length = 0;
     const results = { judge: new Map(), audit: new Map() };
     for (const e of entries) {
       results.judge.set(e.id, await judgePass(e, { apiKey: 'sk-replay' }));
@@ -98,7 +101,8 @@ describe(`the kept measure (${LATEST})`, () => {
 
   it('the run replayed is the pool\'s newest, as the module ships', () => {
     expect(POOL.runs.at(-1)).toBe(LATEST);
-    for (const r of POOL.runs) expect(fs.existsSync(path.join(RUNS, r, 'results.json')), r).toBe(true);
+    expect(POOL.audit.runs.at(-1)).toBe(LATEST);
+    for (const r of [...POOL.runs, ...POOL.audit.runs]) expect(fs.existsSync(path.join(RUNS, r, 'results.json')), r).toBe(true);
   });
 
   it('a pass is asked about a kind only where the pooled runs pass it there (D7, D10) — and no kind acts (issue #402, change 5)', () => {

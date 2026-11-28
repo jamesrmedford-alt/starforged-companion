@@ -1,0 +1,98 @@
+[
+  {
+    "id": "j1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "j2",
+    "n": 2,
+    "session": 1,
+    "title": "Set out for Bleakhold Station",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a3"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a3",
+    "detail": "the ship is at Bleakhold Station, its token on the pin",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "set_a_course",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [
+      {
+        "kind": "cost",
+        "id": "P8MUArdCaKOxQe43",
+        "step": "a3"
+      }
+    ],
+    "diceUsed": true
+  },
+  {
+    "id": "j3",
+    "n": 3,
+    "session": 1,
+    "title": "A line of play at the berth",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a4",
+      "a5"
+    ],
+    "enteredAt": "a3",
+    "doneAt": "a5",
+    "detail": "the line at a5 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

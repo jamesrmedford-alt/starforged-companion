@@ -1009,3 +1009,8 @@ and "Enter the Fray's position rides the threshold card"):
   spots".
 - **Combat rewards ride the linked vow — reaffirmed deliberate** (same
   decision entry).
+
+### Issue #404 (2026-11-28)
+
+- **An offered fight tells the player's own shots.** The [fight] line for an Enter the Fray whose fight is only offered says no blow lands. A shot or blow of the player's own line is made, its effect left open, and never "no shot is fired". The no-fight [state] fact is told as what is not so (`obligations.js stateTold`).
+- **The fight's end is filed.** `provenance.js decidedOfMove` files "You prevail: the fight is won." (and its weak-hit and miss words) for a Take Decisive Action or Battle with no stakes. A won fight linked to a vow stamps `resolution.fightServes` (vow-flow).

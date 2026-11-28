@@ -1852,7 +1852,7 @@ export function rollChoicePrice(moveId, outcome, consequences, { stated = null }
   if (outcome !== "miss" || !choiceOffersPrice(moveId, consequences)) return null;
   const statedText = typeof stated?.price === "string" ? stated.price.trim() : "";
   if (statedText) {
-    return { roll: null, result: statedText, stated: true,
+    return { roll: null, result: statedText, stated: true, ...(stated.seen === false ? { seen: false } : {}),
       sufferRoutes: Array.isArray(stated.sufferRoutes) ? stated.sufferRoutes.slice(0, 1) : [] };
   }
   try {
@@ -1886,7 +1886,7 @@ export function withChoicePrice(prompt, price, moveName = null) {
         ...(o.priceInLabel === true ? { label: `${o.label}: ${price.result}` } : {}),
         price: { roll: price.roll ?? null, result: price.result,
           sufferRoutes: Array.isArray(price.sufferRoutes) ? price.sufferRoutes : [],
-          ...(price.stated === true ? { stated: true } : {}), ...(moveName ? { moveName } : {}) } }
+          ...(price.stated === true ? { stated: true, ...(price.seen === false ? { seen: false } : {}) } : {}), ...(moveName ? { moveName } : {}) } }
       : o)),
   };
 }

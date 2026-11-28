@@ -1,0 +1,17 @@
+Defect: issue #405 situation S11 — a thread gone quiet is chosen as before issue #404's QUIET-THREAD-BROUGHT-BACK-ELSEWHERE: with no test that its person can be in the scene (round 11's a29–a32 were asked for Tamsin's clue while she was at Hollow Spire)
+Tests: tests/unit/situationQuietPlanElsewhere.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab5..31234519 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -810,7 +810,7 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
+       // [here] people are those.
+       const away = (extras.here?.people ?? []).map(p => p?.name).filter(Boolean);
+       const canAppear = (r) => r?.kind !== 'npcAgenda' || !away.some(n => sameSubjectName(n, r.subject?.name) || nameSaidIn(r.subject?.name ?? '', n));
+-      const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes(), canAppear }) : null;
++      const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes() }) : null;
+       extras.quietThread = quiet ? { id: quiet.plan.id, subject: quiet.plan.subject.name, scenes: quiet.scenes, clue: quiet.clue } : null;
+       // A beat that ends a track or a vow sees its plan, resolved in code as
+       // the subject ended, to reveal its end (issue #362 D4; planInPlay).

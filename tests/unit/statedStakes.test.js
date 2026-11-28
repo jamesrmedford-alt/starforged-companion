@@ -226,7 +226,7 @@ describe('issue #353 R1 — a miss pays what was at stake', () => {
     const card = await roll('gather_information');
     expect(lastLog().outcome).toBe('miss');
     expect(control.ptpRolls).toBe(0);
-    expect(ptpCard().content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(ptpCard().content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(ptpCard().content).not.toContain('d100');
     expect(ptpCard().flags[MODULE_ID].sufferRoutes).toEqual([{ move: 'endure_harm', amount: 1 }]);
     expect(pc.system.health.value).toBe(4);
@@ -237,7 +237,7 @@ describe('issue #353 R1 — a miss pays what was at stake', () => {
 
   it('the narration is told the stakes and that the miss is what it costs — and is seeded with that price', async () => {
     await roll('gather_information');
-    const call = narrations().find(c => /\[stakes\] The player saw these before rolling:/.test(c.userText ?? ''));
+    const call = narrations().find(c => /\[stakes\] Set before the roll:/.test(c.userText ?? ''));
     expect(call, 'the move narration').toBeTruthy();
     expect(call.userText).toContain(`- On a miss: ${MISS_LINE} (Endure Harm −1)`);
     expect(call.userText).toContain('This is a miss: deliver the miss as stated');
@@ -252,7 +252,7 @@ describe('issue #353 R1 — a miss pays what was at stake', () => {
     expect(lastLog().outcome).toBe('strong_hit');
     expect(pc.system.health.value).toBe(5);
     expect(table.cards(f => f.burnReversal).at(-1)?.content).toMatch(/health \+1 refunded/);
-    const renarration = narrations().filter(c => /\[stakes\] The player saw these before rolling:/.test(c.userText ?? '')).at(-1);
+    const renarration = narrations().filter(c => /\[stakes\] Set before the roll:/.test(c.userText ?? '')).at(-1);
     expect(renarration.userText).toContain('This is a strong hit: deliver the hit as stated.');
   });
 

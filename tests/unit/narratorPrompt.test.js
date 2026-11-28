@@ -1275,10 +1275,9 @@ describe('appendSidecarInstruction (narrator-memory contract)', () => {
     // Worded for both prompt layouts — with a world snapshot there is no ENTITIES IN SCENE (issue #362 AC66).
     expect(out).toMatch(/faction who has no card of their own in this prompt/);
     expect(out).toMatch(/anchoring their identity/);
-    // Character example
-    expect(out).toContain('"subject": "Kael Dros"');
-    // Faction example
-    expect(out).toContain('"subject": "Khatri Syndicate"');
+    // Character and faction examples — placeholders, no name a story could borrow (issue #404, EXAMPLE-NAME-IN-THE-STORY).
+    expect(out).toContain('{ "subject": "<a person>", "fact": "dockmaster at <a station>');
+    expect(out).toContain('{ "subject": "<a faction>", "fact": "bounty-hunting cartel;');
     expect(out).toMatch(/pursuing the PC for an outstanding debt/);
   });
 
@@ -1610,7 +1609,7 @@ describe('sidecar identity anchor includes pronouns (CHAR-SIDECAR-NO-PRONOUN-ANC
   it('requires the pronouns the prose used in the first-introduction anchor', () => {
     const out = appendSidecarInstruction();
     expect(out).toMatch(/the pronouns your prose used for them/);
-    expect(out).toMatch(/dockmaster at Bleakhold\s*\n?\s*.*Station \(he\/him\)/);
+    expect(out).toMatch(/dockmaster at <a station>\s*\n?\s*\(<their pronouns>\)/);
     expect(out).toMatch(/regendered/);
   });
 });

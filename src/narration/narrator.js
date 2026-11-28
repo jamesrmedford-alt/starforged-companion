@@ -22,6 +22,7 @@ import {
   resolveNarrationPerspective,
   sessionPerspectiveOf,
   expeditionUnderway,
+  withKeptShowing,
 } from './narratorPrompt.js';
 import { resolveRelevance, collectAllEntities, resolveEntityName, wholeWordPattern, namesOneWordName } from '../context/relevanceResolver.js';
 import { isCanonicalGM, hasKeyedActiveGM } from '../multiplayer/gmGate.js';
@@ -36,7 +37,7 @@ import { proseToHtml } from '../audio/segments.js';
 import { unpacedClock, pacedByOneOf, planInPlayFor } from '../clocks/planClockPacing.js';
 import { claudeFailureReason, NO_CLAUDE_KEY_REASON, EMPTY_REPLY_REASON } from './failureReason.js';
 import { SPOTLIGHT_MODES, selectSpotlight, buildSpotlightBlock } from './spotlight.js';
-import { recentImages, pickBeatShape, beatShapeAfter, BEAT_SHAPES, IMAGE_SOURCE_CARDS, wornDetails, linesAlreadySaid } from './proseVariety.js';
+import { recentImages, pickBeatShape, beatShapeAfter, BEAT_SHAPES, IMAGE_SOURCE_CARDS, wornDetails, linesAlreadySaid, withoutEchoedQuote, keptShowing } from './proseVariety.js';
 import { extractSidecar, normaliseSidecar } from '../factContinuity/sidecarParser.js';
 import { markSeedsUsed, rolledWordsOf } from '../session/sceneSeeds.js';
 import { applySidecar, applySceneFrame, retractNarrations, newNarrationId, fileDiceFact, resolveSubject } from '../factContinuity/ledgers.js';
@@ -104,7 +105,7 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime } from '../factContinuity/whereabouts.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn } from '../factContinuity/whereabouts.js';
 import { storyPeople } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
 import { withoutPlaceClaims } from '../factContinuity/placeClaims.js';
@@ -803,7 +804,13 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
       // come up for QUIET_SCENES scenes, brought into this narration with a
       // clue to show (the maintainer's call after round 8 — of its four hidden
       // plans only the vow's was revealed).
-      const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes() }) : null;
+      // Only one whose subject can appear here: a person's agenda waits while
+      // the record has its person at another place (QUIET-THREAD-BROUGHT-BACK-
+      // ELSEWHERE — round 11's a31, a32 put Tamsin at Bleakhold). The beat's
+      // [here] people are those.
+      const away = (extras.here?.people ?? []).map(p => p?.name).filter(Boolean);
+      const canAppear = (r) => r?.kind !== 'npcAgenda' || !away.some(n => sameSubjectName(n, r.subject?.name) || nameSaidIn(r.subject?.name ?? '', n));
+      const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes(), canAppear }) : null;
       extras.quietThread = quiet ? { id: quiet.plan.id, subject: quiet.plan.subject.name, scenes: quiet.scenes, clue: quiet.clue } : null;
       // A beat that ends a track or a vow sees its plan, resolved in code as
       // the subject ended, to reveal its end (issue #362 D4; planInPlay).
@@ -1096,9 +1103,16 @@ function beatVariety(sessionId, claim = null, { names = [], keep = [], line = ''
       ? splitOfferLine(f.narrationText).body : f?.narrationText)).filter(t => typeof t === 'string' && t.trim());
     const prose = all.slice(-IMAGE_SOURCE_CARDS);
     const beats = (game.messages?.contents ?? []).filter(m => isSessionBeatCard(m, sessionId)).length;
+    // The narrations of play alone — a move's, a paced line's, a round's, an
+    // oracle follow-up's — for the line Part 7's arm 4 measured on them.
+    const play = cards.filter(m => isSessionBeatCard(m, sessionId) || m?.flags?.[MODULE_ID]?.oracleNarrationCard === true)
+      .map(m => m?.flags?.[MODULE_ID]).map(f => (typeof f?.narrationText === 'string' && f.suggestedMove
+        ? splitOfferLine(f.narrationText).body : f?.narrationText)).filter(t => typeof t === 'string' && t.trim());
     variety = {
       usedImages:  recentImages(prose),
       wornDetails: wornDetails(prose, { names, keep }),
+      // What the last six of them kept showing (issue #404, the refrain correction).
+      keptShowing: keptShowing(play),
       // The session's lines of speech, for the certain [quote]: never one
       // said again, word for word (round 8's a92 gave a84's line again).
       saidLines:   linesAlreadySaid(all, { line }),
@@ -1106,7 +1120,7 @@ function beatVariety(sessionId, claim = null, { names = [], keep = [], line = ''
     };
   } catch (err) {
     console.warn(`${MODULE_ID} | narrator: the recent narrations could not be read for this beat's shape and images:`, err?.message ?? err);
-    variety = { usedImages: [], wornDetails: [], saidLines: [], beatShape: pickBeatShape({ beatIndex: 0, seed: sessionId }) };
+    variety = { usedImages: [], wornDetails: [], keptShowing: [], saidLines: [], beatShape: pickBeatShape({ beatIndex: 0, seed: sessionId }) };
   }
   variety.beatShape = shapeNotBeingWritten(variety.beatShape, sessionId);
   if (claim) {
@@ -1634,7 +1648,7 @@ export async function narrateResolution(resolution, campaignState, options = {},
     whereabouts: extras.elsewhere ?? null,
     here: extras.here ?? null, person: beatPersonOf(settings, campaignState, character), quotes: extras.saidLines ?? [] }),
     ...sceneObligationsOf(extras.sceneLedger, campaignState)];
-  const userMessage  = buildNarratorUserMessage(
+  const userMessage  = withKeptShowing(buildNarratorUserMessage(
     resolution,
     resolution.playerNarration ?? '',
     settings.narrationLength,
@@ -1647,7 +1661,7 @@ export async function narrateResolution(resolution, campaignState, options = {},
     { audio: extras.audioMarkupEnabled === true, situation: touched.situation, cast: touched.cast, obligations: moveObligations,
       // An offer's Roll (issue #388 #14): its line was narrated on the offer's card.
       toldBefore: resolution.inputMethod === 'offer', madeLine },
-  );
+  ), extras.keptShowing);
   // The card keeps the line the player wrote (B5) — not the marker a burn /
   // improve re-narration carries in its place.
   const cardOptions = {
@@ -2157,7 +2171,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
   );
   const roundChosenSince = choicesChosenSince({ except: entries.map(e => e.input?.resolutionId).filter(Boolean) });
   const roundLines = roundLinesOf(entries, extras, characters, settings, campaignState);
-  const userMessage = buildRoundUserMessage({
+  const userMessage = withKeptShowing(buildRoundUserMessage({
     chosenSince: roundChosenSince,
     roundLines,
     recentContext: getRecentNarrationContext(
@@ -2169,7 +2183,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
     sentenceTarget,
     audio: extras.audioMarkupEnabled === true,
     sceneObligations: sceneObligationsOf(extras.sceneLedger, campaignState),
-  });
+  }), extras.keptShowing);
   const maxTokens = maxTokensWithSidecar(roundMaxTokens(settings.narrationMaxTokens, entries.length));
   // What the round's narration must tell and must not — every entry's block
   // and the round's own, as buildRoundUserMessage puts them under it — for
@@ -4400,15 +4414,22 @@ export async function interrogateScene(question, campaignState, options = {}) {
     question, recentContext, sentenceTarget, character?.name ?? null,
   );
 
+  // Held to its certain line before it posts, as a set-piece is: the table's
+  // words are no answer's (issue #404, SCENE-ANSWER-TABLE-WORDS — round 11's
+  // a57, "The table renamed her from Vey"). No judge reads it. A local `ask`,
+  // so the playthrough harness files the call as this one's.
+  const obligations = obligationsFor({ mode: 'answer' });
+  const checking = { judge: false, stopped: () => xCard.stopped(), onVerdict: (v) => logObligationVerdict('scene_answer', v, campaignState, narrationId) };
+  const ask = (addendum) => (addendum && xCard.interrupted('interrogateScene') ? null : callNarratorAPI({
+    label: addendum ? 'interrogateScene:reask' : 'interrogateScene',
+    apiKey, systemPrompt,
+    userMessage: addendum ? `${userMessage}\n\n${addendum}` : userMessage,
+    model:     settings.narrationModel,
+    maxTokens: maxTokensWithSidecar(16000),
+  }));
+
   try {
-    const raw = await callNarratorAPI({
-      label: 'interrogateScene',
-      apiKey,
-      systemPrompt,
-      userMessage,
-      model:     settings.narrationModel,
-      maxTokens: maxTokensWithSidecar(16000),
-    });
+    const raw = (await narrateKeepingObligations(ask, obligations, checking)).raw;
     if (xCard.interrupted('interrogateScene')) {
       await postSceneFallbackCard(question, xCardDiscardReason(campaignState, 'Answer'), sessionId);
       return null;
@@ -4428,12 +4449,8 @@ export async function interrogateScene(question, campaignState, options = {}) {
     if (isRateLimit(err)) {
       try {
         await delay(RETRY_DELAY_MS);
-        const raw = await callNarratorAPI({
-      label: 'interrogateScene',
-          apiKey, systemPrompt, userMessage,
-          model:     settings.narrationModel,
-          maxTokens: maxTokensWithSidecar(16000),
-        });
+        // Checked as the first try is.
+        const raw = (await narrateKeepingObligations(ask, obligations, checking)).raw;
         if (xCard.interrupted('interrogateScene')) {
           await postSceneFallbackCard(question, xCardDiscardReason(campaignState, 'Answer'), sessionId);
           return null;
@@ -4608,11 +4625,11 @@ export async function narrateOracleFollowup({
   // docks" to Hollow Spire). Told in its block, and checked before it posts.
   const arrivalHere = kind === 'complication' && scope === 'destination' ? (extras.here ?? null) : null;
   const arrivalLines = kind === 'complication' ? oracleObligationsFor({ kind, question, rolledLine, here: arrivalHere }) : [];
-  const userMessage    = buildOracleUserMessage({
+  const userMessage    = withKeptShowing(buildOracleUserMessage({
     kind, oracleName, question, rolledLine, recentContext, seedLines, scope,
     sceneObligations: [...arrivalLines, ...sceneObligationsOf(extras.sceneLedger, campaignState)],
     stepLine: step ? `It is the next escalation step of ${step.plan.subject.name} under UNREVEALED: "${step.step.text}". Play it as that.` : '',
-  });
+  }), extras.keptShowing);
   const stepReveals = step ? [{ id: step.plan.id, advanced: step.step.id }] : [];
   // What forced the step, for a relay off the canonical GM to be checked by
   // (issue #362 D2: a relayed fact block's own reveals are dropped).
@@ -4927,7 +4944,10 @@ function beatPersonOf(settings, campaignState, character, roundCharacters = null
 const STORY_PEOPLE_LISTED = 8;
 
 /** The modes told the people met whom the table has not yet confirmed: the beats of play, a follow-up, an `@scene` answer. */
-const PENDING_PEOPLE_MODES = new Set(['move_resolution', 'paced_narrative', 'round_resolution', 'oracle_followup', 'scene_interrogation']);
+// A clock vignette's fact block names the people it writes as play's does: by
+// the handle they were met by, with their pronouns (round 11's a94 wrote the
+// customs clerk as "berth clerk (she/her)" — issue #404).
+const PENDING_PEOPLE_MODES = new Set(['move_resolution', 'paced_narrative', 'round_resolution', 'oracle_followup', 'scene_interrogation', 'clock_advance']);
 
 /**
  * The recorded people's pronouns, by name, from their cards
@@ -5265,7 +5285,7 @@ function stepRevealsOf(paced) {
  *           narrationId?: string, stillTriggered?: (() => boolean|Promise<boolean>)|null }} args
  * @returns {Promise<string|null>}
  */
-export async function narrateClockAdvancement({ clock, campaignState, narrationId = newNarrationId(), stillTriggered = null }) {
+export async function narrateClockAdvancement({ clock, campaignState, narrationId = newNarrationId(), stillTriggered = null, opensSession = false, carry = null }) {
   // A plan's clock whose trigger vignette is not written — on any exit below
   // but the one that narrates it — is re-armed one short of full, its step
   // still owed (issue #362 AC08; secrets.js rearmUnplayedPlanClock). A
@@ -5281,7 +5301,13 @@ export async function narrateClockAdvancement({ clock, campaignState, narrationI
     if (!apiKey) return null;
 
     // Its sidecar's facts belong to a scene (issue #321 U34; see narrateOracleFollowup).
-    await ensureCurrentScene(campaignState, { mode: 'clock_advance', reason: 'clock_vignette' });
+    // Begin a Session's clock vignettes open the session's scene, which the
+    // opening continues (issue #335 Y05): it opens as the opening's would —
+    // "the session begins", with the people the last session stopped with, at
+    // that place (issue #402 D2; issue #404, CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE).
+    await ensureCurrentScene(campaignState, {
+      mode: 'clock_advance', reason: 'clock_vignette', ...(opensSession ? { cause: 'session', carry } : {}),
+    });
 
     // Its own role (a threat tightening, or arriving), not the session
     // vignette's "calm before / after" (issue #322 V23). The PCs at the table
@@ -5818,11 +5844,11 @@ export async function narratePacedInput(playerText, campaignState, options = {},
         whereabouts: extras.elsewhere ?? null,
         here: extras.here ?? null, person: beatPersonOf(settings, campaignState, character), quotes: extras.saidLines ?? [] }),
         ...sceneObligationsOf(extras.sceneLedger, campaignState)];
-      userMessage = buildPacedNarrativeUserMessage(
+      userMessage = withKeptShowing(buildPacedNarrativeUserMessage(
         playerText, recentContext, sentenceTarget, suggestedMove, character?.name ?? null,
         { audio: extras.audioMarkupEnabled === true, refusal: options.refusal ?? null,
           situation: touched.situation, cast: touched.cast, obligations: pacedObligations },
-      );
+      ), extras.keptShowing);
     } catch (err) {
       console.error(`${MODULE_ID} | narratePacedInput: the narration could not be prepared:`, err);
       await postPacedNarrationFailedCard(campaignState, claudeFailureReason(err));
@@ -7389,11 +7415,15 @@ export function applyNarratorSidecar(rawText, campaignState, ctx = {}) {
   if (!factContinuityEnabled()) {
     recordNarratorFactBlock(rawText, { skipped: 'fact continuity is off' });
     applyOwedPlanSideData(rawText, campaignState, ctx);
-    return rawText;
+    // A closing line said again on its own is dropped (STRAY-REPEAT-IN-A-NARRATION).
+    return withoutEchoedQuote(rawText);
   }
 
   const parsedBlock = extractSidecar(rawText);
-  const { prose, parseError } = parsedBlock;
+  const { parseError } = parsedBlock;
+  // A closing line said again on its own is dropped before anything reads the
+  // prose — the audit, the capture, the card (STRAY-REPEAT-IN-A-NARRATION).
+  const prose = typeof parsedBlock.prose === 'string' ? withoutEchoedQuote(parsedBlock.prose) : parsedBlock.prose;
   recordNarratorFactBlock(rawText, { sidecar: parsedBlock.sidecar, parseError });
   // A session set-piece's rolled material (issue #381): each seed is marked,
   // in place, with the fact block's account of it — "builtFrom", checked
@@ -7682,6 +7712,45 @@ export async function applyRelayedNarratorSidecar(payload = {}, relay = {}) {
 }
 
 /**
+ * The truths of the plans a narration reveals (REVEAL-FACTS-NOT-FILED): the
+ * plan's `truth` for each reveal — its fact block's own, or one the beat was
+ * made to play (`ctx.reveals`) — that names the truth. The canonical GM's
+ * plans; never throws.
+ *
+ * @param {Object} sidecar
+ * @param {Object} ctx
+ * @returns {Array<{ planId: string, truth: string }>}
+ */
+function revealedTruthsOf(sidecar, ctx) {
+  try {
+    const reveals = [...normaliseReveals(sidecar?.reveals), ...normaliseReveals(ctx?.reveals)]
+      .filter(r => Array.isArray(r?.revealed) && r.revealed.includes('truth'));
+    if (!reveals.length) return [];
+    const plans = listSkeletons({ includeInactive: true });
+    return reveals.map(r => ({ planId: r.id, truth: plans.find(p => p?.id === r.id)?.truth }))
+      .filter(r => typeof r.truth === 'string' && r.truth.trim());
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | narrator: revealed truths unread:`, err?.message ?? err);
+    return [];
+  }
+}
+
+/**
+ * Whether a fact's subject is someone or something a revealed truth names,
+ * by its whole words (REVEAL-FACTS-NOT-FILED). Pure.
+ *
+ * @param {unknown} subject
+ * @param {string[]} truths
+ * @returns {boolean}
+ */
+function namedInATruth(subject, truths) {
+  const name = String(subject ?? '').replace(/\s+/g, ' ').trim();
+  if (!name || !truths.length || /^(?:scene|the scene)$/i.test(name)) return false;
+  const word = new RegExp(`(^|[^\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|[^\\p{L}\\p{N}])`, 'iu');
+  return truths.some(t => word.test(t));
+}
+
+/**
  * What a rolled move's dice decided, for the code to file with its narration
  * (issue #402, D1): the stakes line its outcome delivered (provenance.js
  * decidedOfMove), about the move's target when it has one. A hit whose effect
@@ -7722,12 +7791,22 @@ function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaig
   try {
     const moveId = resolution?.moveId ?? null;
     const missed = moveId === 'fulfill_your_vow' && resolution?.outcome === 'miss';
-    if ((moveId !== 'reach_a_milestone' && !missed) || !skeletonsEnabled() || !isCanonicalGM()) return none;
+    // A fight won for a vow is the milestone its victory card offers, and that
+    // card's ⚑ posts no narration (issue #404, FIRST-MILESTONE-UNTOLD — round
+    // 11's a40): the winning blow's narration tells the milestone's clue.
+    const hit = resolution?.outcome === 'strong_hit' || resolution?.outcome === 'weak_hit';
+    const served = (moveId === 'take_decisive_action' || moveId === 'battle') && hit && resolution?.fightServes
+      && (resolution.fightServes.vowId || resolution.fightServes.vowName) ? resolution.fightServes : null;
+    if ((moveId !== 'reach_a_milestone' && !missed && !served) || !skeletonsEnabled() || !isCanonicalGM()) return none;
     const target = moveTarget ?? resolution?.moveTarget ?? null;
     const plans = listSkeletons().filter(r => r?.kind === 'vow' && r.status === 'active');
     const planOf = (v) => plans.find(r => (v.vowId && r.subject?.id === v.vowId) || sameSubjectName(r.subject?.name, v.name)) ?? null;
     let vow = null;
-    if (moveId === 'reach_a_milestone') {
+    if (served) {
+      const actor = actorId ? (globalThis.game?.actors?.get?.(actorId) ?? null) : null;
+      vow = (actor ? readVows(actor) : []).find(v => !v.completed
+        && ((served.vowId && v.vowId === served.vowId) || (served.vowName && sameSubjectName(v.name, served.vowName)))) ?? null;
+    } else if (moveId === 'reach_a_milestone') {
       const actor = actorId ? (globalThis.game?.actors?.get?.(actorId) ?? null) : null;
       const vows = actor ? readVows(actor) : [];
       // A milestone pressed from a card names no vow, and with a background
@@ -7744,7 +7823,7 @@ function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaig
     const plan = planOf(vow);
     if (!plan) return none;
     const stranger = strangersOfWhoPlans([plan], storyPeople(campaignState))[plan.id] ?? null;
-    return { plan, ...vowPlanOwed(plan, { moveId, outcome: resolution?.outcome ?? null, stranger }) };
+    return { plan, ...vowPlanOwed(plan, { moveId: served ? 'reach_a_milestone' : moveId, outcome: resolution?.outcome ?? null, stranger }) };
   } catch (err) {
     console.debug?.(`${MODULE_ID} | narrator: what the vow's plan owes this beat was not read:`, err?.message ?? err);
     return none;
@@ -8035,10 +8114,25 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
     // premise whole (`setup`); a mode with no ground writes colour only.
     const noEvidence = namesNoEvidence(campaignState);
     const ground = ctx.ground && typeof ctx.ground === 'object' ? ctx.ground : { line: '' };
+    // A reveal's told facts rest on the plan it delivers (issue #404,
+    // REVEAL-FACTS-NOT-FILED): a fact the narration gives about whom the
+    // revealed truth names binds as the GM's. Round 11's a79 told the vow's
+    // culprit, its two truths about him were the narrator's colour (D1: no
+    // tag), shown back to no later call, and both recaps lost the answer.
+    const revealed = revealedTruthsOf(sidecar, ctx);
+    // The facts raised so, by text: their Lore home is the plan's own entry,
+    // filed pending the GM (issue #362 AC37 — a revealed truth is filed once).
+    const raisedByReveal = new Map();
     const basisOf = ctx.mode === 'inciting_incident'
       ? () => 'setup'
-      : ({ from, text, subject }) => factBasis(from, text, ground, { about: [subject, ...noEvidence].filter(Boolean) });
-    applySidecar(filteredSidecar, {
+      : ({ from, text, subject }) => {
+        const basis = factBasis(from, text, ground, { about: [subject, ...noEvidence].filter(Boolean) });
+        const plan = basis === 'narrator' ? revealed.find(r => namedInATruth(subject, [r.truth])) : null;
+        if (!plan) return basis;
+        raisedByReveal.set(String(text ?? ''), plan.planId ?? true);
+        return 'gm';
+      };
+    const applied = applySidecar(filteredSidecar, {
       campaignState,
       sessionId: campaignState.currentSessionId ?? null,
       sceneId:   campaignState.currentSceneId   ?? null,
@@ -8053,6 +8147,15 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
       // (issue #345 AA04 — W05's live read, for the write half).
       storedLedger: liveSceneLedger(campaignState),
     });
+    // Each marked with its plan, so the scene's end files none of them to
+    // Lore as confirmed beside the plan's pending entry (sceneLifecycle.js
+    // migrateSceneTruth): they bind, and the record keeps them.
+    if (raisedByReveal.size) {
+      const ids = new Set(applied?.truthIds ?? []);
+      for (const t of campaignState.sceneTruths ?? []) {
+        if (ids.has(t?.id) && raisedByReveal.has(String(t.fact ?? ''))) t.fromReveal = raisedByReveal.get(String(t.fact ?? '')) ?? true;
+      }
+    }
     // What the dice decided, filed by the code (issue #402): the yes/no
     // question this narration answers (change 1a) — read from its card on
     // this GM, never from the narration or a relay's word for it — and the

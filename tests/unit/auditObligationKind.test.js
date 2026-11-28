@@ -95,14 +95,15 @@ describe('the audit reads a narration\'s obligations', () => {
     expect(applyStateTransition).not.toHaveBeenCalled();
   });
 
-  it('control: a high-confidence breach of what binds still posts the review card', async () => {
+  it('a high-confidence breach of what binds is held and logged, and posts no card (issue #404, amending D5)', async () => {
     apiPost.mockResolvedValueOnce({ content: [{ type: 'text', text:
       '{"contradictions":[{"subject":"scene","violated":"the bay doors are sealed","evidence":"the bay doors stand open","kind":"truth","confidence":"high"}]}' }] });
     const state = campaignState();
     applySidecar({ newTruths: [{ subject: 'scene', fact: 'the bay doors are sealed' }], stateChanges: [] }, { campaignState: state, basisOf: () => 'player' });
     const out = await withAuditOn(() => runConsistencyCheck('The bay doors stand open.', state, { obligations: moveLines() }));
-    expect(out.dispatched).toBe(true);
-    expect(applyStateTransition).toHaveBeenCalledWith(expect.objectContaining({ kind: 'truth', change: 'contradicted' }), expect.anything());
+    expect(out.dispatched).toBe(false);
+    expect(out.contradictions.map(c => [c.kind, c.action])).toEqual([['truth', 'held']]);
+    expect(applyStateTransition).not.toHaveBeenCalled();
   });
 
   it('they make no audit of their own: an empty ledger is still not audited', async () => {

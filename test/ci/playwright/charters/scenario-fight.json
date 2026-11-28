@@ -332,5 +332,9 @@
       "action": "click",
       "label": "Mark milestone"
     }
+  ],
+  "situations": [
+    "S4",
+    "S5"
   ]
 }

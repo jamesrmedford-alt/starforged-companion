@@ -1,0 +1,34 @@
+Defect: issue #405 situation S14 — a GM's rename of a card records no name change, as before issue #377 item 1 (9b1e77c4, CORRECTION-AND-RENAME-DO-NOT-REACH-THE-RECORD): the card takes the new name and nothing tells the narrator one name replaced the other (the long haul's first round: "Tamsin Okoro. Though the docks swear she's Vey")
+Tests: tests/unit/situationNameCorrected.test.js
+Catches: its contract holds
+
+diff --git a/src/index.js b/src/index.js
+index 3a9c3e9..dfec1e8 100644
+--- a/src/index.js
++++ b/src/index.js
+@@ -3824,8 +3824,6 @@ export function syncEntityRecordNameOnUpdate(actor, changes, _options, _userId)
+ 
+     const record = actor.flags?.[MODULE_ID]?.[entityType];
+     if (!record || record.name === newName) return;
+-    // Read now: the update below writes the new name onto this same record.
+-    const oldName = record.name;
+ 
+     actor.update({
+       [`flags.${MODULE_ID}.${entityType}.name`]:      newName,
+@@ -3841,16 +3839,6 @@ export function syncEntityRecordNameOnUpdate(actor, changes, _options, _userId)
+       .then(() => (entityType === "connection"
+         ? import("./entities/connection.js").then(m => m.renameBondItems(record, newName)
+           .then(() => m.renameVowLinks(actor.id, newName))) : null))
+-      // Everything else that named it keeps the old name — lore, earlier
+-      // sessions, plans, clocks, the scene's truths. The change is recorded
+-      // and told wherever the old name still reaches a prompt (issue #377
+-      // item 1: told nothing, the narrator made the old surname an alias).
+-      // A narration's reveal of a placeholder, and the X-Card's take-back of
+-      // one, write the record first: `record.name` is already the new name
+-      // and this hook returned above.
+-      .then(() => recordNameChange({
+-        from: oldName, to: newName, kind: "renamed", about: RENAMED_ABOUT[entityType] ?? null, entityId: actor.id,
+-      }, "card rename"))
+       .catch(err =>
+         console.warn(`${MODULE_ID} | rename sync: record update failed for ${actor.id}:`, err?.message ?? err));
+   } catch (err) {

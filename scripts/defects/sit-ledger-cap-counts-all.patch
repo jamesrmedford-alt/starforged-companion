@@ -1,0 +1,19 @@
+Defect: issue #405 situation S15 — the scene block's cap counts the tiers that never shed, as before issue #404's NARRATOR-FACTS-NOT-SHOWN-BACK: with four people not yet on record in THE SCENE, the narration's own colour is shed first (round 11's a61 showed none of the clerk's words a59 had told)
+Tests: tests/unit/situationFactsShownBack.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 226b0fd1..9568d530 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -691,7 +691,9 @@ export function buildLedgerBlock(campaignState, options = {}) {
+   // tokens by itself in 37 of its 74 scene blocks, and a61 was shown none of
+   // the clerk's truths a58 and a59 had just told. Those tiers are never shed,
+   // so they do not count against what can be.
+-  const over = () => estimateTokens(standingBlock) + estimateTokens(describedBlock) > maxTokens;
++  const fixedTokens = tokenEstimates.header + tokenEstimates.scene + tokenEstimates.binds
++                    + tokenEstimates.corrections + tokenEstimates.letGo + tokenEstimates.ship;
++  const over = () => fixedTokens + estimateTokens(standingBlock) + estimateTokens(describedBlock) > maxTokens;
+   if (over()) {
+     const describedOrder = describedEntries.slice().sort((a, b) =>
+       (a.truth - b.truth) || (a.updatedAt - b.updatedAt) || (a.order - b.order));
