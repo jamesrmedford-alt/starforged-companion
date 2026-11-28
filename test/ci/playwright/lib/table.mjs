@@ -317,6 +317,8 @@ function readTableOnPage(gm) {
         plans.push({
           id: e.id, kind: e.kind ?? null, subject: clean(e.subject?.name ?? ""), truth: clean(e.truth), question: clean(e.question ?? ""),
           truthRevealed: e.truthRevealed === true, status: e.status ?? null,
+          // What play has shown of it (issue #405: the situations' record view reads a plan so).
+          clues: (Array.isArray(e.clues) ? e.clues : []).map(c => ({ id: c?.id ?? null, revealed: c?.revealed === true })),
         });
       }
     }

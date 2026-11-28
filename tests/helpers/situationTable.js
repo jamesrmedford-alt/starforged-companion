@@ -23,7 +23,8 @@
  *   expectContract(situation('S5'), sit.views(), { depth: 1 });
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect } from 'vitest';
 import { simulateTable, USERS, MODULE_ID } from './multiClient.js';
@@ -32,14 +33,16 @@ import { installMoveDice, installSeededRandom, uniformFor } from './scriptedDice
 import { parseHTML } from './cardDom.js';
 import { withLiveDocuments } from './liveDocuments.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
-import { checksAt, evaluate, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
+import { checksAt, evaluate, askedBeats, recordText, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
+import { requestHash } from '../../test/ci/playwright/lib/judges.mjs';
 
 export { MODULE_ID };
 export const GM = 'gm-1';
-const PLAYER = 'pl-1';
+export const PLAYER = 'pl-1';
 const NARRATION_MODEL = 'claude-sonnet-5-5';
 
 const EXPLORATIONS = fileURLToPath(new URL('../../test/ci/playwright/explorations/', import.meta.url));
+const REQUESTS = fileURLToPath(new URL('../../test/ci/playwright/situations/requests/', import.meta.url));
 const recordings = new Map();
 
 /** A kept run's recording (replay.json), read once. */
@@ -71,8 +74,6 @@ const isNarratorCall = (call) => call?.model === NARRATION_MODEL && !isReaderCal
 /** Whether a narrator call is the campaign recap's. */
 const isRecapCall = (call) => isNarratorCall(call) && /Write a campaign recap of/.test(call?.userText ?? '');
 
-const BASIS_TAG = (basis) => `[${basis ?? 'none'}]`;
-const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
 /**
  * The record as a list of lines, the `record` view's text: each player
@@ -87,28 +88,14 @@ const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
  * @param {Array<Object>} [pcs] — the player characters' actors
  * @returns {string}
  */
-function recordLines(state, plans = [], pcs = []) {
-  const lines = [];
-  for (const pc of pcs) {
-    const meter = (k) => pc?.system?.[k]?.value ?? '?';
-    lines.push(`sheet ${clean(pc?.name)}: health ${meter('health')}, spirit ${meter('spirit')}, supply ${meter('supply')}, momentum ${meter('momentum')}`);
-  }
-  for (const t of state?.sceneTruths ?? []) {
-    if (t?.retracted) continue;
-    const subject = clean(typeof t.subject === 'object' ? (t.subject?.name ?? t.subject?.text) : t.subject);
-    lines.push(`truth ${BASIS_TAG(t.basis)} ${subject ? `${subject} — ` : ''}${clean(t.fact)}`);
-  }
-  const frame = state?.sceneFrame;
-  if (frame && typeof frame === 'object') {
-    const pronounOf = new Map((frame.pronouns ?? []).map(p => [clean(p?.name).toLowerCase(), clean(p?.pronouns)]));
-    const present = (frame.present ?? []).map(n => { const p = pronounOf.get(clean(n).toLowerCase()); return p ? `${clean(n)} (${p})` : clean(n); });
-    lines.push(`frame present: ${present.join(', ') || 'no one'}; location: ${clean(frame.location) || 'unsaid'}`);
-  }
-  for (const p of plans) {
-    const shown = [p.truthRevealed ? 'truth revealed' : 'truth hidden', ...(p.clues ?? []).filter(c => c?.revealed).map(c => `clue ${c.id} shown`)];
-    lines.push(`plan ${p.kind ?? '?'} ${clean(p.subject?.name ?? p.subject?.type)}: ${shown.join(', ')}`);
-  }
-  return lines.join('\n');
+function recordLines(state, plans = [], pcs = [], nameOf = null) {
+  return recordText({
+    nameOf,
+    pcs: pcs.map(pc => ({ name: pc?.name, health: pc?.system?.health?.value, spirit: pc?.system?.spirit?.value, supply: pc?.system?.supply?.value, momentum: pc?.system?.momentum?.value })),
+    truths: state?.sceneTruths ?? [],
+    frame: state?.sceneFrame ?? null,
+    plans,
+  });
 }
 
 /**
@@ -132,6 +119,28 @@ function installOracleDice(faces) {
 }
 
 /**
+ * Serve crypto.randomUUID from a counter, until restore(): a narration's id
+ * (newNarrationId), a truth's and a scene's are minted from it, and a vow's
+ * plan is named for its narration's id — so a request that names one would
+ * differ on every run, and its kept copy (expectKeptRequests) never match.
+ * Counted from 1 at each staging, the seed in the second group.
+ *
+ * @param {number} seed
+ * @returns {{ restore(): void }}
+ */
+function installSeededIds(seed) {
+  const crypto = globalThis.crypto;
+  if (!crypto) return { restore() {} };
+  let n = 0;
+  const uuid = () => {
+    n += 1;
+    return `${n.toString(16).padStart(8, '0')}-${(seed & 0xffff).toString(16).padStart(4, '0')}-4000-8000-000000000000`;
+  };
+  crypto.randomUUID = uuid;
+  return { restore() { if (crypto.randomUUID === uuid) delete crypto.randomUUID; } };
+}
+
+/**
  * A booted table for a situation file: the GM (with a Claude key once
  * staged) and Pat, who plays the situation's character. Its journals and
  * Items are live documents (liveDocuments.js): the session record, the
@@ -142,7 +151,7 @@ export const bootSituationTable = async () => withLiveDocuments(await simulateTa
 export class SituationTable {
   static #random = null;
 
-  /** Put Math.random back (the test file's afterEach). */
+  /** Put Math.random and crypto.randomUUID back (the test file's afterEach). */
   static release() {
     SituationTable.#random?.restore();
     SituationTable.#random = null;
@@ -162,8 +171,8 @@ export class SituationTable {
    * Reset the table to a situation's start: the world's settings and
    * campaignState over a session begun a moment ago (session s-1, scene
    * sc-1), the character Pat plays, any other actors, and the open progress
-   * tracks. Ids and oracle rolls come from a fixed seed; the move's dice from
-   * the beat.
+   * tracks. Ids (Math.random's and crypto.randomUUID's) and oracle rolls
+   * come from a fixed seed; the move's dice from the beat.
    *
    * @param {{ state?: Object, settings?: Object, pc?: Object, actors?: Array<Object>, tracks?: Array<Object>|null, seed?: number }} [opts]
    */
@@ -185,9 +194,10 @@ export class SituationTable {
       },
     } } });
     const stream = installSeededRandom(seed);
+    const ids = installSeededIds(seed);
     const dice = installMoveDice(this.dice);
     const oracle = installOracleDice(this.oracle);
-    SituationTable.#random = { restore() { oracle.restore(); dice.restore(); stream.restore(); } };
+    SituationTable.#random = { restore() { oracle.restore(); dice.restore(); ids.restore(); stream.restore(); } };
     await this.table.setClaudeKey(GM, 'sk-ant-situation');
     // Mira Kestrel as round 11 played her (its requests' CHARACTER block).
     this.table.addActor({ id: 'pc-mira', name: 'Mira Kestrel', ownership: { [PLAYER]: 3 }, ...pc,
@@ -220,7 +230,9 @@ export class SituationTable {
 
   /** The record as it stands (recordLines): Pat's character's sheet, the scene, the plans. */
   record() {
-    return recordLines(this.state(), this.plans(), [this.table.actors.get('pc-mira')].filter(Boolean));
+    // An entity subject is named by its card: the actor that hosts it, by its id or its record's.
+    const nameOf = (id) => this.table.actors.contents.find(a => a.id === id || a.flags?.[MODULE_ID]?.entityId === id)?.name ?? null;
+    return recordLines(this.state(), this.plans(), [this.table.actors.get('pc-mira')].filter(Boolean), nameOf);
   }
 
   /** Every plan record in the Secrets journal, as stored. */
@@ -288,12 +300,16 @@ export class SituationTable {
     return this.#beat(id, opts, () => this.client(PLAYER).chat(text, { speaker: { actor: 'pc-mira', alias: 'Mira Kestrel' } }));
   }
 
-  /** A move as a card's button posts it: forced, spoken as the character, by Pat. */
-  forced(id, moveId, text, { target = null, targetId = null, ...opts } = {}) {
+  /**
+   * A move as a card's button posts it: forced, spoken as the character, by
+   * Pat — its words the card's, not the player's (`madeLine`, as
+   * cardActions.js posts a button's move: issue #388 #10).
+   */
+  forced(id, moveId, text, { target = null, targetId = null, madeLine = true, ...opts } = {}) {
     return this.#beat(id, opts, () => this.client(PLAYER).chat(text, {
       speaker: { actor: 'pc-mira', alias: 'Mira Kestrel' },
       flags: { [MODULE_ID]: {
-        bypassPacing: true, forcedMoveId: moveId, deferWhileBusy: true,
+        bypassPacing: true, forcedMoveId: moveId, deferWhileBusy: true, ...(madeLine ? { madeLine: true } : {}),
         ...(target ? { forcedMoveTarget: target } : {}),
         ...(targetId ? { forcedMoveTargetId: targetId } : {}),
       } },
@@ -355,7 +371,10 @@ export class SituationTable {
 /**
  * Assert every check of a situation's contract that a depth can see, against
  * the views a depth's vehicle read. A check whose view the vehicle did not
- * produce fails: a situation is played to every view its contract names.
+ * produce fails: a situation is played to every view its contract names. A
+ * check marked `known` (a known-issues id) is an open fault the situation
+ * found: it is asserted to fail still, so the fix that mends it must take
+ * the mark off — the list says what is broken as plainly as what holds.
  *
  * @param {Object} situation — one of the list's
  * @param {Object} views
@@ -366,6 +385,45 @@ export function expectContract(situation, views, { depth }) {
   expect(checks.length, `${situation.id} has checks at depth ${depth}`).toBeGreaterThan(0);
   for (const check of checks) {
     const result = evaluate(check, views, situation.values);
+    if (check.known) {
+      expect(result.ok, `${check.id} is marked known (${check.known}) and now holds — the fault is mended: take the mark off`).toBe(false);
+      continue;
+    }
     expect(result.ok, `${check.id} — ${check.why}${result.detail ? `: ${result.detail}` : ''}`).toBe(true);
   }
+}
+
+/**
+ * The narrator requests a situation's depth 2 asks again (lib/situations.mjs
+ * askedBeats), as this table built them. With SITUATIONS_EXPORT set they are
+ * written to test/ci/playwright/situations/requests/<id>.json (or, with a
+ * directory for its value, there); otherwise each is held to the one kept
+ * there: a request changed since it was exported is a stale depth-2 measure,
+ * as a changed judge prompt is (judgeMeasure.test.js) — export it again, then
+ * ask it again live (test/ci/playwright/situations.mjs).
+ *
+ * @param {Object} situation
+ * @param {SituationTable} sit
+ */
+export function expectKeptRequests(situation, sit) {
+  const built = {};
+  for (const id of askedBeats(situation)) {
+    const call = sit.narrations(id)[0];
+    expect(call, `${situation.id}: beat "${id}" is asked at depth 2, and it narrated nothing`).toBeTruthy();
+    built[id] = { hash: requestHash(call.body), body: call.body };
+  }
+  const exportTo = process.env.SITUATIONS_EXPORT;
+  if (exportTo) {
+    const dir = exportTo === '1' ? REQUESTS : exportTo;
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, `${situation.id}.json`), `${JSON.stringify({ situation: situation.id, beats: built }, null, 1)}\n`);
+    return;
+  }
+  const file = path.join(REQUESTS, `${situation.id}.json`);
+  expect(existsSync(file), `${situation.id}: no kept requests — export them: SITUATIONS_EXPORT=1 npx vitest run ${situation.depths['1']}`).toBe(true);
+  const kept = JSON.parse(readFileSync(file, 'utf8'));
+  for (const [id, b] of Object.entries(built)) {
+    expect(b.hash, `${situation.id}@${id}: its request changed since it was exported and asked — export it again (SITUATIONS_EXPORT=1 npx vitest run ${situation.depths['1']}) and ask it again live (test/ci/playwright/situations.mjs)`).toBe(kept.beats?.[id]?.hash);
+  }
+  expect(Object.keys(kept.beats ?? {}).sort(), `${situation.id}: the kept requests are the beats depth 2 asks`).toEqual(Object.keys(built).sort());
 }

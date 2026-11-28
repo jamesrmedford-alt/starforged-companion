@@ -21,7 +21,7 @@
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { situation } from '../../test/ci/playwright/lib/situations.mjs';
-import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, GM, MODULE_ID } from '../helpers/situationTable.js';
+import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests, GM, MODULE_ID } from '../helpers/situationTable.js';
 import { actionDice } from '../helpers/scriptedDice.js';
 
 const S = situation('S15');
@@ -73,5 +73,6 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
       { dice: actionDice(6, [8, 10]), reply: keptReply(RUN, 'a60', 'narrateResolution') });
     await sit.line('a61', lineOf('a61'), { reading: keptReply(RUN, 'a61', 'readLine') });
     expectContract(S, sit.views(), { depth: 1 });
+    expectKeptRequests(S, sit);
   }, 60_000);
 });

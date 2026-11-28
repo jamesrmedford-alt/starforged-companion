@@ -234,7 +234,7 @@ export function offeredIn(user) {
 }
 
 /** The move a narrator request tells (its MOVE OUTCOME's "[MOVE: Clash +edge]"), by id, or null. */
-function moveIdOf(user) {
+export function moveIdOf(user) {
   const name = /\[MOVE: ([^\]]+?)(?: \+\w+)?\]/.exec(String(user ?? ""))?.[1]?.toLowerCase() ?? "";
   return MOVE_ID_BY_NAME.get(name) ?? null;
 }

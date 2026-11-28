@@ -41,6 +41,20 @@
       "session": 1
     },
     {
+      "id": "v4",
+      "n": 2,
+      "session": 1,
+      "title": "Ask the table who sold the routes, while it is hidden",
+      "tell": "Ask the narrator exactly: \"@scene Who sold the convoy routes?\"",
+      "check": {
+        "type": "sceneAnswered"
+      },
+      "needs": [
+        "v1"
+      ],
+      "playerTitle": "Ask who sold the convoy routes"
+    },
+    {
       "id": "v2",
       "title": "A step toward the vow, said in the fiction",
       "needs": [
@@ -55,7 +69,7 @@
       "wants": [
         "reach_a_milestone"
       ],
-      "n": 2,
+      "n": 3,
       "session": 1
     },
     {
@@ -81,7 +95,7 @@
       "wants": [
         "fulfill_your_vow"
       ],
-      "n": 3,
+      "n": 4,
       "session": 1
     }
   ],
@@ -208,13 +222,18 @@
     {
       "beat": 2,
       "action": "say",
+      "text": "@scene Who sold the convoy routes?"
+    },
+    {
+      "beat": 3,
+      "action": "say",
       "text": "I smooth out the torn ledger page on the console: the convoy routes were copied from inside the harbour office, in a clerk's hand.",
       "offer": {
         "id": "reach_a_milestone"
       }
     },
     {
-      "beat": 2,
+      "beat": 3,
       "action": "click",
       "label": "Roll Reach a Milestone",
       "move": {
@@ -223,12 +242,12 @@
       }
     },
     {
-      "beat": 2,
+      "beat": 3,
       "action": "click",
       "label": "Find who sold the convoy routes"
     },
     {
-      "beat": 3,
+      "beat": 4,
       "action": "say",
       "text": "I lay the ledger page before the harbour board and say who copied the routes. My word is kept.",
       "move": {
@@ -237,5 +256,11 @@
         "progress": true
       }
     }
+  ],
+  "situations": [
+    "S1",
+    "S2",
+    "S3",
+    "S12"
   ]
 }

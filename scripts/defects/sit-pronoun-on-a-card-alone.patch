@@ -1,0 +1,17 @@
+Defect: issue #405 situation S9 — the stop is read as before issue #402's change 2 (NPC-PRONOUN-NOT-KEPT): a person's pronouns come from a card alone, so the set the frame gave an unnamed person is lost at the session break — the opening is told "With them at the end: Clerk" and its first scene holds him with none (round 10's a47 was told "customs clerk", and nothing more; round 11's a94, "Clerk (he/him)")
+Tests: tests/unit/situationBreakWithAStranger.test.js
+Catches: its contract holds
+
+diff --git a/src/session/galleyVignette.js b/src/session/galleyVignette.js
+index e93c77a..1caed57 100644
+--- a/src/session/galleyVignette.js
++++ b/src/session/galleyVignette.js
+@@ -419,7 +419,7 @@ async function stopPronouns(names, framed, campaignState) {
+     console.debug?.(`${MODULE_ID} | opening scene: the recorded people's pronouns were not read:`, err?.message ?? err);
+   }
+   const cardOf = (name) => cards.find(c => oneLine(c?.name).toLowerCase() === name.toLowerCase())?.pronouns ?? "";
+-  return normalisePronounList(names.map(name => ({ name, pronouns: normalisePronouns(cardOf(name)) || pronounsIn(framed, name) })));
++  return normalisePronounList(names.map(name => ({ name, pronouns: normalisePronouns(cardOf(name)) })));
+ }
+ 
+ /**

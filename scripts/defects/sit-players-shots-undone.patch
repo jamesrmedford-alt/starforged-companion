@@ -1,0 +1,67 @@
+Defect: issue #405 situation S4 — the player's own shots are told as before issue #404's PLAYERS-SHOTS-UNDONE: a line that fires with no fight open is told "[state] No fight is under way." under NOT SO, and Enter the Fray's fight only offered "Nobody has struck yet: no shot is fired" (round 11's a29 and a31 fired the point guns at the cutter, the narrations fired nothing, and a32 told "Nobody has fired yet")
+Tests: tests/unit/situationFightOpenedByFiring.test.js
+Catches: its contract holds
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+index f1f3f17..0fe1ae9 100644
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -230,28 +230,11 @@ function stateBreach(fact) {
+   }
+   if (/^No fight is under way\b/.test(f)) {
+     return "The narration has the characters fighting, striking blows or firing on a foe in a fight already under way, though the "
+-      + "sheet holds no fight. A foe's attack beginning, a threat, or a weapon drawn or aimed breaks nothing: a fight is begun by a move. "
+-      + "Nor does a shot or a blow the player's own line makes, told with its effect left open.";
++      + "sheet holds no fight. A foe's attack beginning, a threat, or a weapon drawn or aimed breaks nothing: a fight is begun by a move.";
+   }
+   return `The narration contradicts what the sheet holds: ${f} Telling it as the sheet holds it, or not at all, breaks nothing.`;
+ }
+ 
+-/**
+- * A [state] fact as the narration is told it, under NOT SO. The sheet's own
+- * "No fight is under way." read there backwards, and held back what the
+- * player's line did: round 11's a29 and a31 fired the point guns at the cutter
+- * and the narrations fired nothing (issue #404, PLAYERS-SHOTS-UNDONE). The
+- * connection facts say their own "not a bond", and are told as the sheet has them.
+- */
+-function stateTold(fact) {
+-  const f = String(fact ?? "").trim();
+-  if (/^No fight is under way\b/.test(f)) {
+-    return "A fight already under way — blows landing, a foe hit, damaged or hurt: the sheet holds no fight, and a fight is begun "
+-      + "by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.";
+-  }
+-  return f;
+-}
+-
+ // ─────────────────────────────────────────────────────────────────────────────
+ // The kinds
+ // ─────────────────────────────────────────────────────────────────────────────
+@@ -459,15 +442,11 @@ export const OBLIGATION_KINDS = Object.freeze({
+       return "THE FIGHT IS STILL ONLY OFFERED. " +
+         "This Enter the Fray is rolled, but the fight has not begun: a card asks the player whether to begin it or look " +
+         "for a way out, and they have not answered. " +
+-        "Bring the scene to the moment before the first blow lands, and stop there: where each side stands, what is drawn, " +
++        "Bring the scene to the moment before the first blow, and stop there: where each side stands, what is drawn, " +
+         `aimed or closing, and who has the advantage.${footing} ` +
+-        "No blow lands yet: nothing and no one is hit, damaged or hurt, and neither side breaks off or gives way. " +
+-        // Issue #404 (PLAYERS-SHOTS-UNDONE): it read "Nobody has struck yet: no
+-        // shot is fired", and round 11's a32 told "Nobody has fired yet" after
+-        // the player's line had fired the point guns twice.
+-        "A shot or a blow the player's own line makes is made, as the line says — told with its effect left open, never " +
+-        "undone, and never that no one has fired. Where only the stakes have the fight opening — a first salvo, a first " +
+-        "strike — show it as what they are placed to do, about to happen, never as done. Never mention the card or the choice.";
++        "Nobody has struck yet: no shot is fired, no blow lands, nothing and no one is hit, damaged or hurt, and neither " +
++        "side breaks off or gives way. Where the stakes or the player's line have the fight opening — a first salvo, a " +
++        "first strike — show it as what they are placed to do, about to happen, never as done. Never mention the card or the choice.";
+     },
+     judge: ({ resolution }) => (resolution?.fightOffer?.status === "declined"
+       ? "The narration has a blow struck (a shot fired, anyone or anything hit, damaged or hurt), or the characters already clear of the "
+@@ -611,7 +590,7 @@ export const OBLIGATION_KINDS = Object.freeze({
+   // eight — a foe's attack beginning read as a fight under way); the audit is still asked.
+   state: Object.freeze({
+     list: "NOT SO", check: "logged",
+-    text: ({ fact }) => stateTold(fact),
++    text: ({ fact }) => fact,
+     judge: ({ fact }) => stateBreach(fact),
+   }),
+   // Certain since issue #399 D9: its harm clause is held in code (checks.js

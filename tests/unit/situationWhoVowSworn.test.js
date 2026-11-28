@@ -1,0 +1,137 @@
+/**
+ * STARFORGED COMPANION
+ * tests/unit/situationWhoVowSworn.test.js
+ *
+ * Situation S1, "A who-vow is sworn", at depth 1 (issue #405): played on a
+ * booted table through the module's pipeline, its contract read from
+ * test/ci/playwright/situations/list.json.
+ *
+ * Round 11's a3 (CULPRIT-A-JOB-TITLE): a2's flashback had "a foreman", the
+ * detection drafted him as a person named "Foreman", and the oath's DECIDE
+ * NOW offered him as "one of the people the story has met if one fits
+ * (Foreman)" — the plan named him, and a79 revealed a man named by his job.
+ * Round 8's (VOW-WON-BY-A-STRANGER) was the other side of the same line: the
+ * oath offered no one, and the vow was won by a stranger. Played here: a
+ * session under way aboard the Kobayashi IV at Hollow Spire — Tamsin Vey met
+ * in play and on record; a2's flashback and opening on the table, the
+ * flashback's draft "Foreman" pending as round 11's detection gave it — and
+ * the vow's "New vow recorded" card, whose ⚔ Swear it (roll) Pat presses as
+ * a3 did: the reader answers with a3's reading, the dice give a3's strong
+ * hit, and the narrator answers the oath and the move with a3's replies (the
+ * oath's plan pointed at this table's request). The control adds a person
+ * the narration drafted in play, by name: DECIDE NOW offers her — the drafts
+ * are read, so the contract's "lacks" is not met by a request that could
+ * never offer one.
+ */
+
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
+import { situation, sectionOf } from '../../test/ci/playwright/lib/situations.mjs';
+import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests, GM, MODULE_ID } from '../helpers/situationTable.js';
+import { actionDice } from '../helpers/scriptedDice.js';
+
+const S = situation('S1');
+const SWEAR = S.beats.find(b => b.id === 'swear').kept;
+const R11 = keptRun(SWEAR.run);
+const textOf = (e) => (typeof e?.response === 'object' ? (e.response?.content ?? []).map(c => c.text ?? '').join('') : String(e?.response ?? ''));
+const systemOf = (e) => (e?.system ?? []).map(id => R11.systemSections[id] ?? '').join('\n');
+const sidecarOf = (text) => JSON.parse(/```json\s*([\s\S]*?)```/.exec(text)?.[1] ?? '{}');
+const proseOf = (text) => text.replace(/```json[\s\S]*$/, '').trim();
+// a3's oath: the narrator's plain call (callNarratorAPI>call), before the move's narration.
+const A3 = R11.exchanges.find(e => e.step === SWEAR.step && /(^|>)call$/.test(e.kind ?? ''));
+// a2: the spotlight's flashback, its detection, and the opening.
+const [A2_FLASHBACK, A2_OPENING] = R11.exchanges.filter(e => e.step === 'a2' && e.kind === 'callNarratorAPI>narrateSessionVignette').map(textOf).map(proseOf);
+const A2_DRAFT = JSON.parse(keptReply(SWEAR.run, 'a2', 'defaultCallDetectionAPI')).entities?.[0] ?? {};
+
+const VOW = 'Find who is raiding the Cinder Expanse lanes';
+const DECIDE = '### DECIDE NOW';
+const PLAN_REF = /- id (plan-[^:\s]+-vow):/;
+const KEPT_REF = PLAN_REF.exec(systemOf(A3))?.[1] ?? '';
+const isOath = (call) => /^A character is swearing/.test(call.userText ?? '');
+// The control's draft: a person the narration drafted in play, by name.
+const MET_IN_PLAY = { name: 'Jessa Rourke', description: 'A dockhand on the Hollow Spire docks who waved the Kobayashi IV into its berth.', pronouns: 'she/her' };
+
+const place = (id, name) => ({ id, name, type: 'location', flags: { [MODULE_ID]: { entityType: 'settlement', settlement: { _id: `rec-${id}`, name } } } });
+const vowItem = (id, name, rank) => ({ id, name, type: 'progress', system: { subtype: 'vow', rank, current: 0, completed: false },
+  flags: { [MODULE_ID]: { vowId: id, vowSetupOffered: true } } });
+
+let table;
+let sit;
+beforeAll(async () => { table = await bootSituationTable(); sit = new SituationTable(table); }, 30_000);
+afterAll(() => table?.teardown());
+afterEach(() => sit.unstage());
+
+/** A card the GM's client posts, as the module posted it in round 11. */
+const post = (content, flags) => table.client(GM).run(() => ChatMessage.create({ content, flags: { [MODULE_ID]: flags } }));
+
+/** A draft card: the detection's pending people from one narration. */
+const draftCard = (narrationId, person) => post('<div class="sf-card">◈ New Entities Detected</div>', { draftEntityCard: true, narrationId,
+  drafts: [{ index: 0, type: 'connection', name: person.name, description: person.description, pronouns: person.pronouns ?? '', status: 'pending' }] });
+
+/**
+ * The situation's start: the session under way aboard the Kobayashi IV at
+ * Hollow Spire, Tamsin Vey on record, a2's flashback and its draft, the
+ * opening, and the vow's card — and, for the control, `alsoDrafted`.
+ */
+async function stage({ alsoDrafted = null } = {}) {
+  await sit.stage({
+    state: { currentLocationId: 'act-hollow', currentLocationType: 'settlement', settlementIds: ['act-hollow'], connectionIds: ['conn-tamsin'],
+      sceneFrame: { location: 'Kobayashi IV, mess hall', present: ['Mira Kestrel'],
+        situation: 'Mira sits alone in the mess hall, weighing a compromise with her own conscience over a chart of looted lane stops' } },
+    actors: [place('act-hollow', 'Hollow Spire'),
+      { id: 'conn-tamsin', name: S.values.met, type: 'character', flags: { [MODULE_ID]: { entityType: 'connection', entityId: 'rec-tamsin', connection: {
+        _id: 'rec-tamsin', name: S.values.met, role: 'salvage broker', rank: 'dangerous', relationshipTicks: 0, active: true, history: [],
+        lastKnown: { location: { value: 'at her ledger stall on the Hollow Spire docks', sessionNum: 1 } } } } } }],
+  });
+  // Mira's background vow, then the vow Begin a Session swore (round 11's a2).
+  table.addItem('pc-mira', vowItem('vow-bg', 'Find the lost colony ship Verity\'s Hope', 5));
+  table.addItem('pc-mira', vowItem('vow-lanes', VOW, 2));
+  if (alsoDrafted) await draftCard('nar-docks', alsoDrafted);
+  await post(`<div class="sf-session-vignette-card"><strong>Spotlight</strong><p class="sf-narration-prose">${A2_FLASHBACK}</p></div>`,
+    { sessionVignetteCard: true, vignetteKind: 'spotlight_begin', sessionId: 's-1', narratorCard: true, narrationText: A2_FLASHBACK, narrationId: 'nar-a2-flashback' });
+  await draftCard('nar-a2-flashback', A2_DRAFT);
+  await post(`<div class="sf-session-vignette-card"><strong>Opening</strong><p class="sf-narration-prose">${A2_OPENING}</p></div>`,
+    { sessionVignetteCard: true, vignetteKind: 'galley_begin', sessionId: 's-1', narratorCard: true, narrationText: A2_OPENING, narrationId: 'nar-a2-opening' });
+  await post('<div class="sf-card sf-player-vow"><div class="sf-card-header">🆕 New vow recorded</div><div class="sf-card-body">'
+    + `<p>"${VOW}" <em>(dangerous)</em></p><p><button type="button" class="entity-btn" data-action="sf-player-vow-swear">⚔ Swear it (roll)</button></p></div></div>`,
+  { playerVowCard: true, vowName: VOW, vowId: 'vow-lanes', actorId: 'pc-mira' });
+  await sit.quiet();
+}
+
+/** a3: Pat presses ⚔ Swear it (roll); the reader, the dice and the narrator answer as round 11's did. */
+function swear() {
+  const oath = keptReply(SWEAR.run, SWEAR.step, 'call');
+  const resolution = keptReply(SWEAR.run, SWEAR.step, 'narrateResolution');
+  return sit.press('swear', f => f.playerVowCard, '[data-action="sf-player-vow-swear"]', {
+    reading: keptReply(SWEAR.run, SWEAR.step, 'readLine'),
+    dice: actionDice(4, [2, 5]),   // a3: 4 + heart 2 = 6 against 2 and 5
+    reply: (call) => (isOath(call) ? oath.replace(KEPT_REF, PLAN_REF.exec(call.system ?? '')?.[1] ?? KEPT_REF) : resolution),
+  });
+}
+
+describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
+  it('reads the kept run (setup): a2\'s flashback drafted "Foreman", a3\'s oath offered him as someone met, and its plan named him', () => {
+    expect(A2_FLASHBACK).toContain('A foreman came down the gantry');
+    expect(A2_DRAFT).toMatchObject({ type: 'connection', name: S.values.notMet });
+    expect(A3.user).toMatch(new RegExp(`^A character is swearing "${VOW}"`));
+    expect(sectionOf(systemOf(A3), DECIDE)).toContain(`one of the people the story has met if one fits (${S.values.notMet})`);
+    expect(sidecarOf(textOf(A3)).plans?.[0]?.truth).toMatch(new RegExp(`^The raids are run by ${S.values.notMet},`));
+    expect(KEPT_REF).toMatch(/^plan-nar-\w+-vow$/);
+  });
+
+  it('played through the pipeline, its contract holds: the oath offers the person met in play, not the flashback\'s draft', async () => {
+    await stage();
+    await swear();
+    expect(isOath(sit.narrations('swear')[0]), 'the beat\'s request is the oath\'s: it narrates first').toBe(true);
+    expect(sectionOf(sit.views().request.swear, DECIDE), 'the oath decides the vow\'s plan').toContain(`what is really behind the vow "${VOW}"`);
+    expect(sit.plans().find(p => p.kind === 'vow')?.subject?.id, 'the plan is filed about the vow, by its id').toBe('vow-lanes');
+    expectContract(S, sit.views(), { depth: 1 });
+    expectKeptRequests(S, sit);
+  }, 60_000);
+
+  it('control: a person drafted in play by name is offered beside her — the drafts are read', async () => {
+    await stage({ alsoDrafted: MET_IN_PLAY });
+    await swear();
+    const offered = /one of the people the story has met if one fits \(([^)]*)\)/.exec(sectionOf(sit.views().request.swear, DECIDE))?.[1] ?? '';
+    expect(offered.split(', ')).toEqual(expect.arrayContaining([S.values.met, MET_IN_PLAY.name]));
+  }, 60_000);
+});

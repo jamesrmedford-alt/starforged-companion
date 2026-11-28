@@ -1,0 +1,17 @@
+Defect: issue #405 situation S12 — an @scene answer is asked as before issue #404's SCENE-ANSWER-SEES-HIDDEN-PLANS: its request holds the world snapshot's HIDDEN PLANS and an UNREVEALED block, as a narration of play's does (round 11's a83, asked whom Mira would trust with her life, told Tamsin's "second ledger"; round 10's a80 the same)
+Tests: tests/unit/situationSceneQuestionPlans.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 226b0fd..63301db 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -2493,7 +2493,7 @@ export function buildNarratorSystemBlocks(
+   // An `@scene` answer is told what the story has established, and no hidden
+   // plan (issue #404, SCENE-ANSWER-SEES-HIDDEN-PLANS): its snapshot without
+   // the plans section, nor a plan changed since, and no UNREVEALED below.
+-  const answering = resolvedMode === 'scene_interrogation';
++  const answering = false;
+   const snapshot = !isMetaMode && typeof worldSnapshot?.text === 'string'
+     && worldSnapshot.text.startsWith(`${SNAPSHOT_BLOCK_HEADING}\n`)
+     ? (answering

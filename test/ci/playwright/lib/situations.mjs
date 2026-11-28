@@ -26,7 +26,7 @@ const LIST_FILE = fileURLToPath(new URL("../situations/list.json", import.meta.u
  * and `prose` and `facts` are read by beat (the check's `beat`).
  */
 export const VIEWS = Object.freeze({
-  request: { depths: [1, 2, 3], byBeat: true, what: "the request a beat's narration sent: its system prompt, then its user message" },
+  request: { depths: [1, 3],    byBeat: true, what: "the request a beat's narration sent: its system prompt, then its user message (what the module sends — depth 2 asks it, and measures the replies)" },
   record:  { depths: [1, 3],    byBeat: "after", what: "the record — after the check's beat, or once every beat is played: each player character's sheet, each standing scene truth with its basis, the scene's frame, each plan by what play has shown of it (situationTable.js recordLines)" },
   recap:   { depths: [1, 3],    byBeat: false, what: "the recap's source: the user message `!recap` sends" },
   prose:   { depths: [2, 3],    byBeat: true, what: "the prose a beat's narration wrote" },
@@ -88,6 +88,18 @@ export function sectionOf(text, heading) {
   if (start < 0) return "";
   const end = lines.findIndex((l, i) => i > start && l.trim() === "");
   return lines.slice(start, end < 0 ? undefined : end).join("\n");
+}
+
+/**
+ * The beats a situation's depth 2 asks again: its `ask`, else the beats its
+ * depth-2 checks read (a prose, a fact block). Each one's narrator request is
+ * exported by depth 1 (situations/requests/<id>.json) and asked K times live,
+ * every reply held to those checks, the module's own and the fact block's
+ * shape (lib/situationsAsk.mjs).
+ */
+export function askedBeats(sit) {
+  if (Array.isArray(sit?.ask)) return [...sit.ask];
+  return [...new Set(checksAt(sit, 2).filter(c => VIEWS[c.view]?.byBeat === true && c.beat).map(c => c.beat))];
 }
 
 /** The text a check reads from a depth's views, or null when the vehicle did not produce it. */
@@ -152,6 +164,7 @@ export function listProblems(list, { exists = () => true } = {}) {
     for (const key of ["title", "start"]) if (typeof s[key] !== "string" || !s[key].trim()) problems.push(`${at}: no ${key}`);
     if (!Array.isArray(s.from) || !s.from.length) problems.push(`${at}: no "from" — the fault or flow it was made for`);
     const beats = new Set((s.beats ?? []).map(b => b?.id));
+    for (const b of s.ask ?? []) if (!beats.has(b)) problems.push(`${at}: it asks "${b}", none of its beats`);
     if (!beats.size) problems.push(`${at}: no beats`);
     for (const b of s.beats ?? []) if (typeof b?.what !== "string" || !b.what.trim()) problems.push(`${at}: beat ${b?.id} says no "what"`);
     if (!Array.isArray(s.contract) || !s.contract.length) problems.push(`${at}: no contract`);
@@ -165,16 +178,65 @@ export function listProblems(list, { exists = () => true } = {}) {
       else if (c.beat !== undefined && !beats.has(c.beat)) problems.push(`${cat}: "${c.beat}" is none of the situation's beats`);
       if ((c?.holds === undefined) === (c?.lacks === undefined)) problems.push(`${cat}: one of holds or lacks`);
       if (typeof c?.why !== "string" || !c.why.trim()) problems.push(`${cat}: no why`);
-      try { needleOf(c?.holds ?? c?.lacks ?? "", s.values ?? {}); } catch (err) { problems.push(`${cat}: ${err.message}`); }
+      // Depth 3 reads a live run's own names (`liveValues`) over the kept run's.
+      const values = VIEWS[c?.view]?.depths.includes(3) && !(c?.notAt ?? []).includes(3) && checksAt({ contract: [c] }, 1).length === 0
+        ? { ...(s.values ?? {}), ...(s.liveValues ?? {}) } : (s.values ?? {});
+      try { needleOf(c?.holds ?? c?.lacks ?? "", values); } catch (err) { problems.push(`${cat}: ${err.message}`); }
+      if (c?.known !== undefined && (typeof c.known !== "string" || !/^[A-Z0-9-]+$/.test(c.known))) problems.push(`${cat}: "known" is a known-issues id`);
     }
     for (const depth of [1, 2, 3]) {
       const d = s.depths?.[depth];
       if (typeof d !== "string" || !d.trim()) { problems.push(`${at}: depth ${depth} names nothing — a test, a scenario, or the slice that owes it`); continue; }
-      if (depth === 1 && !/^owed\b/.test(d) && !exists(d)) problems.push(`${at}: its depth 1 test ${d} does not exist`);
-      if (!/^owed\b/.test(d) && !checksAt(s, depth).length) problems.push(`${at}: depth ${depth} is assigned and no check of its contract is seen there`);
+      if (/^owed\b/.test(d)) continue;
+      if (depth === 1 && !exists(d)) problems.push(`${at}: its depth 1 test ${d} does not exist`);
+      // Depth 2 always measures the module's own checks and the fact block's shape on what it asks.
+      if (depth === 2 && !askedBeats(s).length) problems.push(`${at}: depth 2 is assigned and asks no beat`);
+      if (depth !== 2 && !checksAt(s, depth).length) problems.push(`${at}: depth ${depth} is assigned and no check of its contract is seen there`);
     }
   }
   return problems;
+}
+
+const squash = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
+
+/**
+ * The record view's text — one line each: a player character's sheet
+ * ("sheet Mira Kestrel: health 5, spirit 5, supply 5, momentum 2"), a
+ * standing scene truth with its basis ("truth [dice] The Ashen Wake — You
+ * prevail…"), the scene's frame with the pronouns it carries, and a hidden
+ * plan by what play has shown of it — never its text, which is no record of
+ * play. Depth 1 renders the table's state (situationTable.js), depth 3 a
+ * run's mark (lib/situationsLive.mjs): both read the record so.
+ *
+ * @param {{ pcs?: Array<{ name: string, health?: *, spirit?: *, supply?: *, momentum?: * }>,
+ *   truths?: Array<{ subject?: *, fact?: string, basis?: string|null, retracted?: boolean }>,
+ *   frame?: { present?: string[], pronouns?: Array<{ name: string, pronouns: string }>, location?: string }|null,
+ *   plans?: Array<{ kind?: string, subject?: *, truthRevealed?: boolean, clues?: Array<{ id: string, revealed?: boolean }> }>,
+ *   nameOf?: (entityId: string) => string|null }} rec — `nameOf`: an entity subject's name, by its id
+ * @returns {string}
+ */
+export function recordText({ pcs = [], truths = [], frame = null, plans = [], nameOf = null } = {}) {
+  const lines = [];
+  const meter = (v) => (v === null || v === undefined ? "?" : v);
+  for (const pc of pcs) lines.push(`sheet ${squash(pc?.name)}: health ${meter(pc?.health)}, spirit ${meter(pc?.spirit)}, supply ${meter(pc?.supply)}, momentum ${meter(pc?.momentum)}`);
+  for (const t of truths) {
+    if (t?.retracted) continue;
+    // A subject resolved to an entity carries its id, not its name: it is named by its card (`nameOf`).
+    const subject = squash(typeof t.subject === "object" && t.subject
+      ? (t.subject.name ?? t.subject.text ?? (typeof nameOf === "function" && t.subject.entityId ? nameOf(t.subject.entityId) : ""))
+      : t.subject);
+    lines.push(`truth [${t.basis ?? "none"}] ${subject ? `${subject} — ` : ""}${squash(t.fact)}`);
+  }
+  if (frame && typeof frame === "object") {
+    const pronounOf = new Map((frame.pronouns ?? []).map(p => [squash(p?.name).toLowerCase(), squash(p?.pronouns)]));
+    const present = (frame.present ?? []).map(n => { const p = pronounOf.get(squash(n).toLowerCase()); return p ? `${squash(n)} (${p})` : squash(n); });
+    lines.push(`frame present: ${present.join(", ") || "no one"}; location: ${squash(frame.location) || "unsaid"}`);
+  }
+  for (const p of plans) {
+    const shown = [p?.truthRevealed ? "truth revealed" : "truth hidden", ...(p?.clues ?? []).filter(c => c?.revealed).map(c => `clue ${c.id} shown`)];
+    lines.push(`plan ${p?.kind ?? "?"} ${squash(p?.subject?.name ?? p?.subject?.type ?? p?.subject)}: ${shown.join(", ")}`);
+  }
+  return lines.join("\n");
 }
 
 /** The repository root, for the guard's file checks. */

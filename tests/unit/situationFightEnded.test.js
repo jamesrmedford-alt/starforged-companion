@@ -16,7 +16,7 @@
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { situation } from '../../test/ci/playwright/lib/situations.mjs';
-import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract } from '../helpers/situationTable.js';
+import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests } from '../helpers/situationTable.js';
 import { progressDice } from '../helpers/scriptedDice.js';
 import { readerReply } from '../helpers/faults.js';
 
@@ -47,5 +47,6 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     await sit.line('next', 'I wait by the hatch.', { reading: readerReply({ category: 'social' }) });
     await sit.recap();
     expectContract(S, sit.views(), { depth: 1 });
+    expectKeptRequests(S, sit);
   }, 60_000);
 });

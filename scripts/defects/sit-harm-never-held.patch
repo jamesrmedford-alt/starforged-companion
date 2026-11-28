@@ -1,0 +1,17 @@
+Defect: issue #405 situation S16 — [sheet] is told and never held, as before issue #399 D9's harm check (HARM-TOLD-WITHOUT-A-COST): bodily harm said of "you" on a beat whose price took no health posts as written (round 8's a40, a44 and a46 — a44's price was the ship's, its prose "heat rakes your ribs")
+Tests: tests/unit/situationMissCostsHealth.test.js
+Catches: control: a miss whose price falls on the ship
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+index f1f3f17..f69f91c 100644
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -618,7 +618,7 @@ export const OBLIGATION_KINDS = Object.freeze({
+   // harmViolations) — round 8 burned the character on three beats whose price
+   // took no health (HARM-TOLD-WITHOUT-A-COST). Never a judge's.
+   sheet: Object.freeze({
+-    list: "NOT SO", check: "certain",
++    list: "NOT SO", check: "logged",
+     text: ({ mode, refused }) => (mode !== "paced"
+       ? "Nothing on a sheet changes but what TELL names."
+       : refused

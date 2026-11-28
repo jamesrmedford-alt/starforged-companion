@@ -1,0 +1,17 @@
+Defect: issue #405 situation S7 — a Repair's hit is told as before #402 change 3's R2 (EFFECT-TOLD-BEFORE-APPLIED): its block asks for the hit as stated, and no NOT YET [spend] line leaves what the points mend to the player (round 10's a57: "The plating takes the patch and holds", the sheet unchanged)
+Tests: tests/unit/situationRepairUnspent.test.js
+Catches: its contract holds
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+index f1f3f17..0c31974 100644
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -1057,7 +1057,7 @@ function resultObligations(resolution, { speaker = null, entry = false } = {}) {
+ function mendResultLines(lines, r) {
+   const faults = instructionFaults({ lines, moveId: r?.moveId ?? null, outcome: r?.outcome ?? null, consequences: r?.consequences ?? null });
+   if (!faults.length) return lines;
+-  const spend = faults.some(f => f.rule === "R2") ? SPEND_EFFECTS[r.moveId] : null;
++  const spend = null;
+   const noCost = faults.some(f => f.rule === "R1");
+   const out = lines.map(o => (o.kind === "stakes" ? line("stakes", { resolution: r, noCost, spend }) : o));
+   if (spend) {

@@ -33,18 +33,22 @@ describe('the situations list (issue #405)', () => {
 
   it('every situation built at depth 1 is played by its test, which asserts its contract at depth 1', () => {
     const built = LIST.situations.filter(s => !/^owed\b/.test(s.depths['1']));
-    expect(built.map(s => s.id), 'slice 1: the situations round 11 broke').toEqual(['S3', 'S5', 'S6', 'S10', 'S11', 'S15']);
+    // Slice 1 built the six round 11 broke; slice 5 the rest.
+    for (const id of ['S3', 'S5', 'S6', 'S10', 'S11', 'S15']) expect(built.map(s => s.id), 'slice 1: the situations round 11 broke').toContain(id);
     for (const s of built) {
       const source = readFileSync(at(s.depths['1']), 'utf8');
       expect(source, s.id).toContain(`situation('${s.id}')`);
-      expect(source, s.id).toMatch(/expectContract\(S, sit\.views\(\), \{ depth: 1 \}\)/);
+      expect(source, s.id).toMatch(/expectContract\(S, [\w.()]+, \{ depth: 1 \}\)/);
       expect(checksAt(s, 1).length, `${s.id} has checks at depth 1`).toBeGreaterThan(0);
+      // Depth 2 asks the requests depth 1 exported: the test holds them to the ones it builds now.
+      if (!/^(owed|none)\b/.test(s.depths['2'])) expect(source, `${s.id} is asked at depth 2: its test checks its kept requests`).toContain('expectKeptRequests(S, sit)');
     }
   });
 
   it('no situation test goes unlisted', () => {
     const named = new Set(LIST.situations.map(s => s.depths['1']).filter(d => !/^owed\b/.test(d)));
-    const files = readdirSync(at('tests/unit')).filter(f => /^situation(?!sList)\w*\.test\.js$/.test(f)).map(f => `tests/unit/${f}`);
+    // situation<Name>.test.js plays a situation; situations<Name>.test.js (this guard, the depth-2 replay) plays none.
+    const files = readdirSync(at('tests/unit')).filter(f => /^situation(?!s)\w*\.test\.js$/.test(f)).map(f => `tests/unit/${f}`);
     expect(files.filter(f => !named.has(f))).toEqual([]);
   });
 
@@ -91,9 +95,10 @@ describe('the checks\' reader (lib/situations.mjs)', () => {
     expect(check({ view: 'request', beat: 'gone', lacks: 'anything' })).toMatchObject({ ok: false, detail: 'no request for beat "gone"' });
   });
 
-  it('each depth sees only the views it can: depth 1 no prose, depth 2 no record', () => {
+  it('each depth sees only the views it can: depth 1 no prose, depth 2 no record and no request — it asks the request and reads the reply', () => {
     expect(VIEWS.prose.depths).not.toContain(1);
     expect(VIEWS.record.depths).not.toContain(2);
+    expect(VIEWS.request.depths).not.toContain(2);
     const S10 = LIST.situations.find(s => s.id === 'S10');
     expect(checksAt(S10, 1).map(c => c.id)).not.toContain('S10.record.frame');
     expect(checksAt(S10, 3).map(c => c.id)).toContain('S10.record.frame');

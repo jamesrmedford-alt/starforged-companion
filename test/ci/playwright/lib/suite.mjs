@@ -158,7 +158,7 @@ export function mayStart({ spent, cap, total = null, mode }) {
  * @param {number|null} [o.exitCode]
  * @param {string|null} [o.skipped] — why it was not started
  */
-export function scenarioResult({ name, flow = null, dir = null, run = null, beats = null, mechanics = null, exitCode = null, skipped = null }) {
+export function scenarioResult({ name, flow = null, dir = null, run = null, beats = null, mechanics = null, exitCode = null, skipped = null, situations = [] }) {
   if (skipped) return { name, flow, status: "skipped", why: skipped, dir: null };
   if (!run) return { name, flow, status: "crashed", why: `no run.json was written${exitCode != null ? ` (exit ${exitCode})` : ""}`, dir, exitCode };
   const goal = run.goal ?? {};
@@ -176,6 +176,8 @@ export function scenarioResult({ name, flow = null, dir = null, run = null, beat
     health: run.health?.failures ?? [],
     replay: typeof run.replay === "string" ? run.replay : null,
     reproduced: run.replay && typeof run.replay === "object" ? run.replay.reproduced ?? null : null,
+    // The situations the scenario reaches, read on its run (issue #405, depth 3 — lib/situationsLive.mjs liveResult).
+    situations: Array.isArray(situations) ? situations : [],
   };
 }
 
@@ -233,6 +235,15 @@ export function summaryMarkdown(summary) {
     if (r.health.length) out.push(`Health: ${r.health.map(cell).join("; ")}.`, "");
     if (r.ledger) out.push(`Ledger: ${r.ledger.recalled} of ${r.ledger.facts} fact(s) recalled, ${r.ledger.lost} lost, ${r.ledger.refused} refused.`, "");
     if (r.replay) out.push(`Replay: \`${r.replay}\``, "");
+    if (r.situations?.length) {
+      out.push("| Situation | Reached | Checks held | Broke | What broke, or the beat not reached |", "| --- | --- | --- | --- | --- |");
+      for (const s of r.situations) {
+        const broke = (s.checks ?? []).filter(c => !c.ok && !c.known).map(c => `${c.id}: ${cell(c.detail)}`);
+        const known = (s.checks ?? []).filter(c => c.known).map(c => `${c.id} (known ${c.known})`);
+        out.push(`| ${s.id} | ${s.reached ? "yes" : "no"} | ${s.reached ? s.held : "—"} | ${s.reached ? s.broke : "—"} | ${s.reached ? ([...broke, ...known].join("; ") || "—") : `not reached: ${cell(s.why ?? (s.notReached ?? []).join(", "))}`} |`);
+      }
+      out.push("");
+    }
   }
   // What the suite does not test yet: its charters to add, each with why it is not built.
   if (summary.toAdd?.length) {

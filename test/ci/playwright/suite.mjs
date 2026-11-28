@@ -41,6 +41,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ARTIFACTS } from "./lib/foundry.mjs";
 import { mayStart, scenarioProblem, scenarioResult, suitePlan, suiteSummary, summaryMarkdown } from "./lib/suite.mjs";
+import { loadSituations } from "./lib/situations.mjs";
+import { liveResult } from "./lib/situationsLive.mjs";
 
 const MODE = ["rehearsal", "replay"].includes(process.env.EXPLORE_MODE) ? process.env.EXPLORE_MODE : "live";
 const NAME = process.env.EXPLORE_SUITE || "scenarios";
@@ -54,6 +56,25 @@ const readIf = (file) => (fs.existsSync(file) ? readJson(file) : null);
 const stamp = (d = new Date()) => d.toISOString().replace(/[-:]/g, "").replace("T", "-").slice(0, 15);
 
 /** Run one scenario's charter with explore.mjs, its output passed through with the scenario's name. */
+/**
+ * The situations a scenario reaches — its charter's `situations` — read on
+ * its run (issue #405, depth 3): its recording (replay.json) and the
+ * observer's marks (observer.json), each situation's checks at depth 3.
+ */
+const SITUATIONS = loadSituations();
+function situationsOn(charter, out) {
+  const ids = Array.isArray(charter?.situations) ? charter.situations : [];
+  if (!ids.length) return [];
+  const recording = readIf(path.join(out, "replay.json"))?.recording ?? null;
+  const marks = readIf(path.join(out, "observer.json"))?.marks ?? [];
+  return ids.map((id) => {
+    const sit = SITUATIONS.situations.find(s => s.id === id);
+    if (!sit) return { id, reached: false, notReached: [], why: "the list has no such situation" };
+    if (!recording) return { id, reached: false, notReached: [], why: "the run kept no recording" };
+    return liveResult(sit, { recording, marks });
+  });
+}
+
 function runScenario(name, env) {
   return new Promise((resolve) => {
     const child = spawn(process.execPath, ["explore.mjs"], { cwd: HERE, env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"] });
@@ -125,9 +146,12 @@ async function main() {
     const exitCode = await runScenario(name, {
       EXPLORE_CHARTER: name, EXPLORE_MODE: MODE, EXPLORE_OUT: out, EXPLORE_REPLAY: from ?? "",
     });
+    const situations = situationsOn(charter, out);
+    if (situations.length) fs.writeFileSync(path.join(out, "situations.json"), `${JSON.stringify(situations, null, 2)}\n`);
     const result = scenarioResult({
       name, flow, dir: path.relative(HERE, out), exitCode,
       run: readIf(path.join(out, "run.json")), beats: readIf(path.join(out, "beats.json")), mechanics: readIf(path.join(out, "mechanics.json")),
+      situations,
     });
     results.push(result);
     spent += result.usd ?? 0;

@@ -1,0 +1,18 @@
+Defect: issue #405 situation S1 — a draft named by its role counts as someone met, as before issue #404's CULPRIT-A-JOB-TITLE: the oath's DECIDE NOW offers the flashback's "Foreman" as one of the people the story has met, and the plan names a man by his job (round 11's a3)
+Tests: tests/unit/situationWhoVowSworn.test.js
+Catches: its contract holds
+
+diff --git a/src/world/storyPeople.js b/src/world/storyPeople.js
+index 5c475cc..89ea68c 100644
+--- a/src/world/storyPeople.js
++++ b/src/world/storyPeople.js
+@@ -85,8 +85,7 @@ export function storyPeople(campaignState, { entities = null } = {}) {
+     // foreman", the detection drafted "Foreman", and the oath's plan named him
+     // the culprit — a man named by his job at the fulfilment.
+     for (const p of pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []) {
+-      if (namedByRole(p?.name, p?.description)) notNames.push(p.name);
+-      else drafts.push(p?.name);
++      drafts.push(p?.name);
+     }
+   }
+   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the pending drafts were not read:`, err?.message ?? err); }

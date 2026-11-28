@@ -1,0 +1,52 @@
+/**
+ * STARFORGED COMPANION
+ * tests/unit/situationsReport.test.js
+ *
+ * The round's report of the situations (issue #405, slice 4;
+ * lib/situationsReport.mjs): every situation by every depth, the same rows
+ * every round, each cell held, broke, known, owed, none, not reached or not
+ * run — and the long haul's row, its new faults counted by whether a
+ * situation should have caught them.
+ */
+
+import { describe, it, expect } from 'vitest';
+import { loadSituations } from '../../test/ci/playwright/lib/situations.mjs';
+import { reportRows, longHaulRow, renderSituationsReport } from '../../test/ci/playwright/lib/situationsReport.mjs';
+
+const LIST = loadSituations();
+
+describe('the round\'s report (issue #405, slice 4)', () => {
+  it('has a row for every situation, in the list\'s order, whatever results there are', () => {
+    const rows = reportRows(LIST);
+    expect(rows.map(r => r.id)).toEqual(LIST.situations.map(s => s.id));
+    for (const r of rows) for (const d of ['depth1', 'depth2', 'depth3']) expect(['owed', 'none', 'not run']).toContain(r[d].status);
+  });
+
+  it('reads each depth: a test that passed holds, one that failed broke; an asking under the bar broke; a scenario not reaching it says so', () => {
+    const sit = { id: 'S0', title: 't', depths: { 1: 'tests/unit/x.test.js', 2: 'situations.mjs', 3: 'scenario-x' },
+      contract: [{ id: 'S0.a', view: 'record', holds: 'x', why: 'w', known: 'OPEN-FAULT' }] };
+    const list = { situations: [sit, { ...sit, id: 'S9', depths: { 1: 'tests/unit/y.test.js', 2: 'owed: slice 2', 3: 'none: no seed for it' }, contract: [] }] };
+    const rows = reportRows(list, {
+      depth1: { 'tests/unit/x.test.js': { passed: true, failed: [] }, 'tests/unit/y.test.js': { passed: false, failed: ['its contract holds'] } },
+      depth2: { S0: { line: { K: 5, checks: { 'S0.prose.away': { k: 3, K: 5, held: false } }, module: { here: { broke: 0, K: 5, held: true } }, shape: { k: 5, K: 5, held: true } } } },
+      depth3: { results: [{ name: 'scenario-x', situations: [{ id: 'S0', reached: false, notReached: ['tda'] }] }] },
+    });
+    expect(rows[0].depth1).toEqual({ status: 'known', text: 'held · known: S0.a (OPEN-FAULT)' });
+    expect(rows[0].depth2).toEqual({ status: 'broke', text: 'broke: S0.prose.away 3/5' });
+    expect(rows[0].depth3).toEqual({ status: 'not reached', text: 'not reached in scenario-x: tda' });
+    expect(rows[1].depth1).toEqual({ status: 'broke', text: 'broke: its contract holds' });
+    expect(rows[1].depth2.status).toBe('owed');
+    expect(rows[1].depth3).toEqual({ status: 'none', text: 'none: no seed for it' });
+    const md = renderSituationsReport(rows, { meta: { commit: 'abc1234' } });
+    expect(md).toContain('| S0 t | held · known: S0.a (OPEN-FAULT) | broke: S0.prose.away 3/5 | not reached in scenario-x: tda |');
+    expect(md).toContain('- depth 1: 1 known, 1 broke');
+  });
+
+  it('the long haul\'s row: its ledger, and its new faults by whether a situation should have caught them', () => {
+    const lh = longHaulRow({ name: 'long-haul-live-x', run: { goal: { ledger: { facts: 9, recalled: 7, lost: 1 } } },
+      faults: [{ id: 'A', situation: 'S3' }, { id: 'B', situation: 'none: add one' }, { id: 'C', situation: 'S5' }] });
+    expect(lh).toEqual({ name: 'long-haul-live-x', ledger: { facts: 9, recalled: 7, lost: 1 }, faults: 3, hadASituation: 2, unlisted: ['B'] });
+    expect(renderSituationsReport([], { longHaul: lh })).toContain('7 of 9 facts recalled, 1 lost; 3 new fault(s), 2 with a situation that should have caught it; none for B — add one each.');
+    expect(renderSituationsReport([], { longHaul: longHaulRow({ run: { goal: {} } }) })).toContain('its new faults not yet listed (new-faults.json).');
+  });
+});

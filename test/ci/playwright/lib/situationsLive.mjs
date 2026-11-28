@@ -1,0 +1,143 @@
+// Depth 3 of the situations (issue #405): a situation read on a scenario's
+// run through Foundry. Its beats are found in the run's recording by their
+// `live` selectors; its checks read the same views depth 1 reads — each
+// beat's request (the recording keeps every request's system prompt since
+// #402's change 6), the record after a beat (the observer's mark for that
+// step: the table as data, lib/table.mjs), the recap's source — and the
+// prose and fact block the live narrator wrote.
+//
+// A beat's `live` selector, every field optional:
+//   kind     the narrator call's kind, its last segment ("narrateResolution");
+//            "a|b" for either
+//   move     the move its request narrates ("Take Decisive Action" — its
+//            [MOVE: …] tag)
+//   outcome  the outcome its request tells ("Weak Hit")
+//   user     a pattern its user message holds
+//   after    another beat: the first match after that beat's call
+//   nth      the nth match (1 = the first)
+//
+// A beat with no selector is not a depth-3 beat. A situation is reached when
+// every selected beat is found; one that is not says which beat was not, and
+// its checks are not read — a scenario that does not reach its situation is
+// the scenario's fault to mend, never a pass.
+//
+// Pure: a recording and the marks in, views and results out.
+
+import { checksAt, evaluate, recordText, AFTER_ALL } from "./situations.mjs";
+
+const lastSegment = (kind) => String(kind ?? "").split(">").at(-1);
+const textOf = (content) => (typeof content === "string" ? content
+  : Array.isArray(content) ? content.map(p => p?.text ?? "").join("") : "");
+
+/** A recorded exchange's request: its system prompt, then its user message. */
+export function requestOfExchange(recording, x) {
+  const system = Array.isArray(x?.system) ? x.system.map(id => recording?.systemSections?.[id] ?? "").join("\n") : String(x?.system ?? "");
+  return `${system}\n\n${String(x?.user ?? "")}`;
+}
+
+/** A recorded exchange's reply text. */
+export function replyOfExchange(x) {
+  return typeof x?.response === "object" && x.response ? textOf(x.response.content) : String(x?.response ?? "");
+}
+
+/** Whether an exchange is a narrator call (callNarratorAPI>…). */
+const isNarration = (x) => /^callNarratorAPI>/.test(String(x?.kind ?? ""));
+
+/** Whether an exchange meets a beat's selector. */
+function meets(x, sel) {
+  if (!isNarration(x)) return false;
+  if (sel.kind && !new RegExp(`^(?:${sel.kind})$`).test(lastSegment(x.kind))) return false;
+  const user = String(x.user ?? "");
+  if (sel.move && !user.includes(`[MOVE: ${sel.move}`)) return false;
+  if (sel.outcome && !user.includes(`[OUTCOME: ${sel.outcome}]`)) return false;
+  if (sel.user && !new RegExp(sel.user, "m").test(user)) return false;
+  return true;
+}
+
+/**
+ * Each live beat of a situation, found in a recording: beat id → the
+ * exchange's index, or null when it was not reached.
+ */
+export function findBeats(sit, recording) {
+  const xs = recording?.exchanges ?? [];
+  const found = {};
+  for (const b of sit?.beats ?? []) {
+    if (!b?.live) continue;
+    const sel = b.live;
+    const from = sel.after ? found[sel.after] : -1;
+    if (sel.after && (from === null || from === undefined)) { found[b.id] = null; continue; }
+    let seen = 0;
+    let at = null;
+    for (let i = (from ?? -1) + 1; i < xs.length; i += 1) {
+      if (!meets(xs[i], sel)) continue;
+      seen += 1;
+      if (seen === (sel.nth ?? 1)) { at = i; break; }
+    }
+    found[b.id] = at;
+  }
+  return found;
+}
+
+/** A mark's table, as the record view reads it (recordText). */
+export function recordOfTable(table) {
+  if (!table) return null;
+  return recordText({
+    pcs: table.pcs ?? [],
+    truths: table.scene?.truths ?? [],
+    frame: table.scene?.frame ?? null,
+    plans: table.plans ?? [],
+  });
+}
+
+/**
+ * The views a situation's checks read at depth 3, from a scenario's run:
+ * `{ views, reached, notReached }`.
+ *
+ * @param {Object} sit — one of the list's
+ * @param {{ recording: Object, marks?: Array<Object> }} run — replay.json's recording, observer.json's marks
+ */
+export function liveViews(sit, { recording, marks = [] }) {
+  const xs = recording?.exchanges ?? [];
+  const found = findBeats(sit, recording);
+  const markOf = (step) => marks.filter(m => m?.step === step && m.table).at(-1) ?? null;
+  const views = { request: {}, prose: {}, facts: {}, record: {}, recap: null };
+  const notReached = [];
+  for (const [beat, at] of Object.entries(found)) {
+    if (at === null || at === undefined) { notReached.push(beat); continue; }
+    const x = xs[at];
+    views.request[beat] = requestOfExchange(recording, x);
+    const reply = replyOfExchange(x);
+    const fence = /```(?:json)?\s*\n([\s\S]*?)\n```/i.exec(reply);
+    views.prose[beat] = (fence ? reply.slice(0, fence.index) : reply).trim();
+    views.facts[beat] = fence ? fence[1] : null;
+    const record = recordOfTable(markOf(x.step)?.table);
+    if (record !== null) views.record[beat] = record;
+  }
+  const last = marks.filter(m => m?.table).at(-1);
+  if (last) views.record[AFTER_ALL] = recordOfTable(last.table);
+  const recap = xs.filter(x => lastSegment(x.kind) === "getCampaignRecap").at(-1);
+  if (recap) views.recap = String(recap.user ?? "");
+  return { views, reached: Object.fromEntries(Object.entries(found).map(([b, at]) => [b, at === null || at === undefined ? null : xs[at].step])), notReached };
+}
+
+/**
+ * A situation's result on a scenario's run: whether it was reached, and each
+ * depth-3 check's verdict. A check marked `known` is an open fault: its
+ * verdict is reported, and it counts neither as held nor broke.
+ *
+ * @returns {{ id: string, reached: boolean, notReached: string[], steps: Object, checks: Array<{ id: string, ok: boolean, known: string|null, detail: string|null }>, held: number, broke: number }}
+ */
+export function liveResult(sit, run) {
+  const { views, reached, notReached } = liveViews(sit, run);
+  const out = { id: sit.id, reached: notReached.length === 0 && Object.keys(reached).length > 0, notReached, steps: reached, checks: [], held: 0, broke: 0 };
+  if (!out.reached) return out;
+  // A live run's own names — the scenario's people, places and vows — over round 11's (`liveValues`).
+  const values = { ...(sit.values ?? {}), ...(sit.liveValues ?? {}) };
+  for (const c of checksAt(sit, 3)) {
+    const r = evaluate(c, views, values);
+    out.checks.push({ id: c.id, ok: r.ok, known: c.known ?? null, detail: r.detail });
+    if (c.known) continue;
+    if (r.ok) out.held += 1; else out.broke += 1;
+  }
+  return out;
+}
