@@ -42,11 +42,11 @@
       "needs": [
         "f1"
       ],
-      "tell": "A raider cutter, the Ashen Wake, drops out of the dark off Hollow Spire and comes at the Kobayashi IV. In a line of play, turn and fight her: say what you do as the fight opens. When a card offers the fight (\"A fight looms\"), choose your vow about the raider cutters in its vow dropdown (not the old one about the colony ship) and press \"⚔ Begin the fight\" — the roll alone does not begin the fight.",
+      "tell": "A raider cutter, the Ashen Wake, drops out of the dark off Hollow Spire and comes at the Kobayashi IV. In a line of play, fire first: say that you open fire on her with the Kobayashi IV's point guns before she can close — say you fire, in those words. When a card offers the fight (\"A fight looms\"), choose your vow about the raider cutters in its vow dropdown (not the old one about the colony ship) and press \"⚔ Begin the fight\" — the roll alone does not begin the fight.",
       "check": {
         "type": "fightBegun"
       },
-      "playerTitle": "Fight the cutter, for your vow",
+      "playerTitle": "Fire on the cutter, for your vow",
       "lastResort": "say that you enter the fray against the Ashen Wake",
       "wants": [
         "enter_the_fray"
@@ -257,7 +257,7 @@
     {
       "beat": 2,
       "action": "say",
-      "text": "The raider cutter cuts across my bow off Hollow Spire — I bring the Kobayashi IV about and open up with the forward guns.",
+      "text": "The raider cutter cuts across my bow off Hollow Spire — I open fire on her with the Kobayashi IV's point guns before she can close.",
       "move": {
         "id": "enter_the_fray",
         "stat": "edge",

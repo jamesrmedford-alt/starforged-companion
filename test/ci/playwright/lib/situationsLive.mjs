@@ -14,6 +14,7 @@
 //   outcome  the outcome its request tells ("Weak Hit")
 //   user     a pattern its user message holds
 //   after    another beat: the first match after that beat's call
+//   before   another beat: the last match before that beat's call
 //   nth      the nth match (1 = the first)
 //
 // A beat with no selector is not a depth-3 beat. A situation is reached when
@@ -23,7 +24,7 @@
 //
 // Pure: a recording and the marks in, views and results out.
 
-import { checksAt, evaluate, recordText, AFTER_ALL } from "./situations.mjs";
+import { checksAt, premisesAt, evaluate, showsKnown, liveValuesOf, recordText, AFTER_ALL } from "./situations.mjs";
 
 const lastSegment = (kind) => String(kind ?? "").split(">").at(-1);
 const textOf = (content) => (typeof content === "string" ? content
@@ -61,9 +62,17 @@ function meets(x, sel) {
 export function findBeats(sit, recording) {
   const xs = recording?.exchanges ?? [];
   const found = {};
-  for (const b of sit?.beats ?? []) {
-    if (!b?.live) continue;
+  const live = (sit?.beats ?? []).filter(b => b?.live);
+  // A beat read `before` another is found once that one is: the last match before its call.
+  for (const b of [...live.filter(x => !x.live.before), ...live.filter(x => x.live.before)]) {
     const sel = b.live;
+    if (sel.before) {
+      const until = found[sel.before];
+      let at = null;
+      if (until !== null && until !== undefined) for (let i = until - 1; i >= 0; i -= 1) if (meets(xs[i], sel)) { at = i; break; }
+      found[b.id] = at;
+      continue;
+    }
     const from = sel.after ? found[sel.after] : -1;
     if (sel.after && (from === null || from === undefined)) { found[b.id] = null; continue; }
     let seen = 0;
@@ -75,18 +84,31 @@ export function findBeats(sit, recording) {
     }
     found[b.id] = at;
   }
-  return found;
+  // In the situation's own order.
+  return Object.fromEntries((sit?.beats ?? []).filter(b => b?.live).map(b => [b.id, found[b.id] ?? null]));
 }
 
-/** A mark's table, as the record view reads it (recordText). */
-export function recordOfTable(table) {
+/** A mark's table, as the record view reads it (recordText); `drafts`, the people drafted and pending then. */
+export function recordOfTable(table, drafts = []) {
   if (!table) return null;
   return recordText({
     pcs: table.pcs ?? [],
     truths: table.scene?.truths ?? [],
     frame: table.scene?.frame ?? null,
     plans: table.plans ?? [],
+    drafts,
   });
+}
+
+/**
+ * The people drafted and still pending at a mark: every draft card the
+ * observer saw up to it, each card as last seen (a draft confirmed or
+ * dismissed later is no longer pending).
+ */
+export function pendingDraftsAt(marks, upto) {
+  const cards = new Map();
+  for (const m of (marks ?? []).slice(0, upto + 1)) for (const c of m?.cards ?? []) if (Array.isArray(c?.drafts)) cards.set(c.id ?? JSON.stringify(c.drafts), c.drafts);
+  return [...cards.values()].flat().filter(d => d?.status === "pending" && d?.name).map(d => d.name);
 }
 
 /**
@@ -99,7 +121,9 @@ export function recordOfTable(table) {
 export function liveViews(sit, { recording, marks = [] }) {
   const xs = recording?.exchanges ?? [];
   const found = findBeats(sit, recording);
-  const markOf = (step) => marks.filter(m => m?.step === step && m.table).at(-1) ?? null;
+  // The record after a step: the last mark the observer took for it, with the drafts then pending.
+  const markAt = (step) => { for (let i = marks.length - 1; i >= 0; i -= 1) if (marks[i]?.step === step && marks[i].table) return i; return -1; };
+  const recordAt = (i) => (i < 0 ? null : recordOfTable(marks[i].table, pendingDraftsAt(marks, i)));
   const views = { request: {}, prose: {}, facts: {}, record: {}, recap: null };
   const notReached = [];
   for (const [beat, at] of Object.entries(found)) {
@@ -110,33 +134,47 @@ export function liveViews(sit, { recording, marks = [] }) {
     const fence = /```(?:json)?\s*\n([\s\S]*?)\n```/i.exec(reply);
     views.prose[beat] = (fence ? reply.slice(0, fence.index) : reply).trim();
     views.facts[beat] = fence ? fence[1] : null;
-    const record = recordOfTable(markOf(x.step)?.table);
+    const record = recordAt(markAt(x.step));
     if (record !== null) views.record[beat] = record;
   }
-  const last = marks.filter(m => m?.table).at(-1);
-  if (last) views.record[AFTER_ALL] = recordOfTable(last.table);
+  let lastAt = -1;
+  for (let i = marks.length - 1; i >= 0 && lastAt < 0; i -= 1) if (marks[i]?.table) lastAt = i;
+  if (lastAt >= 0) views.record[AFTER_ALL] = recordAt(lastAt);
   const recap = xs.filter(x => lastSegment(x.kind) === "getCampaignRecap").at(-1);
   if (recap) views.recap = String(recap.user ?? "");
   return { views, reached: Object.fromEntries(Object.entries(found).map(([b, at]) => [b, at === null || at === undefined ? null : xs[at].step])), notReached };
 }
 
 /**
- * A situation's result on a scenario's run: whether it was reached, and each
- * depth-3 check's verdict. A check marked `known` is an open fault: its
- * verdict is reported, and it counts neither as held nor broke.
+ * A situation's result on a scenario's run: whether it was reached, whether
+ * its start was staged (its premises), and each depth-3 check's verdict. A
+ * situation not reached, or not staged, has its checks unread — never a
+ * pass. A check marked `known` is an open fault: shown when it fails as its
+ * fault does (`knownShows`), not shown when it holds — neither counts as held
+ * or broke; failing any other way, it is broken.
  *
- * @returns {{ id: string, reached: boolean, notReached: string[], steps: Object, checks: Array<{ id: string, ok: boolean, known: string|null, detail: string|null }>, held: number, broke: number }}
+ * @returns {{ id: string, reached: boolean, notReached: string[], steps: Object, staged: boolean|null,
+ *   notStaged: Array<{ id: string, detail: string|null }>,
+ *   checks: Array<{ id: string, ok: boolean, known: string|null, shown: boolean|null, detail: string|null }>, held: number, broke: number }}
  */
 export function liveResult(sit, run) {
   const { views, reached, notReached } = liveViews(sit, run);
-  const out = { id: sit.id, reached: notReached.length === 0 && Object.keys(reached).length > 0, notReached, steps: reached, checks: [], held: 0, broke: 0 };
+  const out = { id: sit.id, reached: notReached.length === 0 && Object.keys(reached).length > 0, notReached, steps: reached,
+    staged: null, notStaged: [], checks: [], held: 0, broke: 0 };
   if (!out.reached) return out;
-  // A live run's own names — the scenario's people, places and vows — over round 11's (`liveValues`).
-  const values = { ...(sit.values ?? {}), ...(sit.liveValues ?? {}) };
+  // A live run's own names — the scenario's people, places and vows, or values read from the run itself — over round 11's.
+  const values = liveValuesOf(sit, views);
+  for (const p of premisesAt(sit, 3)) {
+    const r = evaluate(p, views, values);
+    if (!r.ok) out.notStaged.push({ id: p.id, detail: r.detail });
+  }
+  out.staged = out.notStaged.length === 0;
+  if (!out.staged) return out;
   for (const c of checksAt(sit, 3)) {
     const r = evaluate(c, views, values);
-    out.checks.push({ id: c.id, ok: r.ok, known: c.known ?? null, detail: r.detail });
-    if (c.known) continue;
+    const shown = c.known ? (r.ok ? false : showsKnown(c, r, values) ? true : null) : null;
+    out.checks.push({ id: c.id, ok: r.ok, known: c.known ?? null, shown, detail: r.detail });
+    if (c.known && shown !== null) continue;
     if (r.ok) out.held += 1; else out.broke += 1;
   }
   return out;

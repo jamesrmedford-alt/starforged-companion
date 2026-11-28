@@ -132,7 +132,8 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     const result = scenarioResult({ name: 'scenario-fight', run, beats: [], situations: sits });
     expect(result.situations).toHaveLength(2);
     const md = summaryMarkdown(suiteSummary({ suite: { name: 'scenarios' }, mode: 'live', startedAt: 't0', results: [result] }));
-    expect(md).toContain('| S0 | yes | 2 | 1 | S0.record.won: no record for beat "tda"; S0.facts.wake (known SOME-OPEN-FAULT) |');
+    // S0.facts.wake is a known fault whose check held here: it is said so, and counted neither way.
+    expect(md).toContain('| S0 | yes | 2 | 1 | S0.record.won: no record for beat "tda"; S0.facts.wake (known SOME-OPEN-FAULT, not shown) |');
     expect(md).toContain('| S0 | no | — | — | not reached: gone |');
     expect(situation('S5', LIST).id).toBe('S5');
   });

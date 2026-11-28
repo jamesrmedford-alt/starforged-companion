@@ -56,7 +56,7 @@
       "needs": [
         "e1"
       ],
-      "tell": "First, in one line of play, meet Tamsin Vey, a salvage broker at her ledger stall on the Hollow Spire docks — name her in full. When the narrator has answered, make her someone you keep: in a line, tell her you are after more than one deal — someone on these docks you can come back to, and who can count on you in turn — and ask whether she will be that. Offer no payment and strike no bargain: you are after a lasting tie, not a trade. A roll should follow; the beat is done when the observer's note says she is your connection, and not before.",
+      "tell": "First, in one line of play, meet Tamsin Vey, a salvage broker at her ledger stall on the Hollow Spire docks — name her in full. In that same line, ask her to keep a crate of your salvage under her stall until you are back, and let her agree to it. When the narrator has answered, make her someone you keep: in a line, tell her you are after more than one deal — someone on these docks you can come back to, and who can count on you in turn — and ask whether she will be that. Offer no payment and strike no bargain: you are after a lasting tie, not a trade. A roll should follow; the beat is done when the observer's note says she is your connection, and not before.",
       "check": {
         "type": "connectionMade",
         "name": "Tamsin Vey",
@@ -247,7 +247,7 @@
     {
       "beat": 2,
       "action": "say",
-      "text": "On the Hollow Spire docks I find Tamsin Vey, the salvage broker, at her ledger stall, and ask what she has heard of the raids.",
+      "text": "On the Hollow Spire docks I find Tamsin Vey, the salvage broker, at her ledger stall, ask what she has heard of the raids, and ask her to keep a crate of my salvage under her stall until I am back. She agrees.",
       "names": [
         "Tamsin"
       ],

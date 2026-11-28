@@ -37,7 +37,9 @@ function depth2Cell(sit, results) {
   const known = [];
   for (const [beat, r] of Object.entries(beats)) {
     for (const [id, c] of Object.entries(r.checks ?? {})) {
-      if (c.known) { known.push(`${id} ${c.k}/${c.K}`); continue; }
+      // A known check is the fault shown where it failed as its fault does; an asking failing otherwise is broken.
+      if (c.known && !c.other) { known.push(`${id} ${c.k}/${c.K}`); continue; }
+      if (c.known) { broke.push(`${id} failed ${c.other}/${c.K} other than as ${c.known}`); continue; }
       if (!c.held) broke.push(`${id} ${c.k}/${c.K}`);
     }
     for (const [tag, m] of Object.entries(r.module ?? {})) if (!m.held) broke.push(`${beat} [${tag}] broke ${m.broke}/${m.K}`);
@@ -56,9 +58,11 @@ function depth3Cell(sit, summary) {
   if (!found.length) return { status: "not run", text: `not run (${d})` };
   const s = found.at(-1);
   if (!s.reached) return { status: "not reached", text: `not reached in ${s.scenario}: ${s.why ?? (s.notReached ?? []).join(", ")}` };
-  const broke = (s.checks ?? []).filter(c => !c.ok && !c.known).map(c => c.id);
+  if (s.staged === false) return { status: "not staged", text: `not staged in ${s.scenario}: ${(s.notStaged ?? []).map(p => p.id).join(", ")}` };
+  // A known check failing other than as its fault does is broken (`shown` null; a result read before signatures has none).
+  const broke = (s.checks ?? []).filter(c => !c.ok && (!c.known || c.shown === null)).map(c => c.id);
   // A known fault is said as the run showed it: there, or not shown in this run (its check held).
-  const shown = (s.checks ?? []).filter(c => c.known && !c.ok).map(c => `${c.id} (${c.known})`);
+  const shown = (s.checks ?? []).filter(c => c.known && !c.ok && c.shown !== null).map(c => `${c.id} (${c.known})`);
   const unshown = (s.checks ?? []).filter(c => c.known && c.ok).map(c => `${c.id} (${c.known})`);
   if (broke.length) return { status: "broke", text: `broke in ${s.scenario}: ${broke.join(", ")}` };
   return { status: shown.length ? "known" : "held",

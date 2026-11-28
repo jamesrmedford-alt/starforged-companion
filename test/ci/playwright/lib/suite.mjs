@@ -238,9 +238,12 @@ export function summaryMarkdown(summary) {
     if (r.situations?.length) {
       out.push("| Situation | Reached | Checks held | Broke | What broke, or the beat not reached |", "| --- | --- | --- | --- | --- |");
       for (const s of r.situations) {
-        const broke = (s.checks ?? []).filter(c => !c.ok && !c.known).map(c => `${c.id}: ${cell(c.detail)}`);
-        const known = (s.checks ?? []).filter(c => c.known).map(c => `${c.id} (known ${c.known})`);
-        out.push(`| ${s.id} | ${s.reached ? "yes" : "no"} | ${s.reached ? s.held : "—"} | ${s.reached ? s.broke : "—"} | ${s.reached ? ([...broke, ...known].join("; ") || "—") : `not reached: ${cell(s.why ?? (s.notReached ?? []).join(", "))}`} |`);
+        // Not reached, or reached and not staged (its premises failed): its checks unread, never a pass.
+        if (!s.reached) { out.push(`| ${s.id} | no | — | — | not reached: ${cell(s.why ?? (s.notReached ?? []).join(", "))} |`); continue; }
+        if (s.staged === false) { out.push(`| ${s.id} | not staged | — | — | ${cell((s.notStaged ?? []).map(p => `${p.id}: ${p.detail}`).join("; "))} |`); continue; }
+        const broke = (s.checks ?? []).filter(c => !c.ok && (!c.known || c.shown === null)).map(c => `${c.id}: ${cell(c.detail)}`);
+        const known = (s.checks ?? []).filter(c => c.known && c.shown !== null).map(c => `${c.id} (known ${c.known}${c.shown === false ? ", not shown" : ""})`);
+        out.push(`| ${s.id} | yes | ${s.held} | ${s.broke} | ${[...broke, ...known].join("; ") || "—"} |`);
       }
       out.push("");
     }

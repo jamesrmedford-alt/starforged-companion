@@ -33,7 +33,7 @@ import { installMoveDice, installSeededRandom, uniformFor } from './scriptedDice
 import { parseHTML } from './cardDom.js';
 import { withLiveDocuments } from './liveDocuments.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
-import { checksAt, evaluate, askedBeats, recordText, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
+import { checksAt, evaluate, askedBeats, recordText, AFTER_ALL, premisesAt, showsKnown } from '../../test/ci/playwright/lib/situations.mjs';
 import { requestHash } from '../../test/ci/playwright/lib/judges.mjs';
 
 export { MODULE_ID };
@@ -88,9 +88,10 @@ const isRecapCall = (call) => isNarratorCall(call) && /Write a campaign recap of
  * @param {Array<Object>} [pcs] — the player characters' actors
  * @returns {string}
  */
-function recordLines(state, plans = [], pcs = [], nameOf = null) {
+function recordLines(state, plans = [], pcs = [], nameOf = null, drafts = []) {
   return recordText({
     nameOf,
+    drafts,
     pcs: pcs.map(pc => ({ name: pc?.name, health: pc?.system?.health?.value, spirit: pc?.system?.spirit?.value, supply: pc?.system?.supply?.value, momentum: pc?.system?.momentum?.value })),
     truths: state?.sceneTruths ?? [],
     frame: state?.sceneFrame ?? null,
@@ -228,11 +229,13 @@ export class SituationTable {
   /** The campaignState as the world holds it. */
   state() { return this.table.world.campaignState(); }
 
-  /** The record as it stands (recordLines): Pat's character's sheet, the scene, the plans. */
+  /** The record as it stands (recordLines): Pat's character's sheet, the scene, the plans, the drafts pending. */
   record() {
     // An entity subject is named by its card: the actor that hosts it, by its id or its record's.
     const nameOf = (id) => this.table.actors.contents.find(a => a.id === id || a.flags?.[MODULE_ID]?.entityId === id)?.name ?? null;
-    return recordLines(this.state(), this.plans(), [this.table.actors.get('pc-mira')].filter(Boolean), nameOf);
+    // The people drafted and still pending: each draft card's rows not yet confirmed or dismissed.
+    const drafts = this.table.cards(f => f.draftEntityCard).flatMap(m => m.flags[MODULE_ID].drafts ?? []).filter(d => d?.status === 'pending' && d?.name).map(d => d.name);
+    return recordLines(this.state(), this.plans(), [this.table.actors.get('pc-mira')].filter(Boolean), nameOf, drafts);
   }
 
   /** Every plan record in the Secrets journal, as stored. */
@@ -381,12 +384,19 @@ export class SituationTable {
  * @param {{ depth: number }} opts
  */
 export function expectContract(situation, views, { depth }) {
+  // The situation is staged as its premises say (lib/situations.mjs premisesAt): its checks mean something.
+  for (const premise of premisesAt(situation, depth)) {
+    const result = evaluate(premise, views, situation.values);
+    expect(result.ok, `${premise.id} — the situation is not staged: ${premise.why}${result.detail ? `: ${result.detail}` : ''}`).toBe(true);
+  }
   const checks = checksAt(situation, depth);
   expect(checks.length, `${situation.id} has checks at depth ${depth}`).toBeGreaterThan(0);
   for (const check of checks) {
     const result = evaluate(check, views, situation.values);
     if (check.known) {
       expect(result.ok, `${check.id} is marked known (${check.known}) and now holds — the fault is mended: take the mark off`).toBe(false);
+      // …and fails as its fault does, not because a view is missing or another text broke it.
+      expect(showsKnown(check, result, situation.values), `${check.id} fails, but not as ${check.known} shows ("${check.knownShows}"): ${result.detail}`).toBe(true);
       continue;
     }
     expect(result.ok, `${check.id} — ${check.why}${result.detail ? `: ${result.detail}` : ''}`).toBe(true);

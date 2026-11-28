@@ -41,7 +41,7 @@ vi.mock('../../src/api-proxy.js', () => ({
 }));
 
 import { loadSituations, askedBeats } from '../../test/ci/playwright/lib/situations.mjs';
-import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, factBlockShape } from '../../test/ci/playwright/lib/situationsAsk.mjs';
+import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, factBlockShape, flaggedQuotes } from '../../test/ci/playwright/lib/situationsAsk.mjs';
 import { requestHash, judgePass, auditPass } from '../../test/ci/playwright/lib/judges.mjs';
 
 const HERE = path.resolve(__dirname, '../../test/ci/playwright/situations');
@@ -97,15 +97,17 @@ describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () 
     for (const s of assigned) {
       for (const beat of askedBeats(s)) {
         const body = bodyOf(s.id, beat);
-        const replies = ASKINGS.askings.filter(a => a.situation === s.id && a.beat === beat).map(a => ({ on: 'live', raw: replyTextOf(a.reply) }));
+        const replies = ASKINGS.askings.filter(a => a.situation === s.id && a.beat === beat).map(a => ({ on: 'live', n: a.n, raw: replyTextOf(a.reply) }));
         const keptRaw = ASKINGS.keptReplies?.[`${s.id}@${beat}`] ?? null;
-        const runs = [...replies, ...(keptRaw ? Array.from({ length: RESULTS.meta.asks }, () => ({ on: 'kept', raw: keptRaw })) : [])];
+        const runs = [...replies, ...(keptRaw ? Array.from({ length: RESULTS.meta.asks }, (_, i) => ({ on: 'kept', n: i + 1, raw: keptRaw })) : [])];
+        // A run kept before verdicts kept their asking and quotes is replayed as it was kept.
+        const quoting = (ASKINGS.verdicts ?? []).some(v => v.quotes);
         for (const r of runs) {
           const entry = entryOf(body, r.raw, `${s.id}@${beat}`);
           for (const [pass, run] of [['judge', judgePass], ['audit', auditPass]]) {
             const v = await run(entry, { apiKey: 'sk-replay' });
             if (pass === 'judge' ? !(v.tripped ?? []).length : (!v.audited && !v.error)) continue;
-            again.push({ situation: s.id, beat, on: r.on, pass, flagged: v.flagged ?? [], error: v.error ?? null });
+            again.push({ situation: s.id, beat, on: r.on, pass, flagged: v.flagged ?? [], ...(quoting ? { n: r.n, quotes: flaggedQuotes(pass, v) } : {}), error: v.error ?? null });
           }
         }
       }
