@@ -639,7 +639,7 @@ export function registerSettings() {
 
   game.settings.register(MODULE_ID, SETTING.FC_MAX_LEDGER_TOKENS, {
     name:    'Max Ledger Tokens',
-    hint:    'Soft cap on the size of the active-scene ledger block in the narrator system prompt. State entries are truncated first when the cap is exceeded; binding truths are never dropped.',
+    hint:    'Cap on the lines of the active-scene ledger block that can be left out: what the narration described, then the standing state, shed oldest first when they exceed it. The scene, what binds and the corrections are never dropped, and do not count against it.',
     scope:   'world',
     config:  false,
     type:    Number,
@@ -1591,7 +1591,7 @@ export class SettingsPanelApp extends ApplicationV2 {
           <input class="settings-input pacing-dial-input" id="sf-fc-max-tokens"
                  name="factContinuity.maxLedgerTokens" type="number" min="100" max="2000" step="50"
                  value="${ctx.factContinuity.maxLedgerTokens}" ${dis}>
-          <span class="pacing-field-hint">Soft cap on the Section 6.5 block. State drops first when the cap is exceeded; truths are never dropped.</span>
+          <span class="pacing-field-hint">Cap on the Section 6.5 block's lines that can be left out — what the narration described, then the standing state. The scene and what binds are never dropped, and do not count against it.</span>
         </div>
         <div class="pacing-field">
           <label class="pacing-field-label">

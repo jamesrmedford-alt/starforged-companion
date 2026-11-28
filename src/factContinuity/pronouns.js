@@ -226,6 +226,23 @@ function narrationOf(sentences) {
   });
 }
 
+// A speech attribution — a pronoun and a verb of speech — is its quote's
+// speaker, who may be anyone (issue #404, PRONOUN-CHECK-READS-INTO-THE-NEXT-SPEAKER).
+const SPEECH_VERB = '(?:says|said|adds|added|asks|asked|replies|replied|answers|answered|mutters|muttered|calls|called|whispers|whispered|murmurs|murmured|snaps|snapped|continues|continued|goes on|went on)';
+const ATTRIBUTION = new RegExp(`\\b(?:she|he)\\s+${SPEECH_VERB}\\b|\\b${SPEECH_VERB}\\s+(?:she|he)\\b`, 'gi');
+/** A quote said by someone named: `"…," Tamsin says` or `Tamsin says, "…"`. */
+const SAID_BY = new RegExp(`["”]\\s*,?\\s*(\\p{Lu}[\\p{L}'’-]+)\\s+${SPEECH_VERB}\\b|\\b(\\p{Lu}[\\p{L}'’-]+)\\s+${SPEECH_VERB}\\s*,?\\s*["“]`, 'gu');
+/** The person kept silent in their own sentence: the next one's speech is not theirs. */
+const SILENT = /\b(?:stays|stay|stayed|keeps|kept)\s+(?:quiet|silent)\b|\bsays? nothing\b|\bsaid nothing\b|\bdoes not answer\b|\bdoesn['’]t answer\b|\bwithout a word\b/i;
+
+/** The names that say a quote in a sentence (SAID_BY). */
+function speakersIn(sentence) {
+  const out = [];
+  const re = new RegExp(SAID_BY.source, SAID_BY.flags);
+  for (let m = re.exec(sentence); m; m = re.exec(sentence)) out.push(m[1] ?? m[2]);
+  return out.filter(Boolean);
+}
+
 /** Where in a sentence it first calls the person, or -1. */
 function mentionAt(sentence, words) {
   let at = -1;
@@ -287,8 +304,17 @@ export function pronounBreaks(prose, people, { others = [] } = {}) {
       // After the name in its own sentence; then the next, while it names no
       // one else — from a sentence where they act, not one that names what is theirs.
       const span = [{ s: here.slice(at), quote: sentences[i], own: true }];
-      const next = told[i + 1] ?? '';
-      if (next && clear(next) && !namedAsOwner(here, words)) span.push({ s: next, quote: sentences[i + 1], own: false });
+      // The next sentence's speech attribution is not read as theirs when they
+      // kept silent, or someone else has spoken in the narration: round 11's
+      // a90, "the clerk shifts his weight but stays quiet. 'When you come, bring
+      // the meal plain,' she adds" — Tamsin, on the comm (issue #404). Round
+      // 9's a85, with no other speaker, is still read: "The survivor leans on
+      // the bulkhead… 'Ask the one who wrote it down twice,' he says".
+      const someoneElseSpoke = SILENT.test(here)
+        || sentences.slice(0, i + 1).some(s => speakersIn(s).some(n => !ownNames.has(n.toLowerCase())));
+      const nextRaw = told[i + 1] ?? '';
+      const next = someoneElseSpoke && /["“”]/.test(sentences[i + 1] ?? '') ? nextRaw.replace(ATTRIBUTION, ' ') : nextRaw;
+      if (next.trim() && clear(next) && !namedAsOwner(here, words)) span.push({ s: next, quote: sentences[i + 1], own: false });
       for (const { s, quote, own } of span) {
         const hit = firstWrong(s, own);
         if (!hit) continue;

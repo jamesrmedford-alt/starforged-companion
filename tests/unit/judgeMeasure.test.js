@@ -83,17 +83,30 @@ describe('the labelled set (issue #399, D6)', () => {
 });
 
 describe(`the kept measure (${LATEST})`, () => {
-  it('the replay asks exactly what the kept run answered, and scores as it did', async () => {
+  it('the replay asks exactly what the kept run answered, and scores as it did — the judge pass and the code', async () => {
     expect(fingerprint({ a: 1 })).toBe(requestHash({ a: 1 }));
-    const results = { judge: new Map(), audit: new Map() };
-    for (const e of entries) {
-      results.judge.set(e.id, await judgePass(e, { apiKey: 'sk-replay' }));
-      results.audit.set(e.id, await auditPass(e, { apiKey: 'sk-replay' }));
-    }
+    misses.length = 0;
+    const results = { judge: new Map() };
+    for (const e of entries) results.judge.set(e.id, await judgePass(e, { apiKey: 'sk-replay' }));
     // A request the kept run never answered: a prompt changed since — measure again (judges.mjs, live).
     expect(misses, 'stale requests').toEqual([]);
-    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: codeScore(entries) })
-      .toEqual(RESULTS.score);
+    expect({ judge: scorePass(entries, results.judge, 'judge'), code: codeScore(entries) })
+      .toEqual({ judge: RESULTS.score.judge, code: RESULTS.score.code });
+  }, 60000);
+
+  // Issue #404's Decision 1 mended the audit's own blocks — a pronoun is its
+  // referent's, one person a line; a struck fact is shown as what is not so —
+  // and they are in every audit request, so the kept audit verdicts answer
+  // none of them now. The audit pass is owed a live measure (judges.mjs;
+  // known-issues LIVE-RUNS-OWED), and gates nothing meanwhile: no audit kind
+  // may card and no kind may act. When it is measured again this fails, and
+  // the audit pass goes back into the replay above.
+  it('the audit pass is owed a new measure: every audit request is the mended prompt, and none acts meanwhile', async () => {
+    misses.length = 0;
+    for (const e of entries) await auditPass(e, { apiKey: 'sk-replay' });
+    expect(misses.length, 'the audit requests the kept run did not see').toBeGreaterThan(0);
+    expect(misses.every(m => String(m).startsWith('Audit the narration above against the scene ledger.')), 'only audit requests').toBe(true);
+    for (const kind of JUDGE_KINDS) expect(judgeMayAct(kind, 'audit'), kind).toBe(false);
   }, 60000);
 
   it('the run replayed is the pool\'s newest, as the module ships', () => {

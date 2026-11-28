@@ -107,6 +107,7 @@ describe("a beat that touches the connection is told what is not so ([state])", 
     const list = obligationsFor({ mode: "paced", line: "I shout for Tamsin and open fire on the drones.", situation: { ...situation, tracks: { fights: [] } } });
     const block = formatObligationsBlock(list);
     expect(block).toContain("- [state] Tamsin Vey is no longer Mira Kestrel's connection: the bond was severed.");
-    expect(block).toContain("- [state] No fight is under way.");
+    // Told as what is not so, the line's own shots made (issue #404, PLAYERS-SHOTS-UNDONE).
+    expect(block).toContain("- [state] A fight already under way — blows landing, a foe hit, damaged or hurt: the sheet holds no fight, and a fight is begun by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.");
   });
 });

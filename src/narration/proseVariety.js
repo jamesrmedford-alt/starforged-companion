@@ -242,6 +242,60 @@ export function quotedLinesOf(text, { min = QUOTE_MIN_WORDS } = {}) {
   return out;
 }
 
+/** How many of the last narrations of play the kept-showing line reads (issue #402 Part 7's WINDOW). */
+export const KEPT_SHOWING_WINDOW = 6;
+/** In how many of them a detail is, to be listed (Part 7's LOCKED_IN). */
+const KEPT_SHOWING_IN = 5;
+/** The most details the line names. */
+const KEPT_SHOWING_MAX = 8;
+
+/**
+ * The details the last six narrations of play kept showing — in five or six
+ * of them — the scene's people and things included: issue #402 Part 7's arm 4,
+ * "the code-written line", built in the module at the maintainer's word after
+ * round 11 (issue #404). Unlike DETAILS ALREADY WORN, nothing is exempt but a
+ * proper name: more than half the refrains were the scene's own standing
+ * cast and things (the hook man, the clerk, the berth), which that list
+ * leaves out. Measured on the standing scene: replayed (step 2), the share of
+ * locked-in details written again fell from 0.69 to 0.18; live (step 5, one
+ * run each before the API credit ran out), 0.73 to 0.64. [] until there are
+ * six. Pure.
+ *
+ * @param {string[]} narrations — the session's narrations of play, oldest first
+ * @returns {string[]}
+ */
+export function keptShowing(narrations) {
+  const texts = (Array.isArray(narrations) ? narrations : []).filter(t => typeof t === 'string' && t.trim()).slice(-KEPT_SHOWING_WINDOW);
+  if (texts.length < KEPT_SHOWING_WINDOW) return [];
+  return wornDetails(texts, { names: [], keep: [], cards: KEPT_SHOWING_WINDOW, min: KEPT_SHOWING_IN, limit: KEPT_SHOWING_MAX });
+}
+
+/**
+ * A narration without a last paragraph that only says again a quote its prose
+ * already gave (issue #404, STRAY-REPEAT-IN-A-NARRATION): round 11's a17
+ * opening ended '"It does that," Tamsin says, not looking up, and the ledger
+ * stays shut.' and then, on its own, '<npc>"It does that,"</npc>' — the line,
+ * then its voice markup echoed. Mended in code rather than asked again: the
+ * echo adds nothing, and dropping it loses nothing. Of the kept runs' 1,036
+ * narrator replies it is the only one. Any other narration is returned as it
+ * is. Pure.
+ *
+ * @param {string} prose
+ * @returns {string}
+ */
+export function withoutEchoedQuote(prose) {
+  if (typeof prose !== 'string') return prose;
+  const body = prose.replace(/\s+$/, '');
+  const at = body.lastIndexOf('\n\n');
+  if (at < 0) return prose;
+  const last = body.slice(at + 2).trim();
+  if (!/^(?:<npc>)?\s*["“][^"”\n]+["”]\s*(?:<\/npc>)?$/i.test(last)) return prose;
+  const said = quoteKey(last.replace(/<\/?npc>/gi, ''));
+  if (!said) return prose;
+  const before = quoteKey(body.slice(0, at).replace(/<\/?npc>/gi, ''));
+  return ` ${before} `.includes(` ${said} `) ? body.slice(0, at) : prose;
+}
+
 /**
  * The lines of speech the session's narrations have already given, for the
  * certain [quote] (checks.js): each narration's, once — but one the player's

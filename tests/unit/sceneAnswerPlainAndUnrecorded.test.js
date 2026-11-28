@@ -106,8 +106,9 @@ describe('SCENE-ANSWER-NOT-A-CAMERA — the answer is asked for the fact and not
     expect(mode).toContain('say plainly that the story has not established it');
     expect(mode).toContain('No scenery, no sensory detail, no mood, no comparison');
     expect(mode).toContain('Nothing happens in an answer');
-    // Worded for both layouts: the snapshot's HIDDEN PLANS and the context's UNREVEALED are each "FOR THE NARRATOR ONLY".
-    expect(mode).toContain('What this prompt marks FOR THE NARRATOR ONLY — a hidden plan, anything under UNREVEALED — the characters do not know. Never state it');
+    // It is given no hidden plan (issue #404, SCENE-ANSWER-SEES-HIDDEN-PLANS), and told so.
+    expect(mode).toContain('The story\'s hidden plans are not in this prompt: what the characters have not learned is not yet known. Asked about it, say so.');
+    expect(mode).not.toContain('FOR THE NARRATOR ONLY');
   });
 
   it('no permission block asks it for sensory detail, and no beat-ending rule for a hook', () => {
@@ -134,15 +135,14 @@ describe('SCENE-ANSWER-NOT-A-CAMERA — the answer is asked for the fact and not
     expect(blocks('scene_interrogation', {}, { factContinuityEnabled: false }).beat).not.toContain('ANSWER NOW');
   });
 
-  it('the plans in play are shown to it without the lines that ask for a record, and it decides none', () => {
+  it('no plan in play is shown to it, and it decides none (issue #404, SCENE-ANSWER-SEES-HIDDEN-PLANS)', () => {
     const plans = [
       { id: 'sk-1', kind: 'threat', subject: { type: 'name', name: 'the raider captain' }, truth: 'She is the broker\'s sister.', clues: [], escalation: [], resolutions: [] },
       { id: 'sk-2', kind: 'mystery', subject: { type: 'name', name: 'the needle' }, question: 'Why does the needle lean?', truth: '', oracleSeeds: ['Guard / Secret'] },
     ];
     const scene = blocks('scene_interrogation', { unrevealed: plans, planRequests: [{ ref: 'r-1', kind: 'threat', label: 'a new enemy' }] }).beat;
-    expect(scene).toContain('## UNREVEALED — FOR THE NARRATOR ONLY');
-    expect(scene).toContain('Never state one outright');
-    expect(scene).not.toContain('in your sidecar');
+    expect(scene).not.toContain('UNREVEALED');
+    expect(scene).not.toContain('the broker\'s sister');
     expect(scene).not.toContain('DECIDE NOW');
     // A narration is still asked to record and to decide.
     const paced = blocks('paced_narrative', { unrevealed: plans, planRequests: [{ ref: 'r-1', kind: 'threat', label: 'a new enemy' }] }).beat;

@@ -1073,3 +1073,9 @@ summary lives in the `known-issues.md` table and the code.
   open). Every resolver caller now passes the roller (and the scored Item
   where known): the fulfil payoff, pipeline completion, Forsake, the
   won-fight card, milestone holder and fight reward.
+
+### Issue #404 (2026-11-28)
+
+- **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one.
+- **The reveal's facts bind.** A fulfilment's narration's facts about whom the revealed truth names are the GM's (`narrator.js` basisOf).
+- **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own.

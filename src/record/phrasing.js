@@ -54,12 +54,24 @@ export function moveText(move) {
   if (!move) return '';
   const name = move.name ?? move.moveId ?? 'A move';
   const stat = move.stat && move.rollKind !== 'progress' ? ` (+${move.stat})` : '';
-  const vow = VOW_MOVES.has(move.moveId) && String(move.target?.name ?? '').trim() ? `: ${q(move.target.name)}` : '';
+  const named = (VOW_MOVES.has(move.moveId) || SPENDS[move.moveId]) && String(move.target?.name ?? '').trim();
+  const vow = named ? `${SPENDS[move.moveId] ? ' on' : ':'} ${q(move.target.name)}` : '';
   const outcome = move.upgraded
     ? `${OUTCOMES[move.upgraded.from] ?? move.upgraded.from ?? '?'}, made a ${OUTCOMES[move.outcome] ?? move.outcome ?? '?'} by ${move.upgraded.how === 'burn' ? 'burning momentum' : 'an asset'}`
     : (OUTCOMES[move.outcome] ?? move.outcome ?? '');
-  return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}`;
+  const hit = move.outcome === 'strong_hit' || move.outcome === 'weak_hit';
+  const spend = hit && SPENDS[move.moveId] ? ` — ${SPENDS[move.moveId]}` : '';
+  return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}${spend}`;
 }
+
+/**
+ * A move whose hit gains points the player spends after (blockCheck.js
+ * SPEND_EFFECTS — #402's R2): its line says the work begun, never the thing
+ * done. Round 11's session summary told "Mira repaired the cutter's damaged
+ * plating" — done, and on the wrong ship — from a beat whose narration had the
+ * work not yet done (issue #404, REPAIR-TOLD-DONE-BY-THE-SUMMARY).
+ */
+const SPENDS = Object.freeze({ repair: 'the work begun, its repair points still to spend' });
 
 const TRACK_KINDS = Object.freeze({
   combat: 'fight', expedition: 'expedition', scene_challenge: 'scene challenge', connection: 'connection', vow: 'vow',

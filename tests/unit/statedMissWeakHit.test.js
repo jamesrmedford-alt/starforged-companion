@@ -74,7 +74,7 @@ const flags   = (id) => table.world.message(id).flags[MODULE_ID];
 const ptpCard = () => table.cards(f => f.payThePriceCard).at(-1);
 const priceCards = () => table.cards(f => f.payThePriceCard);
 const lastLog = () => table.cards(f => f.narratorCard && f.resolutionId).at(-1)?.flags[MODULE_ID];
-const moveNarration = () => table.claude.calls.filter(c => /\[stakes\] The player saw these before rolling:/.test(c.userText ?? '')).at(-1);
+const moveNarration = () => table.claude.calls.filter(c => /\[stakes\] Set before the roll:/.test(c.userText ?? '')).at(-1);
 const promptOf = (call) => `${call?.system ?? ''}\n${call?.userText ?? ''}`;
 
 async function fight(moveId, dice, { statUsed = 'wits', line = 'We hold the docking bay against the raiders.' } = {}) {
@@ -109,7 +109,7 @@ describe('issue #362 AC01 — the miss stated before the roll is a miss\'s price
     expect(flags(card._id).awaitingUpgrade).toBeUndefined();
     expect(lastLog().outcome).toBe('miss');
     expect(control.ptpRolls).toBe(0);
-    expect(ptpCard().content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(ptpCard().content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(pc.system.health.value).toBe(3);
     expect(moveNarration().userText).toContain('This is a miss: deliver the miss as stated');
     expect(promptOf(moveNarration())).toContain(`Pay the Price: ${MISS_LINE}`);
@@ -155,7 +155,7 @@ describe('issue #362 AC01 — a held miss, kept or burned to a weak hit', () => 
     await table.settle(); await table.drain();
     expect(lastLog().outcome).toBe('miss');
     expect(control.ptpRolls).toBe(0);
-    expect(ptpCard().content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(ptpCard().content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(pc.system.health.value).toBe(3);
   });
 

@@ -144,7 +144,11 @@ layers. This file is the never-break list.
    character's location / vessel / condition, the oldest first within each
    (issue #286 A6; the block used to drop whole). "Binding truths" used to be
    every narrator truth; what must never drop is what the table set. Do not
-   reorder the drop sequence without a decision.
+   reorder the drop sequence without a decision. The cap
+   (`factContinuity.maxLedgerTokens`) counts only the tiers that shed (issue
+   #404, NARRATOR-FACTS-NOT-SHOWN-BACK): counted with the never-dropped tiers,
+   which grew, round 11's blocks shed all the described colour on most
+   requests, and the narrator's own facts were never shown back.
 
 5. **Non-move relevance stays lexical.** `resolvePathRelevance`
    (paced/@scene) must never reach an API call — `resolveRelevance` with

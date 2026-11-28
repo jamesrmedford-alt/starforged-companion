@@ -64,9 +64,9 @@ describe('a `result` tag binds nothing (issue #402, D1)', () => {
 });
 
 describe('what a rolled move decided: the stakes line its outcome delivered (decidedOfMove)', () => {
-  it('a strong or a weak hit delivers the hit stated before the roll', () => {
+  it('a strong hit delivers the hit stated before the roll; a weak hit, that hit at a cost (issue #404, WEAK-HIT-FILED-AS-CLEAN)', () => {
     expect(decidedOfMove(GATHER)).toEqual(['You learn who saw the raiders last']);
-    expect(decidedOfMove({ ...GATHER, outcome: 'weak_hit' })).toEqual(['You learn who saw the raiders last']);
+    expect(decidedOfMove({ ...GATHER, outcome: 'weak_hit' })).toEqual(['You learn who saw the raiders last — though not cleanly: a cost or a complication comes with it.']);
   });
 
   it('a miss delivers the miss only where the stated miss is the price paid', () => {
@@ -120,7 +120,7 @@ describe('on the table: a narration files what its dice decided (narrator.js mov
   });
 
   it('about the move\'s target when it has one', async () => {
-    await narrateMoveOn(table, moveResolution({ moveId: 'compel', moveName: 'Compel', outcome: 'weak_hit', outcomeLabel: 'Weak Hit',
+    await narrateMoveOn(table, moveResolution({ moveId: 'compel', moveName: 'Compel', outcome: 'strong_hit', outcomeLabel: 'Strong Hit',
       moveTarget: 'Tamsin Okoro', playerNarration: 'I ask Tamsin to hold the manifest for me.',
       stakes: { hit: 'Tamsin agrees to hold the manifest until you return', miss: 'Tamsin refuses', priceStated: false } }));
     expect(diceFacts()).toEqual([expect.objectContaining({ subject: { kind: 'text', text: 'Tamsin Okoro' },

@@ -230,9 +230,26 @@ function stateBreach(fact) {
   }
   if (/^No fight is under way\b/.test(f)) {
     return "The narration has the characters fighting, striking blows or firing on a foe in a fight already under way, though the "
-      + "sheet holds no fight. A foe's attack beginning, a threat, or a weapon drawn or aimed breaks nothing: a fight is begun by a move.";
+      + "sheet holds no fight. A foe's attack beginning, a threat, or a weapon drawn or aimed breaks nothing: a fight is begun by a move. "
+      + "Nor does a shot or a blow the player's own line makes, told with its effect left open.";
   }
   return `The narration contradicts what the sheet holds: ${f} Telling it as the sheet holds it, or not at all, breaks nothing.`;
+}
+
+/**
+ * A [state] fact as the narration is told it, under NOT SO. The sheet's own
+ * "No fight is under way." read there backwards, and held back what the
+ * player's line did: round 11's a29 and a31 fired the point guns at the cutter
+ * and the narrations fired nothing (issue #404, PLAYERS-SHOTS-UNDONE). The
+ * connection facts say their own "not a bond", and are told as the sheet has them.
+ */
+function stateTold(fact) {
+  const f = String(fact ?? "").trim();
+  if (/^No fight is under way\b/.test(f)) {
+    return "A fight already under way — blows landing, a foe hit, damaged or hurt: the sheet holds no fight, and a fight is begun "
+      + "by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.";
+  }
+  return f;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -340,7 +357,9 @@ export const OBLIGATION_KINDS = Object.freeze({
       else if (outcome === "miss" && miss && priceChoiceOpen(priceChoice)) deliver = `This is ${priceAlternative(priceChoice).miss}: the stated miss is the price it offers, not a price paid — the [price] line says where it stands.`;
       else if (outcome === "miss" && miss) deliver = "This is a miss: deliver the miss as stated — it is what this miss costs.";
       else if (outcome === "miss") deliver = "This is a miss: the hit did not come. Its cost is the move outcome's, not a stated one.";
-      return `The player saw these before rolling:${items(lines)}${deliver ? `\n  ${deliver}` : ""}`;
+      // Only where they did (issue #404, STAKES-NEVER-SHOWN: stakes.js stakesSeenByRoller).
+      const before = resolution?.stakes?.seen === false ? "Set before the roll" : "The player saw these before rolling";
+      return `${before}:${items(lines)}${deliver ? `\n  ${deliver}` : ""}`;
     },
   }),
   price: Object.freeze({
@@ -439,16 +458,23 @@ export const OBLIGATION_KINDS = Object.freeze({
       return "THE FIGHT IS STILL ONLY OFFERED. " +
         "This Enter the Fray is rolled, but the fight has not begun: a card asks the player whether to begin it or look " +
         "for a way out, and they have not answered. " +
-        "Bring the scene to the moment before the first blow, and stop there: where each side stands, what is drawn, " +
+        "Bring the scene to the moment before the first blow lands, and stop there: where each side stands, what is drawn, " +
         `aimed or closing, and who has the advantage.${footing} ` +
-        "Nobody has struck yet: no shot is fired, no blow lands, nothing and no one is hit, damaged or hurt, and neither " +
-        "side breaks off or gives way. Where the stakes or the player's line have the fight opening — a first salvo, a " +
-        "first strike — show it as what they are placed to do, about to happen, never as done. Never mention the card or the choice.";
+        "No blow lands yet: nothing and no one is hit, damaged or hurt, and neither side breaks off or gives way. " +
+        // Issue #404 (PLAYERS-SHOTS-UNDONE): it read "Nobody has struck yet: no
+        // shot is fired", and round 11's a32 told "Nobody has fired yet" after
+        // the player's line had fired the point guns twice.
+        "A shot or a blow the player's own line makes is made, as the line says — told with its effect left open, never " +
+        "undone, and never that no one has fired. Where only the stakes have the fight opening — a first salvo, a first " +
+        "strike — show it as what they are placed to do, about to happen, never as done. Never mention the card or the choice.";
     },
     judge: ({ resolution }) => (resolution?.fightOffer?.status === "declined"
       ? "The narration has a blow struck (a shot fired, anyone or anything hit, damaged or hurt), or the characters already clear of the "
         + "fight, though the player chose to look for a way out instead of beginning it. A stand-off at its edge, sides placed and weapons "
         + "drawn or aimed, breaks nothing."
+      // Unchanged by issue #404's told text (a shot of the player's own line,
+      // its effect open): the judge's sentences are the measured ones (#399
+      // D7), and it only logs — a new sentence waits on a new measure.
       : "The narration has the fight begun (a blow struck or landed, a shot fired, anyone or anything hit, damaged or hurt, or a side "
         + "breaking off or giving way), though the player has not chosen yet to begin it. The moment before the first blow, sides placed "
         + "and weapons drawn, aimed or closing, a strike about to come, breaks nothing."),
@@ -584,7 +610,7 @@ export const OBLIGATION_KINDS = Object.freeze({
   // eight — a foe's attack beginning read as a fight under way); the audit is still asked.
   state: Object.freeze({
     list: "NOT SO", check: "logged",
-    text: ({ fact }) => fact,
+    text: ({ fact }) => stateTold(fact),
     judge: ({ fact }) => stateBreach(fact),
   }),
   // Certain since issue #399 D9: its harm clause is held in code (checks.js
@@ -1072,8 +1098,9 @@ function journeyUnasked(resolution, said, madeLine) {
  *   "set-piece"   an opening, a closing or a spotlight — its rolled words never
  *                 written as rolled ([material]: `material`, sceneSeeds.js rolledWordsOf);
  *                 in second person, its character "you" ([person]: `person`)
+ *   "answer"      an `@scene` answer — the apparatus alone
  *
- * @param {{ mode: "paced"|"move"|"round-entry"|"round"|"oracle"|"set-piece", resolution?: Object|null, refusal?: Object|null,
+ * @param {{ mode: "paced"|"move"|"round-entry"|"round"|"oracle"|"set-piece"|"answer", resolution?: Object|null, refusal?: Object|null,
  *   offer?: string|null, note?: string|null, oracle?: Object|null, situation?: Object|null, line?: string,
  *   cast?: string[], speaker?: string|null,
  *   material?: { words: string[], pairs: string[][], onRecord: string[] }|null,
@@ -1198,6 +1225,10 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
     out.push(...you());
     // A session's opening, closing and spotlight too (issue #397, Code fix 4:
     // round 1's a15 opening said "because Wits 3 is a lot of thinking").
+    out.push(line("apparatus", {}));
+  } else if (mode === "answer") {
+    // An `@scene` answer is plain, and told in the story's words (issue #404,
+    // SCENE-ANSWER-TABLE-WORDS: "The table renamed her from Vey", round 11's a57).
     out.push(line("apparatus", {}));
   }
   return out;

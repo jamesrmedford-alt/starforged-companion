@@ -416,10 +416,11 @@ describe('the audit: its row says whether it ran; an obligation finding posts no
     expect(applyStateTransition).not.toHaveBeenCalled();
   });
 
-  it('control: a truth\'s finding still posts its card', async () => {
+  it('a truth\'s finding is held too: the audit\'s own kinds post no card (issue #404, amending D5)', async () => {
     replies.push('{"contradictions":[{"subject":"Vance","violated":"walks with a limp","evidence":"Vance waits","kind":"truth","confidence":"high"}]}');
     const out = await runConsistencyCheck('Vance waits.', STATE(), { obligations: lines });
-    expect(out.dispatched).toBe(true);
+    expect(out.dispatched).toBe(false);
+    expect(out.contradictions.map(c => c.action)).toEqual(['held']);
   });
 });
 

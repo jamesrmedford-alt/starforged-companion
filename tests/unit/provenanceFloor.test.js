@@ -176,16 +176,22 @@ describe('overhaul 2 §5.2 — the rule asks for the tag on what the player\'s o
       const rule = flat(appendSidecarInstruction(options));
       expect(rule).toContain('A fact the player\'s own line states is always tagged "from": "line"');
       expect(rule).toContain('where they and whoever is with them are');
-      expect(rule).toContain('E.g. the line "I hand Kael the datapad and wait with him in the cargo bay" states');
+      expect(rule).toContain('E.g. the line "I hand <a person> the datapad and wait with them in the cargo bay" states');
       expect(rule).toContain('"attribute": "location", "value": "in the cargo bay with the PC", "from": "line" }');
     }
   });
 
-  it('the example\'s facts are the player\'s by the floor — the thing given, and where he is', () => {
-    const ground = groundOf({ line: 'I hand Kael the datapad and wait with him in the cargo bay' });
-    expect(factBasis('line', 'holds the datapad the PC handed him', ground, { about: about('Kael Dros') })).toBe('player');
-    expect(factBasis('line', 'in the cargo bay with the PC', ground, { about: about('Kael Dros') })).toBe('player');
-    // Untagged, the same facts are the narration's colour.
-    expect(factBasis(null, 'in the cargo bay with the PC', ground, { about: about('Kael Dros') })).toBe('narrator');
+  it('the example\'s facts are the player\'s by the floor — the thing given, and where they are', () => {
+    // As the example gives them, and as a line that names someone says them.
+    for (const [line, name] of [
+      ['I hand <a person> the datapad and wait with them in the cargo bay', '<that person>'],
+      ['I hand Kael the datapad and wait with him in the cargo bay', 'Kael Dros'],
+    ]) {
+      const ground = groundOf({ line });
+      expect(factBasis('line', 'holds the datapad the PC handed them', ground, { about: about(name) }), line).toBe('player');
+      expect(factBasis('line', 'in the cargo bay with the PC', ground, { about: about(name) }), line).toBe('player');
+      // Untagged, the same facts are the narration's colour.
+      expect(factBasis(null, 'in the cargo bay with the PC', ground, { about: about(name) }), line).toBe('narrator');
+    }
   });
 });

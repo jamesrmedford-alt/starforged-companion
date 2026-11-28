@@ -115,7 +115,8 @@ describe('overhaul 2 §5.5 — the block, in the order the narrator weighs it', 
     for (const k of ['scene', 'binds', 'letGo']) expect(capped[k], k).toBe(full[k]);
     expect(capped.combined).toContain('COMMAND VEHICLE: Kobayashi IV');
     // The described state went before any described truth: the mood line is the first to go.
-    const half = buildLedgerBlock(many, { maxTokens: Math.ceil(full.combined.length / 4) - 5 });
+    // The cap is the tiers that can shed (issue #404, NARRATOR-FACTS-NOT-SHOWN-BACK): just under theirs.
+    const half = buildLedgerBlock(many, { maxTokens: full.tokenEstimates.described + full.tokenEstimates.standing - 5 });
     expect(half.described).not.toContain('mood: wary');
     expect(half.described).toContain('runs the ledger stall');
     // Standing state goes only once the colour is gone.

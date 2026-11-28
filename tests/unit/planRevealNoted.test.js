@@ -9,6 +9,12 @@
  * Narrative Review card, once a plan (D3: reported, not mended). Round 10's
  * a75 revealed "the foreman" — a pending draft, met — and "Talia Tolari", a
  * name the code had appended, whom the story had never met.
+ *
+ * Issue #404 (CULPRIT-A-JOB-TITLE): a draft named by its job — "Foreman",
+ * from "The dock foreman who holds the manifest." — is no one the story has
+ * met (world/storyPeople.js namedByRole), so a plan whose culprit is only
+ * "the foreman" names no one, and is reported too: round 11's a79 revealed a
+ * man named by his job.
  */
 
 /* global makeTestActor */
@@ -65,7 +71,8 @@ describe('a fulfilment\'s plan, checked before it is handed over (R3)', () => {
     expect(card.whisper).toEqual(['gm-1']);
     expect(card.content).toContain('This beat reveals a plan that does not name one person the story has met.');
     expect(card.content).toContain(VOW);
-    expect(card.content).toContain('names 2 people as the one behind it (Foreman; Talia Tolari, whom the story has not met)');
+    // The foreman is a job title, no one met: the one the plan names is the stranger.
+    expect(card.content).toContain('this beat fulfils the vow, and its plan names someone the story has not met (Talia Tolari, whom the story has not met)');
     expect(card.content).toContain('The plan is yours, in the Secrets panel');
     // Built again — a re-ask, a second beat — it is not told twice.
     await buildNarratorExtras('move_resolution', state, { endingTrackIds: ['vid-10'] });
@@ -73,9 +80,16 @@ describe('a fulfilment\'s plan, checked before it is handed over (R3)', () => {
     expect(notes()).toHaveLength(1);
   });
 
-  it('the plan as the oath decided it — the foreman alone, met — is handed over with no note', async () => {
+  it('the plan as the oath decided it — the foreman alone, a job title — is reported: it names no one met (issue #404)', async () => {
     const state = await seat(FOREMAN, { vowId: 'vid-11' });
     await buildNarratorExtras('move_resolution', state, { endingTrackIds: ['vid-11'] });
+    await vi.waitFor(() => expect(notes()).toHaveLength(1));
+    expect(notes()[0].content).toContain('this beat fulfils the vow, and its plan names no one.');
+  });
+
+  it('control: a plan whose culprit is a person the story has met, by name, is handed over with no note', async () => {
+    const state = await seat('The raids are run by Tamsin Okoro, using the freight and the sealed plant as cover.', { vowId: 'vid-13' });
+    await buildNarratorExtras('move_resolution', state, { endingTrackIds: ['vid-13'] });
     await new Promise(r => setTimeout(r, 0));
     expect(notes()).toHaveLength(0);
   });

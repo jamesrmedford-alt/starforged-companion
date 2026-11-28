@@ -175,7 +175,7 @@ describe('a12 — a miss\'s Pay the Price follows the roll it is the price of', 
     expect(rollCard().content).toMatch(/Gather Information[\s\S]*Miss/);
     expect(chatOrder()).toEqual(['roll', 'price']);
     const [price] = table.cards(f => f.payThePriceCard);
-    expect(price.content).toContain('As stated before the roll');
+    expect(price.content).toContain('The price: ');
     expect(price.content).toContain('Word of your hunt spreads through the docks');
     // Paid once, under the resolution of the move that paid it.
     expect(price.flags[MODULE_ID].oracleMemory.resolutionId).toBe(rollCard().flags[MODULE_ID].resolutionId);

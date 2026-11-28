@@ -31,7 +31,7 @@ vi.mock('../../src/system/campaignTruths.js', async () => {
 });
 
 import { apiPost } from '../../src/api-proxy.js';
-import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn } from '../../src/factContinuity/whereabouts.js';
+import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn, hereOf } from '../../src/factContinuity/whereabouts.js';
 import { readRecord } from '../../src/record/read.js';
 import { recordedEvent, recordSourceOf, seedSessionRecord } from '../helpers/sessionRecordSeed.js';
 import { installJournalMock } from '../helpers/fullStateFixture.js';
@@ -108,6 +108,16 @@ describe('D5 — a person is where the record last had them with the characters'
     const plain = seat();
     expect(whereaboutsOf({ name: 'Tamsin Okoro', entityId: 'npc-tamsin' }, { campaignState: plain, read: readOf() }))
       .toEqual({ where: 'at Hollow Spire', placeId: SPIRE.id, placeName: 'Hollow Spire', from: 'record', session: 2 });
+  });
+
+  it('a last-known spot that names no recorded place is within the place the record had her at (issue #404, CONNECTION-WITH-NO-PLACE)', () => {
+    // Round 11: Tamsin's card knew "at her ledger stall" — no recorded place — and that alone placed her nowhere,
+    // so no [here] line held her to Hollow Spire, and a32 put her at the next berth at Bleakhold.
+    const state = seat({ lastKnown: { location: { value: 'at her ledger stall', sessionNum: 2 } } });
+    expect(whereaboutsOf({ name: 'Tamsin Okoro', entityId: 'npc-tamsin' }, { campaignState: state, read: readOf() }))
+      .toEqual({ where: 'at her ledger stall, at Hollow Spire', placeId: SPIRE.id, placeName: 'Hollow Spire', from: 'last known', session: 2 });
+    // And so she is someone elsewhere while the characters are at Bleakhold.
+    expect(hereOf(state, { read: readOf() })?.people).toEqual([{ name: 'Tamsin Okoro', where: 'at her ledger stall, at Hollow Spire', placeName: 'Hollow Spire' }]);
   });
 
   it('a64: the line names Tamsin, who is at Hollow Spire — another place than the characters\'', () => {

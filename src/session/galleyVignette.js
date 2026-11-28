@@ -593,6 +593,30 @@ export async function composeOpeningScene(participants, campaignState, { pickUp 
 }
 
 /**
+ * Who the session's first scene opens with (issue #402 D2): the people the
+ * last session stopped with, at that place — composeOpeningScene's `carry`,
+ * for the narration that opens the scene when it is not the opening. Begin a
+ * Session's clock vignettes are written first and open the session's scene
+ * (issue #335 Y05), which the opening then continues; started without it,
+ * round 11's a94 had no one in its scene, gave the clerk "her", and the
+ * opening's carry was never applied (issue #404, CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE).
+ * Never throws: null when the record cannot be read.
+ *
+ * @param {Object|null} campaignState
+ * @param {{ pickUp?: string }} [opts] — the table's own word on where the session picks up outranks the record
+ * @returns {Promise<{ present: string[], pronouns: Array<{ name: string, pronouns: string }>, place: string }|null>}
+ */
+export async function openingCarry(campaignState, { pickUp = "" } = {}) {
+  try {
+    const lastSession = await whereLastSessionStopped(campaignState);
+    return sessionCarry(lastSession?.record ?? null, { outranked: !!cleanLine(pickUp) });
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | opening: the last session's people were not read:`, err?.message ?? err);
+    return null;
+  }
+}
+
+/**
  * The perspective the opening's narration is told — as its system prompt
  * resolves it (narratorPrompt.js resolveNarrationPerspective: two characters
  * or more are third person; Auto keeps the session's).

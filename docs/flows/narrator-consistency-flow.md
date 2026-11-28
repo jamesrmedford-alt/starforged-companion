@@ -390,3 +390,10 @@ stays out of narrator memory (it carries no `narratorCard` since issue #399); th
 correction dialog scopes to the card's matched entities and re-renders in
 place; and all API traffic rides `api-proxy.js` per the architecture
 constraint.
+
+### Issue #404 (2026-11-28) — the audit's own kinds log only
+
+- `runConsistencyCheck` holds every finding whose kind `checks.js auditKindMayCard` refuses (`action: 'held'`, logged with `logConsistencyDecision`) — today every audit kind. An obligation's finding still goes through `judgeMayAct`, which no kind may pass (#402 D5). The card machinery is kept for a kind that earns it back on #399 D7's bar.
+- The prompt's RETRACTED FACTS lines are `struckLines` ("NOT SO (struck): …"), and RECORDED IDENTITIES is `identityLines`, one person a line.
+- [apparatus] reads the table's words (`TABLE_TALK`, `GM_TALK`), and `@scene` answers carry it.
+- The logged pronoun check's span (`pronouns.js pronounBreaks`) skips the next sentence's speech attribution when the person kept silent, or another named speaker spoke earlier in the narration.

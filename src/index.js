@@ -227,7 +227,7 @@ import { registerConnectionWatch, pageIsStale } from "./multiplayer/connectionWa
 import { registerGmRelaySocket, registerGmReadiness, announceGmRelayReady, requestGmAction } from "./multiplayer/gmRelay.js";
 import { registerOracleConsultSocket } from "./oracles/oracleConsult.js";
 import { registerPlansInPlaySocket, registerPlansTableViewSync, registerPlansTableViewSetting } from "./world/secrets.js";
-import { STATED_SUFFER_MOVES } from "./moves/stakes.js";
+import { STATED_SUFFER_MOVES, statedPricePreface } from "./moves/stakes.js";
 import { narrateHeldUpgrade, keepHeldResultsOf, holdForUpgradeEnabled, actsAsRoller } from "./moves/heldResult.js";
 import { relayCardAction, releaseSourceCard } from "./moves/cardActions.js";
 import { advanceClocksOnPayThePrice } from "./clocks/payThePriceClocks.js";
@@ -3154,6 +3154,11 @@ async function applyOutcomeEffects({
         // last beat, and the next beat turns the scene (overhaul 2 §4.3 —
         // begins before, ends after).
         resolution.endingTrackIds = [...(Array.isArray(resolution.endingTrackIds) ? resolution.endingTrackIds : []), fin.track.id];
+        // …and the vow it served, whose milestone the victory offers: the
+        // narration tells that milestone's clue (issue #404, FIRST-MILESTONE-UNTOLD).
+        if (fin.track.linkedVowId || fin.track.linkedVowName) {
+          resolution.fightServes = { vowId: fin.track.linkedVowId ?? null, vowName: fin.track.linkedVowName ?? null };
+        }
         // "Fight over" follows the roll that ended the fight (afterMoveCard).
         out.afterMoveCard.push(() => postCombatFinishCard(fin).catch(err =>
           console.warn(`${MODULE_ID} | combat finish card failed:`, err?.message ?? err)));
@@ -8761,8 +8766,9 @@ export async function postMovePayThePriceCard(actorId = null, moveName = null, r
   // miss included — a defeat that never happened (issue #325 W03).
   const paidFor = typeof moveName === "string" && moveName.trim() ? moveName.trim() : "";
   const qBlock  = paidFor ? `<p><em>${escapeChatHtml(paidFor)}</em></p>` : "";
+  // "As stated before the roll" only where the roller saw it so (issue #404, STAKES-NEVER-SHOWN).
   const priceLine = statedText
-    ? `<p>As stated before the roll: <strong>${escapeChatHtml(result.result)}</strong></p>`
+    ? `<p>${statedPricePreface(stated)}: <strong>${escapeChatHtml(result.result)}</strong></p>`
     : `<p>d100 = <strong>${result.roll}</strong> · ${escapeChatHtml(result.result)}</p>`;
   // The price is paid whether or not its card posts (issue #362 D12, decided
   // — as payChosenPrice's is): a refused card dropped the suffer routes, the
@@ -8995,7 +9001,7 @@ export async function payChosenPrice(price, actor) {
   const paidFor = typeof price.moveName === "string" && price.moveName.trim() ? price.moveName.trim() : "";
   const qBlock  = paidFor ? `<p><em>${escapeChatHtml(paidFor)}</em></p>` : "";
   const priceLine = stated
-    ? `<p>As stated before the roll: <strong>${escapeChatHtml(result.result)}</strong></p>`
+    ? `<p>${statedPricePreface(price)}: <strong>${escapeChatHtml(result.result)}</strong></p>`
     : `<p>d100 = <strong>${result.roll}</strong> · ${escapeChatHtml(result.result)}</p>`;
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Pay the Price</strong>${qBlock}${priceLine}${sufferRoutesFooter(result.sufferRoutes)}</div>`,

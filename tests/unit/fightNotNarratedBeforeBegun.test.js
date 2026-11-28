@@ -102,10 +102,13 @@ describe("an Enter the Fray whose fight is still only offered — as its narrati
     expect(user).toContain('This is a strong hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck.');
     expect(user).toContain(OFFERED);
     expect(user).toMatch(/the fight has not begun: a card asks the player whether to begin it or look for a way out, and they have not answered/);
-    expect(user).toMatch(/Bring the scene to the moment before the first blow, and stop there: where each side stands/);
+    expect(user).toMatch(/Bring the scene to the moment before the first blow lands, and stop there: where each side stands/);
     expect(user).toMatch(/The footing this roll gave them: the upper hand\./);
-    expect(user).toMatch(/Nobody has struck yet: no shot is fired, no blow lands, nothing and no one is hit, damaged or hurt/);
-    expect(user).toMatch(/a first salvo, a first strike — show it as what they are placed to do, about to happen, never as done/);
+    expect(user).toMatch(/No blow lands yet: nothing and no one is hit, damaged or hurt, and neither side breaks off or gives way/);
+    // The player's own shots are told, their effect left open (issue #404, PLAYERS-SHOTS-UNDONE).
+    expect(user).toMatch(/A shot or a blow the player's own line makes is made, as the line says — told with its effect left open, never undone, and never that no one has fired/);
+    expect(user).not.toMatch(/no shot is fired/);
+    expect(user).toMatch(/Where only the stakes have the fight opening — a first salvo, a first strike — show it as what they are placed to do, about to happen, never as done/);
     // The one block comes after the player's line, before the instruction (overhaul 4).
     expect(user.indexOf(OFFERED)).toBeGreaterThan(user.indexOf('## PLAYER NARRATION'));
   });
@@ -212,7 +215,7 @@ describe('FIGHT-NARRATED-BEFORE-IT-IS-BEGUN — Enter the Fray, through the pipe
     expect(user).toContain('[OUTCOME: Strong Hit with a Match [MATCH]]');
     expect(user).toContain(`- On a hit: ${STAKES.hit}`);
     expect(user).toContain(OFFERED);
-    expect(user).toContain('Nobody has struck yet: no shot is fired, no blow lands');
+    expect(user).toContain('No blow lands yet: nothing and no one is hit, damaged or hurt');
     expect(user).toContain('The footing this roll gave them: the upper hand.');
     expect(user).not.toContain('This is a strong hit: deliver the hit as stated.');
     // "Combat is offered, not forced": nothing made the fight's track but the card will.
