@@ -1,4 +1,4 @@
-# Regression-test sensitivity — issues #300, #301, #302, #306, #309, #311, #313, #314, #315, #316, #321, #322, #325, #326, #329, #330, #331, #335, #336, #337, #338 (with the tenth audit's open items) #342 (with its open items), #345, #347, #362, #344, #364 and the three rounds of open items found while fixing #364, #373 (slice 0), #402 (issue #402's six changes), #404 (round 11's findings, the audit's kinds logging only, the refrain line)
+# Regression-test sensitivity — issues #300, #301, #302, #306, #309, #311, #313, #314, #315, #316, #321, #322, #325, #326, #329, #330, #331, #335, #336, #337, #338 (with the tenth audit's open items) #342 (with its open items), #345, #347, #362, #344, #364 and the three rounds of open items found while fixing #364, #373 (slice 0), #402 (issue #402's six changes), #404 (round 11's findings, the audit's kinds logging only, the refrain line), #405 (the situations played at depth 1)
 
 A regression test is evidence only if it fails while its defect is present
 (issue #302, slice A). This file records that, for every fix from the issue
@@ -19625,3 +19625,87 @@ Test files: `tests/unit/auditObligationKind.test.js`, `tests/unit/auditOnlyLogs.
 - New test passing with and without the fix (a control?): tests/unit/sceneAnswerRound11.test.js › SCENE-ANSWER-TABLE-WORDS — an answer is told in the story's words (issue #404) on the table: the answer is asked again before it posts control: a plain answer is asked once
 
 The nineteen that pass both ways are each meant to: eleven read the kept run before the fix acts ("reads the kept run (setup)"); six are controls (a lost fight, a plan naming someone met, a plain answer, colour that fades, no carry, a fact about someone the truth does not name); one is the judge pass's replay, whose requests the fix leaves as they were (the [fight] judge sentence is the measured one); and one is the floor's read of the reply format's worked example, which the fix rewords and the floor reads the same.
+
+### 20acd6ea — test: situations played at the table — the list and depth 1 for round 11's six (issue #405, slice 1)
+
+Issue #405 asks that each situation's depth-1 test be shown to fail on the
+tree before its fix, for the reason the review gave. Shown two ways, on
+2026-11-28. **The tree before issue #404:** with `src/` checked out from
+`41b41937` (the commit before `fc3c2895`), the six situation tests fail on
+their contracts — S3.record.bound, S5.record.won, S6.record.cost,
+S10.request.clock, S11.request.quiet, S15.request.described — and only the
+six setup reads and S11's control pass (6 failed, 7 passed). **Each fix taken
+out alone:** one defect patch per fix (`scripts/defects/sit-*.patch`, applied
+to `20acd6ea` by `scripts/fix-sensitivity.mjs --inject`), below.
+
+### `scripts/defects/sit-reveal-told-is-colour.patch` — issue #405 situation S3 — a reveal's told facts are filed as before issue #404's REVEAL-FACTS-NOT-FILED: untagged, they are the narrator's colour, shown back to no later call, and the recap cannot say who the vow's answer was (round 11's a79)
+
+Test files: `tests/unit/situationVowFulfilled.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationVowFulfilled.test.js › S3 — A vow fulfilled from its button (issue #405, depth 1) played through the pipeline, its contract holds: the answer binds, is shown back and recapped, and nothing hidden is copied | AssertionError: S3.record.bound — what the narration told of the culprit is filed with a basis that binds — the GM's — not as colour: record does not hold /^tru |
+
+### `scripts/defects/sit-fight-end-not-filed.patch` — issue #405 situation S5 — a fight's end is filed as before issue #404's FIGHT-WON-NOT-SAID: Take Decisive Action states no stakes, so its strong hit files nothing the dice decided, and the record and the recap say only that a fight was decided (round 11's a39)
+
+Test files: `tests/unit/situationFightEnded.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFightEnded.test.js › S5 — A fight ended (issue #405, depth 1) played through the pipeline, its contract holds: the record, the next request and the recap say who won | AssertionError: S5.record.won — the record says who won, as the dice's: record does not hold /^truth \[dice\] The Ashen Wake — You prevail: the fight is won\.$/ |
+
+### `scripts/defects/sit-weak-hit-filed-clean.patch` — issue #405 situation S6 — a weak hit is filed as before issue #404's WEAK-HIT-FILED-AS-CLEAN: the stakes' hit line as the dice's, its claim of a clean success and all (round 11's a26: "…along the plotted route without trouble", and its recap repeated it)
+
+Test files: `tests/unit/situationJourneyWeakHit.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationJourneyWeakHit.test.js › S6 — A journey's weak hit with a cost to choose (issue #405, depth 1) played through the pipeline, its contract holds: the weak hit is filed and recapped at a cost, never clean | AssertionError: S6.record.cost — what the dice decided is filed as a weak hit — the goal reached, at a cost: record@course does not hold /^truth \[dice\] .*You  |
+
+### `scripts/defects/sit-clock-not-given-the-scene.patch` — issue #405 situation S10 — Begin a Session's clock vignette is narrated as before issue #404's CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE: it opens the session's scene with none of the people the last session stopped with (round 11's a94)
+
+Test files: `tests/unit/situationClockAtBegin.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationClockAtBegin.test.js › S10 — A session begun with a clock to advance and a person present (issue #405, depth 1) played through End and Begin, its contract holds: the clock's request holds the scene's people | AssertionError: S10.request.clock — the clock's request holds the people of the scene, with their pronouns: request@clock (THE SCENE) does not hold /Present:  c |
+
+### `scripts/defects/sit-quiet-thread-anywhere.patch` — issue #405 situation S11 — a thread gone quiet is chosen as before issue #404's QUIET-THREAD-BROUGHT-BACK-ELSEWHERE: with no test that its person can be in the scene (round 11's a29–a32 were asked for Tamsin's clue while she was at Hollow Spire)
+
+Test files: `tests/unit/situationQuietPlanElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationQuietPlanElsewhere.test.js › S11 — A quiet plan whose subject is somewhere else (issue #405, depth 1) played through the pipeline, its contract holds: no instruction to show a clue that needs her here | AssertionError: S11.request.quiet — no instruction to show a clue that needs her here: request@line (### A THREAD GONE QUIET) holds /Tamsin Vey/: "…### A THREAD |
+
+### `scripts/defects/sit-ledger-cap-counts-all.patch` — issue #405 situation S15 — the scene block's cap counts the tiers that never shed, as before issue #404's NARRATOR-FACTS-NOT-SHOWN-BACK: with four people not yet on record in THE SCENE, the narration's own colour is shed first (round 11's a61 showed none of the clerk's words a59 had told)
+
+Test files: `tests/unit/situationFactsShownBack.test.js`.
+
+- On HEAD: 2 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFactsShownBack.test.js › S15 — A beat in a scene where the narrator has already established things (issue #405, depth 1) played through the pipeline, its contract holds: the next request shows the narrator's own facts back | AssertionError: S15.request.described — the next request shows the narrator's own facts back: request@a61 (WHAT THE NARRATION HAS DESCRIBED) does not hold /paid |
