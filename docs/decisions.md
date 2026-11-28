@@ -6,6 +6,20 @@ rejected.
 
 ---
 
+## Issue #405: a fixed list of situations, checked at three depths — slice 1 built (2026-11-28)
+
+**Asked** (the maintainer, after round 11's review: "When finished with the current step, stop and redirect to issue 405"). Issue #405 is a scope: the long haul did three jobs — the only live check of every fix, the only measure of the narrator, and the memory test — and what a run reached was the dice's choice. Its order's first slice is built; its decisions are taken only as far as that slice needs.
+
+**D1, as recommended: the first list is the sixteen situations, in one file every depth reads** (`test/ci/playwright/situations/list.json`; `lib/situations.mjs`). Each situation names where it came from, the state it starts from, its beats (a kept run's step where one has it), its values and its contract. A check reads one **view** of what the beats left — a beat's request, the record (after a beat, or at the end), the recap's source, the prose, the fact block — and `holds` or `lacks` text, or a pattern whose values are found as written; `in` narrows a request to one of its sections. A depth sees only the views it can: depth 1's narrator reply is a kept run's, so it checks no prose; depth 2 has no record. A view the vehicle did not produce fails a check, never passes it. A depth not yet built names the slice that owes it, so the list says "owed", never "not reached".
+
+**Depth 1 is the played beat** (`tests/helpers/situationTable.js`): a booted table with live documents, the real pipeline, and Claude and the dice answered at their boundaries — the reader and the narrator with a kept run's recorded replies, the move's dice and the oracle's d100 by their callers' stacks. Nothing in `src/` is mocked: a typed line goes through the reader and the router, a card's button posts its move, the GM accepts the confirmation, a command opens its dialog. **Rejected:** counting a test of one function for a situation — `revealFilesWhatWasTold.test.js` passed while the played path lost round 11's vow answer (rules/reachability.md §3).
+
+**Slice 1: S3, S5, S6, S10, S11 and S15 at depth 1**, the situations round 11 broke, each played from round 11's recording: a79's fulfilment, a39's Take Decisive Action, a26's Set a Course, a94's clock and opening, a29 with Tamsin's quiet plan, a58–a61. **Each fails on the tree before its fix, for the review's reason** — with `src/` as it was before issue #404 (`41b41937`), all six fail on their contract and only the setup reads and S11's control pass; and each one fix taken out alone (`scripts/defects/sit-*.patch`, recorded in `docs/testing/fix-sensitivity.md`). **The scope's open question, whether a booted table can stage a session's opening and a clock's advance (S9, S10), is answered yes:** `!end-session` and `!begin-session` play through their dialogs, the clock is rolled at Begin, and the opening follows.
+
+**Not decided, and not built:** D2 (five askings, four of five to pass), D4 (when each depth runs), D5 (the long haul's cadence) and D6 (the spend) — they govern depths 2 and 3, which cost a live call. D3 (a fix needs its situation at depth 1 before it merges) is practised by slice 1 and not yet made a rule. The other ten situations' contracts are written to the scope's words and will be corrected where building them shows a check wrong (slice 5).
+
+---
+
 ## Issue #404: round 11's findings fixed, the audit's own kinds log only, and the refrain line built (2026-11-28)
 
 **Decision** (the maintainer: "Go with the recommended for all 3 decisions. Implement all fixes in 404. Implement the refrain correction. Run long haul 12"). The three decisions as recommended:

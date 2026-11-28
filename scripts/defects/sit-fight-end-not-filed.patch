@@ -1,0 +1,16 @@
+Defect: issue #405 situation S5 — a fight's end is filed as before issue #404's FIGHT-WON-NOT-SAID: Take Decisive Action states no stakes, so its strong hit files nothing the dice decided, and the record and the recap say only that a fight was decided (round 11's a39)
+Tests: tests/unit/situationFightEnded.test.js
+Catches: its contract holds
+
+diff --git a/src/factContinuity/provenance.js b/src/factContinuity/provenance.js
+index 2d4745e6..40e24f0d 100644
+--- a/src/factContinuity/provenance.js
++++ b/src/factContinuity/provenance.js
+@@ -344,7 +344,6 @@ export function decidedOfMove(resolution) {
+   // A fight's end states no stakes (issue #404, FIGHT-WON-NOT-SAID): round
+   // 11's won fight was filed "a fight decided", and its recap said "the fight
+   // was nonetheless decided". The outcome's own words are the dice's.
+-  if (!stakes?.hit && !stakes?.miss && FIGHT_ENDS.has(resolution?.moveId)) return [FIGHT_END[outcome]].filter(Boolean);
+   const delivered = outcome === 'strong_hit' ? stakes?.hit
+     : outcome === 'weak_hit' ? (typeof stakes?.hit === 'string' && stakes.hit.trim() ? atACost(stakes.hit) : null)
+       : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);

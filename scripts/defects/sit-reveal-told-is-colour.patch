@@ -1,0 +1,17 @@
+Defect: issue #405 situation S3 — a reveal's told facts are filed as before issue #404's REVEAL-FACTS-NOT-FILED: untagged, they are the narrator's colour, shown back to no later call, and the recap cannot say who the vow's answer was (round 11's a79)
+Tests: tests/unit/situationVowFulfilled.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab5..09ca20e8 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -8127,7 +8127,7 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
+       ? () => 'setup'
+       : ({ from, text, subject }) => {
+         const basis = factBasis(from, text, ground, { about: [subject, ...noEvidence].filter(Boolean) });
+-        const plan = basis === 'narrator' ? revealed.find(r => namedInATruth(subject, [r.truth])) : null;
++        const plan = null; void revealed;
+         if (!plan) return basis;
+         raisedByReveal.set(String(text ?? ''), plan.planId ?? true);
+         return 'gm';
