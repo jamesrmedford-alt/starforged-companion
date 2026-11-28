@@ -19921,3 +19921,72 @@ Test files: `tests/unit/situationMilestoneClue.test.js`.
 | Fails with the defect | First failure line |
 | --- | --- |
 | tests/unit/situationMilestoneClue.test.js › S2 — A milestone on a vow with a plan (issue #405, depth 1) played through the pipeline, its contract holds: the winning blow and the milestone each tell the next clue, recorded shown | AssertionError: S2.request.won — the winning blow of a fight that serves the vow tells the milestone's clue: the victory card's ⚑ narrates nothing: request@won  |
+
+### aeda5062 — test: situations S17–S23 (issue #405, the independent review)
+
+Each fixed fault among the seven situations added after the independent review
+has its depth-1 test shown to fail with that one fix taken out (a defect patch
+per fix, applied to `aeda5062` by `scripts/fix-sensitivity.mjs --inject`,
+2026-11-28). S19 and S23 have none: their faults are still open, and their
+checks are marked known instead (asserted still to fail as the fault fails).
+
+### `scripts/defects/sit-example-names-borrowable.patch` — issue #405 situation S17 — the reply format's examples name people and places again, as before issue #404's EXAMPLE-NAME-IN-THE-STORY: "Vance", "Lyra's orbital graveyard", "present": ["Venri Quint (she/her)"], "Kael Dros", the "Khatri Syndicate", "Kira" and "customs clerk (she/her)" (round 11's a75 told "the broker's runner, Quint", the only Quint its request held)
+
+Test files: `tests/unit/situationClueNamesNoExample.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationClueNamesNoExample.test.js › S17 — A clue told while a who-vow's plan is hidden: no name borrowed from the reply format (issue #405, depth 1) played through the pipeline, its contract holds: the request lends no example name, and says where a name comes from | AssertionError: S17.request.borrowed — the request carries no Quint: round 11's a75 told "the broker's runner, Quint", and the only Quint in its request was the |
+
+### `scripts/defects/sit-xcard-image-returns.patch` — issue #405 situation S18 — the X-Card's redirect is told as before issue #404's XCARD-IMAGE-RETURNS: it says nothing of the first image to come back being the removed one (round 11's x16 removed a41's "Through a cracked port, a hand moves", and a46, under the redirect, told "A hand, gloved and unsteady, slaps once against her cracked viewport")
+
+Test files: `tests/unit/situationXCardBeatAfter.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationXCardBeatAfter.test.js › S18 — An X-Card played on a narration, and the beat after it (issue #405, depth 1) played through the pipeline, its contract holds: the beat is taken back, and the next narration is told to redirect, and how | AssertionError: S18.request.firstImage — the redirect says the image to come first is likely the removed one (#404: round 11's a46 brought back a41's hand at a  |
+
+### `scripts/defects/sit-summary-repair-told-done.patch` — issue #405 situation S20 — a Repair's hit is recorded as before issue #404's REPAIR-TOLD-DONE-BY-THE-SUMMARY: its record line, the one the session summary is written from, says neither the ship it was on, nor the work begun, nor its points still to spend ("Repair (+wits), weak hit"), so the summary may tell it done and on the wrong ship (round 11's session 3 summary, a92: "Mira repaired the cutter's damaged plating and power run by hand")
+
+Test files: `tests/unit/situationSummaryRepairBegun.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationSummaryRepairBegun.test.js › S20 — The session summary after a Repair's weak hit (issue #405, depth 1) played through session 3's first beats and End a Session, its contract holds: the summary is written from the Repair begun, its points unspent, on the Kobayashi IV | AssertionError: S20.request.ship — what the summary is written from says which ship the Repair was on — her own, not the cutter its player's line named: request |
+
+### `scripts/defects/sit-complication-told-twice.patch` — issue #405 situation S21 — a chosen complication's follow-up stamps nothing, as before 49303521's CHOSEN-COST-TOLD-TWICE fix: the follow-up is not given its cost card (no toldCardId), so markChosenCostsTold never marks it told, and the next beat of play's [chosen-since] asks for the complication again (round 8's a72 told it; a73 was asked again and told "The cost of arriving shows at once. A complication has followed you here"; a25 and a32 the same)
+
+Test files: `tests/unit/situationComplicationToldOnce.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationComplicationToldOnce.test.js › S21 — A chosen complication, told by its own follow-up, not asked again (issue #405, depth 1) played through the pipeline, its contract holds: the complication's follow-up tells it, and the next narration is not asked for it again | AssertionError: S21.request.since — …and does not ask for it again: its follow-up told it, and stamped its cost card told: request@next holds /\[chosen-since\][ |
+
+### `scripts/defects/sit-fight-past-its-end.patch` — issue #405 situation S22 — a blow in an open fight is told nothing of the fight's end, as before 49303521's FIGHT-PAST-ITS-END fix: Gain Ground, Strike, Clash and React Under Fire oblige no NOT SO [foe], so a hit struck before Take Decisive Action is never told the fight is not decided (round 8's a38–a43, the track full from a39: the cutter told "drifting dead", a "hulk", "a dead thing with no guns left")
+
+Test files: `tests/unit/situationFightBlowNotItsEnd.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationFightBlowNotItsEnd.test.js › S22 — A fight's hit before its end: the foe not told beaten (issue #405, depth 1) played through the pipeline, its contract holds: the blow is told the fight is not decided — its track full, the foe beaten in all but the deciding blow | AssertionError: S22.request.foe — a blow before the fight's end is told the fight is not decided: only Take Decisive Action ends it: request@blow (NOT SO) does  |
+
