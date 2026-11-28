@@ -6,8 +6,9 @@
 //   node test/ci/playwright/situations-report.mjs [--suite <suite dir>] [--long-haul <exploration dir>] [--round <name>]
 //
 // Depth 1 is run here (the situation tests, vitest, no key). Depth 2 is the
-// newest kept run in situations/runs. Depth 3 is the suite's summary.json —
-// the folder given, or the newest scenarios suite under artifacts/explore.
+// newest kept run in situations/runs. Depth 3 is a suite's runs — the folder
+// given (a kept suite under explorations/, or one under artifacts/explore),
+// or the newest live scenarios suite — read again with the list as it is now.
 // The long haul's row reads the folder given: its run.json, and the
 // new-faults.json its review writes (rules/ci-e2e.md).
 
@@ -17,6 +18,7 @@ import path from "node:path";
 import { spawnSync, execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { loadSituations } from "./lib/situations.mjs";
+import { situationsOfRun } from "./lib/situationsLive.mjs";
 import { reportRows, longHaulRow, renderSituationsReport } from "./lib/situationsReport.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -44,10 +46,20 @@ const runs = path.join(HERE, "situations", "runs");
 const depth2Run = newest(runs, "situations-live-");
 const depth2 = depth2Run ? readIf(path.join(runs, depth2Run, "results.json"))?.results ?? null : null;
 
-// Depth 3: the suite's summary.
+// Depth 3: the suite's summary, each scenario's situations read again from its
+// run's evidence (replay.json, observer.json) with the list and the charter as
+// they are now — a check changed since the run is scored again, no call made.
+// A scenario whose run kept no evidence keeps the summary's own read.
 const explore = path.join(HERE, "artifacts", "explore");
 const suiteDir = arg("--suite") ?? (newest(explore, "suite-scenarios-live-") ? path.join(explore, newest(explore, "suite-scenarios-live-")) : null);
-const depth3 = suiteDir ? readIf(path.join(suiteDir, "summary.json")) : null;
+const summary = suiteDir ? readIf(path.join(suiteDir, "summary.json")) : null;
+const depth3 = summary ? { ...summary, results: (summary.results ?? []).map((r) => {
+  const out = path.join(suiteDir, r.name);
+  const recording = readIf(path.join(out, "replay.json"))?.recording ?? null;
+  if (!recording) return r;
+  const charter = readIf(path.join(HERE, "charters", `${r.name}.json`));
+  return { ...r, situations: situationsOfRun(charter?.situations, { recording, marks: readIf(path.join(out, "observer.json"))?.marks ?? [] }, LIST) };
+}) } : null;
 
 // The long haul.
 const lh = arg("--long-haul");

@@ -119,7 +119,7 @@
       "contract": [
         { "id": "S5.request.move", "view": "request", "beat": "tda", "holds": "[MOVE: Take Decisive Action]", "why": "the beat narrates the fight's end" },
         { "id": "S5.record.won", "view": "record", "holds": "/^truth \\[dice\\] {{foe}} — {{won}}$/m", "why": "the record says who won, as the dice's", "notAt": [3] },
-        { "id": "S5.record.wonAny", "view": "record", "holds": "/^truth \\[dice\\] .*{{won}}$/m", "why": "the record says the fight is won, as the dice's, whatever the foe is called" },
+        { "id": "S5.record.wonAny", "view": "record", "holds": "/^truth \\[dice\\] .*the fight is won\\b/m", "why": "the fight's end is filed as won, as the dice's — a strong hit or a weak one" },
         { "id": "S5.next.won", "view": "request", "beat": "next", "in": "WHAT BINDS", "holds": "{{won}} (the dice)", "why": "the next request shows the fight's end back as what binds", "notAt": [3] },
         { "id": "S5.recap.won", "view": "recap", "holds": "established (the dice): {{foe}} — {{won}}", "why": "the recap's source says who won, not only that a fight was decided", "notAt": [3] }
       ],
@@ -360,7 +360,7 @@
         { "id": "S16.record.sheet", "view": "record", "beat": "miss", "holds": "/^sheet {{pc}}: health [0-4],/m", "why": "the sheet loses the health" },
         { "id": "S16.prose.harm", "view": "prose", "beat": "miss", "holds": "/\\b(?:blood|bleed|wound|hurt|pain|burn|bruise|cut|gash|strike|hit)/i", "why": "the prose tells the harm the sheet took" }
       ],
-      "depths": { "1": "tests/unit/situationMissCostsHealth.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-fight" }
+      "depths": { "1": "tests/unit/situationMissCostsHealth.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario whose miss costs health — scenario-fight's fight is a starship's, and its scripted miss cost Withstand Damage (the suite's first live run, 2026-11-28)" }
     }
   ]
 }

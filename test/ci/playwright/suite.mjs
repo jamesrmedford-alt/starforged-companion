@@ -42,7 +42,7 @@ import path from "node:path";
 import { ARTIFACTS } from "./lib/foundry.mjs";
 import { mayStart, scenarioProblem, scenarioResult, suitePlan, suiteSummary, summaryMarkdown } from "./lib/suite.mjs";
 import { loadSituations } from "./lib/situations.mjs";
-import { liveResult } from "./lib/situationsLive.mjs";
+import { situationsOfRun } from "./lib/situationsLive.mjs";
 
 const MODE = ["rehearsal", "replay"].includes(process.env.EXPLORE_MODE) ? process.env.EXPLORE_MODE : "live";
 const NAME = process.env.EXPLORE_SUITE || "scenarios";
@@ -67,12 +67,7 @@ function situationsOn(charter, out) {
   if (!ids.length) return [];
   const recording = readIf(path.join(out, "replay.json"))?.recording ?? null;
   const marks = readIf(path.join(out, "observer.json"))?.marks ?? [];
-  return ids.map((id) => {
-    const sit = SITUATIONS.situations.find(s => s.id === id);
-    if (!sit) return { id, reached: false, notReached: [], why: "the list has no such situation" };
-    if (!recording) return { id, reached: false, notReached: [], why: "the run kept no recording" };
-    return liveResult(sit, { recording, marks });
-  });
+  return situationsOfRun(ids, { recording, marks }, SITUATIONS);
 }
 
 function runScenario(name, env) {

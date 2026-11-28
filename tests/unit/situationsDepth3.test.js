@@ -18,7 +18,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { findBeats, liveViews, liveResult, recordOfTable } from '../../test/ci/playwright/lib/situationsLive.mjs';
+import { findBeats, liveViews, liveResult, recordOfTable, situationsOfRun } from '../../test/ci/playwright/lib/situationsLive.mjs';
 import { loadSituations, situation, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
 import { scenarioResult, suiteSummary, summaryMarkdown } from '../../test/ci/playwright/lib/suite.mjs';
 
@@ -78,6 +78,19 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     expect(r.checks.map(c => [c.id, c.ok])).toEqual([['S0.request.move', true], ['S0.record.won', false], ['S0.prose.fire', true], ['S0.facts.wake', true]]);
     expect(r.checks.find(c => c.id === 'S0.record.won').detail).toBe('no record for beat "tda"');
     expect([r.held, r.broke]).toEqual([2, 1]);
+  });
+
+  it('a scenario\'s situations read by the list as it is given: one it lacks, and a run with no recording, are said so — never a pass', () => {
+    const list = { situations: [FIGHT] };
+    const [found, missing] = situationsOfRun(['S0', 'S99'], { recording: R11, marks: [] }, list);
+    expect(found).toEqual(liveResult(FIGHT, { recording: R11, marks: [] }));
+    expect(missing).toMatchObject({ id: 'S99', reached: false, why: 'the list has no such situation' });
+    expect(situationsOfRun(['S0'], { recording: null }, list)[0]).toMatchObject({ reached: false, why: 'the run kept no recording' });
+    // A check changed since the run is scored on the same evidence: the same run, a check loosened, holds.
+    const loosened = { ...FIGHT, beats: FIGHT.beats.filter(b => b.id !== 'gone'),
+      contract: FIGHT.contract.map(c => (c.id === 'S0.record.won' ? { ...c, beat: undefined, holds: '/^sheet /m' } : c)) };
+    const marks = [{ step: 'a39', table: table([]) }];
+    expect(situationsOfRun(['S0'], { recording: R11, marks }, { situations: [loosened] })[0].checks.find(c => c.id === 'S0.record.won').ok).toBe(true);
   });
 
   it('every situation the scenarios name is in the list, and every situation assigned depth 3 names a scenario that names it', () => {

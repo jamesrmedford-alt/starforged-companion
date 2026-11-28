@@ -141,3 +141,22 @@ export function liveResult(sit, run) {
   }
   return out;
 }
+
+/**
+ * A scenario's situations read on its run: each id its charter names, by the
+ * list as it is given — the suite's read as a run ends, and the report's read
+ * of a kept run again (situations-report.mjs), so a check changed since is
+ * scored on the same evidence with no call.
+ *
+ * @param {string[]} ids — the charter's `situations`
+ * @param {{ recording: Object|null, marks?: Array<Object> }} run
+ * @param {{ situations: Array<Object> }} list
+ */
+export function situationsOfRun(ids, run, list) {
+  return (Array.isArray(ids) ? ids : []).map((id) => {
+    const sit = (list?.situations ?? []).find(s => s.id === id);
+    if (!sit) return { id, reached: false, notReached: [], why: "the list has no such situation" };
+    if (!run?.recording) return { id, reached: false, notReached: [], why: "the run kept no recording" };
+    return liveResult(sit, run);
+  });
+}
