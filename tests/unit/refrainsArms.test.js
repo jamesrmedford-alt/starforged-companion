@@ -14,8 +14,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { narrationsOf, lockedIn, beatsToAsk, armRequest, writtenAgain, guardsOf, verdict, WINDOW } from '../../test/ci/playwright/lib/arms.mjs';
-import { sectionId } from '../../test/ci/playwright/lib/claude.mjs';
+import { narrationsOf, lockedIn, beatsToAsk, armRequest, writtenAgain, guardsOf, verdict, WINDOW, PLAY_KINDS, armRewrite, withWornList } from '../../test/ci/playwright/lib/arms.mjs';
+import { sectionId, rewriteBody } from '../../test/ci/playwright/lib/claude.mjs';
 
 const RUN = fileURLToPath(new URL('../../test/ci/playwright/explorations/long-haul-live-20261127-202557/replay.json', import.meta.url));
 const R10 = JSON.parse(readFileSync(RUN, 'utf8')).recording;
@@ -132,5 +132,44 @@ describe('scoring, guards and the rule', () => {
     // Arm 4 misses the bar at the third asking (0.5 > 0.375); arm 5 breaks a guard arm 0 did not.
     expect(v.winners).toEqual([1]);
     expect(v.guardsBroken).toMatchObject({ 0: 0, 5: 1 });
+  });
+});
+
+describe('Part 7\'s step 5: an arm applied to a live run\'s requests as the runner forwards them', () => {
+  const STANDING = JSON.parse(readFileSync(fileURLToPath(new URL('../../test/ci/playwright/explorations/standing-scene-live-20261128-041322/replay.json', import.meta.url)), 'utf8')).recording;
+  const beforeStep = (step) => STANDING.exchanges.slice(0, STANDING.exchanges.findIndex(x => x.step === step && PLAY_KINDS.test(x.kind)));
+  const bodyOf = (system, user) => JSON.stringify({ model: 'm', max_tokens: 10, system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }], messages: [{ role: 'user', content: user }] });
+
+  it('rewriteBody changes each system block and the last user text, keeps the blocks\' other fields, and is null when nothing changes', () => {
+    const out = rewriteBody(bodyOf('A\n## X', 'hello\n## PLAYER NARRATION\nline'), { label: 'L', system: t => t.replace('A', 'B'), user: t => `${t}!` });
+    const sent = JSON.parse(out.body);
+    expect(sent.system[0]).toEqual({ type: 'text', text: 'B\n## X', cache_control: { type: 'ephemeral' } });
+    expect(sent.messages[0].content).toBe('hello\n## PLAYER NARRATION\nline!');
+    expect(out).toMatchObject({ system: 'B\n## X', user: 'hello\n## PLAYER NARRATION\nline!', label: 'L' });
+    expect(rewriteBody(bodyOf('A', 'b'), { system: t => t })).toBeNull();
+    expect(rewriteBody('not json', { system: t => `${t}x` })).toBeNull();
+    expect(rewriteBody(bodyOf('A', 'b'), null)).toBeNull();
+  });
+
+  it('arm 4 reads the run\'s own narrations so far: at the standing scene\'s a12, the guard and the clerk, and its line before the player\'s', () => {
+    const rw = armRewrite(4)('callNarratorAPI>narratePacedInput', {}, beforeStep('a12'));
+    expect(rw.label).toBe('arm 4: guard, clerk');
+    expect(rw.user('## RECENT SCENE\n\nx\n\n## PLAYER NARRATION\n\nI wait.')).toBe('## RECENT SCENE\n\nx\n\n\n## WHAT THE LAST NARRATIONS KEPT SHOWING\n\nShown in each of the last 6 narrations and doing nothing new: guard, clerk — leave them out of this beat unless they act.\n\n## PLAYER NARRATION\n\nI wait.');
+    // Under six narrations, or a call that is not a narration of play, it changes nothing.
+    expect(armRewrite(4)('callNarratorAPI>narratePacedInput', {}, beforeStep('a4'))).toBeNull();
+    expect(armRewrite(4)('callHaiku>runConsistencyCheck', {}, beforeStep('a12'))).toBeNull();
+  });
+
+  it('arm 3 sets the worn list to every detail in three of the last six, people included and uncapped — added to THIS BEAT\'S PROSE where the module wrote none', () => {
+    const rw = armRewrite(3)('callNarratorAPI>narrateResolution', {}, beforeStep('a12'));
+    expect(rw.label).toMatch(/^arm 3: .*guard/);
+    expect(rw.system(SYSTEM)).toContain('player\'s line turns on it:\n- ');
+    expect(rw.system(SYSTEM)).not.toContain('- pen\n');
+    const none = "## NARRATOR ROLE AND VOICE\nx\n\n## THIS BEAT'S PROSE\n\nShape: open on a sound.\n\n## SCENE\ny";
+    const added = rw.system(none);
+    expect(added).toContain("## THIS BEAT'S PROSE\n\nShape: open on a sound.\n\n### DETAILS ALREADY WORN\n\n");
+    expect(added.indexOf('### DETAILS ALREADY WORN')).toBeLessThan(added.indexOf('## SCENE'));
+    expect(withWornList('no prose section', ['a'])).toBe('no prose section');
+    expect(() => armRewrite(2)).toThrow(/arm 3 or 4/);
   });
 });
