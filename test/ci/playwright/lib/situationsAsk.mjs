@@ -56,11 +56,13 @@ export function replyViews(raw) {
 /**
  * Whether a request asks for a fact block. Every narration does; an `@scene`
  * answer is told to write none (narratorPrompt.js ANSWER_BLOCK: "## ANSWER
- * NOW … Write no JSON block."), and its reply is held to that.
+ * NOW … Write no JSON block."), and its reply is held to that; the session
+ * summary is asked for its sentences as a JSON list and no fact block
+ * (summaryView.js SESSION_SUMMARY_SYSTEM_PROMPT: "Reply with JSON only: [{"text"…").
  */
 export function asksForFactBlock(body) {
   const text = `${textOf(body?.system)}\n${userOf(body)}`;
-  return !/^## ANSWER NOW\n[\s\S]*?Write no JSON block\./m.test(text);
+  return !/^## ANSWER NOW\n[\s\S]*?Write no JSON block\./m.test(text) && !/^Reply with JSON only: \[\{"text"/m.test(text);
 }
 
 /**

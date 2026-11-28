@@ -1407,9 +1407,28 @@ without paying to read them again.
 
 ### The situations: a fixed list checked at three depths every round (issue #405)
 
-`test/ci/playwright/situations/list.json` is what play must get right — S1 to S16, each with
+`test/ci/playwright/situations/list.json` is what play must get right — S1 to S23, each with
 its start, its beats and its contract — read by every depth (`lib/situations.mjs`), so they
-cannot drift apart. A fault the long haul finds that no situation covers adds one.
+cannot drift apart. A fault the long haul finds that no situation covers adds one, under the
+next number.
+
+- **A check read at depth 2 or 3 is shown to fail** (`failsOn`, required there;
+  `lib/situationsProof.mjs`, `tests/unit/situationsFailOn.test.js`): samples it must fail on —
+  a kept exchange (`{ run, step, kind, user? }`; a kept suite's scenario is
+  `"<suite>/<scenario>"`), a kept depth-2 asking (`{ askings, situation, beat, n }`), or a
+  request depth 1 exported (`{ request, beat }`, where a known fault is open). A real breach is
+  preferred; a seeded one (`edit: [{ from, to }]`) must hold on the sample as kept, so the edit
+  is what breaks it; `"none: <why>"` where neither can be had. A check no breach can fail is
+  not a check: S16's harm check matched "cutter" in every reply.
+- **A situation's start is checked before its contract** (`premise`, required with depth 3):
+  depth 1 asserts it, and at depth 3 a premise that fails makes the situation **not staged** —
+  never held, never broken: the scenario is to be restaged.
+- **A known fault is shown only by its signature** (`knownShows`): a known check that fails
+  without it in its failure's detail is broken, and one that holds is "not shown".
+- **Views:** a beat's `request`; the consistency `audit`'s request after it (S23); the
+  `record` (with `draft pending:` lines); the `recap`'s source; the `prose` (`outside:
+  "speech"` takes its quoted speech out) and the fact block. A depth past the first is a test,
+  a tool or a scenario, or `"owed: …"` or `"none: …"` with its why.
 
 - **Depth 1, the played beat, in `npm test`:** `tests/unit/situation<Name>.test.js` plays a
   situation on a booted table (`tests/helpers/situationTable.js`) through the real pipeline,
@@ -1423,7 +1442,8 @@ cannot drift apart. A fault the long haul finds that no situation covers adds on
   situation's prose and fact-block checks, the module's certain checks on the request's lines,
   and the fact block's shape (none, where the request asks for none: an `@scene` answer);
   `SITUATIONS_JUDGES=1` asks the judge and the audit on each live
-  reply and K times on the kept run's own. Kept in `situations/runs/situations-live-<stamp>/`;
+  reply and K times on the kept run's own, each verdict kept with its asking's number and the
+  lines it quoted (`n`, `quotes`). Kept in `situations/runs/situations-live-<stamp>/`;
   `tests/unit/situationsMeasure.test.js` replays the newest with no key and fails on a request
   asked that is no longer the kept one — ask again. A check changed since is scored again with
   no key: `node test/ci/playwright/situations.mjs --rescore <run>`. An overloaded or

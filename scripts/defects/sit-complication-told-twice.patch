@@ -1,0 +1,59 @@
+Defect: issue #405 situation S21 — a chosen complication's follow-up stamps nothing, as before 49303521's CHOSEN-COST-TOLD-TWICE fix: the follow-up is not given its cost card (no toldCardId), so markChosenCostsTold never marks it told, and the next beat of play's [chosen-since] asks for the complication again (round 8's a72 told it; a73 was asked again and told "The cost of arriving shows at once. A complication has followed you here"; a25 and a32 the same)
+Tests: tests/unit/situationComplicationToldOnce.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab..bb49419 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -4553,17 +4553,12 @@ function sceneAnswerText(raw, campaignState, { matchedEntityIds = [], narrationI
+  *                                          one the move was on: its plan's
+  *                                          next danger is the peril (issue
+  *                                          #362 AC11)
+- * @param {string|null} [args.toldCardId]  — the cost card a chosen complication
+- *                                          was picked on: this narration tells
+- *                                          its cost, and stamps it told, so the
+- *                                          next narration's [chosen-since] does
+- *                                          not tell it again (CHOSEN-COST-TOLD-TWICE)
+  * @param {Object}  args.campaignState
+  * @returns {Promise<string|null>} the rendered narration text or null on skip / failure
+  */
+ export async function narrateOracleFollowup({
+   kind, oracleName, question = '', rolledLine, campaignState, speakerActorId = null, oracleCardId = null, scope = null,
+-  trackId = null, toldCardId = null,
++  trackId = null,
+ }) {
+   const sessionId = campaignState?.currentSessionId ?? null;
+ 
+@@ -4663,9 +4658,6 @@ export async function narrateOracleFollowup({
+     sideDataApplied = true;
+ 
+     await postOracleNarrationCard({ text, kind, oracleName, sessionId, narrationId, oracleCardId });
+-    // A chosen complication's cost is told here: its card is stamped, so the
+-    // next narration is not asked to tell it again (CHOSEN-COST-TOLD-TWICE).
+-    if (toldCardId) await markChosenCostsTold([{ cardId: toldCardId }], narrationId);
+     reportNarratedOracle(kind, rolledLine);
+     // The narration of a roll the table made — discovery by nature (#286 D4).
+     scheduleNarrationCapture(text, campaignState, { detect: true, source: 'oracle_followup', actorId: character?.actorId ?? null, narrationId });
+@@ -4681,7 +4673,6 @@ export async function narrateOracleFollowup({
+         if (text?.trim()) {
+           sideDataApplied = true;
+           await postOracleNarrationCard({ text, kind, oracleName, sessionId, narrationId, oracleCardId });
+-          if (toldCardId) await markChosenCostsTold([{ cardId: toldCardId }], narrationId);
+           reportNarratedOracle(kind, rolledLine);
+           scheduleNarrationCapture(text, campaignState, { detect: true, source: 'oracle_followup', actorId: character?.actorId ?? null, narrationId });
+           return text;
+diff --git a/src/oracles/oracleFollowup.js b/src/oracles/oracleFollowup.js
+index 056063a..b89ef6e 100644
+--- a/src/oracles/oracleFollowup.js
++++ b/src/oracles/oracleFollowup.js
+@@ -228,9 +228,6 @@ async function runOracleFollowup(args) {
+       // the move was on (issue #362 AC11).
+       scope:          typeof args?.scope === "string" ? args.scope.slice(0, 32) : null,
+       trackId:        typeof args?.trackId === "string" && args.trackId ? args.trackId.slice(0, 64) : null,
+-      // The cost card a chosen complication was picked on: this narration
+-      // tells its cost, and stamps it so (CHOSEN-COST-TOLD-TWICE).
+-      toldCardId:     typeof args?.sufferCardId === "string" && args.sufferCardId ? args.sufferCardId.slice(0, 64) : null,
+       // The raw card narrated: its follow-up card names it, so an X-Card on
+       // the narration takes the card's result out of RECENT ORACLE RESULTS
+       // (issue #345 AA01).

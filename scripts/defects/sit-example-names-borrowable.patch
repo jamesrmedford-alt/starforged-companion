@@ -1,0 +1,124 @@
+Defect: issue #405 situation S17 — the reply format's examples name people and places again, as before issue #404's EXAMPLE-NAME-IN-THE-STORY: "Vance", "Lyra's orbital graveyard", "present": ["Venri Quint (she/her)"], "Kael Dros", the "Khatri Syndicate", "Kira" and "customs clerk (she/her)" (round 11's a75 told "the broker's runner, Quint", the only Quint its request held)
+Tests: tests/unit/situationClueNamesNoExample.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 226b0fd..3bfe75e 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -58,8 +58,8 @@ export function appendNpcMarkupInstruction() {
+     '',
+     'Wrap each piece of NPC dialogue in <npc>…</npc> tags. Examples:',
+     '',
+-    '  She pauses. <npc>"You can\'t be serious."</npc> The lights flicker.',
+-    '  <npc>"You won\'t find them there,"</npc> he says, not looking up.',
++    '  Vance pauses. <npc>"You can\'t be serious."</npc> The lights flicker.',
++    '  <npc>"You won\'t find them there,"</npc> Kira says, not looking up.',
+     '',
+     'Rules:',
+     '- Only NPC speech. Player-character speech does NOT get tagged',
+@@ -70,7 +70,7 @@ export function appendNpcMarkupInstruction() {
+     '- Quoted text that is NOT spoken dialogue (a sign, a comm transmission',
+     '  read aloud, a remembered phrase) is NOT tagged.',
+     '- The narrator voice handles everything outside <npc> tags, including',
+-    '  attribution ("he says", "she replies"), action beats, and',
++    '  attribution ("Vance says", "she replies"), action beats, and',
+     '  description.',
+     '- Tags appear inside the prose body only, not inside the sidecar JSON.',
+   ].join('\n');
+@@ -97,22 +97,22 @@ export function appendSidecarInstruction(options = {}) {
+     '    ```json',
+     '    {',
+     '      "newTruths": [',
+-    '        { "subject": "<a person>", "fact": "holds the crate the PC handed them", "from": "line" },',
+-    '        { "subject": "<a person>", "fact": "walks with a slight limp" }',
++    '        { "subject": "Vance", "fact": "holds the crate the PC handed him", "from": "line" },',
++    '        { "subject": "Vance", "fact": "Walks with a slight limp" }',
+     '      ],',
+     '      "stateChanges": [',
+-    '        { "subject": "<a person>", "attribute": "location", "value": "aboard their shuttle", "from": "line" },',
+-    '        { "subject": "cargo bay",  "attribute": "door",     "value": "open" }',
++    '        { "subject": "Vance",     "attribute": "location", "value": "aboard his shuttle", "from": "line" },',
++    '        { "subject": "cargo bay", "attribute": "door",     "value": "open"   }',
+     '      ]' + (sceneFrameEnabled ? ',' : ''),
+   ];
+   if (sceneFrameEnabled) {
+     exampleLines.push(
+       '      "sceneFrame": {',
+-      '        "location":  "<where the player characters are>",',
+-      '        "present":   ["<a player character>", "<a person here> (<their pronouns, as she/her>)"],',
+-      '        "remote":    ["<a person heard over a comm>"],',
+-      '        "situation": "<the situation, in one sentence>",',
+-      '        "question":  "<the question the scene turns on>"',
++      '        "location":  "Lyra\'s orbital graveyard",',
++      '        "present":   ["Venri Quint (she/her)"],',
++      '        "remote":    ["Vance"],',
++      '        "situation": "Hailing Vance\'s shuttle across the debris field",',
++      '        "question":  "Will Vance let them board?"',
+       '      }',
+     );
+   }
+@@ -159,9 +159,9 @@ export function appendSidecarInstruction(options = {}) {
+     '- A fact the player\'s own line states is always tagged "from": "line" —',
+     '  what their character does, says, gives or carries, and where they and',
+     '  whoever is with them are — in the line\'s own words. E.g. the line "I',
+-    '  hand <a person> the datapad and wait with them in the cargo bay" states',
+-    '  { "subject": "<that person>", "fact": "holds the datapad the PC handed them",',
+-    '  "from": "line" } and { "subject": "<that person>", "attribute": "location",',
++    '  hand Kael the datapad and wait with him in the cargo bay" states',
++    '  { "subject": "Kael Dros", "fact": "holds the datapad the PC handed him",',
++    '  "from": "line" } and { "subject": "Kael Dros", "attribute": "location",',
+     '  "value": "in the cargo bay with the PC", "from": "line" }.',
+     // RECAP-TOLD-A-PLACE-SHE-HAD-LEFT (issue #397, Code fix 3): a player
+     // character's own place in a state change bound and went stale as the
+@@ -181,8 +181,8 @@ export function appendSidecarInstruction(options = {}) {
+     `  character${sceneFrameEnabled ? ' other than a player character' : ''} is (their location, the vessel or structure they are`,
+     '  aboard) or their physical condition (wounded, dying, well), you MUST',
+     '  emit a stateChange for that character recording it — e.g.',
+-    '  { "subject": "<a person>", "attribute": "location", "value": "aboard',
+-    '  their shuttle, off the station\'s ring" } or { "subject": "<a person>", "attribute":',
++    '  { "subject": "Vance", "attribute": "location", "value": "aboard his',
++    '  shuttle in the graveyard" } or { "subject": "Vance", "attribute":',
+     '  "condition", "value": "life support failing" }. Continuity depends',
+     '  on these; do not leave them to inference.',
+     '- REQUIRED: when your prose establishes WHY a character is somewhere,',
+@@ -193,7 +193,7 @@ export function appendSidecarInstruction(options = {}) {
+     '  bring up later — an object handed over or taken, a price or a debt, a',
+     '  code or password, a count, a deal or a promise, a name said in passing,',
+     '  a mark or injury — you MUST emit a newTruth recording it exactly (the',
+-    '  item, the number, the words), e.g. { "subject": "<a person>", "fact":',
++    '  item, the number, the words), e.g. { "subject": "Kael Dros", "fact":',
+     '  "gave the PC the brass key to cargo locker 7" }. At most five of these',
+     '  per response: the ones most likely to matter later.',
+     '- Name sparingly. Give a proper name only to a character who will matter',
+@@ -213,9 +213,9 @@ export function appendSidecarInstruction(options = {}) {
+     '  anchoring their identity — who or what they are, their role',
+     '  in this context, their agenda, their relationship to the player',
+     '  character, and (for a person) the pronouns your prose used for them —',
+-    '  e.g. { "subject": "<a person>", "fact": "dockmaster at <a station>',
+-    '  (<their pronouns>); meeting the PC here for the first time" } or',
+-    '  { "subject": "<a faction>", "fact": "bounty-hunting cartel;',
++    '  e.g. { "subject": "Kael Dros", "fact": "dockmaster at Bleakhold',
++    '  Station (he/him); meeting the PC here for the first time" } or',
++    '  { "subject": "Khatri Syndicate", "fact": "bounty-hunting cartel;',
+     '  pursuing the PC for an outstanding debt" }. Without this anchor,',
+     '  the same entity can be written differently — or regendered — each',
+     '  turn.',
+@@ -263,7 +263,7 @@ export function appendSidecarInstruction(options = {}) {
+       // Issue #402, change 2: an unnamed person's pronoun had nowhere to live
+       // but a card — round 10's clerk was "her", then "he" after the break.
+       '  "present". An entry may end with its person\'s pronouns as your prose',
+-      '  gives them — "<a person> (she/her)", "<a person> (he/him)"; the first set given is kept for',
++      '  gives them — "customs clerk (she/her)"; the first set given is kept for',
+       '  them. "situation": the',
+       '  situation in one sentence. Include it on EVERY response — it replaces',
+       '  the previous snapshot. Keep names exactly as established. When the',
+@@ -1998,7 +1998,7 @@ const PERSPECTIVE_DESCRIPTIONS = {
+     'other characters speak ABOUT the player character, use the recorded ' +
+     'pronouns from the CHARACTER section.',
+   third_person:
+-    'Refer to characters by name. e.g. "<the character\'s name> feels the deck shudder..." Use ' +
++    'Refer to characters by name. e.g. "Kira feels the deck shudder..." Use ' +
+     'each character\'s recorded pronouns (in the CHARACTER and PARTY sections ' +
+     'and on their card) exactly as given. If no pronouns are recorded for ' +
+     'someone, do not infer gender from their name — write around it or use ' +

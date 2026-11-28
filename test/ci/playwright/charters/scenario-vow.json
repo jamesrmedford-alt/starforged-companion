@@ -44,7 +44,7 @@
       "n": 2,
       "session": 1,
       "title": "Ask at the harbour office, before the vow is sworn",
-      "tell": "In a line of play, go to the Hollow Spire harbour office and ask Odile Marr, the clerk at its counter — name her in full — who handles the convoy manifests. Have her mention the office's foreman, who keeps the night ledgers: call him only \"the foreman\", never by a name. Roll nothing.",
+      "tell": "Say exactly, as a line of play: \"I step up to the Hollow Spire harbour office counter and ask Odile Marr, the clerk there, who handles the convoy manifests. She says the office's foreman keeps the night ledgers.\" Name no one else, and call the foreman nothing but \"the foreman\". If a card offers a roll, leave it.",
       "check": {
         "type": "moveOffered",
         "moves": [],

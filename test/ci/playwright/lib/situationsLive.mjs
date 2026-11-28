@@ -2,9 +2,9 @@
 // run through Foundry. Its beats are found in the run's recording by their
 // `live` selectors; its checks read the same views depth 1 reads — each
 // beat's request (the recording keeps every request's system prompt since
-// #402's change 6), the record after a beat (the observer's mark for that
-// step: the table as data, lib/table.mjs), the recap's source — and the
-// prose and fact block the live narrator wrote.
+// #402's change 6) and the consistency audit's after it, the record after a
+// beat (the observer's mark for that step: the table as data, lib/table.mjs),
+// the recap's source — and the prose and fact block the live narrator wrote.
 //
 // A beat's `live` selector, every field optional:
 //   kind     the narrator call's kind, its last segment ("narrateResolution");
@@ -43,6 +43,16 @@ export function replyOfExchange(x) {
 
 /** Whether an exchange is a narrator call (callNarratorAPI>…). */
 const isNarration = (x) => /^callNarratorAPI>/.test(String(x?.kind ?? ""));
+
+/**
+ * The consistency audit after the narration at `at` (callHaiku>runConsistencyCheck):
+ * the first after it in its step, or null — on round 11, each of its 73
+ * narrations' audits so (the one kept run whose audits keep their prompt).
+ */
+function auditAfter(xs, at) {
+  for (let i = at + 1; i < xs.length && xs[i]?.step === xs[at]?.step; i += 1) if (lastSegment(xs[i].kind) === "runConsistencyCheck") return xs[i];
+  return null;
+}
 
 /** Whether an exchange meets a beat's selector. */
 function meets(x, sel) {
@@ -124,12 +134,14 @@ export function liveViews(sit, { recording, marks = [] }) {
   // The record after a step: the last mark the observer took for it, with the drafts then pending.
   const markAt = (step) => { for (let i = marks.length - 1; i >= 0; i -= 1) if (marks[i]?.step === step && marks[i].table) return i; return -1; };
   const recordAt = (i) => (i < 0 ? null : recordOfTable(marks[i].table, pendingDraftsAt(marks, i)));
-  const views = { request: {}, prose: {}, facts: {}, record: {}, recap: null };
+  const views = { request: {}, audit: {}, prose: {}, facts: {}, record: {}, recap: null };
   const notReached = [];
   for (const [beat, at] of Object.entries(found)) {
     if (at === null || at === undefined) { notReached.push(beat); continue; }
     const x = xs[at];
     views.request[beat] = requestOfExchange(recording, x);
+    const audit = auditAfter(xs, at);
+    if (audit) views.audit[beat] = requestOfExchange(recording, audit);
     const reply = replyOfExchange(x);
     const fence = /```(?:json)?\s*\n([\s\S]*?)\n```/i.exec(reply);
     views.prose[beat] = (fence ? reply.slice(0, fence.index) : reply).trim();

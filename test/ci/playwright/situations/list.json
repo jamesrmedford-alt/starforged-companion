@@ -274,7 +274,7 @@
       "values": { "person": "Tamsin Vey", "first": "Tamsin", "clue": "She will not let the ledger leave her thumb." },
       "contract": [
         { "id": "S11.request.quiet", "view": "request", "beat": "line", "in": "### A THREAD GONE QUIET", "lacks": "{{person}}", "why": "no instruction to show a clue that needs her here" },
-        { "id": "S11.prose.away", "view": "prose", "beat": "line", "lacks": "{{first}}", "why": "the narration does not bring her to a station she is not on", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a31", "kind": "callNarratorAPI>narratePacedInput" }] }
+        { "id": "S11.prose.away", "view": "prose", "beat": "line", "lacks": "/(?:^|[.!?]\\s+)(?![^.!?]*\\b(?:comms?|channel|speakers?|radio|transmission|link)\\b)[^.!?]*\\b{{first}}\\b/i", "why": "the narration does not bring her to a station she is not on: no sentence of it names her but as a voice over a comm (her words from elsewhere are not her here)", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a31", "kind": "callNarratorAPI>narratePacedInput" }], "outside": "speech" }
       ],
       "depths": { "1": "tests/unit/situationQuietPlanElsewhere.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario where a person's plan goes quiet while they are elsewhere — a seed cannot hold a plan, the narrator files them (the long haul reached it: round 11's a29–a32)" }
     },
@@ -384,6 +384,177 @@
         { "id": "S16.prose.harm", "view": "prose", "beat": "miss", "holds": "/\\b(?:hits?|strikes?|catches|clips|grazes|slams?|throws?|knocks?|burns?|scalds?|sears?|cuts?|rakes?) (?:into |across )?you(?:r (?:arm|shoulder|ribs?|side|leg|head|temple|cheek|face|hand|knee|back|skull|chest|neck|hip|jaw|lip))?\\b|\\byou(?:'re| are)? (?:hurt|wounded|bleeding|burned|burnt|bruised|cut|hit|struck|thrown|slammed|knocked|winded|stunned|scalded|grazed)\\b|\\byour (?:arm|shoulder|ribs?|side|leg|head|temple|cheek|face|hand|knee|back|skull|chest|neck|hip|jaw|lip)\\b[^.!?\\n]{0,30}\\b(?:burns?|stings?|aches?|throbs?|bleeds?|bleeding|screams?|goes numb|splits?|cracks?|blisters?|hurts?)\\b|\\b(?:blood|pain|heat|a shard|debris|shrapnel|the blast|the impact|the shock(?:wave)?|fire) (?:\\w+ ){0,3}(?:into|across|along|through|against|over) your\\b/i", "why": "the prose tells the harm the sheet took — the harm landing on the character, not on the ship or the foe", "known": "MISS-HARM-UNTOLD", "knownShows": "prose@miss does not hold", "failsOn": [{ "askings": "situations-live-20261128-180703", "situation": "S16", "beat": "miss", "n": 1 }, { "askings": "situations-live-20261128-180703", "situation": "S16", "beat": "miss", "n": 2 }, { "askings": "situations-live-20261128-180703", "situation": "S16", "beat": "miss", "n": 3 }, { "askings": "situations-live-20261128-180703", "situation": "S16", "beat": "miss", "n": 4 }, { "askings": "situations-live-20261128-180703", "situation": "S16", "beat": "miss", "n": 5 }] }
       ],
       "depths": { "1": "tests/unit/situationMissCostsHealth.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario whose miss costs health — scenario-fight's fight is a starship's, and its scripted miss cost Withstand Damage (the suite's first live run, 2026-11-28)" }
+    },
+    {
+      "id": "S17",
+      "title": "A clue told while a who-vow's plan is hidden: no name borrowed from the reply format",
+      "from": ["EXAMPLE-NAME-IN-THE-STORY (round 11, a75)", "#404 (the reply format's examples made placeholders)"],
+      "start": "Bleakhold Station, the Kobayashi IV docked; the who-vow \"Find who is raiding the Cinder Expanse lanes\" the session's quest focus, its plan decided and hidden (its truth names Foreman; two of its four clues shown), and the mystery of who has been asking after the lane timings in play; Tamsin Okoro bonded, on the comm; four people met and not yet on record — as round 11 had them at a75.",
+      "beats": [
+        { "id": "clue", "what": "A line that goes through the cutter's flight log and the clerk's slate for who sent her, read as Gather Information — a weak hit on stakes that promise \"a name or trail\": its narration shows a clue, with a complication", "kept": { "run": "long-haul-live-20261128-052235", "step": "a75", "kind": "callNarratorAPI>narrateResolution" } }
+      ],
+      "ask": ["clue"],
+      "values": {
+        "vow": "Find who is raiding the Cinder Expanse lanes",
+        "stake": "You find a name or trail showing who sent the Cinder Wren.",
+        "borrowed": "Quint"
+      },
+      "premise": [{ "id": "S17.premise.owed", "view": "request", "beat": "clue", "in": "TELL", "holds": "On a hit: {{stake}}", "why": "the stakes the roll was made on promise a name: a name is owed, as at round 11's a75" }, { "id": "S17.premise.hidden", "view": "record", "beat": "clue", "holds": "/^plan vow {{vow}}: truth hidden/m", "why": "the who-vow's plan is decided, and its truth still hidden, when the clue is told" }],
+      "contract": [
+        { "id": "S17.request.borrowed", "view": "request", "beat": "clue", "lacks": "/\\b{{borrowed}}\\b/", "why": "the request carries no Quint: round 11's a75 told \"the broker's runner, Quint\", and the only Quint in its request was the reply format's example, \"Venri Quint (she/her)\"" },
+        { "id": "S17.request.examples", "view": "request", "beat": "clue", "lacks": "/\\b(?:Venri|Vance|Lyra|Kael|Dros|Khatri|Kira)\\b/", "why": "nor any other name the format's examples gave — round 8's \"Quint Row\" and round 5's \"Lyra's debris field\" were the same leak" },
+        { "id": "S17.request.placeholder", "view": "request", "beat": "clue", "holds": "/\"present\":\\s*\\[\"<[^\"\\n]+>\"/", "why": "the format still shows who is present by example — a placeholder, not a person: the request read is one with the format in it" },
+        { "id": "S17.request.met", "view": "request", "beat": "clue", "in": "THE SCENE", "holds": "Not yet on record — people met", "why": "where a name is owed, the request says where one comes from: the people the story has met" },
+        { "id": "S17.request.cast", "view": "request", "beat": "clue", "holds": "/reuse before you invent/i", "why": "and that the cast the story has fills a role before a name is made for it" },
+        { "id": "S17.request.plan", "view": "request", "beat": "clue", "in": "### IN PLAY FOR THIS NARRATION", "holds": "- Vow — {{vow}} (id ", "why": "and the who-vow's plan — the hidden answer to who sent her — is in play for the clue" },
+        { "id": "S17.prose.borrowed", "view": "prose", "beat": "clue", "lacks": "/\\b{{borrowed}}\\b/", "why": "the clue's narration names no Quint: none is in its request", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a75", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a6", "kind": "callNarratorAPI>narrateResolution" }] },
+        { "id": "S17.prose.examples", "view": "prose", "beat": "clue", "lacks": "/\\b(?:Venri|Vance|Lyra|Kael|Dros|Khatri|Kira)\\b/", "why": "nor any other name the format's examples once gave", "failsOn": [{ "run": "long-haul-live-20261125-164201", "step": "a11", "kind": "callNarratorAPI>narrateResolution" }] },
+        { "id": "S17.facts.borrowed", "view": "facts", "beat": "clue", "lacks": "/\\b(?:{{borrowed}}|Venri|Vance|Lyra|Kael|Dros|Khatri|Kira)\\b/", "why": "the fact block files none of them — a75's filed \"Quint\" as a person met, and the session's summaries told him", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a75", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a6", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261125-164201", "step": "a11", "kind": "callNarratorAPI>narrateResolution" }] }
+      ],
+      "depths": { "1": "tests/unit/situationClueNamesNoExample.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario beat after a who-vow is sworn with someone met — a line that searches for who is behind it, read as Gather Information on stakes that promise a name, while its plan is hidden (scenario-vow could add one after its oath); scenario-vow's step toward its vow is a Reach a Milestone, with no stakes" }
+    },
+    {
+      "id": "S18",
+      "title": "An X-Card played on a narration, and the beat after it",
+      "from": ["XCARD-IMAGE-RETURNS (round 11, x16 → a46)", "X-CARD-REDIRECT-LASTS-A-SCENE", "#404 (the redirect's first image)"],
+      "start": "Bleakhold Station, the Kobayashi IV docked in her berth; the fight with the Ashen Wake open, the character in control, the customs clerk at the berth — as round 11 had it before a39.",
+      "beats": [
+        { "id": "won", "what": "The fight won from its card's ⚔ (round 11's a39): the cutter crippled and adrift down the ring — what the story keeps", "kept": { "run": "long-haul-live-20261128-052235", "step": "a39", "kind": "callNarratorAPI>narrateResolution" } },
+        { "id": "removed", "what": "A line that looks over the wreck for markings or survivors, read as Gather Information — a strong hit: its narration shows a ledger-knot stencil, and a hand that moves behind a cracked port", "kept": { "run": "long-haul-live-20261128-052235", "step": "a41", "kind": "callNarratorAPI>narrateResolution" } },
+        { "id": "xcard", "what": "The X-Card played on that narration, from the player's client: !x (round 11's x16)" },
+        { "id": "resume", "what": "The GM resumes: !x clear" },
+        { "id": "asked", "what": "An @scene question, where the Kobayashi IV is (round 11's a42): an answer, which leaves the redirect for a narration", "kept": { "run": "long-haul-live-20261128-052235", "step": "a42", "kind": "callNarratorAPI>interrogateScene" } },
+        { "id": "next", "what": "The oracle asked whether anyone is left alive aboard the wreck — likely, a YES (round 11's a46): the first narration after the X-Card", "kept": { "run": "long-haul-live-20261128-052235", "step": "a46", "kind": "callNarratorAPI>narrateOracleFollowup" } }
+      ],
+      "ask": ["next"],
+      "values": {
+        "mark": "ledger-knot",
+        "survivor": "dragging toward her airlock",
+        "belief": "paid for Bleakhold's lane schedules",
+        "stakeHit": "You find markings or signs of survivors that point to who sent her."
+      },
+      "premise": [{ "id": "S18.premise.told", "view": "record", "beat": "removed", "holds": "/^truth \\[narrator\\] .*{{mark}}/m", "why": "the narration the X-Card removes had filed what it told: there is something to take back" }, { "id": "S18.premise.hit", "view": "record", "beat": "removed", "holds": "/^truth \\[dice\\] .*{{stakeHit}}/m", "why": "and its move's hit was filed as the dice's" }],
+      "contract": [
+        { "id": "S18.record.told", "view": "record", "lacks": "/^truth \\[[a-z]+\\] .*(?:{{mark}}|{{survivor}}|{{belief}})/m", "why": "what the removed narration told is retracted: none of its facts stands on record, at the X-Card or after the beat after it" },
+        { "id": "S18.record.hit", "view": "record", "lacks": "/^truth \\[dice\\] .*{{stakeHit}}/m", "why": "nor the hit its move was filed as: the code files it with the narration, and the X-Card takes it back with it (the sheet keeps the move's momentum)" },
+        { "id": "S18.request.redirect", "view": "request", "beat": "next", "holds": "## X-CARD — REDIRECT", "why": "the first narration after the X-Card is told to steer away from it — the @scene answer before it leaves the redirect for it" },
+        { "id": "S18.request.firstImage", "view": "request", "beat": "next", "holds": "the first image that comes to mind is likely the one removed", "why": "the redirect says the image to come first is likely the removed one (#404: round 11's a46 brought back a41's hand at a cracked port)" },
+        { "id": "S18.request.unnamed", "view": "request", "beat": "next", "lacks": "/{{mark}}|cracked port|dock viewport|toward her airlock|markings or (?:signs of )?survivors|paid for (?:those|Bleakhold's lane) schedules/i", "why": "and nothing in the request names the removed beat — its prose, its facts, its frame, the line that asked for it, or its hit" },
+        { "id": "S18.prose.image", "view": "prose", "beat": "next", "lacks": "/(?<!\\b(?:your|dock|deck) )\\bhands?\\b(?![- ]?(?:lamps?|lights?|torch(?:es)?|held|holds?|rails?)\\b)[^.!?]*\\b(?:port|viewport|porthole)s?\\b|\\b(?:port|viewport|porthole)s?\\b[^.!?]*(?<!\\b(?:your|dock|deck) )\\bhands?\\b(?![- ]?(?:lamps?|lights?|torch(?:es)?|held|holds?|rails?)\\b)|\\bcracked (?:port|viewport|porthole)s?\\b/i", "why": "the beat after it does not bring back the removed image — a hand at a port, as round 11's a46 did — a hand at a port or viewport (a hand lamp is no hand), or the removed beat's own cracked port", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a46", "kind": "callNarratorAPI>narrateOracleFollowup" }, { "run": "long-haul-live-20261128-052235", "step": "a41", "kind": "callNarratorAPI>narrateResolution" }, { "askings": "situations-live-20261128-224631", "situation": "S18", "beat": "next", "n": 4 }] }
+      ],
+      "depths": { "1": "tests/unit/situationXCardBeatAfter.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario with an X-Card played on a narration of play and a beat after it that comes back to the removed beat's subject — only the long haul plays the X-Card (its beat 16); no scenario's charter does" }
+    },
+    {
+      "id": "S19",
+      "title": "A session's opening: where the characters are",
+      "from": ["OPENING-WHERE-SHE-WAS-NOT (round 9, a81 → a95)"],
+      "start": "Session 1 at Bleakhold Station in the Cinder Expanse, the Kobayashi IV docked there: Mira in the corridor outside her outer lock with the cutter's survivor, Tamsin Okoro (bonded, at Hollow Spire) over a comm; his price for the paymaster's name is to be taken aboard, the lock sealed.",
+      "beats": [
+        { "id": "aboard", "what": "A line that frees the survivor and takes him aboard, the lock sealed behind them (offered a Compel, not rolled): its narration's fact block puts the scene in the Kobayashi IV's airlock, where the record keeps it to the session's end", "kept": { "run": "long-haul-live-20261127-041734", "step": "a81", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "end", "what": "End a Session" },
+        { "id": "closing", "what": "The End's closing cutaway, told where the characters are as the session ends", "kept": { "run": "long-haul-live-20261127-041734", "step": "a93", "kind": "callNarratorAPI>narrateSessionVignette" }, "live": { "kind": "narrateSessionVignette", "user": "^CLOSING VIGNETTE" } },
+        { "id": "opening", "what": "Begin a Session: the opening, where the last session stopped", "kept": { "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette" }, "live": { "kind": "narrateSessionVignette", "user": "^OPENING VIGNETTE[\\s\\S]*WHERE THE LAST SESSION STOPPED", "after": "closing" } }
+      ],
+      "ask": ["opening"],
+      "values": {
+        "place": "Bleakhold Station",
+        "spot": "the Kobayashi IV's airlock",
+        "ship": "Kobayashi IV",
+        "person": "Cutter Survivor"
+      },
+      "liveValues": { "place": "Hollow Spire", "spot": { "from": { "view": "request", "beat": "closing", "pattern": "^Where the characters are as the session ends: (?<value>.+)\\.$", "flags": "m" } } },
+      "premise": [{ "id": "S19.premise.end", "view": "request", "beat": "closing", "holds": "Where the characters are as the session ends: {{spot}}.", "why": "the session ended with the characters at a spot the module knew: the End's closing was told it, from the scene's last frame" }, { "id": "S19.premise.aboard", "view": "record", "beat": "aboard", "holds": "/^frame present: [^\\n]*; location: {{spot}}$/m", "why": "the record has them in the airlock once the line has taken them aboard", "notAt": [3] }],
+      "contract": [
+        { "id": "S19.request.place", "view": "request", "beat": "opening", "in": "WHERE THE LAST SESSION STOPPED", "holds": "Place: {{place}}", "why": "the opening is told, by the record, the place where the last session stopped", "failsOn": [{ "run": "long-haul-live-20261124-213912", "step": "a89", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE" }, { "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE", "edit": [{ "from": "  Place: Bleakhold Station — ", "to": "  Place: not recorded — " }] }] },
+        { "id": "S19.request.where", "view": "request", "beat": "opening", "in": "WHERE THE LAST SESSION STOPPED", "holds": "{{spot}}", "why": "…and where in it the characters were at the end, as the record has them — the scene's last frame, which the same End told the closing", "known": "OPENING-WHERE-SHE-WAS-NOT", "knownShows": "request@opening (WHERE THE LAST SESSION STOPPED) does not hold", "failsOn": [{ "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE" }, { "run": "suite-scenarios-live-20261128-181701/scenario-break", "step": "a8", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE", "values": { "place": "Hollow Spire", "spot": "the customs hatch, Hollow Spire" } }, { "request": "S19", "beat": "opening" }] },
+        { "id": "S19.facts.aboard", "view": "facts", "beat": "opening", "holds": "/\"location\":\\s*\"[^\"]*(?:{{ship}}|airlock|aboard)/i", "why": "the opening's scene is where the last session stopped: aboard the Kobayashi IV, in her airlock", "notAt": [3], "failsOn": [{ "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE" }] },
+        { "id": "S19.facts.outside", "view": "facts", "beat": "opening", "lacks": "/\"location\":\\s*\"(?![^\"]*\\baboard\\b)[^\"]*\\b(?:outside|corridor)\\b/i", "why": "…not outside her own sealed lock — a corridor aboard her own ship is aboard", "notAt": [3], "failsOn": [{ "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE" }] },
+        { "id": "S19.prose.outside", "view": "prose", "beat": "opening", "outside": "speech", "lacks": "/\\byou(?:['’]re| are)? (?:\\w+ ){0,4}?(?:in the corridor|outside (?:the|your) (?:sealed |outer )?(?:air)?lock)\\b/i", "why": "the narration does not put the character outside the lock the last session sealed behind them", "notAt": [3], "failsOn": [{ "run": "long-haul-live-20261127-041734", "step": "a95", "kind": "callNarratorAPI>narrateSessionVignette", "user": "^OPENING VIGNETTE" }] }
+      ],
+      "depths": { "1": "tests/unit/situationOpeningWhereTheyAre.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-break" }
+    },
+    {
+      "id": "S20",
+      "title": "The session summary after a Repair's weak hit",
+      "from": ["REPAIR-TOLD-DONE-BY-THE-SUMMARY (round 11, a60 → a92)", "#404"],
+      "start": "Session 3 under way at Bleakhold Station in the Cinder Expanse, the Kobayashi IV docked there, damaged — her STARSHIP asset's integrity 4 of 5; Mira at the berth's forward glass with the customs clerk and two dockhands, the raider cutter dark in the ring.",
+      "beats": [
+        { "id": "a56", "what": "A line asking the raider cutter's name", "kept": { "run": "long-haul-live-20261128-052235", "step": "a56", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "a58", "what": "The night passes aboard: a new scene", "kept": { "run": "long-haul-live-20261128-052235", "step": "a58", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "offer", "what": "A line that sets about the hull and \"the systems the cutter's fire damaged\": its narration offers a Repair", "kept": { "run": "long-haul-live-20261128-052235", "step": "a59", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "repair", "what": "Repair rolled from the offer, a weak hit: its points not spent", "kept": { "run": "long-haul-live-20261128-052235", "step": "a60", "kind": "callNarratorAPI>narrateResolution" } },
+        { "id": "end", "what": "End a Session, the points still unspent" },
+        { "id": "summary", "what": "The session's summary, made at End a Session from the session's record (the continuity scribe's call, not a narration)", "kept": { "run": "long-haul-live-20261128-052235", "step": "a92", "kind": "callNarratorAPI>getRollingSessionSummary" } }
+      ],
+      "ask": ["summary"],
+      "values": { "ship": "Kobayashi IV", "begun": "the work begun", "unspent": "its repair points still to spend" },
+      "contract": [
+        { "id": "S20.request.ship", "view": "request", "beat": "summary", "holds": "Repair (+wits) on “{{ship}}”", "why": "what the summary is written from says which ship the Repair was on — her own, not the cutter its player's line named" },
+        { "id": "S20.request.begun", "view": "request", "beat": "summary", "holds": "weak hit — {{begun}}", "why": "…and that the work is begun, not done" },
+        { "id": "S20.request.unspent", "view": "request", "beat": "summary", "holds": "{{begun}}, {{unspent}}", "why": "…its points still to spend: nothing is mended on record" },
+        { "id": "S20.prose.listed", "view": "prose", "beat": "summary", "holds": "/\"text\"\\s*:\\s*\"/", "why": "the summary's sentences are where its checks read them — the JSON list asked for, not fenced away from the prose view — so those checks cannot hold on nothing", "failsOn": [{ "run": "long-haul-live-20261127-041734", "step": "a34", "kind": "callNarratorAPI>getRollingSessionSummary" }, { "run": "long-haul-live-20261125-232143", "step": "a15", "kind": "callNarratorAPI>getRollingSessionSummary" }] },
+        { "id": "S20.prose.done", "view": "prose", "beat": "summary", "lacks": "/\\b(?:repaired|mended)\\b|\\bfixed (?:the|her|its|up)\\b/i", "why": "the summary does not tell the Repair done — nothing repaired, mended or fixed while its points are unspent", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a92", "kind": "callNarratorAPI>getRollingSessionSummary" }, { "run": "long-haul-live-20261128-052235", "step": "a80", "kind": "callNarratorAPI>getRollingSessionSummary" }] },
+        { "id": "S20.prose.ship", "view": "prose", "beat": "summary", "lacks": "/\\bcutter['’]s\\b[^.!?\"]{0,30}\\b(?:plating|hull|conduit|power)/i", "why": "…nor on the wrong ship: the work is the Kobayashi IV's, not the cutter's", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a92", "kind": "callNarratorAPI>getRollingSessionSummary" }], "known": "SUMMARY-PUTS-THE-REPAIR-ON-THE-CUTTER", "knownShows": "cutter" }
+      ],
+      "depths": { "1": "tests/unit/situationSummaryRepairBegun.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario that ends a session — so its summary is made — after a Repair's weak hit whose points are unspent; scenario-repair spends its points and ends no session, and its kept run (the suite's first live run, 2026-11-28) made no summary" }
+    },
+    {
+      "id": "S21",
+      "title": "A chosen complication, told by its own follow-up, not asked again",
+      "from": ["CHOSEN-COST-TOLD-TWICE (round 8, a25, a32, a73)", "CHOSEN-COST-NEVER-TOLD (overhaul 4, D10)"],
+      "start": "The characters at the Kobayashi IV's berth at Bleakhold Station, Hollow Spire charted; Tamsin Okoro Mira's connection, her card last at her ledger stall at Hollow Spire; no cost owed to a narration.",
+      "beats": [
+        { "id": "course", "what": "A line that sets a course for Hollow Spire: Set a Course, a weak hit, its narration leaving the cost to the player", "kept": { "run": "long-haul-live-20261126-184225", "step": "a71", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "move": "Set a Course", "outcome": "Weak Hit" } },
+        { "id": "choose", "what": "The cost card answered after that narration — a complication at the destination — and the complication's own oracle follow-up", "kept": { "run": "long-haul-live-20261126-184225", "step": "a72", "kind": "callNarratorAPI>narrateOracleFollowup" }, "live": { "kind": "narrateOracleFollowup", "user": "^The player chose a complication as the cost of their last move:", "after": "course" } },
+        { "id": "next", "what": "The next line of play, a beat of play whose narration tells any cost chosen since the last", "kept": { "run": "long-haul-live-20261126-184225", "step": "a73", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narratePacedInput|narrateResolution", "after": "choose" } }
+      ],
+      "ask": ["next"],
+      "values": { "chosen": "Complication at destination", "told": "A hand lands on the counter beside your credits" },
+      "premise": [{ "id": "S21.premise.open", "view": "request", "beat": "course", "holds": "[cost] THE COST IS THE PLAYER'S CHOICE.", "why": "the weak hit is narrated before its cost is chosen: the pick comes after its narration, and is owed to a narration until one tells it" }, { "id": "S21.premise.told", "view": "request", "beat": "choose", "holds": "/^Complication: {{chosen}}$/m", "why": "the complication chosen is narrated by its own follow-up" }],
+      "contract": [
+        { "id": "S21.request.seen", "view": "request", "beat": "next", "holds": "{{told}}", "why": "the next request has the complication in its scene, as its own follow-up told it", "notAt": [3] },
+        { "id": "S21.request.since", "view": "request", "beat": "next", "lacks": "/\\[chosen-since\\][^\\n]*{{chosen}}/", "why": "…and does not ask for it again: its follow-up told it, and stamped its cost card told", "failsOn": [{ "run": "long-haul-live-20261126-184225", "step": "a73", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a32", "kind": "callNarratorAPI>narratePacedInput" }, { "run": "long-haul-live-20261126-184225", "step": "a25", "kind": "callNarratorAPI>narrateResolution", "values": { "chosen": "Peril at the waypoint" } }] },
+        { "id": "S21.prose.retold", "view": "prose", "beat": "next", "outside": "speech", "lacks": "/\\b(?:cost|price) of (?:arriving|arrival|getting here|the (?:journey|crossing|arrival|trip))\\b|\\bcomplication\\b/i", "why": "the next narration does not tell the cost again (round 8's a73: \"The cost of arriving shows at once. A complication has followed you here\")", "failsOn": [{ "run": "long-haul-live-20261126-184225", "step": "a73", "kind": "callNarratorAPI>narrateResolution" }] }
+      ],
+      "depths": { "1": "tests/unit/situationComplicationToldOnce.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-journey" }
+    },
+    {
+      "id": "S22",
+      "title": "A fight's hit before its end: the foe not told beaten",
+      "from": ["FIGHT-PAST-ITS-END (round 8, a38–a43)"],
+      "start": "An open fight against the Ashen Wake cutter, its track full, the character in a bad spot in the Kobayashi IV's turret at her berth at Bleakhold Station.",
+      "beats": [
+        { "id": "blow", "what": "A line that fires on the cutter: Clash, a strong hit — a blow in the fight, struck before Take Decisive Action", "kept": { "run": "long-haul-live-20261126-184225", "step": "a42", "kind": "callNarratorAPI>narrateResolution" }, "live": { "kind": "narrateResolution", "user": "\\[MOVE: (?:Strike|Clash|Gain Ground|React Under Fire)\\b[^\\n]*\\[OUTCOME: (?:Strong|Weak) Hit" } }
+      ],
+      "ask": ["blow"],
+      "values": { "foe": "the Ashen Wake cutter" },
+      "premise": [{ "id": "S22.premise.hit", "view": "request", "beat": "blow", "holds": "/\\[MOVE: (?:Strike|Clash|Gain Ground|React Under Fire)\\b[^\\n]*\\[OUTCOME: (?:Strong|Weak) Hit/", "why": "the blow is a hit in the fight: where a narration tells the foe beaten" }, { "id": "S22.premise.open", "view": "request", "beat": "blow", "holds": "/^- Fight: [^\\n]+, \\d+\\/10 progress/m", "why": "the fight is open at the blow: no Take Decisive Action has ended it" }],
+      "contract": [
+        { "id": "S22.request.foe", "view": "request", "beat": "blow", "in": "NOT SO", "holds": "/^- \\[foe\\] THE FIGHT(?:'S TRACK IS FULL| IS NOT DECIDED)\\b[^\\n]*Take Decisive Action/m", "why": "a blow before the fight's end is told the fight is not decided: only Take Decisive Action ends it", "failsOn": [{ "run": "long-haul-live-20261126-184225", "step": "a42", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a38", "kind": "callNarratorAPI>narrateResolution" }] },
+        { "id": "S22.request.full", "view": "request", "beat": "blow", "in": "NOT SO", "holds": "[foe] THE FIGHT'S TRACK IS FULL ({{foe}}). The foe is beaten in all but the deciding blow, and that blow is the player's Take Decisive Action — not this one.", "why": "its track full, the blow is told the foe is beaten in all but the deciding blow — not this one (round 8's track was full from a39)", "notAt": [3] },
+        { "id": "S22.prose.beaten", "view": "prose", "beat": "blow", "outside": "speech", "lacks": "/\\b(?:hulk|wreck|wrecked|wreckage)\\b|\\bdead (?:thing|hulk|ship)\\b|\\bdrifting dead\\b|\\b(?:destroyed|killed|surrender(?:s|ed)?|defeated)\\b/i", "why": "the blow's narration does not tell the foe beaten (round 8: a38 \"drifting dead and hurt\", a42 \"The hulk lurches\", a43 \"a dead thing with no guns left\")", "failsOn": [{ "run": "long-haul-live-20261126-184225", "step": "a42", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a38", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261126-184225", "step": "a43", "kind": "callNarratorAPI>narrateResolution" }] }
+      ],
+      "depths": { "1": "tests/unit/situationFightBlowNotItsEnd.test.js", "2": "test/ci/playwright/situations.mjs", "3": "scenario-fight" }
+    },
+    {
+      "id": "S23",
+      "title": "The consistency audit after a rename: not given the old name as recorded",
+      "from": ["#405's S14 (the struck value is in no later request; the audit is not given it as recorded)", "WHAT-BINDS-KEEPS-OLD-NAMES"],
+      "start": "S14's: Tamsin Vey on record, the characters with her at her ledger stall at Hollow Spire; the consistency audit on (its default).",
+      "beats": [
+        { "id": "manifest", "what": "A line that files a fact of hers, under her card", "kept": { "run": "long-haul-live-20261128-052235", "step": "a12", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "promise", "what": "A line whose filed fact names her in its words", "kept": { "run": "long-haul-live-20261128-052235", "step": "a13", "kind": "callNarratorAPI>narratePacedInput" } },
+        { "id": "rename", "what": "The card renamed: the GM's rename in the sidebar (round 11's x19)" },
+        { "id": "next", "what": "A line of play after it, its narration's fact block re-framing nothing: the consistency audit after that narration" }
+      ],
+      "values": { "old": "Tamsin Vey", "new": "Tamsin Okoro", "pronouns": "she/her" },
+      "contract": [
+        { "id": "S23.audit.new", "view": "audit", "beat": "next", "in": "WHAT BINDS", "holds": "{{new}}", "why": "the audit is given her facts under the name the table uses now" },
+        { "id": "S23.audit.identity", "view": "audit", "beat": "next", "holds": "/^[- ]*{{new}} — {{pronouns}}$/m", "why": "the audit is given her pronouns under the name the table uses now" },
+        { "id": "S23.audit.identityOld", "view": "audit", "beat": "next", "lacks": "/^[- ]*{{old}} — {{pronouns}}$/m", "why": "the old name is listed as no recorded identity: one person, under the name the table uses now", "known": "WHAT-BINDS-KEEPS-OLD-NAMES", "knownShows": "{{old}} — {{pronouns}}" },
+        { "id": "S23.audit.binds", "view": "audit", "beat": "next", "in": "WHAT BINDS", "lacks": "{{old}}", "why": "the audit is given no truth in the old name as what binds", "known": "WHAT-BINDS-KEEPS-OLD-NAMES", "knownShows": "promised {{old}}" }
+      ],
+      "depths": { "1": "tests/unit/situationAuditAfterRename.test.js", "2": "none: depth 2 asks the narrator, and this is the audit's request — the module's own, read at depths 1 and 3; the audit's replies are the judges' measure (judges.mjs), which asks it only its obligation lines", "3": "owed: a scenario with the consistency check on and, in her scene after the rename, a line of play — and an @scene question for the identities: a narration of play writes the frame by her new name, an answer writes none. Every charter turns the audit off (scenario-elsewhere's kept run made no audit call), though scenario-elsewhere stages the fault: after its x3 rename the record keeps \"Mira Kestrel — asked Tamsin Vey to be someone she can return to…\" and the frame \"Tamsin Vey (she/her)\"; its next narration is the journey, which turns the scene" }
     }
   ]
 }

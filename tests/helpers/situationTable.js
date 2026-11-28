@@ -74,6 +74,9 @@ const isNarratorCall = (call) => call?.model === NARRATION_MODEL && !isReaderCal
 /** Whether a narrator call is the campaign recap's. */
 const isRecapCall = (call) => isNarratorCall(call) && /Write a campaign recap of/.test(call?.userText ?? '');
 
+/** Whether a Claude call is the consistency audit's (consistencyCheck.js buildAuditPrompt opens so). */
+const isAuditCall = (call) => /^You are auditing an Ironsworn: Starforged narrator response\b/.test(call?.system ?? '');
+
 
 /**
  * The record as a list of lines, the `record` view's text: each player
@@ -354,20 +357,29 @@ export class SituationTable {
     return call ? `${call.system ?? ''}\n\n${call.userText ?? ''}` : null;
   }
 
+  /** The request the consistency audit sent after a beat's narration (its first): its system prompt, then its user message. */
+  audit(id) {
+    const call = (this.beats.get(id)?.calls ?? []).find(isAuditCall);
+    return call ? `${call.system ?? ''}\n\n${call.userText ?? ''}` : null;
+  }
+
   /**
    * The views a contract's checks read at depth 1 (lib/situations.mjs
-   * VIEWS): `request` by beat, `record` after each beat and as the world
-   * stands now, `recap` as `!recap` sent it.
+   * VIEWS): `request` and `audit` by beat, `record` after each beat and as
+   * the world stands now, `recap` as `!recap` sent it.
    */
   views() {
     const request = {};
+    const audit = {};
     const record = { [AFTER_ALL]: this.record() };
     for (const [id, beat] of this.beats) {
       const text = this.request(id);
       if (text !== null) request[id] = text;
+      const audited = this.audit(id);
+      if (audited !== null) audit[id] = audited;
       record[id] = beat.record;
     }
-    return { request, record, recap: this.recapCall ? String(this.recapCall.userText ?? '') : null };
+    return { request, audit, record, recap: this.recapCall ? String(this.recapCall.userText ?? '') : null };
   }
 }
 

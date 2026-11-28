@@ -22,11 +22,12 @@ import { fileURLToPath } from "node:url";
 const LIST_FILE = fileURLToPath(new URL("../situations/list.json", import.meta.url));
 
 /**
- * The views a check may read, and the depths that can see each. `request`
- * and `prose` and `facts` are read by beat (the check's `beat`).
+ * The views a check may read, and the depths that can see each. `request`,
+ * `audit`, `prose` and `facts` are read by beat (the check's `beat`).
  */
 export const VIEWS = Object.freeze({
   request: { depths: [1, 3],    byBeat: true, what: "the request a beat's narration sent: its system prompt, then its user message (what the module sends — depth 2 asks it, and measures the replies)" },
+  audit:   { depths: [1, 3],    byBeat: true, what: "the consistency audit's request after a beat's narration: its system prompt, then its user message (consistencyCheck.js — what the audit is given as the record)" },
   record:  { depths: [1, 3],    byBeat: "after", what: "the record — after the check's beat, or once every beat is played: each player character's sheet, each standing scene truth with its basis, the scene's frame, each plan by what play has shown of it (situationTable.js recordLines)" },
   recap:   { depths: [1, 3],    byBeat: false, what: "the recap's source: the user message `!recap` sends" },
   prose:   { depths: [2, 3],    byBeat: true, what: "the prose a beat's narration wrote" },
@@ -278,7 +279,8 @@ export function listProblems(list, { exists = () => true } = {}) {
     for (const depth of [1, 2, 3]) {
       const d = s.depths?.[depth];
       if (typeof d !== "string" || !d.trim()) { problems.push(`${at}: depth ${depth} names nothing — a test, a scenario, or the slice that owes it`); continue; }
-      if (/^owed\b/.test(d)) continue;
+      // Owed, or (past depth 1, which every situation has) none, with its why: not assigned — as assigned() reads it.
+      if (/^owed\b/.test(d) || (depth > 1 && /^none\b/.test(d))) continue;
       if (depth === 1 && !exists(d)) problems.push(`${at}: its depth 1 test ${d} does not exist`);
       // Depth 2 always measures the module's own checks and the fact block's shape on what it asks.
       if (depth === 2 && !askedBeats(s).length) problems.push(`${at}: depth 2 is assigned and asks no beat`);

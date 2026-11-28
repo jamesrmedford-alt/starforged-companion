@@ -1,0 +1,26 @@
+Defect: issue #405 situation S18 — the X-Card's redirect is told as before issue #404's XCARD-IMAGE-RETURNS: it says nothing of the first image to come back being the removed one (round 11's x16 removed a41's "Through a cracked port, a hand moves", and a46, under the redirect, told "A hand, gloved and unsteady, slaps once against her cracked viewport")
+Tests: tests/unit/situationXCardBeatAfter.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 226b0fd..d2ae71d 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -1940,15 +1940,8 @@ const XCARD_REDIRECT_BLOCK =
+   `removed: it did not happen. Do not continue it, refer to it, describe its aftermath, ` +
+   `or bring back anything it introduced, even indirectly. Take the scene in a clearly ` +
+   `different direction — a cut to another moment, a shift of focus, or a new ` +
+-  `development — and carry on from what remains of the story. ` +
+-  // Issue #404 (XCARD-IMAGE-RETURNS): round 11's a41, "Through a cracked port, a
+-  // hand moves", was removed, and a46 — the dice asking whether anyone aboard
+-  // was alive — told "A hand, gloved and unsteady, slaps once against her cracked
+-  // viewport". The removed beat is never named here (decisions.md); the same
+-  // story asks the same image of the same model.
+-  `When the story must come back to what that beat was about, the first image that ` +
+-  `comes to mind is likely the one removed: show it another way — another sense, ` +
+-  `another person, another moment. Do not mention the X-Card or that anything was removed.`;
++  `development — and carry on from what remains of the story. Do not mention the ` +
++  `X-Card or that anything was removed.`;
+ 
+ const TONE_DESCRIPTIONS = {
+   // Dry, not ornate (issue #354 P2-27): "It notices the irony" read as licence

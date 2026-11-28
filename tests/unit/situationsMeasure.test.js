@@ -28,13 +28,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
+// Each fingerprint's kept replies, in the order the run was given them: the
+// kept reply is judged K times by one request, and each asking's verdict (and
+// the line it quotes) is its own reply's — the n-th asking is served the n-th.
 const kept = new Map();
+const served = new Map();
 const misses = [];
 // judges.mjs's requestHash, written out: the mock cannot import judges.mjs, which imports the module it mocks.
 const fingerprint = (body) => createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 24);
 vi.mock('../../src/api-proxy.js', () => ({
   apiPost: vi.fn(async (_url, _headers, body) => {
-    const reply = kept.get(fingerprint(body));
+    const hash = fingerprint(body);
+    const replies = kept.get(hash) ?? [];
+    const at = served.get(hash) ?? 0;
+    served.set(hash, at + 1);
+    const reply = replies[Math.min(at, replies.length - 1)];
     if (!reply) { misses.push(String(body?.system ?? '').slice(0, 80)); throw new Error('no kept verdict for this request'); }
     return reply;
   }),
@@ -52,7 +60,7 @@ const ASKINGS = LATEST ? JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'ask
 const RESULTS = LATEST ? JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'results.json'), 'utf8')) : null;
 const requestsOf = (id) => JSON.parse(fs.readFileSync(path.join(HERE, 'requests', `${id}.json`), 'utf8'));
 const bodyOf = (id, beat) => requestsOf(id).beats?.[beat]?.body ?? null;
-const assigned = LIST.situations.filter(s => !/^owed\b/.test(s.depths['2']));
+const assigned = LIST.situations.filter(s => !/^(owed|none)\b/.test(s.depths['2']));
 
 describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () => {
   it('a run is kept', () => {
@@ -91,7 +99,9 @@ describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () 
   it('the judges\' verdicts replay from the kept calls', async () => {
     if (!ASKINGS.judged) return;
     expect(fingerprint({ system: 'x' }), 'the replay\'s fingerprint is judges.mjs\'s').toBe(requestHash({ system: 'x' }));
-    for (const c of ASKINGS.judgeCalls ?? []) kept.set(c.hash, { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage });
+    kept.clear();
+    served.clear();
+    for (const c of ASKINGS.judgeCalls ?? []) kept.set(c.hash, [...(kept.get(c.hash) ?? []), { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage }]);
     misses.length = 0;
     const again = [];
     for (const s of assigned) {
