@@ -1432,10 +1432,16 @@ cannot drift apart. A fault the long haul finds that no situation covers adds on
   (`situations`); the suite reads each one's checks on the run (`lib/situationsLive.mjs`: its
   beats found by their `live` selectors, the record from the observer's marks) into
   `situations.json` and the summary. A situation not reached is the scenario's to mend, never a
-  pass. A depth a situation cannot have says why (`"none: …"`).
+  pass. A depth a situation cannot have says why (`"none: …"`). A suite run worth keeping is
+  kept under `explorations/` with each scenario's `replay.json`, `observer.json`, `run.json`,
+  `transcript.md` and `situations.json` (the first: `suite-scenarios-live-20261128-181701/`);
+  `situationsDepth3.test.js` reads the newest again with the list as it is now, and fails where a
+  situation assigned depth 3 is not reached or breaks but for a known fault — mend the check, or
+  run the suite again and keep it.
 - **The round's report:** `node test/ci/playwright/situations-report.mjs [--suite <dir>]
-  [--long-haul <run>]` — every situation by every depth, the same rows every round
-  (`situations/reports/`).
+  [--long-haul <run>] [--round <name>]` — every situation by every depth, the same rows every
+  round (`situations/reports/`); depth 3 is read again from the suite's evidence with the list as
+  it is now, and a known fault is said as the run showed it — there, or not shown in this run.
 
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 

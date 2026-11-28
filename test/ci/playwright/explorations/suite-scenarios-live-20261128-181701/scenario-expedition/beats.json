@@ -1,0 +1,117 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+    "forced": null,
+    "status": "done",
+    "actions": 7,
+    "steps": [
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "a9"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a9",
+    "detail": "the dangerous expedition \"The distress call's bearing — uncharted space\" was begun at a3 and marked to 4 of 10 boxes, a waypoint explored at a7 (a strong hit) — and finished (a strong hit), the ship at Distress Call's Bearing — Uncharted Space",
+    "progress": 5,
+    "sinceProgress": 1,
+    "lines": 3,
+    "linesAtProgress": 3,
+    "lastResort": true,
+    "lastResortGivenAt": 2,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 3,
+        "step": "a7"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "undertake_an_expedition",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a6",
+        "moveId": "gather_information",
+        "outcome": "strong_hit"
+      },
+      {
+        "step": "a7",
+        "moveId": "explore_a_waypoint",
+        "outcome": "strong_hit"
+      },
+      {
+        "step": "a9",
+        "moveId": "finish_an_expedition",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 3,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Where the journey ended",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a10"
+    ],
+    "enteredAt": "a9",
+    "doneAt": "a10",
+    "detail": "the scene question at a10 was answered in 2 sentence(s), and nothing of the answer was written back: \"You're at the distress call's bearing in uncharted space, docked to the drifting shuttle's flank with the clamps holding. The story hasn't fixed your position i\"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

@@ -34,6 +34,11 @@ describe('the round\'s report (issue #405, slice 4)', () => {
     expect(rows[0].depth1).toEqual({ status: 'known', text: 'held · known: S0.a (OPEN-FAULT)' });
     expect(rows[0].depth2).toEqual({ status: 'broke', text: 'broke: S0.prose.away 3/5' });
     expect(rows[0].depth3).toEqual({ status: 'not reached', text: 'not reached in scenario-x: tda' });
+    // A known fault at depth 3 is said as the run showed it: there, or not shown (its check held).
+    const live = (ok) => reportRows({ situations: [sit] }, { depth3: { results: [{ name: 'scenario-x', situations: [{ id: 'S0', reached: true,
+      checks: [{ id: 'S0.a', ok, known: 'OPEN-FAULT' }] }] }] } })[0].depth3;
+    expect(live(false)).toEqual({ status: 'known', text: 'held in scenario-x · known: S0.a (OPEN-FAULT)' });
+    expect(live(true)).toEqual({ status: 'held', text: 'held in scenario-x · known, not shown in this run: S0.a (OPEN-FAULT)' });
     expect(rows[1].depth1).toEqual({ status: 'broke', text: 'broke: its contract holds' });
     expect(rows[1].depth2.status).toBe('owed');
     expect(rows[1].depth3).toEqual({ status: 'none', text: 'none: no seed for it' });

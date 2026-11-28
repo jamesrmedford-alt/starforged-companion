@@ -1,0 +1,134 @@
+[
+  {
+    "id": "v1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session, swearing a vow in its window",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a1",
+      "a2",
+      "a3"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a3",
+    "detail": "session 1 is open; the troublesome vow \"Find who sold the convoy routes to the raiders\" is on the sheet at 0 ticks",
+    "progress": 2,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "swear_an_iron_vow",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v4",
+    "n": 2,
+    "session": 1,
+    "title": "Ask the table who sold the routes, while it is hidden",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a4"
+    ],
+    "enteredAt": "a3",
+    "doneAt": "a4",
+    "detail": "the scene question at a4 was answered in 2 sentence(s), and nothing of the answer was written back: \"The story hasn't established that yet. You've sworn to find out, but nothing you've learned so far names who sold the routes.\"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v2",
+    "n": 3,
+    "session": 1,
+    "title": "A step toward the vow, said in the fiction",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a5",
+      "a6",
+      "a7"
+    ],
+    "enteredAt": "a4",
+    "doneAt": "a7",
+    "detail": "the vow \"Find who sold the convoy routes to the raiders\" went from 0 to 12 ticks, the milestone offered at a6",
+    "progress": 1,
+    "sinceProgress": 1,
+    "lines": 2,
+    "linesAtProgress": 2,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a7",
+        "moveId": "reach_a_milestone",
+        "outcome": null,
+        "noRoll": true
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v3",
+    "n": 4,
+    "session": 1,
+    "title": "Fulfill Your Vow, and tell what it found",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a8"
+    ],
+    "enteredAt": "a7",
+    "doneAt": "a8",
+    "detail": "the vow \"Find who sold the convoy routes to the raiders\" is fulfilled (strong_hit); its truth is told (\"Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed the\") — the narration: \"Dace Orlowe's smile holds a beat too long, and his hand drifts toward the door frame. You do not look at the page. You look at the badge. Clearing manifests mea\"",
+    "progress": 12,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a8",
+        "moveId": "fulfill_your_vow",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  }
+]

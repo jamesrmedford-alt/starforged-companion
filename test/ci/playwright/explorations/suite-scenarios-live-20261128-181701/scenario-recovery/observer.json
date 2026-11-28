@@ -1,0 +1,2262 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "3 of 3 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 3,
+      "done": 3,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 3,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "wounded"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ymKeZO572q0Nqt2U",
+          "timestamp": 1795890701073
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 3,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "wounded"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "pKSSJofTa1K7JrF9",
+          "timestamp": 1795890724784
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 3,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "wounded"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890738340,
+            "narrationId": "nar-dc96e91e552d419e"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 2733
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ymglvzlHOohBT8R2",
+          "timestamp": 1795890731073,
+          "lifecycle": true
+        },
+        {
+          "id": "AfAgf1FT90RpZx8H",
+          "timestamp": 1795890738344,
+          "narration": {
+            "narrationId": "nar-dc96e91e552d419e"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 3,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "wounded"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has laid out the medkit to treat the deep gash in her forearm while the amber caution keeps returning.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890764182,
+            "narrationId": "nar-42770288599b4588",
+            "previous": {
+              "location": "the lounge aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-aedddeb7",
+              "updatedAt": 1795890738340,
+              "narrationId": "nar-dc96e91e552d419e"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-1b904d32",
+              "subject": "Mira Kestrel",
+              "fact": "has a deep gash in her forearm and has opened the ship's medkit to treat it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-42770288599b4588",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-42770288599b4588"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 4680
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "Y4WmmcM9jUVOKQ0n",
+          "timestamp": 1795890757026
+        },
+        {
+          "id": "KZIjNqZLMtsVbF75",
+          "timestamp": 1795890764183,
+          "narration": {
+            "narrationId": "nar-42770288599b4588",
+            "playerText": "I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.",
+            "pacedNarrative": true,
+            "suggestedMove": "heal"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": [
+          {
+            "actor": "Mira Kestrel",
+            "move": "heal"
+          }
+        ]
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 3,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "wounded"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has stitched and dressed her forearm wound while the amber caution keeps returning to the star chart.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890787665,
+            "narrationId": "nar-2d46d974b3b24431",
+            "previous": {
+              "location": "the lounge aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has laid out the medkit to treat the deep gash in her forearm while the amber caution keeps returning.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-aedddeb7",
+              "updatedAt": 1795890764182,
+              "narrationId": "nar-42770288599b4588",
+              "previous": {
+                "location": "the lounge aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-aedddeb7",
+                "updatedAt": 1795890738340,
+                "narrationId": "nar-dc96e91e552d419e"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-1b904d32",
+              "subject": "Mira Kestrel",
+              "fact": "has a deep gash in her forearm and has opened the ship's medkit to treat it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-42770288599b4588",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-42770288599b4588"
+              ]
+            },
+            {
+              "id": "tr-a05ba8ab",
+              "subject": "Mira Kestrel",
+              "fact": "forearm gash stitched and dressed; the wound is closed and mending",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-2d46d974b3b24431"
+              ]
+            },
+            {
+              "id": "tr-f83030b3",
+              "subject": "",
+              "fact": "The gash is cleaned and stitched; your wound begins to mend.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 7886
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "94ZKV5hcgcl5IZV0",
+          "timestamp": 1795890782932
+        },
+        {
+          "id": "Z3D84uEIvczMo5AS",
+          "timestamp": 1795890784154,
+          "move": {
+            "resolutionId": "Ns4oCMgmJM0Nowpf",
+            "actorId": "KshiNGdmNXDPVpkx",
+            "name": "Heal",
+            "statLine": "+iron (1), lower of iron / wits",
+            "diceLine": "Action: 6 + 1 = 7 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "If wounded, clear impact and take/give +2 health. Otherwise take/give +3 health.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "7zU1WOAcnKdQg6Gc",
+          "timestamp": 1795890787666,
+          "narration": {
+            "moveId": "heal",
+            "outcome": "strong_hit",
+            "resolutionId": "Ns4oCMgmJM0Nowpf",
+            "narrationId": "nar-2d46d974b3b24431",
+            "playerText": "I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "1Ywy7BPUOtjhlvql",
+          "timestamp": 1795890787696,
+          "suffer": {
+            "resolved": false,
+            "picked": [],
+            "moveId": "heal",
+            "resolutionId": "Ns4oCMgmJM0Nowpf",
+            "actorId": "KshiNGdmNXDPVpkx",
+            "options": [
+              {
+                "label": "Clear wounded + take/give +2 health",
+                "kind": "enum",
+                "sufferId": null
+              },
+              {
+                "label": "Take/give +3 health (unavailable)",
+                "kind": "enum",
+                "sufferId": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has stitched and dressed her forearm wound while the amber caution keeps returning to the star chart.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890787665,
+            "narrationId": "nar-2d46d974b3b24431",
+            "previous": {
+              "location": "the lounge aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has laid out the medkit to treat the deep gash in her forearm while the amber caution keeps returning.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-aedddeb7",
+              "updatedAt": 1795890764182,
+              "narrationId": "nar-42770288599b4588",
+              "previous": {
+                "location": "the lounge aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-aedddeb7",
+                "updatedAt": 1795890738340,
+                "narrationId": "nar-dc96e91e552d419e"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-1b904d32",
+              "subject": "Mira Kestrel",
+              "fact": "has a deep gash in her forearm and has opened the ship's medkit to treat it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-42770288599b4588",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-42770288599b4588"
+              ]
+            },
+            {
+              "id": "tr-a05ba8ab",
+              "subject": "Mira Kestrel",
+              "fact": "forearm gash stitched and dressed; the wound is closed and mending",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-2d46d974b3b24431"
+              ]
+            },
+            {
+              "id": "tr-f83030b3",
+              "subject": "",
+              "fact": "The gash is cleaned and stitched; your wound begins to mend.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 8860
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "1Ywy7BPUOtjhlvql",
+          "timestamp": 1795890787696,
+          "suffer": {
+            "resolved": true,
+            "picked": [],
+            "moveId": "heal",
+            "resolutionId": "Ns4oCMgmJM0Nowpf",
+            "actorId": "KshiNGdmNXDPVpkx",
+            "options": []
+          }
+        },
+        {
+          "id": "PluYKClLjWLeNfzv",
+          "timestamp": 1795890803777
+        },
+        {
+          "id": "uaiDnlZQgCMZFwo0",
+          "timestamp": 1795890804924
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has checked her forearm and found it sound while the ship's amber caution waits for her answer.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890828964,
+            "narrationId": "nar-78d7804fa1604e59",
+            "previous": {
+              "location": "the lounge aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has stitched and dressed her forearm wound while the amber caution keeps returning to the star chart.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-aedddeb7",
+              "updatedAt": 1795890787665,
+              "narrationId": "nar-2d46d974b3b24431",
+              "previous": {
+                "location": "the lounge aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira has laid out the medkit to treat the deep gash in her forearm while the amber caution keeps returning.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-aedddeb7",
+                "updatedAt": 1795890764182,
+                "narrationId": "nar-42770288599b4588",
+                "previous": {
+                  "location": "the lounge aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-aedddeb7",
+                  "updatedAt": 1795890738340,
+                  "narrationId": "nar-dc96e91e552d419e"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-1b904d32",
+              "subject": "Mira Kestrel",
+              "fact": "has a deep gash in her forearm and has opened the ship's medkit to treat it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-42770288599b4588",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-42770288599b4588"
+              ]
+            },
+            {
+              "id": "tr-a05ba8ab",
+              "subject": "Mira Kestrel",
+              "fact": "forearm gash stitched and dressed; the wound is closed and mending",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-2d46d974b3b24431"
+              ]
+            },
+            {
+              "id": "tr-f83030b3",
+              "subject": "",
+              "fact": "The gash is cleaned and stitched; your wound begins to mend.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 10473
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "3flBXtwg5GO8wsry",
+          "timestamp": 1795890815870
+        },
+        {
+          "id": "ueIhwie2T32D3FGF",
+          "timestamp": 1795890829004,
+          "narration": {
+            "narrationId": "nar-78d7804fa1604e59",
+            "playerText": "I peel back the dressing and go over the healed arm once more with the medkit, checking the seam and pressing along it to be sure it holds.",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "UunTS9TBPRaIZXS0",
+        "pendingMove": false,
+        "sceneId": "sc-aedddeb7",
+        "locationId": "c8AbxVFzdvgf3isz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "UunTS9TBPRaIZXS0",
+          "pendingMove": false,
+          "sceneId": "sc-aedddeb7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "c8AbxVFzdvgf3isz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "KshiNGdmNXDPVpkx",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "CTxQIlttv0a7pLYQ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "vsTlaWB1RbiSyl1b",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "c8AbxVFzdvgf3isz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "qJ1LkSfWGN7Zo6cp",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-aedddeb7",
+          "frame": {
+            "location": "the lounge aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has checked her forearm and found it sound while the ship's amber caution waits for her answer.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-aedddeb7",
+            "updatedAt": 1795890828964,
+            "narrationId": "nar-78d7804fa1604e59",
+            "previous": {
+              "location": "the lounge aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has stitched and dressed her forearm wound while the amber caution keeps returning to the star chart.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-aedddeb7",
+              "updatedAt": 1795890787665,
+              "narrationId": "nar-2d46d974b3b24431",
+              "previous": {
+                "location": "the lounge aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira has laid out the medkit to treat the deep gash in her forearm while the amber caution keeps returning.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-aedddeb7",
+                "updatedAt": 1795890764182,
+                "narrationId": "nar-42770288599b4588",
+                "previous": {
+                  "location": "the lounge aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira sits alone in the lounge, dismissing a recurring caution on the star chart.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-aedddeb7",
+                  "updatedAt": 1795890738340,
+                  "narrationId": "nar-dc96e91e552d419e"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-1b904d32",
+              "subject": "Mira Kestrel",
+              "fact": "has a deep gash in her forearm and has opened the ship's medkit to treat it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-42770288599b4588",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-42770288599b4588"
+              ]
+            },
+            {
+              "id": "tr-a05ba8ab",
+              "subject": "Mira Kestrel",
+              "fact": "forearm gash stitched and dressed; the wound is closed and mending",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-2d46d974b3b24431"
+              ]
+            },
+            {
+              "id": "tr-f83030b3",
+              "subject": "",
+              "fact": "The gash is cleaned and stitched; your wound begins to mend.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-2d46d974b3b24431",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-aedddeb7",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "UunTS9TBPRaIZXS0",
+            "chars": 10473
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.” Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the lounge aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Mira Kestrel : Heal (+iron), strong hit. Established and standing Mira Kestrel — has a deep gash in her forearm and has opened the ship's medkit to treat it Mira Kestrel — forearm gash stitched and dressed; the wound is closed and mending The gash is cleaned and stitched; your wound begins to mend."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a4",
+      "did": "accepted the proposed move",
+      "note": "heal"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ymKeZO572q0Nqt2U",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890701073,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "pKSSJofTa1K7JrF9",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890724784,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "ymglvzlHOohBT8R2",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795890731073,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "AfAgf1FT90RpZx8H",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890738344,
+      "text": "You settle into the lounge with the wounded side turned away from the table, which is the only concession you have made to it all week. Someone, at some point, wired a strip of light along the ceiling in a color the manufacturer called \"restful,\" and it hums faintly, like a smug refrigerator. On the bulkhead screen, a star chart of a system nobody has named hangs in slow rotation, its worlds ticking round their orbits with great confidence. You have been ignoring the little amber caution it keeps raising, tapping it away twice and, when it comes back, a third time. The ship's own advice on the matter is, apparently, that it knows best. You pour nothing, sit, and stay there, which is as close to rest as the Kobayashi IV allows.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-aedddeb7",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Y4WmmcM9jUVOKQ0n",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890757026,
+      "text": "I open the ship's medkit, clean the deep gash in my forearm, and stitch and dress it carefully.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "KZIjNqZLMtsVbF75",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890764183,
+      "text": "The medkit clicks open on the table. You lay out the needle, the thread, the cleaning pads, and turn your forearm to the light. The gash is deeper than you have been admitting. On the screen, the amber caution surfaces again, patient and entirely unbothered. Your hands are steady, for now. *Closing the wound properly would be a Heal.*",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "offerReading",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-aedddeb7",
+      "suggestedMove": "heal",
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "94ZKV5hcgcl5IZV0",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795890782932,
+      "text": "↳ Heal — rolled from the offer above",
+      "card": [
+        "offerLine",
+        "forcedMoveId",
+        "forcedReading",
+        "fromOffer",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Z3D84uEIvczMo5AS",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890784154,
+      "text": "Heal +iron (1), lower of iron / wits Action: 6 + 1 = 7 | Challenge: 1, 2 Strong Hit If wounded, clear impact and take/give +2 health. Otherwise take/give +3 health.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "7zU1WOAcnKdQg6Gc",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890787666,
+      "text": "The last stitch pulls tight, and the bleeding stops. The ceiling strip hums on, restful by its own account. The gash closes into a neat, ugly seam, and the dressing lies flat over it. Heat drains from the arm; the throb is down to a dull, tolerable ache. You flex your fingers, and nothing tears. On the screen, the amber caution surfaces once more, as if it had been waiting for you to finish.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "heal",
+      "outcome": "strong_hit",
+      "sceneId": "sc-aedddeb7",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "1Ywy7BPUOtjhlvql",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890787696,
+      "text": "◈ Resolve consequence Choose one: Clear wounded + take/give +2 health Take/give +3 health (unavailable)",
+      "card": [
+        "sufferCard",
+        "sufferPrompt",
+        "executorOpts",
+        "actorId",
+        "moveId",
+        "resolutionId",
+        "pickedIndices",
+        "resolved"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": "heal",
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "PluYKClLjWLeNfzv",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890803777,
+      "text": "Mira Kestrel: Cleared the wounded debility",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "uaiDnlZQgCMZFwo0",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890804924,
+      "text": "Mira Kestrel: +2 health (now 5)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "3flBXtwg5GO8wsry",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890815870,
+      "text": "I peel back the dressing and go over the healed arm once more with the medkit, checking the seam and pressing along it to be sure it holds.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "ueIhwie2T32D3FGF",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890829004,
+      "text": "\"Careful is a generous word for what you did,\" says the ship's mild voice from the ceiling. You run your thumb along the forearm, pressing for tenderness, for any give. There is none. The skin is whole and the arm answers every test you set it. You smooth the medkit's pads back into their slots. The star chart chimes, patient as ever, and a new line of amber text asks whether you would like to hear it.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "cannotMake",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-aedddeb7",
+      "suggestedMove": null,
+      "cannotMake": {
+        "moveId": "heal",
+        "code": "recoverable-health"
+      },
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

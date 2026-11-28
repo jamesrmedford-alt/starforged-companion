@@ -57,9 +57,12 @@ function depth3Cell(sit, summary) {
   const s = found.at(-1);
   if (!s.reached) return { status: "not reached", text: `not reached in ${s.scenario}: ${s.why ?? (s.notReached ?? []).join(", ")}` };
   const broke = (s.checks ?? []).filter(c => !c.ok && !c.known).map(c => c.id);
-  const known = (s.checks ?? []).filter(c => c.known).map(c => `${c.id} (${c.known})`);
+  // A known fault is said as the run showed it: there, or not shown in this run (its check held).
+  const shown = (s.checks ?? []).filter(c => c.known && !c.ok).map(c => `${c.id} (${c.known})`);
+  const unshown = (s.checks ?? []).filter(c => c.known && c.ok).map(c => `${c.id} (${c.known})`);
   if (broke.length) return { status: "broke", text: `broke in ${s.scenario}: ${broke.join(", ")}` };
-  return { status: known.length ? "known" : "held", text: `held in ${s.scenario}${known.length ? ` · known: ${known.join(", ")}` : ""}` };
+  return { status: shown.length ? "known" : "held",
+    text: `held in ${s.scenario}${shown.length ? ` · known: ${shown.join(", ")}` : ""}${unshown.length ? ` · known, not shown in this run: ${unshown.join(", ")}` : ""}` };
 }
 
 /**

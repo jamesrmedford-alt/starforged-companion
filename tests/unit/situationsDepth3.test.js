@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { findBeats, liveViews, liveResult, recordOfTable, situationsOfRun } from '../../test/ci/playwright/lib/situationsLive.mjs';
 import { loadSituations, situation, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
@@ -101,6 +101,28 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     for (const s of LIST.situations.filter(x => !/^(owed|none)\b/.test(x.depths['3']))) {
       expect(named.get(s.id), `${s.id} is assigned ${s.depths['3']}`).toBe(s.depths['3']);
       expect(s.beats.some(b => b.live), `${s.id} has a beat a run can be searched for`).toBe(true);
+    }
+  });
+
+  it('the kept suite run, read with the list as it is now, reaches every situation assigned depth 3, and none breaks but a known fault', () => {
+    // As depth 2's kept askings are held to the requests (situationsMeasure.test.js): a check changed so that
+    // it breaks on the kept run is a check to mend, or a run to make again and keep.
+    const root = fileURLToPath(new URL('../../test/ci/playwright/explorations/', import.meta.url));
+    const kept = readdirSync(root).filter(d => d.startsWith('suite-scenarios-live-')).sort().at(-1);
+    expect(kept, 'a live suite run is kept under explorations/').toBeTruthy();
+    const read = new Map();
+    for (const name of readdirSync(`${root}${kept}`).filter(d => d.startsWith('scenario-'))) {
+      const at = `${root}${kept}/${name}`;
+      if (!existsSync(`${at}/replay.json`)) continue;
+      const run = { recording: JSON.parse(readFileSync(`${at}/replay.json`, 'utf8')).recording,
+        marks: existsSync(`${at}/observer.json`) ? JSON.parse(readFileSync(`${at}/observer.json`, 'utf8')).marks ?? [] : [] };
+      for (const r of situationsOfRun(CHARTERS(name).situations, run, LIST)) read.set(r.id, { ...r, scenario: name });
+    }
+    for (const s of LIST.situations.filter(x => !/^(owed|none)\b/.test(x.depths['3']))) {
+      const r = read.get(s.id);
+      expect(r?.scenario, `${s.id} is read in ${s.depths['3']}'s kept run`).toBe(s.depths['3']);
+      expect(r.reached, `${s.id} reached in ${kept} (not reached: ${r.notReached?.join(', ')})`).toBe(true);
+      expect(r.checks.filter(c => !c.ok && !c.known).map(c => `${c.id}: ${c.detail}`), `${s.id} in ${kept}`).toEqual([]);
     }
   });
 

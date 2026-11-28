@@ -1,0 +1,4286 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "4 of 4 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 4,
+      "done": 4,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "MjDMymIJrLnF8E7F",
+          "timestamp": 1795890450764
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "RORM0QmtVuZ6Wn9d",
+          "timestamp": 1795890475796
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira makes up the ward cot in a quiet moment, murmuring thanks to the ship.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890491491,
+            "narrationId": "nar-2b05c00bf8644430"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome).",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome)."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 3921
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome).",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome)."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "uhuSlNt6nhnLmLzS",
+          "timestamp": 1795890482494,
+          "lifecycle": true
+        },
+        {
+          "id": "4t6pgKRJlzWS11q2",
+          "timestamp": 1795890483359
+        },
+        {
+          "id": "FMzxKdJvshpxj6IL",
+          "timestamp": 1795890483940,
+          "vowCard": {
+            "vowName": "Find who sold the convoy routes to the raiders",
+            "vowId": "CzIPRW7HmPWVQSyo",
+            "actorId": "pw4MSHRp7NisjF04",
+            "hasLinkRow": false
+          }
+        },
+        {
+          "id": "FIZj0fsWs64fr003",
+          "timestamp": 1795890485017
+        },
+        {
+          "id": "HFtnQZF1SNintpoG",
+          "timestamp": 1795890491495,
+          "narration": {
+            "narrationId": "nar-2b05c00bf8644430"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890536176,
+            "narrationId": "nar-583cb234e90342dd",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira swears her vow on the ward cabinet's steel latch in a quiet moment aboard ship.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890529113,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira makes up the ward cot in a quiet moment, murmuring thanks to the ship.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890491491,
+                "narrationId": "nar-2b05c00bf8644430"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 8808
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "FMzxKdJvshpxj6IL",
+          "timestamp": 1795890483940,
+          "vowCard": {
+            "vowName": "Find who sold the convoy routes to the raiders",
+            "vowId": "CzIPRW7HmPWVQSyo",
+            "actorId": "pw4MSHRp7NisjF04",
+            "swearRolled": true,
+            "hasLinkRow": false
+          }
+        },
+        {
+          "id": "57Tybm9v3EjJHjjQ",
+          "timestamp": 1795890505447
+        },
+        {
+          "id": "DaiE1BRRy5ViPYZ4",
+          "timestamp": 1795890529115,
+          "narration": {
+            "narrationId": "nar-6a0d02182a0e4ea9"
+          }
+        },
+        {
+          "id": "mpwpCqYHwFgQCNfS",
+          "timestamp": 1795890529145,
+          "move": {
+            "resolutionId": "JblmeYf0tTxJHgoD",
+            "actorId": "pw4MSHRp7NisjF04",
+            "name": "Swear an Iron Vow",
+            "statLine": "+heart (2)",
+            "diceLine": "Action: 6 + 2 = 8 | Challenge: 2, 6",
+            "outcomeLine": "Strong Hit",
+            "effect": "Emboldened — clear next step. Take +2 momentum.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "qEadqPSWFojc9ghG",
+          "timestamp": 1795890536177,
+          "narration": {
+            "moveId": "swear_an_iron_vow",
+            "outcome": "strong_hit",
+            "resolutionId": "JblmeYf0tTxJHgoD",
+            "narrationId": "nar-583cb234e90342dd",
+            "playerText": "Swear an iron vow: Find who sold the convoy routes to the raiders.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "iZf6gdFsdqkQOlaY",
+          "timestamp": 1795890536916
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890536176,
+            "narrationId": "nar-583cb234e90342dd",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira swears her vow on the ward cabinet's steel latch in a quiet moment aboard ship.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890529113,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira makes up the ward cot in a quiet moment, murmuring thanks to the ship.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890491491,
+                "narrationId": "nar-2b05c00bf8644430"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 9488
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "FKkIWKqIn3Syfq3h",
+          "timestamp": 1795890554947
+        },
+        {
+          "id": "txRMzEzqQgct3WI9",
+          "timestamp": 1795890556608,
+          "narration": {
+            "narrationId": "nar-df8afe51f68148cc",
+            "sceneResponse": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira studies the torn ledger page that shows the convoy routes were copied inside the harbour office.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890576732,
+            "narrationId": "nar-d6b57eecb38e4697",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890536176,
+              "narrationId": "nar-583cb234e90342dd",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira swears her vow on the ward cabinet's steel latch in a quiet moment aboard ship.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890529113,
+                "narrationId": "nar-6a0d02182a0e4ea9",
+                "previous": {
+                  "location": "the ward aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira makes up the ward cot in a quiet moment, murmuring thanks to the ship.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-2be56149",
+                  "updatedAt": 1795890491491,
+                  "narrationId": "nar-2b05c00bf8644430"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-490811c5",
+              "subject": "torn ledger page",
+              "fact": "lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-d6b57eecb38e4697"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            },
+            {
+              "id": "NEdjFrxdRdX9gxWh",
+              "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-d6b57eecb38e4697",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 11553
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          },
+          {
+            "id": "NEdjFrxdRdX9gxWh",
+            "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-d6b57eecb38e4697",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "Eq9Z7ftPHmTi9voJ",
+          "timestamp": 1795890569664
+        },
+        {
+          "id": "kNxXZMkNL3FZO7X2",
+          "timestamp": 1795890576733,
+          "narration": {
+            "narrationId": "nar-d6b57eecb38e4697",
+            "playerText": "I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has traced the clerk's marks on the torn ledger page and pocketed it, while footsteps approach the ward from aft.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890604966,
+            "narrationId": "nar-c828fcadc4004900",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira studies the torn ledger page that shows the convoy routes were copied inside the harbour office.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890576732,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890536176,
+                "narrationId": "nar-583cb234e90342dd",
+                "previous": {
+                  "location": "the ward aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira swears her vow on the ward cabinet's steel latch in a quiet moment aboard ship.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-2be56149",
+                  "updatedAt": 1795890529113,
+                  "narrationId": "nar-6a0d02182a0e4ea9",
+                  "previous": {
+                    "location": "the ward aboard the Kobayashi IV",
+                    "present": [
+                      "Mira Kestrel"
+                    ],
+                    "situation": "Mira makes up the ward cot in a quiet moment, murmuring thanks to the ship.",
+                    "pronouns": [
+                      {
+                        "name": "Mira Kestrel",
+                        "pronouns": "she/her"
+                      }
+                    ],
+                    "sceneId": "sc-2be56149",
+                    "updatedAt": 1795890491491,
+                    "narrationId": "nar-2b05c00bf8644430"
+                  }
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-490811c5",
+              "subject": "torn ledger page",
+              "fact": "lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-d6b57eecb38e4697"
+              ]
+            },
+            {
+              "id": "tr-a7599143",
+              "subject": "torn ledger page",
+              "fact": "hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-24f2b85d",
+              "subject": "torn ledger page",
+              "fact": "tucked into the PC's jacket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            },
+            {
+              "id": "NEdjFrxdRdX9gxWh",
+              "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-d6b57eecb38e4697",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "0797ZG32xpFPInJ8",
+              "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-c828fcadc4004900",
+              "automated": true,
+              "moveId": null
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 14188
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": true
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          },
+          {
+            "id": "NEdjFrxdRdX9gxWh",
+            "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-d6b57eecb38e4697",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "0797ZG32xpFPInJ8",
+            "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-c828fcadc4004900",
+            "automated": true,
+            "moveId": null
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "sukprGQU0AHDnmSR",
+          "timestamp": 1795890596493
+        },
+        {
+          "id": "yD9DRGCumcFeuc5c",
+          "timestamp": 1795890604969,
+          "narration": {
+            "narrationId": "nar-c828fcadc4004900",
+            "playerText": "I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.",
+            "pacedNarrative": true,
+            "suggestedMove": "reach_a_milestone"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a7",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 12,
+                "completed": false,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel",
+              "Dace Orlowe"
+            ],
+            "situation": "Dace Orlowe has appeared at the ward door, claiming to seek the medic, and has noticed the PC's jacket pocket.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Dace Orlowe",
+                "pronouns": "he/him"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890630148,
+            "narrationId": "nar-e1f272b2cc7d4343",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has traced the clerk's marks on the torn ledger page and pocketed it, while footsteps approach the ward from aft.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890604966,
+              "narrationId": "nar-c828fcadc4004900",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira studies the torn ledger page that shows the convoy routes were copied inside the harbour office.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890576732,
+                "narrationId": "nar-d6b57eecb38e4697",
+                "previous": {
+                  "location": "the ward aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-2be56149",
+                  "updatedAt": 1795890536176,
+                  "narrationId": "nar-583cb234e90342dd",
+                  "previous": {
+                    "location": "the ward aboard the Kobayashi IV",
+                    "present": [
+                      "Mira Kestrel"
+                    ],
+                    "situation": "Mira swears her vow on the ward cabinet's steel latch in a quiet moment aboard ship.",
+                    "pronouns": [
+                      {
+                        "name": "Mira Kestrel",
+                        "pronouns": "she/her"
+                      }
+                    ],
+                    "sceneId": "sc-2be56149",
+                    "updatedAt": 1795890529113,
+                    "narrationId": "nar-6a0d02182a0e4ea9"
+                  }
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-490811c5",
+              "subject": "torn ledger page",
+              "fact": "lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-d6b57eecb38e4697"
+              ]
+            },
+            {
+              "id": "tr-a7599143",
+              "subject": "torn ledger page",
+              "fact": "hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-24f2b85d",
+              "subject": "torn ledger page",
+              "fact": "tucked into the PC's jacket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-7e9465c6",
+              "subject": "Dace Orlowe",
+              "fact": "wears a harbour office badge; says he clears manifests and came looking for the ship's medic; glanced at the PC's jacket pocket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-e1f272b2cc7d4343"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            },
+            {
+              "id": "NEdjFrxdRdX9gxWh",
+              "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-d6b57eecb38e4697",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "0797ZG32xpFPInJ8",
+              "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-c828fcadc4004900",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "tfakMTfG7cPFGJjZ",
+              "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+              "type": "discovery",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "automated": true,
+              "moveId": "reach_a_milestone"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 17656
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": true
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          },
+          {
+            "id": "NEdjFrxdRdX9gxWh",
+            "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-d6b57eecb38e4697",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "0797ZG32xpFPInJ8",
+            "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-c828fcadc4004900",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "tfakMTfG7cPFGJjZ",
+            "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+            "type": "discovery",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-e1f272b2cc7d4343",
+            "automated": true,
+            "moveId": "reach_a_milestone"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "fw90YoH2sVkEywAz",
+          "timestamp": 1795890620762
+        },
+        {
+          "id": "wfdIwKfEXyq7gMdL",
+          "timestamp": 1795890623315,
+          "move": {
+            "resolutionId": "MrTbVc1N8gLNzW7w",
+            "actorId": "pw4MSHRp7NisjF04",
+            "name": "Reach a Milestone",
+            "statLine": "no action roll — the move's effect applies as written",
+            "diceLine": "",
+            "outcomeLine": "",
+            "effect": "Mark progress on your vow per its rank.",
+            "shown": null,
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "0fEzvWpDPevbPb0t",
+          "timestamp": 1795890623327
+        },
+        {
+          "id": "llXCoCuasCx7M9fT",
+          "timestamp": 1795890623961,
+          "milestone": true
+        },
+        {
+          "id": "DmxngxOwGdBNiHTJ",
+          "timestamp": 1795890630150,
+          "narration": {
+            "moveId": "reach_a_milestone",
+            "outcome": null,
+            "resolutionId": "MrTbVc1N8gLNzW7w",
+            "narrationId": "nar-e1f272b2cc7d4343",
+            "playerText": "I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a8",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 1,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 12,
+                "completed": true,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": true,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 1,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel",
+              "Dace Orlowe"
+            ],
+            "situation": "Mira has recognised Dace Orlowe as the one who sold the convoy routes, and he has realised it.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Dace Orlowe",
+                "pronouns": "he/him"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890663333,
+            "narrationId": "nar-373add852e424f8d",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel",
+                "Dace Orlowe"
+              ],
+              "situation": "Dace Orlowe has appeared at the ward door, claiming to seek the medic, and has noticed the PC's jacket pocket.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Dace Orlowe",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890630148,
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira has traced the clerk's marks on the torn ledger page and pocketed it, while footsteps approach the ward from aft.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890604966,
+                "narrationId": "nar-c828fcadc4004900",
+                "previous": {
+                  "location": "the ward aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira studies the torn ledger page that shows the convoy routes were copied inside the harbour office.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-2be56149",
+                  "updatedAt": 1795890576732,
+                  "narrationId": "nar-d6b57eecb38e4697",
+                  "previous": {
+                    "location": "the ward aboard the Kobayashi IV",
+                    "present": [
+                      "Mira Kestrel"
+                    ],
+                    "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+                    "pronouns": [
+                      {
+                        "name": "Mira Kestrel",
+                        "pronouns": "she/her"
+                      }
+                    ],
+                    "sceneId": "sc-2be56149",
+                    "updatedAt": 1795890536176,
+                    "narrationId": "nar-583cb234e90342dd"
+                  }
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-490811c5",
+              "subject": "torn ledger page",
+              "fact": "lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-d6b57eecb38e4697"
+              ]
+            },
+            {
+              "id": "tr-a7599143",
+              "subject": "torn ledger page",
+              "fact": "hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-24f2b85d",
+              "subject": "torn ledger page",
+              "fact": "tucked into the PC's jacket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-7e9465c6",
+              "subject": "Dace Orlowe",
+              "fact": "wears a harbour office badge; says he clears manifests and came looking for the ship's medic; glanced at the PC's jacket pocket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-e1f272b2cc7d4343"
+              ]
+            },
+            {
+              "id": "tr-bacf91f1",
+              "subject": "Dace Orlowe",
+              "fact": "route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-373add852e424f8d",
+              "asserter": "narrator",
+              "basis": "gm",
+              "said": [
+                "nar-373add852e424f8d"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Vow: Find who sold the convoy routes to the raiders",
+            "fact": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "narrationId": "nar-373add852e424f8d"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            },
+            {
+              "id": "NEdjFrxdRdX9gxWh",
+              "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-d6b57eecb38e4697",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "0797ZG32xpFPInJ8",
+              "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-c828fcadc4004900",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "tfakMTfG7cPFGJjZ",
+              "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+              "type": "discovery",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "automated": true,
+              "moveId": "reach_a_milestone"
+            },
+            {
+              "id": "yrn3Mq1lgNNq9EDg",
+              "text": "Mira Kestrel fulfilled her vow, finding that Dace Orlowe, a route-broker at Bleakhold Station, sold the convoy schedules to the raiders and is still selling them.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-373add852e424f8d",
+              "automated": true,
+              "moveId": "fulfill_your_vow"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Mira Kestrel : Reach a Milestone: “Find who sold the convoy routes to the raiders” — progress on “Find who sold the convoy routes to the raiders” 0 → 3 boxes. Mira Kestrel : “I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.” — Fulfill Your Vow: “Find who sold the convoy routes to the raiders”, strong hit — the vow “Find who sold the convoy routes to the raiders” fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Mira Kestrel : Reach a Milestone: — progress on 0 → 3 boxes. Mira Kestrel : — Fulfill Your Vow: , strong hit — the vow fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 21015
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": true,
+            "status": "resolved",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": true
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          },
+          {
+            "id": "NEdjFrxdRdX9gxWh",
+            "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-d6b57eecb38e4697",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "0797ZG32xpFPInJ8",
+            "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-c828fcadc4004900",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "tfakMTfG7cPFGJjZ",
+            "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+            "type": "discovery",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-e1f272b2cc7d4343",
+            "automated": true,
+            "moveId": "reach_a_milestone"
+          },
+          {
+            "id": "yrn3Mq1lgNNq9EDg",
+            "text": "Mira Kestrel fulfilled her vow, finding that Dace Orlowe, a route-broker at Bleakhold Station, sold the convoy schedules to the raiders and is still selling them.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-373add852e424f8d",
+            "automated": true,
+            "moveId": "fulfill_your_vow"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Mira Kestrel : Reach a Milestone: “Find who sold the convoy routes to the raiders” — progress on “Find who sold the convoy routes to the raiders” 0 → 3 boxes. Mira Kestrel : “I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.” — Fulfill Your Vow: “Find who sold the convoy routes to the raiders”, strong hit — the vow “Find who sold the convoy routes to the raiders” fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Mira Kestrel : Reach a Milestone: — progress on 0 → 3 boxes. Mira Kestrel : — Fulfill Your Vow: , strong hit — the vow fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "qxyRIFJOTu3npZWP",
+          "timestamp": 1795890648040
+        },
+        {
+          "id": "BKpqOErQaYv0X9r4",
+          "timestamp": 1795890655418,
+          "move": {
+            "resolutionId": "9S04nW2SVfwJDDYy",
+            "actorId": "pw4MSHRp7NisjF04",
+            "name": "Fulfill Your Vow",
+            "statLine": "progress (12 ticks)",
+            "diceLine": "Progress: 3 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "Vow fulfilled. Legacy reward marked on quests track per vow rank.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "Mj77FvcEXJL1VB4v",
+          "timestamp": 1795890656647
+        },
+        {
+          "id": "h0dSIxha6SuHfCca",
+          "timestamp": 1795890656670
+        },
+        {
+          "id": "Lt6WObIglYAiQcOo",
+          "timestamp": 1795890656677
+        },
+        {
+          "id": "sj6z4S1sjgPJKS4K",
+          "timestamp": 1795890657426
+        },
+        {
+          "id": "LhmAHUocf75fmUr1",
+          "timestamp": 1795890663336,
+          "narration": {
+            "moveId": "fulfill_your_vow",
+            "outcome": "strong_hit",
+            "resolutionId": "9S04nW2SVfwJDDYy",
+            "narrationId": "nar-373add852e424f8d",
+            "playerText": "I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "w8bwkL2pOzmF4tNj",
+          "timestamp": 1795890664652
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "I8zZnVqCiHz74QOy",
+        "pendingMove": false,
+        "sceneId": "sc-2be56149",
+        "locationId": "PIybfYE4wIwuYXv5",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "I8zZnVqCiHz74QOy",
+          "pendingMove": false,
+          "sceneId": "sc-2be56149",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "PIybfYE4wIwuYXv5",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "pw4MSHRp7NisjF04",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 4,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 1,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "ttaq4iAbrZRpgecT",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "CzIPRW7HmPWVQSyo",
+                "name": "Find who sold the convoy routes to the raiders",
+                "rank": 1,
+                "ticks": 12,
+                "completed": true,
+                "vowId": "CzIPRW7HmPWVQSyo",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": true,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "efGGiCUeC6Bo1n6e",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "PIybfYE4wIwuYXv5",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "BE51r0wTIzJlwez3",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 1,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-2be56149",
+          "frame": {
+            "location": "the ward aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel",
+              "Dace Orlowe"
+            ],
+            "situation": "Mira has recognised Dace Orlowe as the one who sold the convoy routes, and he has realised it.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Dace Orlowe",
+                "pronouns": "he/him"
+              }
+            ],
+            "sceneId": "sc-2be56149",
+            "updatedAt": 1795890663333,
+            "narrationId": "nar-373add852e424f8d",
+            "previous": {
+              "location": "the ward aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel",
+                "Dace Orlowe"
+              ],
+              "situation": "Dace Orlowe has appeared at the ward door, claiming to seek the medic, and has noticed the PC's jacket pocket.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Dace Orlowe",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-2be56149",
+              "updatedAt": 1795890630148,
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "previous": {
+                "location": "the ward aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira has traced the clerk's marks on the torn ledger page and pocketed it, while footsteps approach the ward from aft.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-2be56149",
+                "updatedAt": 1795890604966,
+                "narrationId": "nar-c828fcadc4004900",
+                "previous": {
+                  "location": "the ward aboard the Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira studies the torn ledger page that shows the convoy routes were copied inside the harbour office.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-2be56149",
+                  "updatedAt": 1795890576732,
+                  "narrationId": "nar-d6b57eecb38e4697",
+                  "previous": {
+                    "location": "the ward aboard the Kobayashi IV",
+                    "present": [
+                      "Mira Kestrel"
+                    ],
+                    "situation": "Mira has sworn her vow on the ward cabinet's latch and sees where to begin.",
+                    "pronouns": [
+                      {
+                        "name": "Mira Kestrel",
+                        "pronouns": "she/her"
+                      }
+                    ],
+                    "sceneId": "sc-2be56149",
+                    "updatedAt": 1795890536176,
+                    "narrationId": "nar-583cb234e90342dd"
+                  }
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c042e52b",
+              "subject": "Mira Kestrel",
+              "fact": "swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6a0d02182a0e4ea9",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-6a0d02182a0e4ea9"
+              ]
+            },
+            {
+              "id": "tr-48ccf4e7",
+              "subject": "Find who sold the convoy routes to the raiders",
+              "fact": "You are emboldened and the quest's first step is clear, with momentum in hand.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-583cb234e90342dd",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-490811c5",
+              "subject": "torn ledger page",
+              "fact": "lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-d6b57eecb38e4697",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-d6b57eecb38e4697"
+              ]
+            },
+            {
+              "id": "tr-a7599143",
+              "subject": "torn ledger page",
+              "fact": "hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-24f2b85d",
+              "subject": "torn ledger page",
+              "fact": "tucked into the PC's jacket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-c828fcadc4004900",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-c828fcadc4004900"
+              ]
+            },
+            {
+              "id": "tr-7e9465c6",
+              "subject": "Dace Orlowe",
+              "fact": "wears a harbour office badge; says he clears manifests and came looking for the ship's medic; glanced at the PC's jacket pocket",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-e1f272b2cc7d4343"
+              ]
+            },
+            {
+              "id": "tr-bacf91f1",
+              "subject": "Dace Orlowe",
+              "fact": "route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-373add852e424f8d",
+              "asserter": "narrator",
+              "basis": "gm",
+              "said": [
+                "nar-373add852e424f8d"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-2be56149",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Vow: Find who sold the convoy routes to the raiders",
+            "fact": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "narrationId": "nar-373add852e424f8d"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "na7VXfDXxXfPEen5",
+              "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+              "type": "moment",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-583cb234e90342dd",
+              "automated": true,
+              "moveId": "swear_an_iron_vow"
+            },
+            {
+              "id": "NEdjFrxdRdX9gxWh",
+              "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-d6b57eecb38e4697",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "0797ZG32xpFPInJ8",
+              "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-c828fcadc4004900",
+              "automated": true,
+              "moveId": null
+            },
+            {
+              "id": "tfakMTfG7cPFGJjZ",
+              "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+              "type": "discovery",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-e1f272b2cc7d4343",
+              "automated": true,
+              "moveId": "reach_a_milestone"
+            },
+            {
+              "id": "yrn3Mq1lgNNq9EDg",
+              "text": "Mira Kestrel fulfilled her vow, finding that Dace Orlowe, a route-broker at Bleakhold Station, sold the convoy schedules to the raiders and is still selling them.",
+              "type": "revelation",
+              "sessionId": "I8zZnVqCiHz74QOy",
+              "narrationId": "nar-373add852e424f8d",
+              "automated": true,
+              "moveId": "fulfill_your_vow"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Mira Kestrel : Reach a Milestone: “Find who sold the convoy routes to the raiders” — progress on “Find who sold the convoy routes to the raiders” 0 → 3 boxes. Mira Kestrel : “I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.” — Fulfill Your Vow: “Find who sold the convoy routes to the raiders”, strong hit — the vow “Find who sold the convoy routes to the raiders” fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+              "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Mira Kestrel : Reach a Milestone: — progress on 0 → 3 boxes. Mira Kestrel : — Fulfill Your Vow: , strong hit — the vow fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "chars": 21015
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-fKXvryF3olCWUFS2",
+            "kind": "vow",
+            "subject": "Find who sold the convoy routes to the raiders",
+            "truth": "Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed them from corporate freight manifests he cleared for a living, and he is still selling.",
+            "question": "",
+            "truthRevealed": true,
+            "status": "resolved",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": true
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "na7VXfDXxXfPEen5",
+            "text": "Mira Kestrel swore to find who sold the convoy routes to the raiders, and knew at once where to begin: the convoys, the lanes, and whoever knew which ships would fly.",
+            "type": "moment",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-583cb234e90342dd",
+            "automated": true,
+            "moveId": "swear_an_iron_vow"
+          },
+          {
+            "id": "NEdjFrxdRdX9gxWh",
+            "text": "Mira Kestrel found a torn ledger page in a clerk's hand listing convoy sailing dates, proof the routes were copied inside the harbour office.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-d6b57eecb38e4697",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "0797ZG32xpFPInJ8",
+            "text": "Mira Kestrel read the clerk's hooked marks beside the raided convoys' sailing dates, concluded the routes were copied from inside the harbour office, and tucked the torn page into her jacket.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-c828fcadc4004900",
+            "automated": true,
+            "moveId": null
+          },
+          {
+            "id": "tfakMTfG7cPFGJjZ",
+            "text": "Dace Orlowe, a harbour office manifest clerk, came to the ward and eyed the page in Mira Kestrel's pocket, advancing her search for who sold the convoy routes.",
+            "type": "discovery",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-e1f272b2cc7d4343",
+            "automated": true,
+            "moveId": "reach_a_milestone"
+          },
+          {
+            "id": "yrn3Mq1lgNNq9EDg",
+            "text": "Mira Kestrel fulfilled her vow, finding that Dace Orlowe, a route-broker at Bleakhold Station, sold the convoy schedules to the raiders and is still selling them.",
+            "type": "revelation",
+            "sessionId": "I8zZnVqCiHz74QOy",
+            "narrationId": "nar-373add852e424f8d",
+            "automated": true,
+            "moveId": "fulfill_your_vow"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow “Find who sold the convoy routes to the raiders” (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): “Find who sold the convoy routes to the raiders”, strong hit — Momentum 2 → 4. A vow's swearing was told. Asked of the narrator: “Who sold the convoy routes?” Mira Kestrel : “I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.” Mira Kestrel : “I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.” Mira Kestrel : Reach a Milestone: “Find who sold the convoy routes to the raiders” — progress on “Find who sold the convoy routes to the raiders” 0 → 3 boxes. Mira Kestrel : “I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.” — Fulfill Your Vow: “Find who sold the convoy routes to the raiders”, strong hit — the vow “Find who sold the convoy routes to the raiders” fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them",
+            "own": "Session 1 — 2026-11-28 What happened Mira Kestrel : swore the vow (troublesome). A new scene — the session begins (the ward aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : Swear an Iron Vow (+heart): , strong hit — Momentum 2 → 4. A vow's swearing was told. Mira Kestrel : Mira Kestrel : Mira Kestrel : Reach a Milestone: — progress on 0 → 3 boxes. Mira Kestrel : — Fulfill Your Vow: , strong hit — the vow fulfilled. Established and standing Find who sold the convoy routes to the raiders — You are emboldened and the quest's first step is clear, with momentum in hand. Mira Kestrel — swore the vow to find who sold the convoy routes to the raiders, her hand on the steel latch of the ward cabinet torn ledger page — lists convoy sailing dates in a clerk's cramped hand, each with a small mark beside it; Mira holds it as proof the routes were copied inside the harbour office torn ledger page — hooked marks sit beside the sailing dates of the convoys that were raided; bare ticks sit beside the rest torn ledger page — tucked into the PC's jacket Dace Orlowe — route-broker working out of Bleakhold Station; sold convoy schedules to the raiders from manifests he cleared, and is still selling them"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a3",
+      "did": "accepted the proposed move",
+      "note": "swear_an_iron_vow"
+    },
+    {
+      "step": "a3",
+      "did": "answered \"Who are you interacting with?\" with \"No specific entity\"",
+      "note": null
+    },
+    {
+      "step": "a7",
+      "did": "accepted the proposed move",
+      "note": "reach_a_milestone"
+    },
+    {
+      "step": "a8",
+      "did": "accepted the proposed move",
+      "note": "fulfill_your_vow"
+    },
+    {
+      "step": "a8",
+      "did": "answered \"Who are you interacting with?\" with \"No specific entity\"",
+      "note": null
+    }
+  ],
+  "messages": [
+    {
+      "id": "MjDMymIJrLnF8E7F",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890450764,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "RORM0QmtVuZ6Wn9d",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890475796,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "uhuSlNt6nhnLmLzS",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795890482494,
+      "text": "Begin a Session Flagged content reviewed; scene set. No vow was in play besides a background vow, so Mira Kestrel swears the vow written in the Begin a Session dialog: Find who sold the convoy routes to the raiders (troublesome). Its card follows.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "4t6pgKRJlzWS11q2",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890483359,
+      "text": "Mira Kestrel: Added Find who sold the convoy routes to the raiders",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "FMzxKdJvshpxj6IL",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890483940,
+      "text": "🆕 New vow recorded \"Find who sold the convoy routes to the raiders\" (troublesome) Rank troublesome — each milestone marks 3 boxes (12 ticks) of progress. On fulfilment: +1 Quests legacy tick (strong hit) · +0 (weak hit). ⚔ Swear it (roll) Pick a reward for it below.",
+      "card": [
+        "playerVowCard",
+        "vowName",
+        "vowId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "FIZj0fsWs64fr003",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890485017,
+      "text": "🎁 Choose your reward Succeed and you'll earn one of these — or name your own and the narrator will work it in: Captain Ysolde's sealed manifest revealing the traitor's identity and hideout A grateful convoy quartermaster offering priority docking and discounted fuel Propose my own",
+      "card": [
+        "rewardChoiceCard",
+        "vowId",
+        "rewardOptions"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "HFtnQZF1SNintpoG",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890491495,
+      "text": "The ship's ward is a closet with one cot and a cabinet of dressings, and you have taken to working in it because the light is kind. You are helping the ship, as you do most mornings, by smoothing a fresh sheet over the cot and murmuring a few words of thanks to whatever looks after hulls. The words are the only part of the ritual that has ever stayed the same. Behind the cabinet glass, a bruised-looking cluster of sealed sample vials sits in its restraint rack, cold and quiet and visibly pleased with itself. You tuck the corner of the sheet, finish your thank-you, and decide that if the ship is listening, it is being very polite about it.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "57Tybm9v3EjJHjjQ",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795890505447,
+      "text": "Swear an iron vow: Find who sold the convoy routes to the raiders.",
+      "card": [
+        "bypassPacing",
+        "forcedMoveId",
+        "forcedMoveTarget",
+        "forcedMoveTargetId",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "DaiE1BRRy5ViPYZ4",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890529115,
+      "text": "You finish smoothing the sheet and look for iron in a room built to hold none. The cabinet's steel latch will do. You close your hand around the cold bar of it, press your thumb against the catch until it bites, and say it to the empty ward: \"I will find who sold the convoy routes to the raiders.\" The vials in their rack keep their counsel, which is more than whoever sold those routes managed.",
+      "card": [
+        "vowSceneCard",
+        "narratorCard",
+        "narrationText",
+        "sessionId",
+        "narrationId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "mpwpCqYHwFgQCNfS",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890529145,
+      "text": "Swear an Iron Vow +heart (2) Action: 6 + 2 = 8 | Challenge: 2, 6 Strong Hit Emboldened — clear next step. Take +2 momentum.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "qEadqPSWFojc9ghG",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890536177,
+      "text": "\"The first name always sits closest to the money,\" you say to the cabinet, and the latch seems to agree. The steel warms under your palm. The vow stops being a thing you said and becomes a thing you carry. You know where to start: the convoys, the lanes, and whoever knew which ships would fly when. The vials hold their quiet. Somewhere past the hull, Hollow Spire goes on rationing its water, and the ward's soft light holds steady.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "swear_an_iron_vow",
+      "outcome": "strong_hit",
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "iZf6gdFsdqkQOlaY",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890536916,
+      "text": "Mira Kestrel: +2 momentum (now 4)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "FKkIWKqIn3Syfq3h",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890554947,
+      "text": "@scene Who sold the convoy routes?",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "txRMzEzqQgct3WI9",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890556608,
+      "text": "The story hasn't established that yet. You've sworn to find out, but nothing you've learned so far names who sold the routes.",
+      "card": [
+        "sceneResponse",
+        "sceneText",
+        "sceneQuestion",
+        "narratorCard",
+        "narrationText",
+        "sessionId",
+        "playerName",
+        "narrationId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Eq9Z7ftPHmTi9voJ",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890569664,
+      "text": "I've found where the routes were copied: inside the harbour office. I'm holding the torn ledger page that proves it.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "kNxXZMkNL3FZO7X2",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890576733,
+      "text": "The page is soft at the creases and torn along one edge, as if it left in a hurry. You smooth it flat on the cot, over the sheet you just straightened. The ink is a harbour office's, in a clerk's cramped hand. Columns of sailing dates run down it, and beside each one, a small mark. Nobody has been dropped in front of you yet, but someone's habits have.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "sukprGQU0AHDnmSR",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890596493,
+      "text": "I trace the clerk's marks beside each sailing date, and I tuck the torn page into my jacket, knowing the routes were copied from inside the harbour office.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "yD9DRGCumcFeuc5c",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890604969,
+      "text": "You run a thumb down the column, and the marks resolve into a pattern: a small hook beside some dates, a bare tick beside others. The hooked ones are the convoys that flew and fell. The jacket pocket takes the page without complaint. Behind the cabinet glass, the vials rattle once in their rack, as if the ship has opinions about harbour clerks. Somewhere aft, a hatch thuds, and someone starts up the corridor toward the ward. *Setting this page beside the vow you swore would mark a milestone, if you want to Reach it.*",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "offerReading",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": "reach_a_milestone",
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "fw90YoH2sVkEywAz",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795890620762,
+      "text": "↳ Reach a Milestone — rolled from the offer above",
+      "card": [
+        "offerLine",
+        "forcedMoveId",
+        "forcedReading",
+        "fromOffer",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "wfdIwKfEXyq7gMdL",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890623315,
+      "text": "Reach a Milestone no action roll — the move's effect applies as written Mark progress on your vow per its rank.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "0fEzvWpDPevbPb0t",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890623327,
+      "text": "Mira Kestrel: Find who sold the convoy routes to the raiders progress advanced",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "llXCoCuasCx7M9fT",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890623961,
+      "text": "⚑ Reach a Milestone Marked progress on Find who sold the convoy routes to the raiders — +12 ticks (troublesome rank).",
+      "card": [
+        "reachMilestoneCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "DmxngxOwGdBNiHTJ",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890630150,
+      "text": "The footsteps stop at the ward door, and a man leans in, nodding to the cot as if apologising to it. He wears a harbour office badge and a broker's patience. \"Looking for the ship's medic,\" he says. \"Dace Orlowe. I clear manifests, mostly.\" His eyes drop to your jacket pocket, then away, politely. The page rests against your ribs. Whatever he came for, he has already seen something he wanted.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "reach_a_milestone",
+      "outcome": null,
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "qxyRIFJOTu3npZWP",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795890648040,
+      "text": "I look at Dace Orlowe and his badge, and I know it now: my word is kept. I know who sold the routes.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "BKpqOErQaYv0X9r4",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890655418,
+      "text": "Fulfill Your Vow progress (12 ticks) Progress: 3 | Challenge: 1, 2 Strong Hit Vow fulfilled. Legacy reward marked on quests track per vow rank.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Mj77FvcEXJL1VB4v",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890656647,
+      "text": "Mira Kestrel: Find who sold the convoy routes to the raiders marked completed",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "h0dSIxha6SuHfCca",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890656670,
+      "text": "ℹ No concrete reward was chosen when this vow was sworn (the reward-choice card was never answered), so none is granted with its fulfilment.",
+      "card": [
+        "rewardAbsentNote",
+        "vowName"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Lt6WObIglYAiQcOo",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890656677,
+      "text": "⚑ Vow Fulfilled: Find who sold the convoy routes to the raiders The Troublesome vow is complete. Quests legacy track: +1 tick marked.",
+      "card": [
+        "fulfillVowCard",
+        "trackLabel",
+        "legacyTicks"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "sj6z4S1sjgPJKS4K",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890657426,
+      "text": "◈ Narrative Review This beat reveals a plan that does not name one person the story has met. Find who sold the convoy routes to the raiders — this beat fulfils the vow, and its plan names someone the story has not met (Dace Orlowe, whom the story has not met). The narration tells the plan as it is written. The plan is yours, in the Secrets panel: name there the one person behind it, someone the story has met — or say at the table who it was.",
+      "card": [
+        "worldJournalContradiction",
+        "factContinuityReview",
+        "reviewOf",
+        "contradiction",
+        "contradictedTruthId",
+        "matchedEntityIds"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "LhmAHUocf75fmUr1",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890663336,
+      "text": "Dace Orlowe's smile holds a beat too long, and his hand drifts toward the door frame. You do not look at the page. You look at the badge. Clearing manifests means seeing every sailing date before the convoys fly. He is the broker who sold those schedules to the raiders, and he is still selling them. The corridor behind him is empty. He has noticed that too.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "fulfill_your_vow",
+      "outcome": "strong_hit",
+      "sceneId": "sc-2be56149",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "w8bwkL2pOzmF4tNj",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795890664652,
+      "text": "The oracle, behind the scenes Find who sold the convoy routes to the raiders What is behind it — Action + Theme: Seize / Technology",
+      "card": [
+        "secretRollsCard",
+        "skeletonId",
+        "narrationId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

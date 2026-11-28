@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S8",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "oracle": "a4",
+      "opening": "a8"
+    },
+    "checks": [
+      {
+        "id": "S8.request.toldAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S8.record.boundAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S8.request.openingAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S9",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "opening": "a8"
+    },
+    "checks": [
+      {
+        "id": "S9.request.stopAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S9.request.scene",
+        "ok": true,
+        "known": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S15",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "a59": "a3",
+      "a61": "a4"
+    },
+    "checks": [
+      {
+        "id": "S15.request.load",
+        "ok": true,
+        "known": null,
+        "detail": null
+      },
+      {
+        "id": "S15.request.describedAny",
+        "ok": true,
+        "known": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]

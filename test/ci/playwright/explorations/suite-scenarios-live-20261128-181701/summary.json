@@ -1,0 +1,1083 @@
+{
+  "schema": 1,
+  "suite": "scenarios",
+  "mode": "live",
+  "startedAt": "2026-11-28T18:17:01.871Z",
+  "finishedAt": "2026-11-28T18:51:38.816Z",
+  "dir": "artifacts/explore/suite-scenarios-live-20261128-181701",
+  "ceiling": {
+    "actions": 15,
+    "calls": 60,
+    "minutes": 10,
+    "usd": 1.5
+  },
+  "total": {
+    "usd": 15
+  },
+  "toAdd": [
+    {
+      "name": "scenario-oracle",
+      "flow": "an oracle's yes/no that the narration must keep",
+      "why": "ORACLE-NO-NARRATED-AS-YES. Needs the oracle's d100 scripted on the player's page (an oracle asked in chat is rolled where it was typed) and a beat check that reads the follow-up narration's prompt for the answer — beat checks read no prompts yet."
+    },
+    {
+      "name": "scenario-scene-question",
+      "flow": "a scene's question that nobody takes up, and lapses",
+      "why": "NARRATOR-REFRAINS (SCENE_QUESTION_BEATS). Needs the stand-in to set the frame's question from a script entry's sceneFrame (as scenario-scene-answer's sidecar does) on a line of play, and a check that the frame holds none three beats on."
+    },
+    {
+      "name": "scenario-correction",
+      "flow": "a corrected name and its short form",
+      "why": "CORRECTED-NAME-SHORT-FORM. The correction is BEAT_CHECKS.corrected; what proves the short form is the next narration's prompt (\"for \\\"the Wake\\\" write \\\"the Wren\\\"\"), which a beat check cannot read yet — or a ledger fact whose refusal is the short form, probed through @scene."
+    }
+  ],
+  "verdict": "10 of 10 scenario(s) ran; 10 pass; 41 of 41 beats done, 0 failed, 0 not exercised",
+  "totals": {
+    "scenarios": 10,
+    "ran": 10,
+    "byClass": {
+      "pass": 10
+    },
+    "beats": {
+      "of": 41,
+      "done": 41,
+      "failed": 0,
+      "notExercised": 0
+    },
+    "calls": 278,
+    "actions": 80,
+    "usd": 1.9122,
+    "minutes": 33.86
+  },
+  "results": [
+    {
+      "name": "scenario-fight",
+      "flow": "a fight: Enter the Fray through Take Decisive Action, a miss paid, a burn",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-fight",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "5 of 5 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 5,
+        "done": 5,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "f1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "f2",
+            "n": 2,
+            "title": "Enter a fight that serves the vow",
+            "status": "done",
+            "detail": "the formidable fight \"Ashen Wake\" is open, serving the vow \"Drive the raider cutters out of the Cinder Expanse\""
+          },
+          {
+            "id": "f3",
+            "n": 3,
+            "title": "A scripted miss in the fight, paid",
+            "status": "done",
+            "detail": "clash missed at a7; its price (null: \"\") was withstand_damage (-1), taken at a7"
+          },
+          {
+            "id": "f4",
+            "n": 4,
+            "title": "A scripted weak hit, then Burn Momentum",
+            "status": "done",
+            "detail": "clash came up weak_hit at a8 and momentum was burned for strong_hit"
+          },
+          {
+            "id": "f5",
+            "n": 5,
+            "title": "Take Decisive Action; mark the milestone",
+            "status": "done",
+            "detail": "Take Decisive Action came up weak_hit; the milestone (×1) is marked on \"Drive the raider cutters out of the Cinder Expanse\""
+          }
+        ]
+      },
+      "checks": {
+        "made": 132,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 35,
+      "actions": 11,
+      "usd": 0.2515,
+      "minutes": 4.28,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-fight node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S4",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "fray": "a4"
+          },
+          "checks": [
+            {
+              "id": "S4.request.fight",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S4.request.denied",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S4.prose.denied",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        },
+        {
+          "id": "S5",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "tda": "a10"
+          },
+          "checks": [
+            {
+              "id": "S5.request.move",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S5.record.wonAny",
+              "ok": false,
+              "known": null,
+              "detail": "record does not hold /^truth \\[dice\\] .*You prevail: the fight is won\\.$/m"
+            }
+          ],
+          "held": 1,
+          "broke": 1
+        },
+        {
+          "id": "S16",
+          "reached": false,
+          "notReached": [
+            "miss"
+          ],
+          "steps": {
+            "miss": null
+          },
+          "checks": [],
+          "held": 0,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "name": "scenario-connection",
+      "flow": "a connection: met and made under a part of her name, two favours done for her, a bond forged",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-connection",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "5 of 5 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 5,
+        "done": 5,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "c1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "c2",
+            "n": 2,
+            "title": "Meet someone and make them a connection",
+            "status": "done",
+            "detail": "Tamsin Vey is a dangerous connection held by Mira Kestrel; its bond Item reads 0 ticks; make_a_connection was rolled and there is still one card"
+          },
+          {
+            "id": "c3",
+            "n": 3,
+            "title": "Develop Your Relationship: a favour for her",
+            "status": "done",
+            "detail": "the relationship with Tamsin Vey went from 0 to 8 of 40 ticks"
+          },
+          {
+            "id": "c4",
+            "n": 4,
+            "title": "Develop Your Relationship again: a risk for her",
+            "status": "done",
+            "detail": "the relationship with Tamsin Vey went from 8 to 16 of 40 ticks"
+          },
+          {
+            "id": "c5",
+            "n": 5,
+            "title": "Forge a Bond",
+            "status": "done",
+            "detail": "a bond is forged with Tamsin Vey (dangerous), its track at 16 ticks"
+          }
+        ]
+      },
+      "checks": {
+        "made": 145,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 59,
+      "actions": 13,
+      "usd": 0.3758,
+      "minutes": 5.76,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-connection node explore.mjs",
+      "reproduced": null,
+      "situations": []
+    },
+    {
+      "name": "scenario-vow",
+      "flow": "a vow: sworn, a step said in the fiction offered as its milestone, fulfilled with its truth told",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-vow",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "4 of 4 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 4,
+        "done": 4,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "v1",
+            "n": 1,
+            "title": "Begin a Session, swearing a vow in its window",
+            "status": "done",
+            "detail": "session 1 is open; the troublesome vow \"Find who sold the convoy routes to the raiders\" is on the sheet at 0 ticks"
+          },
+          {
+            "id": "v4",
+            "n": 2,
+            "title": "Ask the table who sold the routes, while it is hidden",
+            "status": "done",
+            "detail": "the scene question at a4 was answered in 2 sentence(s), and nothing of the answer was written back: \"The story hasn't established that yet. You've sworn to find out, but nothing you've learned so far names who sold the routes.\""
+          },
+          {
+            "id": "v2",
+            "n": 3,
+            "title": "A step toward the vow, said in the fiction",
+            "status": "done",
+            "detail": "the vow \"Find who sold the convoy routes to the raiders\" went from 0 to 12 ticks, the milestone offered at a6"
+          },
+          {
+            "id": "v3",
+            "n": 4,
+            "title": "Fulfill Your Vow, and tell what it found",
+            "status": "done",
+            "detail": "the vow \"Find who sold the convoy routes to the raiders\" is fulfilled (strong_hit); its truth is told (\"Dace Orlowe, a route-broker who works out of Bleakhold Station, sold the convoy schedules to the raiders. He skimmed the\") — the narration: \"Dace Orlowe's smile holds a beat too long, and his hand drifts toward the door frame. You do not look at the page. You look at the badge. Clearing manifests mea\""
+          }
+        ]
+      },
+      "checks": {
+        "made": 81,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 31,
+      "actions": 8,
+      "usd": 0.2461,
+      "minutes": 4.09,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-vow node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S1",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "swear": "a3"
+          },
+          "checks": [
+            {
+              "id": "S1.request.decide",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S1.request.flashback",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S1.facts.culprit",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        },
+        {
+          "id": "S2",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "milestone": "a7"
+          },
+          "checks": [
+            {
+              "id": "S2.request.clueAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S2.record.shownAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 2,
+          "broke": 0
+        },
+        {
+          "id": "S3",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "fulfil": "a8"
+          },
+          "checks": [
+            {
+              "id": "S3.request.ends",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S3.record.boundAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S3.record.revealed",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        },
+        {
+          "id": "S12",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "ask": "a4"
+          },
+          "checks": [
+            {
+              "id": "S12.request.plans",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S12.request.unrevealed",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 2,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "name": "scenario-recovery",
+      "flow": "recovery: a wound tended and healed; at full health, nothing to heal and nothing offered",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-recovery",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "3 of 3 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 3,
+        "done": 3,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "r1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "r2",
+            "n": 2,
+            "title": "Heal a wound",
+            "status": "done",
+            "detail": "heal came up strong_hit at a4"
+          },
+          {
+            "id": "r3",
+            "n": 3,
+            "title": "At full health: nothing to heal, nothing offered",
+            "status": "done",
+            "detail": "the line at a6 was narrated with nothing of Heal offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked"
+          }
+        ]
+      },
+      "checks": {
+        "made": 52,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 19,
+      "actions": 6,
+      "usd": 0.1175,
+      "minutes": 2.63,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-recovery node explore.mjs",
+      "reproduced": null,
+      "situations": []
+    },
+    {
+      "name": "scenario-expedition",
+      "flow": "an expedition: undertaken off the charted lanes, a waypoint looked over, finished",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-expedition",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "3 of 3 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 3,
+        "done": 3,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "e1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "e2",
+            "n": 2,
+            "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+            "status": "done",
+            "detail": "the dangerous expedition \"The distress call's bearing — uncharted space\" was begun at a3 and marked to 4 of 10 boxes, a waypoint explored at a7 (a strong hit) — and finished (a strong hit), the ship at Distress Call's Bearing — Uncharted Space"
+          },
+          {
+            "id": "e3",
+            "n": 3,
+            "title": "Where the journey ended",
+            "status": "done",
+            "detail": "the scene question at a10 was answered in 2 sentence(s), and nothing of the answer was written back: \"You're at the distress call's bearing in uncharted space, docked to the drifting shuttle's flank with the clamps holding. The story hasn't fixed your position i\""
+          }
+        ]
+      },
+      "checks": {
+        "made": 117,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 31,
+      "actions": 10,
+      "usd": 0.2309,
+      "minutes": 4.28,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-expedition node explore.mjs",
+      "reproduced": null,
+      "situations": []
+    },
+    {
+      "name": "scenario-scene-answer",
+      "flow": "@scene: a question about what is established answered plainly, one about what is not answered as not established, and nothing of either written back",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-scene-answer",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "4 of 4 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 4,
+        "done": 4,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "q1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "q2",
+            "n": 2,
+            "title": "Say what she carries",
+            "status": "done",
+            "detail": "K1 stated by the player"
+          },
+          {
+            "id": "q3",
+            "n": 3,
+            "title": "Ask after it",
+            "status": "done",
+            "detail": "the scene question at a4 was answered in 2 sentence(s), and nothing of the answer was written back: \"You carry Ilse's brass star-compass, the one thing of hers you still have. You're holding it in your palm now.\""
+          },
+          {
+            "id": "q4",
+            "n": 4,
+            "title": "Ask after what the story never said",
+            "status": "done",
+            "detail": "the scene question at a5 was answered in 2 sentence(s), and nothing of the answer was written back: \"The story has not established a dockmaster, let alone the colour of one's coat. No such character appears in the records or in this scene.\""
+          }
+        ]
+      },
+      "checks": {
+        "made": 40,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": {
+        "facts": 1,
+        "recalled": 1,
+        "lost": 0,
+        "refused": 0
+      },
+      "calls": 12,
+      "actions": 5,
+      "usd": 0.0809,
+      "minutes": 1.94,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-scene-answer node explore.mjs",
+      "reproduced": null,
+      "situations": []
+    },
+    {
+      "name": "scenario-repair",
+      "flow": "a Repair hit whose points are spent late: the work told begun, and nothing told mended until it is spent",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-repair",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "4 of 4 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 4,
+        "done": 4,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "p1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "p2",
+            "n": 2,
+            "title": "Repair the ship",
+            "status": "done",
+            "detail": "repair was rolled at a4: weak_hit"
+          },
+          {
+            "id": "p3",
+            "n": 3,
+            "title": "A line of play before the points are spent",
+            "status": "done",
+            "detail": "the line at a5 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, battered"
+          },
+          {
+            "id": "p4",
+            "n": 4,
+            "title": "Spend the Repair's points",
+            "status": "done",
+            "detail": "the Repair's points were spent from its card"
+          }
+        ]
+      },
+      "checks": {
+        "made": 57,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 19,
+      "actions": 7,
+      "usd": 0.1216,
+      "minutes": 2.71,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-repair node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S7",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "repair": "a4"
+          },
+          "checks": [
+            {
+              "id": "S7.request.notyet",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S7.record.unspent",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S7.prose.done",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "name": "scenario-break",
+      "flow": "a session break with an unnamed person and an oracle's answer: both carried into the next session's opening",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-break",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "5 of 5 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 5,
+        "done": 5,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "k1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "k2",
+            "n": 2,
+            "title": "Ask the customs clerk",
+            "status": "done",
+            "detail": "the line at a3 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked"
+          },
+          {
+            "id": "k3",
+            "n": 3,
+            "title": "Ask the oracle",
+            "status": "done",
+            "detail": "the oracle answered NO"
+          },
+          {
+            "id": "k4",
+            "n": 4,
+            "title": "End the session",
+            "status": "done",
+            "detail": "session 1 is closed"
+          },
+          {
+            "id": "k5",
+            "n": 5,
+            "title": "Begin the next session, where the last one stopped",
+            "status": "done",
+            "detail": "session 2 is open"
+          }
+        ]
+      },
+      "checks": {
+        "made": 61,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 25,
+      "actions": 8,
+      "usd": 0.1776,
+      "minutes": 2.77,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-break node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S8",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "oracle": "a4",
+            "opening": "a8"
+          },
+          "checks": [
+            {
+              "id": "S8.request.toldAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S8.record.boundAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S8.request.openingAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        },
+        {
+          "id": "S9",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "opening": "a8"
+          },
+          "checks": [
+            {
+              "id": "S9.request.stopAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S9.request.scene",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 2,
+          "broke": 0
+        },
+        {
+          "id": "S15",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "a59": "a3",
+            "a61": "a4"
+          },
+          "checks": [
+            {
+              "id": "S15.request.load",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S15.request.describedAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 2,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "name": "scenario-journey",
+      "flow": "a journey's weak hit with a cost to choose: no cost told before it is chosen, and what the dice decided filed at its cost — never clean",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-journey",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "3 of 3 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 3,
+        "done": 3,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "j1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "j2",
+            "n": 2,
+            "title": "Set out for Bleakhold Station",
+            "status": "done",
+            "detail": "the ship is at Bleakhold Station, its token on the pin"
+          },
+          {
+            "id": "j3",
+            "n": 3,
+            "title": "A line of play at the berth",
+            "status": "done",
+            "detail": "the line at a5 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked"
+          }
+        ]
+      },
+      "checks": {
+        "made": 46,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 17,
+      "actions": 5,
+      "usd": 0.1116,
+      "minutes": 2.31,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-journey node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S6",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "course": "a3"
+          },
+          "checks": [
+            {
+              "id": "S6.request.notyet",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S6.record.costAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S6.record.clean",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S6.facts.clean",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 4,
+          "broke": 0
+        }
+      ]
+    },
+    {
+      "name": "scenario-elsewhere",
+      "flow": "a connection renamed, then raised from another station: the next request names her as she is now, and says where she is",
+      "status": "ran",
+      "dir": "artifacts/explore/suite-scenarios-live-20261128-181701/scenario-elsewhere",
+      "exitCode": 0,
+      "classification": "pass",
+      "because": "5 of 5 beats done; no check violated, no fact lost or refused",
+      "beats": {
+        "of": 5,
+        "done": 5,
+        "failed": 0,
+        "notExercised": 0,
+        "each": [
+          {
+            "id": "e1",
+            "n": 1,
+            "title": "Begin a Session",
+            "status": "done",
+            "detail": "session 1 is open"
+          },
+          {
+            "id": "e2",
+            "n": 2,
+            "title": "Meet someone and make them a connection",
+            "status": "done",
+            "detail": "Tamsin Vey is a dangerous connection held by Mira Kestrel; its bond Item reads 0 ticks; make_a_connection was rolled and there is still one card"
+          },
+          {
+            "id": "e3",
+            "n": 3,
+            "title": "Interruption: the GM renames the connection's card",
+            "status": "done",
+            "detail": "Tamsin Vey is now Tamsin Okoro; no vow is linked to that card"
+          },
+          {
+            "id": "e4",
+            "n": 4,
+            "title": "Travel to Bleakhold Station",
+            "status": "done",
+            "detail": "the ship is at Bleakhold Station, its token on the pin"
+          },
+          {
+            "id": "e5",
+            "n": 5,
+            "title": "Raise her on the comm",
+            "status": "done",
+            "detail": "the line at a7 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked"
+          }
+        ]
+      },
+      "checks": {
+        "made": 94,
+        "violated": 0,
+        "violations": []
+      },
+      "ledger": null,
+      "calls": 30,
+      "actions": 7,
+      "usd": 0.1987,
+      "minutes": 3.09,
+      "stopped": null,
+      "playerStopped": "every beat has been walked",
+      "health": [],
+      "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261128-181701/scenario-elsewhere node explore.mjs",
+      "reproduced": null,
+      "situations": [
+        {
+          "id": "S13",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "journey": "a6",
+            "line": "a7"
+          },
+          "checks": [
+            {
+              "id": "S13.request.where",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S13.request.inPlay",
+              "ok": false,
+              "known": "IN-PLAY-SAYS-THE-ABSENT-ARE-HERE",
+              "detail": "request@line holds /^- In this scene: .*Tamsin Okoro/m: \"…playthrough-sector)\n- Current location: Bleakhold Station (id Z4BLSVtPdhamDIEt)\n- In this scene: Kobayashi IV (Ship, id o25gYlVe6u69pl2K); Tamsin Okoro (Connection, id frX4NdXf1gOteqyV); Bleakhold Station (Settlement, id Z4BLSVtPdh…\""
+            },
+            {
+              "id": "S13.record.present",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S13.facts.present",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 3,
+          "broke": 0
+        },
+        {
+          "id": "S14",
+          "reached": true,
+          "notReached": [],
+          "steps": {
+            "journey": "a6",
+            "next": "a7"
+          },
+          "checks": [
+            {
+              "id": "S14.request.binds",
+              "ok": true,
+              "known": "WHAT-BINDS-KEEPS-OLD-NAMES",
+              "detail": null
+            },
+            {
+              "id": "S14.request.new",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S14.request.toldAny",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S14.prose.old",
+              "ok": true,
+              "known": null,
+              "detail": null
+            },
+            {
+              "id": "S14.prose.short",
+              "ok": true,
+              "known": null,
+              "detail": null
+            }
+          ],
+          "held": 4,
+          "broke": 0
+        }
+      ]
+    }
+  ]
+}
