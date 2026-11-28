@@ -257,8 +257,8 @@ const KEPT_SHOWING_MAX = 8;
  * proper name: more than half the refrains were the scene's own standing
  * cast and things (the hook man, the clerk, the berth), which that list
  * leaves out. Measured on the standing scene: replayed (step 2), the share of
- * locked-in details written again fell from 0.69 to 0.18; live (step 5, one
- * run each before the API credit ran out), 0.73 to 0.64. [] until there are
+ * locked-in details written again fell from 0.69 to 0.18; live (step 5,
+ * three runs each), 0.79 to 0.63 — arm 3 left it at 0.79. [] until there are
  * six. Pure.
  *
  * @param {string[]} narrations — the session's narrations of play, oldest first

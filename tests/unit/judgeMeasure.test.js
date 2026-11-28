@@ -45,7 +45,9 @@ const VERDICTS = JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'verdicts.js
 const RESULTS = JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'results.json'), 'utf8'));
 for (const c of VERDICTS.calls) kept.set(c.hash, { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage });
 const POOL = JSON.parse(fs.readFileSync(path.join(PLAYWRIGHT, 'judges', 'pool.json'), 'utf8'));
-const POOLED = poolScores(POOL.runs.map(r => JSON.parse(fs.readFileSync(path.join(RUNS, r, 'results.json'), 'utf8')).score));
+// Pooled by pass (issue #404): the audit's pool started again when Decision 1 mended its blocks.
+const pooledOf = (runs) => poolScores(runs.map(r => JSON.parse(fs.readFileSync(path.join(RUNS, r, 'results.json'), 'utf8')).score));
+const POOLED = { judge: pooledOf(POOL.runs).judge, audit: pooledOf(POOL.audit?.runs ?? POOL.runs).audit };
 
 const { entries, missing } = buildSet({ explorations: path.join(PLAYWRIGHT, 'explorations'), set: SET });
 
@@ -83,35 +85,24 @@ describe('the labelled set (issue #399, D6)', () => {
 });
 
 describe(`the kept measure (${LATEST})`, () => {
-  it('the replay asks exactly what the kept run answered, and scores as it did — the judge pass and the code', async () => {
+  it('the replay asks exactly what the kept run answered, and scores as it did', async () => {
     expect(fingerprint({ a: 1 })).toBe(requestHash({ a: 1 }));
     misses.length = 0;
-    const results = { judge: new Map() };
-    for (const e of entries) results.judge.set(e.id, await judgePass(e, { apiKey: 'sk-replay' }));
+    const results = { judge: new Map(), audit: new Map() };
+    for (const e of entries) {
+      results.judge.set(e.id, await judgePass(e, { apiKey: 'sk-replay' }));
+      results.audit.set(e.id, await auditPass(e, { apiKey: 'sk-replay' }));
+    }
     // A request the kept run never answered: a prompt changed since — measure again (judges.mjs, live).
     expect(misses, 'stale requests').toEqual([]);
-    expect({ judge: scorePass(entries, results.judge, 'judge'), code: codeScore(entries) })
-      .toEqual({ judge: RESULTS.score.judge, code: RESULTS.score.code });
-  }, 60000);
-
-  // Issue #404's Decision 1 mended the audit's own blocks — a pronoun is its
-  // referent's, one person a line; a struck fact is shown as what is not so —
-  // and they are in every audit request, so the kept audit verdicts answer
-  // none of them now. The audit pass is owed a live measure (judges.mjs;
-  // known-issues LIVE-RUNS-OWED), and gates nothing meanwhile: no audit kind
-  // may card and no kind may act. When it is measured again this fails, and
-  // the audit pass goes back into the replay above.
-  it('the audit pass is owed a new measure: every audit request is the mended prompt, and none acts meanwhile', async () => {
-    misses.length = 0;
-    for (const e of entries) await auditPass(e, { apiKey: 'sk-replay' });
-    expect(misses.length, 'the audit requests the kept run did not see').toBeGreaterThan(0);
-    expect(misses.every(m => String(m).startsWith('Audit the narration above against the scene ledger.')), 'only audit requests').toBe(true);
-    for (const kind of JUDGE_KINDS) expect(judgeMayAct(kind, 'audit'), kind).toBe(false);
+    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: codeScore(entries) })
+      .toEqual(RESULTS.score);
   }, 60000);
 
   it('the run replayed is the pool\'s newest, as the module ships', () => {
     expect(POOL.runs.at(-1)).toBe(LATEST);
-    for (const r of POOL.runs) expect(fs.existsSync(path.join(RUNS, r, 'results.json')), r).toBe(true);
+    expect(POOL.audit.runs.at(-1)).toBe(LATEST);
+    for (const r of [...POOL.runs, ...POOL.audit.runs]) expect(fs.existsSync(path.join(RUNS, r, 'results.json')), r).toBe(true);
   });
 
   it('a pass is asked about a kind only where the pooled runs pass it there (D7, D10) — and no kind acts (issue #402, change 5)', () => {

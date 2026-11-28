@@ -150,9 +150,11 @@ one call a narration, and no second re-ask. It runs only on a
 GM, with this audit's setting on (`narrator.js obligationJudgeOn`); a
 narration on a player's key gets neither pass. **The judge-class kinds are
 the ones that passed its measure** (issue #399 D7, D10): [cost], [fight],
-[foe], [oracle], [premise], [price], [unsaid], [whereabouts]
-(`JUDGE_KINDS_ASKED.judge`, on the pooled bar). [dice], [offer], [place] and
-[state] failed it and are "logged": no trip, no call. **No verdict asks
+[foe], [oracle], [premise], [unsaid] (`JUDGE_KINDS_ASKED.judge`, on the
+judge pass's pooled bar). [dice], [offer], [place] and [state] failed it and
+are "logged": no trip, no call. So are [whereabouts] and [price] since issue
+#404's re-measure (the pools are kept by pass, `judges/pool.json`); the
+audit is still asked about [price]. **No verdict asks
 again** (issue #402, change 5; decisions.md → "Issue #402"): every verdict is
 logged — `action: "logged"` — and the draft posts. `JUDGE_KINDS_THAT_ACT` is
 empty for both passes (`judgeMayAct`); a kind is put back there on live

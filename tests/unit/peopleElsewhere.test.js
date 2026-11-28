@@ -172,12 +172,14 @@ describe('D6 — NOT SO [whereabouts]', () => {
     expect(formatObligationsBlock(lines)).toContain('- [whereabouts] The characters are between places, on the expedition Source of the distress call. Hollow Spire is another place');
   });
 
-  it('a64\'s narration trips its judge by the other place\'s name; one that names neither the place nor Tamsin does not', () => {
+  it('the line keeps the other place\'s and person\'s words; the judge, which the measure retired from it, is tripped by none', () => {
     const lines = obligationsFor({ mode: 'paced', line: A64_LINE, whereabouts: withWords });
-    expect(trippedLines(A64_TOLD, lines).map(o => o.kind)).toContain('whereabouts');
-    expect(trippedLines('Tamsin\'s voice crackles over the comm.', lines).map(o => o.kind)).toContain('whereabouts');
-    expect(trippedLines('The berth lights flicker over the hull.', lines).map(o => o.kind)).not.toContain('whereabouts');
-    // A place's generic words trip nothing on their own.
+    const line = lines.find(o => o.kind === 'whereabouts');
+    expect(line.words.length).toBeGreaterThan(0);
+    // Issue #404's re-measure retired [whereabouts] from the judge (D10): it is told, and read by no judge.
+    expect(trippedLines(A64_TOLD, lines).map(o => o.kind)).not.toContain('whereabouts');
+    expect(trippedLines('Tamsin\'s voice crackles over the comm.', lines).map(o => o.kind)).not.toContain('whereabouts');
+    // A place's generic words are none of its words.
     expect(elsewhereWords({ places: [{ name: 'Kaan Station' }] })).not.toContain('station');
   });
 });

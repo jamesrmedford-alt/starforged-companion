@@ -1,8 +1,23 @@
 {
- "about": "The kept runs of the measure made with the current judge sentences (issue #399, D7). Authority is set by the bar on their counts pooled (lib/judges.mjs poolScores): the model samples at its default, and one run's flip of a verdict is noise. A run whose requests changed a sentence starts the pool again; a run that only stops asking a pass about a kind joins it. The newest run is the one tests/unit/judgeMeasure.test.js replays, and is as the module ships.",
+ "about": "The kept runs of the measure, pooled by pass (issue #399, D7; per pass since issue #404). Authority is set by the bar on a pass's counts pooled (lib/judges.mjs poolScores): the model samples at its default, and one run's flip of a verdict is noise. A run whose requests to a pass changed starts that pass's pool again; a run that only stops asking a pass about a kind joins it. The judge pass pools `runs`; the audit pass pools `audit.runs` (its own list since issue #404's Decision 1 mended its blocks — its requests changed, so its pool started again). The newest run is the one tests/unit/judgeMeasure.test.js replays, and is as the module ships.",
  "runs": [
   "judges-live-20261127-155819",
   "judges-live-20261127-162035",
-  "judges-live-20261127-162743"
- ]
+  "judges-live-20261127-162743",
+  "judges-live-20261128-153025",
+  "judges-live-20261128-153311",
+  "judges-live-20261128-153600",
+  "judges-live-20261128-154111",
+  "judges-live-20261128-154517"
+ ],
+ "audit": {
+  "runs": [
+   "judges-live-20261128-153025",
+   "judges-live-20261128-153311",
+   "judges-live-20261128-153600",
+   "judges-live-20261128-154111",
+   "judges-live-20261128-154517"
+  ],
+  "why": "Issue #404's Decision 1 mended the audit's identity and struck-fact blocks: every audit request changed, so its pool started again."
+ }
 }

@@ -363,7 +363,8 @@ export const OBLIGATION_KINDS = Object.freeze({
     },
   }),
   price: Object.freeze({
-    list: ({ resolution }) => (resolution?.priceChoice?.status === "declined" ? "NOT SO" : "NOT YET"), check: "judge",
+    // Retired from the judge by issue #404's re-measure (D10); the audit is still asked about it.
+    list: ({ resolution }) => (resolution?.priceChoice?.status === "declined" ? "NOT SO" : "NOT YET"), check: "logged",
     text: ({ resolution }) => {
       const priceChoice = resolution.priceChoice;
       const told  = priceAlternative(priceChoice);
@@ -647,9 +648,10 @@ export const OBLIGATION_KINDS = Object.freeze({
   // CHARACTERS-MOVED-BY-THE-NARRATION): the sixth live long haul's a64, "I
   // find Tamsin at her ledger stall", was narrated "The walk to the Hollow
   // Spire docks takes the better part of the morning" — another settlement.
-  // Judge-class, tripped by the other place's or person's name (checks.js).
+  // Retired from the judge by issue #404's re-measure (D10): told, read by
+  // no judge (it was tripped by the other place's or person's name).
   whereabouts: Object.freeze({
-    list: "NOT SO", check: "judge",
+    list: "NOT SO", check: "logged",
     text: ({ here = null, underway = null, places = [], people = [] }) => {
       const at = here ? `The characters are at ${here}.` : underway ? `The characters are between places, on the expedition ${underway}.` : "";
       const there = places.length

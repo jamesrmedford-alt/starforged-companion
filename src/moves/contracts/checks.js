@@ -188,7 +188,13 @@ export function judgedView(text, { kind = null, offer = false } = {}) {
  * [place] passed neither, and no judge reads them.
  */
 const JUDGE_KINDS_ASKED = Object.freeze({
-  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "price", "unsaid", "whereabouts"])),
+  // Retired by issue #404's re-measure (D10), on the judge pass's runs pooled
+  // (its requests unchanged since #399): [whereabouts] caught 31 of 48
+  // breaches over six, under the bar's two in three — round 11's one live
+  // judge flag was a wrong [whereabouts] — and [price], with it retired, had
+  // 14 of 16 flags right over seven, under nine in ten. The audit pass is
+  // still asked about [price], and passes it.
+  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "unsaid"])),
   audit: Object.freeze(new Set(["cost", "fight", "offer", "premise", "price", "state"])),
 });
 
@@ -748,10 +754,8 @@ export const TRIPWIRES = Object.freeze({
   fight:   () => FIGHT_WORDS,
   foe:     () => FOE_DOWN_WORDS,
   cost:    (o) => Object.entries(METER_WORDS).filter(([m]) => new RegExp(m === "supply" ? "supply|resources" : m === "health" ? "health|harm" : m === "spirit" ? "spirit|stress" : m, "i").test(o.text)).flatMap(([, w]) => w),
-  price:   (o) => contentWords(o.text.replace(/^THE PRICE[^.]*\.\s*/, "")).slice(0, 12),
   oracle:  (o, { question = "" } = {}) => (o.list === "NOT SO" ? contentWords(question) : null),
   unsaid:  () => SPEECH_WORDS,
-  whereabouts: (o) => (Array.isArray(o.words) && o.words.length ? o.words : null),
 });
 
 /** The words that trip a line's judge: its kind's TRIPWIRES, for a judge-class line; null for any other. */

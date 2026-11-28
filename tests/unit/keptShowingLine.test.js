@@ -13,7 +13,7 @@
  * the same words (armRequest arm 4), checked on the kept standing scene and on
  * round 11. Measured: replayed on the standing scene (Part 7's step 2) the
  * share of locked-in details written again fell from 0.69 to 0.18; live
- * (step 5, one run each, cut short by the API credit), 0.73 to 0.64.
+ * (step 5, three runs each), 0.79 to 0.63 — arm 3 left it at 0.79.
  */
 
 /* global makeTestActor */
