@@ -2690,7 +2690,7 @@ async function applyOutcomeEffects({
           // recorded place its label names, else the site it is linked to.
           const bound = { towards: null, recordedNow: false };
           try {
-            const { selectExpeditionSite, siteNamedBy, recordUnchartedDestination, saveUnchartedSite } = await import("./sectors/siteDiscovery.js");
+            const { selectExpeditionSite, siteNamedBy, labelBeginsSeveralSites, recordUnchartedDestination, saveUnchartedSite } = await import("./sectors/siteDiscovery.js");
             const label  = result.track.label;
             const journeyWords = !resolution.courseRerouted;
             // The tracked place the label names (below: asked as for a
@@ -2734,7 +2734,19 @@ async function applyOutcomeEffects({
             // EXPEDITION-JOURNEY-WORDS-FRAGMENT).
             if (!linked && label && label !== UNNAMED_EXPEDITION_LABEL && !place) {
               linked = siteNamedBy(campaignState, label);
-              const recorded = linked ? null : await recordUnchartedDestination(label, campaignState);
+              // A label that begins several unexplored sites' names is for one
+              // of them — the resolver's pick breaks that tie (decisions.md),
+              // and here there is none: it read the label as no place, as
+              // when it keeps the label's own article ("the Corr") or the
+              // sites' locations are not tracked. Linked to none, and no new
+              // destination recorded: a third, phantom site was, with its
+              // own location and pin (issue #407 BARE-PREFIX-TWO-SITES-PHANTOM).
+              const several = !linked && labelBeginsSeveralSites(campaignState, label, { journeyWords });
+              if (several) {
+                console.warn(`${MODULE_ID} | expedition "${label}": the label begins more than one unexplored site's name and names none of them — no site is linked, and no new destination is recorded.`);
+                notApplied.push(`the expedition's site — "${label}" begins more than one unexplored site's name`);
+              }
+              const recorded = linked || several ? null : await recordUnchartedDestination(label, campaignState);
               // The pipeline's persist saves its working copy — when the world
               // refuses it the record is a step on the GMs' card, whose Retry
               // saves it: it was lost, and the expedition's link named no
@@ -9593,6 +9605,15 @@ export function resolveCurrentLocationName(name, campaignState, { siteRecordName
   // Bleakhold. Null when there are none to take off, or nothing else is left.
   const core = journeyWords ? withoutJourneyWords(target) : "";
   const bare = core && core !== target ? core : null;
+  // A name the label begins — as written, or once the name's own leading
+  // article is set aside, as the site ladder takes it (precursorSites
+  // normalizeLabel): "Sunk" begins "The Sunken Vaults". Compared with the
+  // article kept, a bare "Sunk" began no place for the resolver but both
+  // "The Sunken Vaults" and "The Sunken Spire" for the ladder, so nothing
+  // broke the tie and a third destination "Sunk" was recorded (issue #407
+  // BARE-PREFIX-TWO-SITES-PHANTOM). The label keeps its own article: "the
+  // Bleak" is not read as the start of Bleakhold.
+  const begins = (lc, label) => lc.startsWith(label) || lc.replace(/^the\s+/, "").startsWith(label);
   // One name inside the other, as whole words. For a destination, a place's
   // name inside it is that place only as its name and little else.
   const within = (c) => (wholeWordsFit(c.lc, target)
@@ -9601,7 +9622,7 @@ export function resolveCurrentLocationName(name, campaignState, { siteRecordName
     || (!!bare && wholeWordPattern(bare).test(c.lc));
   return pick(c => c.lc === target)
       ?? (siteRecordNames ? byRecordName() : null)
-      ?? pick(c => c.lc.startsWith(target) || (!!bare && c.lc.startsWith(bare)))
+      ?? pick(c => begins(c.lc, target) || (!!bare && begins(c.lc, bare)))
       ?? pick(within)
       ?? null;
 }

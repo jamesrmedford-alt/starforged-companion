@@ -14,7 +14,7 @@
  */
 
 import { generatedName, withoutJourneyWords } from "../entities/nameMatch.js";
-import { selectSectorSite, siteNamedExactly, buildSiteLocationData } from "./precursorSites.js";
+import { selectSectorSite, sitesBegunBy, siteNamedExactly, buildSiteLocationData } from "./precursorSites.js";
 import { restyleSiteOnScene, addSiteToScene } from "./sceneBuilder.js";
 import { updateLocation, getLocation } from "../entities/location.js";
 import { serialiseCampaignStateWrite } from "../multiplayer/campaignStateChain.js";
@@ -97,6 +97,32 @@ export function selectExpeditionSite(state, label, { siteId = null, journeyWords
   if (found || !journeyWords || typeof label !== "string") return found;
   const core = withoutJourneyWords(label);
   return core && core !== label.trim() ? named(core) : null;
+}
+
+/**
+ * Whether an expedition's label begins several unexplored sites' names —
+ * asked as selectExpeditionSite asks (whole, then without its journey words
+ * when `journeyWords`), on its start-of-a-name rung (precursorSites
+ * sitesBegunBy: the active sector's sites first). Such a label is for one of
+ * those sites: the ladder takes the one at the place the resolver picks, and
+ * when it names none — the resolver read the label as no place of theirs, or
+ * their locations are not tracked — it is still no new destination. "the
+ * Corr" with two unexplored Corridor sites recorded a third, uncharted
+ * "Corr", with its own location and map pin (issue #407
+ * BARE-PREFIX-TWO-SITES-PHANTOM). A read of the given state.
+ *
+ * @param {Object} state — campaignState (its `sectors`, `activeSectorId`)
+ * @param {string|null} label — the expedition's label
+ * @param {{ journeyWords?: boolean }} [opts]
+ * @returns {boolean}
+ */
+export function labelBeginsSeveralSites(state, label, { journeyWords = false } = {}) {
+  const sectors = Array.isArray(state?.sectors) ? state.sectors : [];
+  const several = (name) => sitesBegunBy(sectors, name, { activeSectorId: state?.activeSectorId ?? null, siteName: siteDisplayName }).length > 1;
+  if (several(label)) return true;
+  if (!journeyWords || typeof label !== "string") return false;
+  const core = withoutJourneyWords(label);
+  return !!core && core !== label.trim() && several(core);
 }
 
 /**

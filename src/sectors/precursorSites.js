@@ -263,6 +263,47 @@ function normalizeLabel(s) {
 const UNEXPLORED_PIN_LABEL = normalizeLabel("Unexplored Site");
 
 /**
+ * The start-of-a-name rung's hits among `candidates` ({ sector, site }
+ * entries): the active sector's sites whose name a normalized label `want`
+ * begins, else any sector's; none for an empty label.
+ */
+function begunBy(candidates, want, { activeSectorId = null, siteName = (site) => site?.name } = {}) {
+  if (!want) return [];
+  const begins = (c) => normalizeLabel(siteName(c.site)).startsWith(want);
+  const active = activeSectorId ? candidates.filter(c => c.sector?.id === activeSectorId && begins(c)) : [];
+  return active.length ? active : candidates.filter(begins);
+}
+
+/**
+ * The sites a label names on selectSectorSite's start-of-a-name rung, each
+ * as `{ sector, site }`: of the eligible sites (default: undiscovered), the
+ * active sector's whose names the label begins (articles aside), else every
+ * sector's. Two or more is a label that begins several sites' names: the
+ * ladder takes the one at the place the resolver picks (`placeId`), and with
+ * no such place an expedition for it is for none of them — never a new
+ * destination of its own (siteDiscovery.labelBeginsSeveralSites; issue #407
+ * BARE-PREFIX-TWO-SITES-PHANTOM).
+ *
+ * @param {Array<{id, mapData?: {discoveries?: Array}}>} sectors — campaignState.sectors
+ * @param {string|null} label
+ * @param {{ eligible?: (site: Object) => boolean, activeSectorId?: string|null, siteName?: (site: Object) => string }} [opts]
+ * @returns {Array<{ sector: Object, site: Object }>}
+ */
+export function sitesBegunBy(sectors, label, {
+  eligible = (site) => !site.discovered,
+  activeSectorId = null,
+  siteName = (site) => site?.name,
+} = {}) {
+  const candidates = [];
+  for (const sector of sectors ?? []) {
+    for (const site of sector?.mapData?.discoveries ?? []) {
+      if (site && eligible(site)) candidates.push({ sector, site });
+    }
+  }
+  return begunBy(candidates, normalizeLabel(label), { activeSectorId, siteName });
+}
+
+/**
  * Choose the site a reveal, a clear or an expedition link targets, across
  * every stored sector. Mirrors selectExpeditionTrack's matching ladder —
  * exact name → whole words of one inside the other (either direction) →
@@ -368,15 +409,11 @@ export function selectSectorSite(sectors, label, {
     // their locations, and the finish docked there and charted neither (issue
     // #364 RESOLVER-AMBIGUOUS-PREFIX).
     if (requireLabelMatch) {
-      const begins = (c) => normalizeLabel(siteName(c.site)).startsWith(want);
-      for (const scope of [inActive(candidates), candidates]) {
-        const hits = scope.filter(begins);
-        if (hits.length === 1) return hits[0];
-        if (hits.length > 1) {
-          const atPlace = placeId ? hits.find(c => c.site.actorId === placeId) : null;
-          if (atPlace) return atPlace;
-          break;
-        }
+      const hits = begunBy(candidates, want, { activeSectorId, siteName });
+      if (hits.length === 1) return hits[0];
+      if (hits.length > 1) {
+        const atPlace = placeId ? hits.find(c => c.site.actorId === placeId) : null;
+        if (atPlace) return atPlace;
       }
     }
   }
