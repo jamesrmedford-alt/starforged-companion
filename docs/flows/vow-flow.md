@@ -398,7 +398,10 @@ All real progress lands on **item ticks** (`system.current`) via
   the win; a card with no id is built only on a vow its name names, and its
   ⚑ (and the GMs' Retry) asks on the milestone picker when the name names no
   open vow — it marked the holder's only other open vow (issue #364
-  NO-VOW-ID-CARD-MARKS-WRONG-VOW). The
+  NO-VOW-ID-CARD-MARKS-WRONG-VOW); its 🏁, with no open vow to ask among, is
+  refused at the press and rolls nothing — with no player character at the
+  table a GM's press on a card with no actor rolled the vow's name against no
+  progress, a certain miss (issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW). The
   card's rank and 🤝 Deepen connection come
   from the same roller-first resolution (`postFightVowMilestoneCard`), not
   the first PC holding a vow of that name.

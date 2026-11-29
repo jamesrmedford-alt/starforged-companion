@@ -47,6 +47,7 @@ import { marksForSourceRank, selectFulfilVow } from "./milestone.js";
 import { toMoveId } from "../schemas.js";
 import { consequenceChosen, retireOutcomeChoiceCards, reopenRetiredChoiceCards, reopenUpgradesForUndoneChoice } from "./resultUpgrade.js";
 import { gatePress } from "./contracts/pressGate.js";
+import { refusalNote } from "./contracts/obligations.js";
 import { offerRollContent } from "./offerLine.js";
 import { moveDisplayName } from "../system/i18n.js";
 
@@ -778,7 +779,9 @@ export async function applyMilestoneSuggestion(payload = {}, ctx = {}) {
  * sole-open-vow rung rolled another vow by its Item id, and with several open
  * the pipeline's Fulfill Your Vow fell to the roller's one open vow (issue
  * #364 ATTEMPT-FULFIL-NO-ID-CARD — the card's ⚑ asks the same way,
- * NO-VOW-ID-CARD-MARKS-WRONG-VOW).
+ * NO-VOW-ID-CARD-MARKS-WRONG-VOW). With no open vow to ask among, the press
+ * is refused, told in plain words, and nothing is posted (issue #407
+ * ATTEMPT-FULFIL-NO-OPEN-VOW).
  *
  * @param {{ messageId?: string, actorId?: string|null }} payload
  * @param {{ requesterId?: string|null, requester?: User|null, requesterIsGM?: boolean }} [ctx]
@@ -857,6 +860,23 @@ export async function applyAttemptFulfilVow(payload = {}, ctx = {}) {
     return { posted: false, reason: "not-owner" };
   }
 
+  // Nothing to roll: the vow the victory served is on no sheet by its name,
+  // and no vow is open to ask among (issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW).
+  // The forced Fulfill Your Vow went out by the vow's name all the same: at
+  // a table with a player character the move gate refused it before the
+  // dice, but with none — a GM's press on a card with no actor — the gate
+  // read no roller, and the move was rolled against no progress, a certain
+  // miss, with a recommit offered for a vow on no sheet. The press is
+  // refused instead, in the one line a refusal carries, and the card is not
+  // claimed.
+  if (askAmong && !askAmong.length) {
+    const refusal = { moveId: "fulfill_your_vow", code: "open-vow", hard: true, premise: null, offer: null,
+      why: `the vow this victory served, “${vowName}”, is on no character's sheet, and no vow is open to fulfil` };
+    console.warn(`${MODULE_ID} | attempt to fulfil: ${refusal.why} — nothing rolled.`);
+    refusePress(ctx, "cannot", actor, { note: refusalNote(refusal), refusal });
+    return { posted: false, reason: "no-open-vow" };
+  }
+
   let vowItemId = fightCard ? null : (f.milestoneSuggestion.vowItemId ?? null);
   // The vow's own copy and its name now: the holder's, found by id (AA17).
   const targetName = byId ? (byId.item?.name || vowName) : vowName;
@@ -882,8 +902,8 @@ export async function applyAttemptFulfilVow(payload = {}, ctx = {}) {
     try {
       if (askAmong?.length) {
         // Which vow? — Fulfill Your Vow's own card, its pick the roller's
-        // (applyFulfilVowPick). No open vow at all leaves the forced move
-        // below, by the name, as before: there is no other vow to roll.
+        // (applyFulfilVowPick). With no open vow at all the press was
+        // refused above: there is no vow to roll.
         const { postWhichVowCard } = await import("../index.js");
         await postWhichVowCard({ actorId: actor?.id ?? null, vows: askAmong,
           lead: `The vow this victory served, “${escapeHtml(vowName)}”, is on no character's sheet by that name — deleted, or renamed? `

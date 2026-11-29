@@ -783,7 +783,13 @@ vow on no sheet by its name when posted), 🏁 rolls only a vow its name names
 alone) and nothing is rolled until a person chooses — the name ladder's
 sole-open-vow rung rolled another vow, and with several open the forced move
 fell to the roller's one open vow (issue #364 ATTEMPT-FULFIL-NO-ID-CARD; ⚑
-asks the same way, NO-VOW-ID-CARD-MARKS-WRONG-VOW). It then grants the
+asks the same way, NO-VOW-ID-CARD-MARKS-WRONG-VOW). With no open vow to ask
+among, the press is refused — "Not made", in the one line a refusal carries,
+to the presser and the GMs — and nothing is posted or claimed: the forced
+move went out by the name, and with no player character at the table (a GM's
+press on a card with no actor) the move gate read no roller and it was
+rolled against no progress, a certain miss (issue #407
+ATTEMPT-FULFIL-NO-OPEN-VOW). It then grants the
 linked vow's promised reward (`grantLinkedVowReward`, `actorId` = the roller),
 outcome-scaled (strong = full, weak = reduced/with-a-string, miss = lost) and
 one-time (`reward.status` flips from "promised" — written first, as the

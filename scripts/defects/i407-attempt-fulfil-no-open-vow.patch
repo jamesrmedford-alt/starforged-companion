@@ -1,0 +1,17 @@
+Defect: a victory card's 🏁 with nothing to roll — its vow on no sheet by its name, no vow open to ask among — posts the forced Fulfill Your Vow by the vow's name, as before: with no player character at the table a GM's press on a card with no actor rolls it against no progress, a certain miss, and offers a recommit for a vow on no sheet (ATTEMPT-FULFIL-NO-OPEN-VOW)
+Tests: tests/unit/wonFightNoVowIdFulfilAsksWhichVow.test.js
+Catches: no player character at the table
+Catches: a player character holding no open vow
+
+diff --git a/src/moves/cardActions.js b/src/moves/cardActions.js
+--- a/src/moves/cardActions.js
++++ b/src/moves/cardActions.js
+@@ -869,7 +869,7 @@
+   // miss, with a recommit offered for a vow on no sheet. The press is
+   // refused instead, in the one line a refusal carries, and the card is not
+   // claimed.
+-  if (askAmong && !askAmong.length) {
++  if (false && askAmong && !askAmong.length) {
+     const refusal = { moveId: "fulfill_your_vow", code: "open-vow", hard: true, premise: null, offer: null,
+       why: `the vow this victory served, “${vowName}”, is on no character's sheet, and no vow is open to fulfil` };
+     console.warn(`${MODULE_ID} | attempt to fulfil: ${refusal.why} — nothing rolled.`);
