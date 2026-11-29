@@ -122,6 +122,7 @@ describe('two participants press the inciting ⚔ in Batch Mode (issue #342 Z30)
 
     await relay('gm-1', 'session.begin', { vignetteRolled: false, includeGalley: false });
     expect(round()).toMatchObject({ number: 1, phase: 'collecting' });
+    const roundOne = round().id;
     expect(round().entries['pl-1']).toMatchObject({ status: 'read', reading: { moveId: 'swear_an_iron_vow' } });
     expect(round().entries['pl-2']).toMatchObject({ status: 'waiting' });
     for (const id of ['pl-1', 'pl-2']) {
@@ -139,7 +140,7 @@ describe('two participants press the inciting ⚔ in Batch Mode (issue #342 Z30)
       .filter(i => i?.flags?.[MODULE_ID]?.vowId === card._id).length);
     expect(copies).toEqual([1, 1]);
     // One roll: Pat's, the first press.
-    expect(swearCards().map(m => m.flags[MODULE_ID].roundNumber)).toEqual(swearCards().map(() => 1));
+    expect(swearCards().map(m => m.flags[MODULE_ID].roundId)).toEqual(swearCards().map(() => roundOne));
     expect(swearCards()).toHaveLength(1);
     expect(swearCards()[0].flags[MODULE_ID].roundUserId).toBe('pl-1');
   }, 30_000);

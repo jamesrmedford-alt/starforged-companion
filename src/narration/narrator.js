@@ -2487,10 +2487,12 @@ function roundEntriesFlag(entries) {
     actorId:      e.actorId,
     playerName:   e.actorName,
     playerText:   sanitizePlayerText(e.text ?? ''),
-    // UNWIRED: the outcome the round told for the entry — read by the e2e
+    // TEST SEAM: the outcome the round told for the entry — read by no
+    // module code (the session record holds the roll) but by the e2e
     // playthrough's round check (test/ci/playwright playthrough.mjs
-    // roundResolved) and by no module code (known-issues
-    // NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+    // roundResolved), Quench and the unit suite. Declared in decisions.md
+    // (issue #407) and held to the record's roll by batchModeTable.test.js
+    // ("the round card tells each roll as the session record holds it").
     outcome:      e.input?.kind === 'move' ? (e.input.outcome ?? null) : null,
     resolutionId: e.input?.kind === 'move' ? (e.input.resolutionId ?? '') : '',
   }));
@@ -2602,7 +2604,9 @@ async function postRoundFallbackCard(round, entries, campaignState = null, reaso
  * The notice a round posts instead of its narration while the X-Card is in
  * play (or when it was played while the narration was written). Not a
  * narrator card: never in the ring, the summary or the Chronicle. The moves
- * stand.
+ * stand. The round is its id (batch/driver.js roundNarrationPosted); its
+ * number had no reader and is only on the card's face (known-issues
+ * NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
  */
 async function postRoundPausedCard(round, entries, campaignState = null) {
   const moves = entries
@@ -2621,7 +2625,6 @@ async function postRoundPausedCard(round, entries, campaignState = null) {
         narrationPaused: true,
         sessionId:       campaignState?.currentSessionId ?? null,
         roundId:         round?.id ?? null,
-        roundNumber:     round?.number ?? null,
       },
     },
   });
@@ -2850,14 +2853,17 @@ export async function postNarrationCard(narrationText, resolution, campaignState
         narrationText:    narrationText,
         sessionId:        campaignState?.currentSessionId ?? null,
         sessionNumber:    campaignState?.sessionNumber     ?? null,
-        // UNWIRED: what the card narrates — read by the playtest runner's
-        // mechanics checks (test/ci/playwright lib/table.mjs: the move a card
-        // tells, roll-narrated-as-rolled) and by no module code since the
-        // `!recap session` card reads the session record, where the move and
-        // its match are the roll's `move.resolved` (issue #382 slice 5;
-        // known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY). Its `isMatch`
-        // had that card's "A match was rolled" line for its one reader, and
-        // is retired with it.
+        // TEST SEAM: what the card narrates — read by no module code since
+        // the `!recap session` card reads the session record, where the move
+        // and its match are the roll's `move.resolved` (issue #382 slice 5),
+        // but by the playtest runner (test/ci/playwright lib/observer.mjs,
+        // lib/table.mjs → mechanics.mjs and beats.mjs: the move a card tells,
+        // roll-narrated-as-rolled; playthrough.mjs) and the unit suite, which
+        // find a move's narration by them. Declared in decisions.md (issue
+        // #407) and held to the record's roll by multiplayerComposition.test.js
+        // ("a move's narration card names the move and the outcome its roll
+        // has on the record"). Its `isMatch` had that card's "A match was
+        // rolled" line for its one reader, and is retired with it.
         moveId:           resolution?.moveId               ?? null,
         outcome:          resolution?.outcome              ?? null,
         resolutionId:     resolution?._id                  ?? '',
@@ -6899,7 +6905,10 @@ async function postSceneFallbackCard(question, reason, sessionId) {
 /**
  * Short notice posted instead of move narration while the X-Card is active.
  * Deliberately NOT flagged as a narrator card, so it never enters the
- * recent-narration ring, the rolling summary or the chronicle.
+ * recent-narration ring, the rolling summary or the chronicle. Its move is
+ * on its face and on the session record by the roll's id; the notice's own
+ * `moveId` had no reader but a unit test, and is gone (known-issues
+ * NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
  */
 async function postNarrationPausedCard(resolution, campaignState = null) {
   const moveInfo = resolution?.moveName && resolution?.outcomeLabel
@@ -6917,7 +6926,6 @@ async function postNarrationPausedCard(resolution, campaignState = null) {
       [MODULE_ID]: {
         narrationPaused: true,
         sessionId:       campaignState?.currentSessionId ?? null,
-        moveId:          resolution?.moveId ?? null,
         resolutionId:    resolution?._id ?? '',
       },
     },
@@ -7048,6 +7056,9 @@ async function postFallbackCard(resolution, campaignState = null, reason = claud
         narrationText:     fallbackProse,
         sessionId:         campaignState?.currentSessionId ?? null,
         sessionNumber:     campaignState?.sessionNumber     ?? null,
+        // TEST SEAM: the narration card's (postNarrationCard), so the runner
+        // and the unit suite find a failed move's card as they find a told
+        // one; held to the record's roll by multiplayerComposition.test.js.
         moveId:            resolution?.moveId               ?? null,
         outcome:           resolution?.outcome              ?? null,
         resolutionId:      resolution?._id                  ?? '',

@@ -149,12 +149,17 @@ const roundNow = () => ({
 describe('issue #345 AA38 — a Send now that waited on the lock resolves only the round it was pressed for', () => {
   it('control: Send now while the lock is busy resolves round 1 once the lock frees (the intended wait)', async () => {
     const held = await roundOneWithTheLockBusy();
-    await relay('gm-1', 'batch.sendNow', { roundId: round().id });
+    const roundOne = round().id;
+    await relay('gm-1', 'batch.sendNow', { roundId: roundOne });
     expect(round()).toMatchObject({ number: 1, phase: 'collecting' });
     held.release();
     await table.drain();
     expect(round()).toMatchObject({ number: 2, phase: 'collecting' });
-    expect(table.cards(f => f.moveResolution && f.roundNumber === 1)).toHaveLength(2);
+    const results = table.cards(f => f.moveResolution && f.roundId === roundOne);
+    expect(results).toHaveLength(2);
+    // A result card names its round by its id alone: its round number had no
+    // reader (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+    for (const card of results) expect(card.flags[MODULE_ID]).not.toHaveProperty('roundNumber');
   }, 60_000);
 
   it("control: with no Send now, a discarded round's successor waits for its players once the lock frees", async () => {

@@ -247,7 +247,7 @@ describe('issue #345 AA01 — the X-Card on a move narration takes the Pay the P
     await resultCard({ name: 'Pay the Price', question: 'Strike', answer: 'You are separated', resolutionId: 'res-r1' }, { payThePriceCard: true });
     await resultCard({ name: 'Pay the Price', question: 'Face Danger', answer: 'Your gear is damaged', resolutionId: 'res-r2' }, { payThePriceCard: true });
     await narratorCard({
-      narrationText: 'The round goes badly for both of you.', narrationId: 'nar-round', roundId: 'round-1', roundNumber: 1,
+      narrationText: 'The round goes badly for both of you.', narrationId: 'nar-round', roundId: 'round-1',
       resolutionId: '',
       roundEntries: [
         { userId: 'pl-1', actorId: 'pc-kira', playerName: 'Kira', playerText: '', moveId: 'strike', outcome: 'miss', isMatch: false, resolutionId: 'res-r1' },

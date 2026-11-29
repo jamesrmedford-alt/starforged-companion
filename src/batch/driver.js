@@ -1297,7 +1297,9 @@ async function rollEntry(round, entry) {
     interpretation, campaignState, speakerActorId: entry.actorId, narration: entry.text,
     tokenDragSetCourse:     reading.forced?.tokenDragSetCourse ?? null,
     incitingSwearMessageId: reading.forced?.incitingSwearMessageId ?? null,
-    cardFlags: { roundId: round.id, roundNumber: round.number, roundUserId: userId },
+    // The round by its id: the result card's round number had no reader
+    // (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+    cardFlags: { roundId: round.id, roundUserId: userId },
     resolutionId,
     onDiceRolled: () => queueRoundWrite(r => markRolling(r, { userId, resolutionId, now: nowIso() })),
   });

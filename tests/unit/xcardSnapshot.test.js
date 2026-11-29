@@ -45,8 +45,13 @@ describe('narrateResolution honours the X-Card', () => {
     const out = await narrateResolution(resolution, { xCardActive: true, currentSessionId: 's1' });
     expect(out).toBeNull();
     const card = ChatMessage._created.at(-1);
-    expect(card.flags[MODULE_ID]).toMatchObject({ narrationPaused: true, moveId: 'face_danger' });
+    expect(card.flags[MODULE_ID]).toMatchObject({ narrationPaused: true });
     expect(card.flags[MODULE_ID].narratorCard).toBeUndefined();
+    // The move is on the notice's face (and on the session record, by the
+    // roll's id): its `moveId` flag had no reader but this test (known-issues
+    // NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+    expect(card.flags[MODULE_ID]).not.toHaveProperty('moveId');
+    expect(card.content).toContain('Face Danger: Weak Hit');
     expect(card.content).toContain('X-Card is active');
   });
 

@@ -260,12 +260,18 @@ retired with it: the move narration's `isMatch` (its "A match was rolled"
 line — RECAP-MATCH-DEAD's), the round card's `isMatch` and `roundNumber`
 ("Round N"), the round fallback card's `roundNumber`, and each round entry's
 `moveId` and `isMatch` (`roundEntriesFlag`). The move narration's `moveId` /
-`outcome` and each round entry's `outcome` stay, read by no module code but
-by the playtest runner (`test/ci/playwright` `lib/table.mjs` → `mechanics.mjs`,
-`playthrough.mjs` `roundResolved`) and marked `UNWIRED` where they are
-written; the result card's and the round's paused notice's `roundNumber`
-were never the card's reading (neither is a narrator card), and stay as they
-were.
+`outcome` (its fallback card's too) and each round entry's `outcome` stay, read
+by no module code but by the playtest runner (`test/ci/playwright`
+`lib/observer.mjs` and `lib/table.mjs` → `mechanics.mjs`, `review.mjs`,
+`beats.mjs`; `playthrough.mjs`'s move step and `roundResolved`), Quench and
+the unit suite: a declared test seam (issue #407; decisions.md), marked
+`TEST SEAM` where they are written and held to the record's roll by
+`multiplayerComposition.test.js` (a move's card, its fallback's) and
+`batchModeTable.test.js` (a round's entries, a Burn's outcome). The result
+card's and the round's paused notice's `roundNumber`, never the card's
+reading (neither is a narrator card), had no reader at all and are gone with
+the runner's pick of the never-written `isMatch` and a move's paused
+notice's `moveId` (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
 
 Every summary of play issue #382 named is now a view of the record.
 
