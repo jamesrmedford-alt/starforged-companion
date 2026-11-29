@@ -172,7 +172,13 @@ export async function persistResolution(resolution, campaignState, speakerActorI
   // The legacy ticks the pipeline marked on its working copy are saved: their
   // box XP is paid now, never before (issue #326 W52 — a refused persist had
   // already paid it). Fire-and-forget, as the award was at the mark.
-  payDeferredLegacyXp(campaignState).catch(err =>
+  // The marks are this move's, its roller's, on the session record: tagged
+  // the shared track's mirror on every sheet, no view told them
+  // (LEGACY-MARK-REACHES-NO-VIEW).
+  payDeferredLegacyXp(campaignState, {
+    cause: recordCause({ kind: 'move', move: resolution.moveId ?? null, res: resolution._id ?? null }),
+    creditedTo: actor?.id ?? null,
+  }).catch(err =>
     console.warn(`${MODULE_ID} | legacy XP award failed:`, err?.message ?? err));
 
   return { actor, campaignState: updated, meterFailures, cardFailures };

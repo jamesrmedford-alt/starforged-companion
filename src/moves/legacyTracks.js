@@ -214,7 +214,7 @@ const DEFERRED_XP = new WeakMap();
  * that copy has been saved.
  *
  * @param {Object} campaignState — the working copy the ticks were marked on
- * @param {() => Promise<void>} pay
+ * @param {(mark: { cause?: Object|null, creditedTo?: string|null }) => Promise<void>} pay
  */
 export function deferLegacyXp(campaignState, pay) {
   if (!campaignState || typeof campaignState !== "object" || typeof pay !== "function") return;
@@ -226,13 +226,18 @@ export function deferLegacyXp(campaignState, pay) {
 /**
  * Pay the XP a working copy owes — call once the write that saved it has
  * landed. Each payment runs once: the record is taken before they run.
+ * `mark` — the move that marked the copy (`cause`, record/sheetWatch.js
+ * recordCause) and its roller (`creditedTo`) — goes to each payment: the
+ * mark is that move's on the session record (index.js payLegacyMark;
+ * LEGACY-MARK-REACHES-NO-VIEW).
  *
  * @param {Object} campaignState — the working copy (the object marked, not a clone)
+ * @param {{ cause?: Object|null, creditedTo?: string|null }} [mark]
  * @returns {Promise<void>}
  */
-export async function payDeferredLegacyXp(campaignState) {
+export async function payDeferredLegacyXp(campaignState, mark = {}) {
   const owed = (campaignState && typeof campaignState === "object") ? DEFERRED_XP.get(campaignState) : null;
   if (!owed?.length) return;
   DEFERRED_XP.delete(campaignState);
-  for (const pay of owed) await pay();
+  for (const pay of owed) await pay(mark);
 }

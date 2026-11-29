@@ -134,7 +134,7 @@ export async function handleBondCommand(message) {
   const title = target
     ? `Develop Your Relationship (bonded: ${escapeHtml(target.name)}, ${escapeHtml(rank)})`
     : `Develop Your Relationship (bonded, ${escapeHtml(rank)})`;
-  await ChatMessage.create({
+  const card = await ChatMessage.create({
     content: `<div class="sf-bond-card"><strong>${title}</strong><p>Action: ${dieCancelled ? `<s>${actionDie}</s> (cancelled by momentum -${actionDie})` : actionDie} + ${adds} = <strong>${actionScore}</strong> vs Challenge ${challengeDice[0]}, ${challengeDice[1]}</p><p>${body}</p></div>`,
     // The roll, as the session record takes it from the card on the canonical
     // GM (record/cards.js, issue #382): `!bond` rolls on its author's client,
@@ -160,6 +160,9 @@ export async function handleBondCommand(message) {
     targetHostId: raiseRank ? (target.__hostId ?? null) : null,
     raisedRank,
     actorId:      rollerId,
+    // The roll's card: the session record's id for this roll is `bond-<card id>`
+    // (record/cards.js) — what its legacy mark is recorded with (LEGACY-MARK-REACHES-NO-VIEW).
+    cardId:       typeof card?.id === "string" ? card.id : null,
   });
 }
 
@@ -177,7 +180,7 @@ export async function handleBondCommand(message) {
  * requester owns (or the requester is a GM).
  *
  * @param {{ outcome?: string, isMatch?: boolean, targetHostId?: string|null,
- *           raisedRank?: string|null, actorId?: string|null }} payload
+ *           raisedRank?: string|null, actorId?: string|null, cardId?: string|null }} payload
  * @param {{ requesterId?: string|null, requester?: User|null, requesterIsGM?: boolean }} [ctx]
  * @returns {Promise<{ applied: boolean, reason?: string }>}
  */
@@ -239,8 +242,16 @@ export async function applyBondEffects(payload = {}, ctx = {}) {
         return marked;
       }, "!bond legacy ticks");
       // The box XP once the ticks are saved — it was paid before the save,
-      // so a refusal paid XP for ticks never saved (issue #326 W52).
-      await awardSavedLegacyXp(campaignState);
+      // so a refusal paid XP for ticks never saved (issue #326 W52). The mark
+      // is the bonded roll's, its roller's, on the session record
+      // (LEGACY-MARK-REACHES-NO-VIEW). The card id is client-asserted: only
+      // an id's shape is taken.
+      const { recordCause } = await import("../record/sheetWatch.js");
+      const cardId = typeof payload.cardId === "string" && /^[A-Za-z0-9]{1,64}$/.test(payload.cardId) ? payload.cardId : null;
+      await awardSavedLegacyXp(campaignState, {
+        cause: recordCause({ kind: "move", move: "develop_your_relationship", res: cardId ? `bond-${cardId}` : null }),
+        creditedTo: typeof payload.actorId === "string" ? payload.actorId : null,
+      });
     } catch (err) {
       console.warn(`${MODULE_ID} | !bond: the bonds legacy ticks were not saved — no XP paid:`, err?.message ?? err);
       ticksRefused = err;

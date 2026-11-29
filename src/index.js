@@ -3026,13 +3026,18 @@ async function applyOutcomeEffects({
   // mutates its working copy in place — persistResolution deep-clones and
   // persists campaignState, so no separate write is needed. An upgrade's
   // mark is saved now, its box XP once the save lands (writeLegacyTicks).
+  // An upgrade's mark is the upgrade's, its roller's, on the session record
+  // (LEGACY-MARK-REACHES-NO-VIEW); the pipeline's is its move's, said by its
+  // persist (persistResolution).
+  const upgradeMark = { cause: recordCause({ kind: "upgrade", move: resolution.moveId ?? null, res: resolution._id ?? null }),
+    creditedTo: rollerActor?.id ?? null };
   const legacy = legacyMarkAdded(next.legacyMark, orig.legacyMark);
   if (legacy) {
     const { track, ticks } = legacy;
     const label = String(LEGACY_LABELS[track] ?? track).toLowerCase();
     try {
       if (upgrade) {
-        const failed = await writeLegacyTicks(track, ticks);
+        const failed = await writeLegacyTicks(track, ticks, upgradeMark);
         if (failed.length) {
           await postPayoffFailureCard({ source: "legacyXp", failures: failed }).catch(err =>
             console.warn(`${MODULE_ID} | legacy XP failure card failed:`, err?.message ?? err));
@@ -3059,7 +3064,7 @@ async function applyOutcomeEffects({
       const plan = await applyDevelopRelationship({
         resolution, interpretation, campaignState, rollerActor, against,
         markBonds: async (ticks) => {
-          const failed = await writeLegacyTicks("bonds", ticks);
+          const failed = await writeLegacyTicks("bonds", ticks, upgradeMark);
           if (failed.length) {
             await postPayoffFailureCard({ source: "legacyXp", failures: failed }).catch(err =>
               console.warn(`${MODULE_ID} | legacy XP failure card failed:`, err?.message ?? err));
@@ -6326,8 +6331,11 @@ export function addLegacyTicks(campaignState, key, ticks, { awardXp = true } = {
     // Once the copy is saved, every PC's sheet shows the mark — and the XP a
     // filled box earns (issue #326 D3). A PC whose sheet write is refused is
     // told to the GMs, with a Retry for that sheet alone (issue #309 N06).
-    deferLegacyXp(campaignState, async () => {
-      const failed = await payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared });
+    // The copy's writer says which move marked it (`cause`, `creditedTo` —
+    // persistResolution, bond.apply): the mark is that move's on the record
+    // (LEGACY-MARK-REACHES-NO-VIEW).
+    deferLegacyXp(campaignState, async ({ cause = null, creditedTo = null } = {}) => {
+      const failed = await payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared, cause, creditedTo });
       if (failed.length) await postPayoffFailureCard({ source: "legacyXp", failures: failed });
     });
   }
@@ -6393,11 +6401,12 @@ async function reportUnsavedMoveRecord(campaignState, { actorId = null, moveName
  * Exported for bond.apply (src/moves/bondCommand.js).
  *
  * @param {Object} campaignState — the copy the ticks were marked on
+ * @param {{ cause?: Object|null, creditedTo?: string|null }} [mark] — the move that marked them, and its roller
  * @returns {Promise<void>}
  */
-export async function awardSavedLegacyXp(campaignState) {
+export async function awardSavedLegacyXp(campaignState, mark = {}) {
   try {
-    await payDeferredLegacyXp(campaignState);
+    await payDeferredLegacyXp(campaignState, mark);
   } catch (err) {
     console.warn(`${MODULE_ID} | legacy XP award failed:`, err?.message ?? err);
   }
@@ -6413,11 +6422,13 @@ export async function awardSavedLegacyXp(campaignState) {
  *
  * @param {"quests"|"bonds"|"discoveries"} key
  * @param {number} ticks
+ * @param {{ cause?: Object|null, creditedTo?: string|null }} [mark] — the move that made it and its
+ *   roller: the mark is that move's on the session record (payLegacyMark)
  * @returns {Promise<Array<Object>>} the box XP awards that did not land
  *   (awardLegacyBoxXP) — the ticks did; rejects when the world refuses the
  *   legacy write itself
  */
-async function writeLegacyTicks(key, ticks) {
+async function writeLegacyTicks(key, ticks, { cause = null, creditedTo = null } = {}) {
   // On the client's campaignState write chain (CAMPSTATE-CHAIN-REST).
   let marked;
   await serialiseCampaignStateWrite(async () => {
@@ -6427,7 +6438,7 @@ async function writeLegacyTicks(key, ticks) {
     await game.settings.set(MODULE_ID, "campaignState", cs);
     marked = mark;
   }, "legacy ticks");
-  return payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared });
+  return payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared, cause, creditedTo });
 }
 
 /**
@@ -6444,13 +6455,18 @@ async function writeLegacyTicks(key, ticks) {
  * @param {"quests"|"bonds"|"discoveries"} key
  * @param {number} boxes — newly filled boxes (0: a mark that filled none)
  * @param {number} xp — per PC
- * @param {{ pcs?: Actor[]|null, clearedNow?: boolean }} [opts] — a Retry's PC;
+ * @param {{ pcs?: Actor[]|null, clearedNow?: boolean, cause?: Object|null, creditedTo?: string|null }} [opts] — a Retry's PC;
  *   every PC when absent. `clearedNow`: this mark filled the tenth box, so
- *   the note says the track has cleared and started again
+ *   the note says the track has cleared and started again. `cause`: the move
+ *   that made the mark (record/sheetWatch.js recordCause), and `creditedTo`
+ *   its roller — the mark is that move's on the roller's sheet write and the
+ *   mirror's on the others', so the session record tells it once
+ *   (LEGACY-MARK-REACHES-NO-VIEW: every write was the mirror's, and no view
+ *   showed it); a Retry of one sheet's refused write is the mirror's
  * @returns {Promise<Array<{ step: "xp", pcId: string|null, xp: number, track: string, boxes: number, reason: string, error: string }>>}
  */
-async function payLegacyMark(key, boxes, xp, { pcs = null, clearedNow = false } = {}) {
-  const { written, failed: refused } = await mirrorLegacyToSheets(key, { pcs });
+async function payLegacyMark(key, boxes, xp, { pcs = null, clearedNow = false, cause = null, creditedTo = null } = {}) {
+  const { written, failed: refused } = await mirrorLegacyToSheets(key, { pcs, cause, creditedTo });
   const failed = refused.map(({ actor, error }) =>
     ({ step: "xp", pcId: actor?.id ?? null, xp, track: key, boxes, reason: "refused", error }));
   if (boxes <= 0 || !written.length) return failed;
@@ -7403,7 +7419,7 @@ const _nativePayoffsInFlight = new Set();
 // the one paid, before any other PC's vow of the same name (issue #301 B02:
 // another PC's independent, still-open "Background Vow" took the stamp, the
 // reward, the legacy rank and the connection deepen).
-export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = false, actorId = null, itemId = null } = {}) {
+export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = false, actorId = null, itemId = null, res = null } = {}) {
   // vowId-first resolution with a name ladder — a renamed vow or stale
   // linkedVowName snapshot still resolves (VOW-RENAME-PAYOFF). The completed
   // filter is bypassed here: the vendor sheet — or the pipeline's
@@ -7444,14 +7460,14 @@ export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = fal
   }
   _nativePayoffsInFlight.add(claim);
   try {
-    await payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId });
+    await payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res });
   } finally {
     _nativePayoffsInFlight.delete(claim);
   }
 }
 
 /** payFulfilledVowNative's payoff, once its claim is held. */
-async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId }) {
+async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res = null }) {
   // The paid flag is the durable claim: nothing is paid until it has landed
   // on a copy (issue #309 N05). A refusal used to be swallowed and the steps
   // ran anyway; with this client's in-flight claim released afterwards, a
@@ -7508,7 +7524,8 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
     // object (persisted once at pipeline end) and passes true so this fresh
     // read-modify-write can't race/clobber that persist.
     if (legacyTicks > 0 && owed("legacy")) {
-      await settle("legacy", await runLegacyStep("quests", legacyTicks), { track: "quests", ticks: legacyTicks });
+      await settle("legacy", await runLegacyStep("quests", legacyTicks,
+        { cause: recordCause({ kind: "move", move: "fulfill_your_vow", res }), creditedTo: actorId ?? null }), { track: "quests", ticks: legacyTicks });
     }
 
     // Deepen the linked connection (scaled by the vow's rank) — or, its bond
@@ -7604,7 +7621,7 @@ function registerNativeFulfilConsequenceHook() {
       void import("./moves/contracts/pressGate.js")
         .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null, ...rolled },
           sheetRoll: true, label: "native progress roll" }))
-        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId, { itemId: rolled.targetId ?? null }); })
+        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId, { itemId: rolled.targetId ?? null, res: message?.id ? `native-${message.id}` : null }); })
         .catch(err => console.warn(`${MODULE_ID} | native progress roll: its payoff failed:`, err?.message ?? err));
     } catch (err) {
       console.warn(`${MODULE_ID} | native-fulfil hook failed:`, err?.message ?? err);
@@ -7652,18 +7669,20 @@ function sheetRolledVowReading(moveId, parsed, actorId) {
  * @param {string} moveId — "fulfill_your_vow" | "forge_a_bond" | another progress move
  * @param {Object} parsed — parseIronswornProgressRoll's
  * @param {string|null} actorId — the PC who rolled
- * @param {{ itemId?: string|null }} [opts] — the vow Item the gate was asked of (sheetRolledVowReading)
+ * @param {{ itemId?: string|null, res?: string|null }} [opts] — `itemId`: the vow Item the gate was asked of
+ *   (sheetRolledVowReading); `res`: the roll's id on the session record (`native-<card id>`,
+ *   recordSheetProgressRoll), what its legacy mark is recorded with (LEGACY-MARK-REACHES-NO-VIEW)
  */
-function payNativeProgressRoll(moveId, parsed, actorId, { itemId = null } = {}) {
+function payNativeProgressRoll(moveId, parsed, actorId, { itemId = null, res = null } = {}) {
   if (shouldPayFulfilledVow({ moveId, outcome: parsed.outcome })) {
     // Their copy gets the reward — the vow the gate was asked of, by its id.
-    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId, itemId }).catch(err =>
+    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId, itemId, res }).catch(err =>
       console.warn(`${MODULE_ID} | native-fulfil consequence failed:`, err?.message ?? err));
   } else if (shouldForgeBond({ moveId, outcome: parsed.outcome })) {
     // BOND-NATIVE-FORGE fix — a Forge a Bond rolled on the vendor sheet
     // used to narrate only; the record kept bonded:false and no legacy.
     // The roller's bond Item names the connection (issue #330 D5).
-    payForgedBondNative(parsed.source, { actorId }).catch(err =>
+    payForgedBondNative(parsed.source, { actorId, res }).catch(err =>
       console.warn(`${MODULE_ID} | native-forge consequence failed:`, err?.message ?? err));
   } else if (parsed.outcome === "miss" && (moveId === "fulfill_your_vow" || moveId === "forge_a_bond")) {
     // A sheet roll's miss gets the recommit the pipeline offers (issue
@@ -7744,7 +7763,7 @@ async function findSheetBondConnection(itemName, actorId = null) {
 // the pipeline forgeABond branch does. Idempotent — an already-bonded
 // connection pays nothing (the bond can only forge once). Exported for unit
 // testing.
-export async function payForgedBondNative(connectionName, { actorId = null } = {}) {
+export async function payForgedBondNative(connectionName, { actorId = null, res = null } = {}) {
   let claim = null;
   try {
     const conn = await import("./entities/connection.js");
@@ -7771,7 +7790,9 @@ export async function payForgedBondNative(connectionName, { actorId = null } = {
     // says the legacy is not yet marked (issue #306 R04 — it was logged, and
     // the card claimed the ticks).
     const ticks  = legacyRewardTicks(target.rank, 0);
-    const legacy = ticks > 0 ? await runLegacyStep("bonds", ticks) : { ok: true };
+    const legacy = ticks > 0
+      ? await runLegacyStep("bonds", ticks, { cause: recordCause({ kind: "move", move: "forge_a_bond", res }), creditedTo: actorId ?? null })
+      : { ok: true };
     await postForgeABondCard(target, ticks, { legacyPending: !legacy.ok }).catch(err =>
       console.warn(`${MODULE_ID} | native-forge card failed:`, err?.message ?? err));
     // A refused legacy, or a box XP award that did not land (issue #309 N06).
@@ -7807,12 +7828,13 @@ const errText = (err) => String(err?.message ?? err ?? "unknown error");
  * A legacy mark as a payoff step (writeLegacyTicks); reports, never throws.
  * Once the ticks land the step is done: a box XP award that did not land
  * rides along as `xpFailures`, a step of its own per PC — re-running the
- * legacy would add its ticks again (issue #309 N06).
+ * legacy would add its ticks again (issue #309 N06). `mark`: the move that
+ * pays it and its roller (LEGACY-MARK-REACHES-NO-VIEW).
  */
-async function runLegacyStep(track, ticks) {
+async function runLegacyStep(track, ticks, mark = {}) {
   let xpFailures;
   try {
-    xpFailures = await writeLegacyTicks(track, ticks);
+    xpFailures = await writeLegacyTicks(track, ticks, mark);
   } catch (err) {
     console.warn(`${MODULE_ID} | ${track} legacy write failed:`, err?.message ?? err);
     return { ok: false, reason: "refused", error: errText(err) };
