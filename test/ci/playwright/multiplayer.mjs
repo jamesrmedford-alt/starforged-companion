@@ -29,6 +29,7 @@ import {
   MODULE_ID, MODULE_SRC, GM_NAME, STEP_MS, SETTLE_MS,
   sleep, assert, openClient, join, chat, campaignState, cards, newCards, snapshot, logConsoleErrors,
 } from "./lib/foundry.mjs";
+import { parseRequest } from "./lib/claude.mjs";
 
 const PLAYER_NAME = "E2E Player";
 const PC_NAME     = "E2E Kira";
@@ -60,7 +61,9 @@ async function scenario(name, fn) {
 
 async function main() {
   const browser = await chromium.launch();
-  const gm     = await openClient(browser, "gm");
+  // The GM's Claude stand-in reads a request as the playthroughs' harness
+  // does: `system` a string or a list of blocks (MULTIPLAYER-STUB-SYSTEM-STRING).
+  const gm     = await openClient(browser, "gm", { prepare: (page) => page.exposeFunction("__e2eParseRequest", parseRequest) });
   const player = await openClient(browser, "player");
   clients = [gm, player];
 
@@ -213,6 +216,7 @@ async function main() {
     });
 
     await scenario("Batch Mode round: the window opens on the player's screen, chat is table talk, Send now narrates one round for its roller", async () => {
+      const warnedBefore = gm.warnings.length;
       try {
         // GM side: Claude answered at the fetch boundary (CI has no key; the
         // keyed canonical GM reads and narrates), a PC of the GM's own — the
@@ -225,10 +229,10 @@ async function main() {
           window.fetch = async (url, init) => {
             const target = typeof url === "string" ? url : url?.url ?? String(url);
             if (!target.includes("api.anthropic.com")) return real(url, init);
-            const body = JSON.parse(typeof init?.body === "string" ? init.body : "{}");
-            const system = (body.system ?? []).map(b => b?.text ?? "").join("\n\n");
-            const user = (body.messages ?? []).map(m => (typeof m.content === "string"
-              ? m.content : (m.content ?? []).map(c => c?.text ?? "").join(""))).join("\n\n");
+            // The consistency check sends `system` as a string, the narrator a
+            // list of blocks: read as a list, the string threw here, and the
+            // module logged "consistencyCheck: Haiku call failed".
+            const { system, user } = await window.__e2eParseRequest(typeof init?.body === "string" ? init.body : "{}");
             calls.push({ system: system.slice(0, 120), user });
             let text;
             // The line reader (src/moves/reader.js), the one call that reads a
@@ -241,6 +245,9 @@ async function main() {
               // "you", and "E2E Kira" is called "E2E" too (issue #399's audit
               // N28) — "E2E: the round turns." was asked again.
               text = "The round turns.\n\n```json\n{\"newTruths\":[],\"stateChanges\":[]}\n```";
+            } else if (system.startsWith("You are auditing")) {
+              // The consistency check's audit of the round's narration: clean.
+              text = JSON.stringify({ contradictions: [] });
             } else {
               text = /json/i.test(system) ? "{}" : "The round turns.";
             }
@@ -358,6 +365,10 @@ async function main() {
       }
       await player.page.waitForFunction((sel) => !document.querySelector(sel), ROUND_WINDOW, { timeout: STEP_MS })
         .catch(() => { throw new Error("the player's Round window stayed open after Batch Mode was turned off"); });
+      // Every call the round made was answered by the stand-in — the
+      // consistency check's audit among them (MULTIPLAYER-STUB-SYSTEM-STRING).
+      const failed = gm.warnings.slice(warnedBefore).filter(w => w.includes("consistencyCheck: Haiku call failed"));
+      assert(failed.length === 0, `the consistency check's call failed in the Claude stand-in: ${failed[0]}`);
     });
 
     await scenario("Notes tab: a line the player takes off an NPC card they own reaches the GM's updateActor stamped, and the GM reports it — a line they add is not", async () => {

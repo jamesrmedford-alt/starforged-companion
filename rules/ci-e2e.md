@@ -118,7 +118,11 @@ multi-client harness (`tests/helpers/multiClient.js`).
   #340: the window opening in the player's browser, a typed line kept as
   table talk, the GM's Send now, one round card credited to the roller —
   Claude answered by a stub on the GM page's `fetch`, since the canonical GM
-  reads and narrates); a Notes-tab removal crossing clients (issue #364
+  reads and narrates; the stub reads each request with `lib/claude.mjs`
+  `parseRequest`, exposed through `openClient`'s `prepare` hook, because a
+  request's `system` is a string or a list of blocks, and the scenario fails
+  on a consistency-check call that failed in it —
+  MULTIPLAYER-STUB-SYSTEM-STRING); a Notes-tab removal crossing clients (issue #364
   QUENCH-CROSS-CLIENT-STAMP: the GM makes an NPC card with
   `createConnection` and makes the player its owner; the player adds a
   paragraph, then takes one off — the GM's `updateActor` gets the stamp the
