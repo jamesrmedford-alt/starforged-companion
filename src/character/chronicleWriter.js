@@ -225,13 +225,14 @@ export async function writeChronicleEntry({
     // The X-Card's finish removes the entry by it (retractNarrationChronicle).
     ...(typeof narrationId === 'string' && narrationId ? { narrationId } : {}),
     // The record's narration it was written from, and a hash of what the
-    // scribe was given (issue #382 slice 4): a strike of a truth its beat
-    // established takes it back (retractChronicleOfNarrations).
+    // scribe was given (issue #382 slice 4, design 8.4 — the entry a cached
+    // view of its event): a strike of a truth its beat established takes it
+    // back (retractChronicleOfNarrations); a supersede takes it back once its
+    // beat no longer reads to that hash (record/chronicleView.js
+    // entryReadsItsBeat), and refuses it at its add's turn when its narration
+    // no longer tells the beat (entryTellsItsBeat) —
+    // CHRONICLE-SUPERSEDED-ENTRY-STAYS.
     ...(typeof eventId === 'string' && eventId ? { eventId } : {}),
-    // UNWIRED: sourceHash — issue #382 design 8.4 (the entry as a cached
-    // view); its reader, a check that the entry's beat still reads the same
-    // (an upgrade superseding its telling after the scribe ran), is not built
-    // (known-issues CHRONICLE-SOURCE-HASH-UNREAD).
     ...(typeof sourceHash === 'string' && sourceHash ? { sourceHash } : {}),
   };
 

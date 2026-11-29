@@ -1,0 +1,30 @@
+Defect: a narration superseded by Burn Momentum or Improve Result after its scribe ran keeps its Chronicle entry beside the re-narration's — the entry's sourceHash has no reader again: a supersede on the record takes nothing back, and an add whose narration an upgrade superseded while the scribe's call was out is written (CHRONICLE-SUPERSEDED-ENTRY-STAYS)
+Tests: tests/unit/chronicleSupersededEntryGoes.test.js
+Catches: a burn after the scribe wrote: the superseded telling's entry goes
+Catches: the supersede lands while the scribe's call is out
+
+diff --git a/src/record/chronicleView.js b/src/record/chronicleView.js
+--- a/src/record/chronicleView.js
++++ b/src/record/chronicleView.js
+@@ -211,7 +211,7 @@
+     if (struck.length) retractStruck(struck);
+     const superseded = events.filter(e => e.k === 'narration.removed' && e.d?.by === 'superseded')
+       .flatMap(e => (Array.isArray(e.d?.narrationIds) ? e.d.narrationIds : [])).filter(id => typeof id === 'string' && id);
+-    if (superseded.length) retractSuperseded(superseded);
++    void superseded;   // DEFECT: a supersede takes no entry back
+   });
+ }
+ 
+diff --git a/src/character/chronicle.js b/src/character/chronicle.js
+--- a/src/character/chronicle.js
++++ b/src/character/chronicle.js
+@@ -50,7 +50,8 @@
+   // whose narration the X-Card removed meanwhile is not written — one written
+   // before the pause landed is taken back by the X-Card's finish, queued
+   // behind it (retractNarrationChronicle, XCARD-CHRONICLE).
+-  return writeChronicle(actorId, entries => (isNarrationXCarded(entry?.narrationId) || (tells && !tells(entry))
++  void tells;   // DEFECT: a superseded narration's entry is written at its add's turn
++  return writeChronicle(actorId, entries => (isNarrationXCarded(entry?.narrationId)
+     ? null
+     : [...entries, buildEntry(entry)]), { create: true });
+ }
