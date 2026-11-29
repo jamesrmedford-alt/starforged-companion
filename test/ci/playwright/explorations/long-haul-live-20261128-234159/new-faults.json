@@ -1,7 +1,7 @@
 [
   {
     "id": "CULPRIT-A-JOB-TITLE",
-    "title": "Seen again (fixed in #404): the who-vow's plan, decided at the oath (a3), names two roles from session 1's spotlight cutaway (a2) — the raiders' quartermaster and the Spire Priest — and its reveal says \"No name for the quartermaster is on the record\" (a75). Cause: `storyPeople.js` namedByRole tests each word of a draft's name, lower-cased, against its description case-sensitively, so \"Spire\" never matches \"Hollow Spire's\"; the cutaway's \"Spire Priest\" counted as someone met, the oath offered it (\"the people the story has met if one fits (Spire Priest)\"), and at the reveal R3 found one person met and posted no note.",
+    "title": "Seen again (fixed in #404): the who-vow's plan, decided at the oath (a3), names two roles from session 1's spotlight cutaway (a2) — the raiders' quartermaster and the Spire Priest — and its reveal says \"No name for the quartermaster is on the record\" (a75). Cause: `storyPeople.js` namedByRole tests each word of a draft's name, lower-cased, against its description case-sensitively, so \"Spire\" never matches \"Hollow Spire's\"; the cutaway's draft \"Spire priest\" (the detector's spelling; shown \"Spire Priest\") counted as someone met, the oath offered it (\"the people the story has met if one fits (Spire Priest)\"), and at the reveal R3 found one person met and posted no note.",
     "situation": "S1"
   },
   {
