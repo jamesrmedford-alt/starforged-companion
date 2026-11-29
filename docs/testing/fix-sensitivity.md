@@ -19990,3 +19990,52 @@ Test files: `tests/unit/situationFightBlowNotItsEnd.test.js`.
 | --- | --- |
 | tests/unit/situationFightBlowNotItsEnd.test.js › S22 — A fight's hit before its end: the foe not told beaten (issue #405, depth 1) played through the pipeline, its contract holds: the blow is told the fight is not decided — its track full, the foe beaten in all but the deciding blow | AssertionError: S22.request.foe — a blow before the fight's end is told the fight is not decided: only Take Decisive Action ends it: request@blow (NOT SO) does  |
 
+
+### f5af14d9 — fix: read whether a draft was named from its narration (CULPRIT-A-JOB-TITLE)
+
+Each link of the fix after long haul 12 — who the story has met reading a
+draft's `named`, the detection pass reading it from the narration and the
+player's line, and a detected rename carrying it to the row — has its proof
+test shown to fail with that one link taken out (a defect patch per link,
+applied to `f5af14d9` by `scripts/fix-sensitivity.mjs --inject`, 2026-11-29).
+All three are sensitive.
+
+### `scripts/defects/culprit-name-reading-ignored.patch` — CULPRIT-A-JOB-TITLE after long haul 12 — who the story has met ignores a draft's reading of its narration (`named`) and reads every draft by the role test alone, as before the fix: round 12's "Spire priest" counts as someone met
+
+Test files: `tests/unit/draftNamedByItsNarration.test.js`.
+
+- On HEAD: 9 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 6 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration with the reading on each draft card, the story reads every pending one of the 18 right | AssertionError: Dock Watcher: expected 'met' to be 'role' // Object.is equality |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration the reading wins over the role test both ways; a draft with no reading is read by its words | AssertionError: expected 'role' to be 'met' // Object.is equality |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration round 12's a2, through the detection pass: the card carries the reading, the story has met no one, and the reveal's R3 sees a plan that names no one | AssertionError: expected [ 'Spire Priest' ] to deeply equal [] |
+
+### `scripts/defects/culprit-name-not-read-at-drafting.patch` — CULPRIT-A-JOB-TITLE after long haul 12 — the detection pass no longer reads, from the narration and the player's line, whether each person it drafts was given that name: a draft carries no reading, and round 12's cutaway priest is read by the role test, as a name
+
+Test files: `tests/unit/draftNamedByItsNarration.test.js`.
+
+- On HEAD: 9 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration the detection pass reads it from the narration and the player's line; the detector is asked nothing new, and its word is not taken | AssertionError: expected { 'Customs clerk': undefined, …(3) } to deeply equal { 'Customs clerk': false, …(3) } |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration round 12's a2, through the detection pass: the card carries the reading, the story has met no one, and the reveal's R3 sees a plan that names no one | AssertionError: expected [ Array(2) ] to deeply equal [ [ 'Quartermaster', false ], …(1) ] |
+
+### `scripts/defects/culprit-rename-reading-dropped.patch` — CULPRIT-A-JOB-TITLE after long haul 12 — a detected rename of a pending person no longer carries the detection pass's reading of the new name to the draft row
+
+Test files: `tests/unit/draftNamedByItsNarration.test.js`.
+
+- On HEAD: 9 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 8 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/draftNamedByItsNarration.test.js › CULPRIT-A-JOB-TITLE, seen again: whether a draft was named is read from its narration a rename the narration gives carries its reading to the row; a table's rename leaves it to the role test | AssertionError: expected [ [ 'Corin Hale', undefined ] ] to deeply equal [ [ 'Corin Hale', true ] ] |
+

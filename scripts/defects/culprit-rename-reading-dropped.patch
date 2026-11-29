@@ -1,0 +1,16 @@
+Defect: CULPRIT-A-JOB-TITLE after long haul 12 — a detected rename of a pending person no longer carries the detection pass's reading of the new name to the draft row
+Tests: tests/unit/draftNamedByItsNarration.test.js
+Catches: a rename the narration gives carries its reading to the row
+
+diff --git a/src/entities/entityExtractor.js b/src/entities/entityExtractor.js
+--- a/src/entities/entityExtractor.js
++++ b/src/entities/entityExtractor.js
+@@ -1230,7 +1230,7 @@
+       const known = entityExists(to, campaignState) ? null : knownPersonFor(to, withStoredEntityIds(campaignState));
+       if (entityExists(to, campaignState) || known) { refused.push({ from: row.name, to, known }); continue; }
+       // Whether the narration gave the new name, as the detection pass read it (withNamesRead).
+-      const carried = await carryNameChangeToPendingDrafts({ from: row.name, to, named });
++      const carried = await carryNameChangeToPendingDrafts({ from: row.name, to });
+       if (carried) applied.push({ from: row.name, to, id: null });
+       continue;
+     }
