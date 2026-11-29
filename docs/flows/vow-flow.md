@@ -586,7 +586,9 @@ Since round 8, the name is someone the story has met where one fits
 (VOW-WON-BY-A-STRANGER, the maintainer's call):
 - Who the story has met is one reader's (`world/storyPeople.js storyPeople`:
   its connection cards, the pending drafts — a draft matched only by its whole
-  name — and the names that are no person's; issue #402, change 3b). DECIDE NOW
+  name, and one its narration did not name (`named`, read where it was
+  drafted; else the role test) left out — and the names that are no person's;
+  issue #402, change 3b). DECIDE NOW
   lists its people (at most eight) and asks for one of them; the oath's re-ask
   and the stranger check read the same lists. Round 10's a75 was the readers
   disagreeing: the oath chose "the foreman", the a2 draft, and
@@ -1076,6 +1078,6 @@ summary lives in the `known-issues.md` table and the code.
 
 ### Issue #404 (2026-11-28)
 
-- **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one.
+- **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one. Since long haul 12 (2026-11-29; round 12's cutaway drafted "Spire priest" for "A priest of the Spire's dry cisterns", which the role test read as a name), whether a draft's name was given is read where it is drafted — `entityExtractor.js` runCombinedDetectionPass, `nameMatch.js` nameGivenIn: the whole name written as is in the narration or the player's line, not straight after an article — and kept on its card row as `named`; the role test reads only a draft with no reading.
 - **The reveal's facts bind.** A fulfilment's narration's facts about whom the revealed truth names are the GM's (`narrator.js` basisOf).
 - **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own.

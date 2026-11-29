@@ -6,7 +6,7 @@
     {
       "id": "S1",
       "title": "A who-vow is sworn",
-      "from": ["CULPRIT-A-JOB-TITLE (round 11, a3)", "VOW-WON-BY-A-STRANGER (round 8)"],
+      "from": ["CULPRIT-A-JOB-TITLE (round 11, a3; long haul 12, a2–a3)", "VOW-WON-BY-A-STRANGER (round 8)"],
       "start": "A session under way aboard the Kobayashi IV at Hollow Spire: Tamsin Vey met in play and on record; a2's flashback on the table, the person it drafted by a role (\"Foreman\") pending; the vow's New vow recorded card not yet sworn.",
       "beats": [
         { "id": "swear", "what": "Swear an Iron Vow to find who did it, as the vow card's ⚔ Swear it (roll) posts it: the oath's narration decides the vow's plan", "kept": { "run": "long-haul-live-20261128-052235", "step": "a3", "kind": "callNarratorAPI>call" }, "live": { "kind": "call", "user": "^A character is swearing" } }

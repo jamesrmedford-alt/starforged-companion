@@ -1032,8 +1032,9 @@ asked requests list under DECIDE NOW with their oracle rolls, only when the side
 is on; every prose mode, never a meta one; `formatUnrevealedBlock`.
 Round 8's calls add two things to it:
 - **A who-vow's culprit.** DECIDE NOW lists `extras.storyPeople` — the story's
-  connection cards, then the pending drafts, at most eight — as the culprit to
-  prefer.
+  connection cards, then the pending drafts whose narration gave their name
+  (`named`, read where they were drafted — `nameMatch.js` nameGivenIn; a draft
+  with no reading by the role test), at most eight — as the culprit to prefer.
 - **A stranger shown first.** A decided who-plan whose truth names someone not
   met (`skeletons.strangerNamedIn` → `extras.strangers`; a pending draft met
   only by its whole name, `exact`) is told "Not yet in play: X …" — under its

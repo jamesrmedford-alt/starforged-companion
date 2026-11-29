@@ -67,7 +67,7 @@ import {
 import { passesSalience, getSalienceThreshold, normalizeSalience, SALIENCE_ORDER } from "../world/salience.js";
 import { planSignificantThreat, planNpcAgenda } from "../world/secrets.js";
 import { reportSnapshotEvent } from "../narration/snapshotEvents.js";
-import { personNameMatch, nameWithin, nameWords, generatedName, loreTitle, SITE_TYPE_WORDS } from "./nameMatch.js";
+import { personNameMatch, nameWithin, nameWords, generatedName, loreTitle, SITE_TYPE_WORDS, nameGivenIn } from "./nameMatch.js";
 
 const MODULE_ID     = "starforged-companion";
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
@@ -331,7 +331,31 @@ export async function runCombinedDetectionPass(
     );
     notifyDetectionFailure();
   }
-  return parseDetectionResponse(raw, campaignState);
+  return withNamesRead(parseDetectionResponse(raw, campaignState), narrationText, options.playerLines);
+}
+
+/**
+ * A detection with each person it drafts, and each name a rename gives, marked
+ * with whether the narration — or the player's line — gave that name
+ * (`named`: nameMatch.js nameGivenIn; CULPRIT-A-JOB-TITLE, long haul 12): the
+ * cutaway's "Spire priest" was the detector's label for "A priest of the
+ * Spire's dry cisterns", and it read as a name. Read here, not asked of the
+ * detector: asked, it drafted people it knew only by a role in 51 of 66
+ * askings, against 1 of 33. The card keeps it (postDraftEntityCard), and who
+ * the story has met reads it (storyPeople.js). Pure.
+ *
+ * @param {Object} detection — parseDetectionResponse's
+ * @param {string} narrationText
+ * @param {*} playerLines — as runCombinedDetectionPass takes them
+ * @returns {Object}
+ */
+function withNamesRead(detection, narrationText, playerLines) {
+  const told = [String(narrationText ?? ""), ...detectionPlayerLines(playerLines).map(l => l.text)].join("\n");
+  return {
+    ...detection,
+    entities: (detection?.entities ?? []).map(e => (e?.type === "connection" ? { ...e, named: nameGivenIn(e.name, told) } : e)),
+    renames:  (detection?.renames ?? []).map(r => ({ ...r, named: nameGivenIn(r?.to, told) })),
+  };
 }
 
 
@@ -746,7 +770,9 @@ function detectionFromParsed(parsed, campaignState) {
   // pronoun-shaped values ("she/her", "ze/zir", up to three tokens);
   // anything else — prose, guesses, junk — drops to "". The role and goal
   // the narration gave a connection (issue #286 D3) are short strings.
-  const sanitised = (e) => ({
+  // Whether the narration gave a person their name is the code's to read
+  // (runCombinedDetectionPass, nameMatch.js nameGivenIn), never the reply's.
+  const sanitised = ({ named: _reply, ...e }) => ({
     ...e,
     pronouns: normalisePronounSet(e.pronouns),
     role:     detectedPhrase(e.role),
@@ -1184,7 +1210,7 @@ export async function applyEntityRenames(renames, campaignState, deps = {}) {
 
   const refused      = [];
 
-  for (const { from, to } of renames) {
+  for (const { from, to, named } of renames) {
     // Nothing for a narration the X-Card removed (XCARD-LATE-CAPTURE).
     if (isNarrationXCarded(narrationId)) break;
     const fromNorm = normalizeEntityName(from);
@@ -1203,7 +1229,8 @@ export async function applyEntityRenames(renames, campaignState, deps = {}) {
       if (!row) continue;
       const known = entityExists(to, campaignState) ? null : knownPersonFor(to, withStoredEntityIds(campaignState));
       if (entityExists(to, campaignState) || known) { refused.push({ from: row.name, to, known }); continue; }
-      const carried = await carryNameChangeToPendingDrafts({ from: row.name, to });
+      // Whether the narration gave the new name, as the detection pass read it (withNamesRead).
+      const carried = await carryNameChangeToPendingDrafts({ from: row.name, to, named });
       if (carried) applied.push({ from: row.name, to, id: null });
       continue;
     }
@@ -4033,7 +4060,8 @@ export async function withdrawNarrationDrafts(narrationIds) {
  * someone known stands. Called on a GM by every writer of a changed name,
  * once the store holds it (nameChanges.js recordNameChanged); fail-open per card.
  *
- * @param {{ from: string, to: string }} change
+ * @param {{ from: string, to: string, named?: boolean|null }} change — `named`: whether the
+ *   narration gave the new name (a detected rename's; see withNamesRead)
  * @returns {Promise<number>} how many rows took the new name
  */
 export async function carryNameChangeToPendingDrafts(change) {
@@ -4053,10 +4081,16 @@ export async function carryNameChangeToPendingDrafts(change) {
           if (!isPendingDraftRow(d) || draftNameKey(d?.name) !== from) return d;
           rows += 1;
           const name = renamed(d.name);
+          // Whether the narration gave the name was read of the old one: a rename
+          // the detection pass read (`named`) keeps its reading; any other is read
+          // by its words again (storyPeople.js namedByRole).
+          const row = { ...d };
+          delete row.named;
           return {
-            ...d,
+            ...row,
             name: name !== d.name ? name : to,
             ...(typeof d.description === "string" && d.description ? { description: renamed(d.description) } : {}),
+            ...(typeof change?.named === "boolean" ? { named: change.named } : {}),
           };
         });
         return rows ? next : null;
