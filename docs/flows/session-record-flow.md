@@ -92,9 +92,15 @@ module write that passed no cause or a mirror. A track's `track.begun` /
 by })`) — the pipeline's own writes its move's (`applyOutcomeEffects`,
 `rollAndApply`), Begin the fight's Enter the Fray, Begin the Scene's (the
 offer, the panel's Add of a scene challenge), `"hand"` for the panel's other
-edits; `position.changed` carries none. Not yet given one: the suffer
-dialog's choice marks (`sufferDialog.js`), the payoff Retry's deepen, an
-asset rider's track adjust.
+edits; `position.changed` carries none. Since issue #407 (RECORD-BY-GAPS) the
+suffer dialog's choice marks (its card's move), an asset rider's track adjust
+(its move's), an expedition's recommit (the Finish an Expedition miss it was
+offered for) and the payoff Retry's deepen (the `by` its step was made with)
+carry theirs — and `markProgressById` / `adjustProgressById` /
+`completeProgressTrack` pass the `by` they are given to the save: they
+dropped it, so the pipeline's own marks and closes were recorded with none.
+A vow's recommit (`setVowItemTrack`) still carries none. Nothing reads
+`by.move` yet; a view reads `"hand"` alone (`phrasing.js didText`).
 
 Not recorded (traced, issue #382 slices 1 and 2): the system sheet's **action**
 rolls (the module does not read them); a recommit's challenge dice (no move,

@@ -6010,7 +6010,7 @@ async function postWhichLegacyCard({ narration, actorId = null, tracks }) {
 
 // ── Finish an Expedition miss: recommit offer (play kit) ─────────────────────
 
-async function postRecommitOfferCard(track) {
+async function postRecommitOfferCard(track, { resolutionId = null } = {}) {
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Expedition — recommit?</strong>`
       + `<p>The way to <strong>${escapeChatHtml(track.label ?? "your destination")}</strong> is lost to you — for now. `
@@ -6018,7 +6018,10 @@ async function postRecommitOfferCard(track) {
       + `roll both challenge dice, clear filled boxes equal to the lowest, and raise the expedition's rank by one.</p>`
       + `<div class="sf-milestone-suggest-row"><button type="button" class="sf-followup-btn" data-action="sf-recommit" `
       + `title="Roll challenge dice, clear the lowest die's boxes, raise the rank">🔁 Recommit to the Expedition</button></div></div>`,
-    flags: { [MODULE_ID]: { recommitOfferCard: true, trackId: track.id, trackLabel: track.label ?? null } },
+    // `resolutionId`: the miss it is offered for — the recommit's `by` on the
+    // session record (D12, RECORD-BY-GAPS).
+    flags: { [MODULE_ID]: { recommitOfferCard: true, trackId: track.id, trackLabel: track.label ?? null,
+      ...(typeof resolutionId === "string" && resolutionId ? { resolutionId } : {}) } },
   });
 }
 
@@ -6028,12 +6031,14 @@ async function postRecommitOfferCard(track) {
  * "expedition.recommit", issue #321 U20) runs it once per card.
  *
  * @param {string} trackId
+ * @param {{ by?: Object|null }} [opts] — what made it, the session record's `by` (D12): the Finish an
+ *   Expedition miss it was offered for (RECORD-BY-GAPS)
  * @returns {Promise<{ ok: boolean, reason?: "no-track"|"write-refused", why?: "finished"|"gone", name?: string|null }>}
  *   "write-refused": the track write failed and nothing changed; "no-track":
  *   the expedition is `finished` or `gone` (the offer's handler says which —
  *   cardActions.tellRecommitOutcome, issue #342 Z58)
  */
-export async function performRecommit(trackId) {
+export async function performRecommit(trackId, { by = null } = {}) {
   let track = null;
   try {
     track = (await listProgressTracks()).find(t => t.id === trackId);
@@ -6048,7 +6053,7 @@ export async function performRecommit(trackId) {
   const dice = rollChallengeDice();
   const plan = planRecommit(track.ticks, track.rank, dice);
   try {
-    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank });
+    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank }, { by });
   } catch (err) {
     console.warn(`${MODULE_ID} | recommit failed — the track was not changed:`, err?.message ?? err);
     return { ok: false, reason: "write-refused" };
@@ -7467,6 +7472,9 @@ export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = fal
 }
 
 /** payFulfilledVowNative's payoff, once its claim is held. */
+/** A fulfilment's deepen is the fulfilment's (the session record's `by`, D12) — its Retry's too. */
+const FULFIL_DEEPEN_BY = Object.freeze({ move: "fulfill_your_vow", res: null });
+
 async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res = null }) {
   // The paid flag is the durable claim: nothing is paid until it has landed
   // on a copy (issue #309 N05). A refusal used to be swallowed and the steps
@@ -7504,7 +7512,7 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
   if (!claimed) {
     // Unclaimed, nothing is applied: the GMs' Retry applies the steps, once.
     if (legacyTicks > 0 && owed("legacy")) failures.push({ step: "legacy", track: "quests", ticks: legacyTicks, reason: "unclaimed" });
-    if (connectionName && owed("deepen"))  failures.push({ step: "deepen", connectionName, connectionId, marks, reason: "unclaimed" });
+    if (connectionName && owed("deepen"))  failures.push({ step: "deepen", connectionName, connectionId, marks, reason: "unclaimed", by: FULFIL_DEEPEN_BY });
     const promised = allCopies.find(({ item: i }) => i?.flags?.[MODULE_ID]?.reward?.status === "promised");
     if (promised && owed("reward")) {
       failures.push({ step: "reward", reason: "unclaimed", rewardDescription: promised.item.flags[MODULE_ID].reward.description ?? null });
@@ -7536,7 +7544,7 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
       const rollerId = actorId ?? allCopies.find(({ item: i }) => i === item)?.actor?.id ?? null;
       // A fulfilment's deepen is the fulfilment's (the session record's `by`, D12).
       await settle("deepen", await deepenLinkedConnection(connectionName, marks, { connectionId, actorId: rollerId,
-        by: { move: "fulfill_your_vow", res: null } }), { connectionName, connectionId, marks });
+        by: FULFIL_DEEPEN_BY }), { connectionName, connectionId, marks, by: FULFIL_DEEPEN_BY });
     } else if (connectionName) {
       // Spent already — a won fight's 🤝 deepened the bond for this vow, and a
       // vow deepens its connection once. The fulfilment says so where its
@@ -8013,13 +8021,26 @@ export async function postPayoffFailureCard({ source, vowName = null, vowId = nu
   });
 }
 
+/**
+ * What made a failed step's write, as its Retry carries it — the session
+ * record's `by` (overhaul 4, D12): a move's `{ move, res }`, `"hand"` or
+ * `"setup"`; null for anything else, or none (RECORD-BY-GAPS: a Retry's
+ * deepen and a rider's mark were recorded without it).
+ */
+function payoffStepBy(by) {
+  if (by === "hand" || by === "setup") return by;
+  if (!by || typeof by !== "object" || typeof by.move !== "string" || !by.move) return null;
+  return { move: by.move, res: typeof by.res === "string" && by.res ? by.res : null };
+}
+
 // What a Retry needs of a failed step — its display fields stay on the card's text.
 function payoffStepRecord(f) {
   switch (f?.step) {
     case "legacy":      return { step: "legacy", track: f.track ?? null, ticks: f.ticks ?? 0 };
     // connectionId: the connection's NPC card, when the vow's link carries it — whose bond the Retry deepens.
     case "deepen":      return { step: "deepen", connectionName: f.connectionName ?? null, marks: f.marks ?? 1,
-      ...(typeof f.connectionId === "string" && f.connectionId ? { connectionId: f.connectionId } : {}) };
+      ...(typeof f.connectionId === "string" && f.connectionId ? { connectionId: f.connectionId } : {}),
+      ...(payoffStepBy(f.by) ? { by: payoffStepBy(f.by) } : {}) };
     case "rewardGrant": return { step: "rewardGrant", pcId: f.pcId ?? null, reward: f.reward ?? null, plan: f.plan ?? null };
     case "rewardUpgrade": return { step: "rewardUpgrade", rewardDescription: f.rewardDescription ?? null };
     case "milestone":   return { step: "milestone", marks: f.marks ?? 1 };
@@ -8037,7 +8058,8 @@ function payoffStepRecord(f) {
     case "momentum":    return { step: "momentum", pcId: f.pcId ?? null, amount: f.amount ?? 1, sessionId: f.sessionId ?? null, award: f.award ?? null };
     case "clocks":      return { step: "clocks", sessionId: f.sessionId ?? null,
       clocks: (Array.isArray(f.clocks) ? f.clocks : []).map(c => ({ _id: c?._id ?? null, name: c?.name ?? null, filled: c?.filled ?? 0, segments: c?.segments ?? null })) };
-    case "rider":       return { step: "rider", rider: f.rider ?? null, track: f.track ?? null, shipActorId: f.shipActorId ?? null };
+    case "rider":       return { step: "rider", rider: f.rider ?? null, track: f.track ?? null, shipActorId: f.shipActorId ?? null,
+      ...(payoffStepBy(f.by) ? { by: payoffStepBy(f.by) } : {}) };
     case "arrival":     return { step: "arrival", locationId: f.locationId ?? null, locationType: f.locationType ?? null, name: f.name ?? null };
     case "site":        return { step: "site", sectorId: f.sectorId ?? null, siteId: f.siteId ?? null, name: f.name ?? null };
     case "uncharted":   return { step: "uncharted", sectorId: f.sectorId ?? null, name: f.name ?? null,
@@ -8380,7 +8402,9 @@ async function runPayoffStep(s, card, copies) {
       // A bond forged by now is offered its roll, as the card's roller's.
       return deepenLinkedConnection(s.connectionName ?? null, Math.max(1, Math.floor(Number(s.marks)) || 1),
         { connectionId: (typeof s.connectionId === "string" && s.connectionId ? s.connectionId : null) ?? linkedConnectionIdOf(copies),
-          actorId: typeof card?.actorId === "string" && card.actorId ? card.actorId : null });
+          actorId: typeof card?.actorId === "string" && card.actorId ? card.actorId : null,
+          // What made it, as the step that failed recorded it (RECORD-BY-GAPS).
+          by: payoffStepBy(s.by) });
     case "reward":
       if (!copies.length) return VOW_GONE;
       return grantLinkedVowReward(card.vowName ?? null, card.outcome ?? null, { actorId: card.actorId ?? null, copies });
@@ -10223,6 +10247,9 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
   // Automatic meter riders — apply immediately. A supply loss while unprepared
   // goes to a picker bound to this move (issue #336 Y19).
   const resolutionId = resolution._id ?? null;
+  // What a rider's track mark was made by, for the session record's `by`
+  // (overhaul 4, D12): this move (RECORD-BY-GAPS).
+  const riderBy = { move: resolution.moveId ?? null, res: resolutionId };
   outcomes.push(...withShip(await applyMeterRiders(automatic, { characterActor, shipActorId, resolutionId })));
 
   // Progress riders: a mark that is the outcome's own — not "you may", not one
@@ -10239,7 +10266,7 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
     if (r.resource === "progress" && !tracks.length) {
       outcomes.push({ rider: r, ok: false, reason: "no-track" });
     } else if (r.resource === "progress" && !r.optional && !r.choiceGroup && tracks.length === 1) {
-      outcomes.push(await applyProgressRider(r, tracks[0]));
+      outcomes.push(await applyProgressRider(r, tracks[0], { by: riderBy }));
     } else {
       promptList.push(r);
     }
@@ -10251,7 +10278,7 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
     outcomes.push(...withShip(await applyMeterRiders(apply.filter(r => r.resource !== "progress"),
       { characterActor, shipActorId, resolutionId })));
     for (const { rider, trackId } of progress ?? []) {
-      outcomes.push(await applyProgressRider(rider, tracks.find(t => t.id === trackId) ?? { id: trackId }));
+      outcomes.push(await applyProgressRider(rider, tracks.find(t => t.id === trackId) ?? { id: trackId }, { by: riderBy }));
     }
   }
 
@@ -10265,17 +10292,19 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
  *
  * @param {Object} rider
  * @param {{ id: string, label?: string }} track
+ * @param {{ by?: Object|null }} [opts] — the move it rides, the session record's `by` (D12): kept on a
+ *   refused mark's Retry step
  * @returns {Promise<Object>} the rider's outcome
  */
-async function applyProgressRider(rider, track) {
-  const at = { rider, track: { id: track.id, label: track.label ?? null } };
+async function applyProgressRider(rider, track, { by = null } = {}) {
+  const at = { rider, track: { id: track.id, label: track.label ?? null }, ...(by ? { by } : {}) };
   try {
     // The track as it stands now: it can finish while the prompt is open, or
     // before a Retry (issue #315 S06).
     const current = await getProgressTrack(track.id);
     if (!current) return { ...at, ok: false, reason: "track-gone" };
     if (current.completed) return { ...at, ok: false, reason: "track-done" };
-    const marked = await adjustProgressById(track.id, rider.amount);
+    const marked = await adjustProgressById(track.id, rider.amount, { by });
     if (!marked) return { ...at, ok: false, reason: "track-gone" };
     return { ...at, track: { id: marked.id, label: marked.label }, ok: true };
   } catch (err) {
@@ -10331,7 +10360,7 @@ async function reportRiderOutcomes(outcomes, characterActor) {
 
   const failures = missed.filter(o => o.reason === "refused").map(o => ({
     step: "rider", rider: o.rider, track: o.track ?? null, shipActorId: o.shipActorId ?? null,
-    reason: o.reason, error: o.error ?? null,
+    ...(o.by ? { by: o.by } : {}), reason: o.reason, error: o.error ?? null,
   }));
   if (failures.length) {
     await postPayoffFailureCard({ source: "rider", actorId: characterActor?.id ?? null, failures })
@@ -10377,7 +10406,7 @@ async function retryRiderStep(s, actorId) {
   if (!rider) return { ok: false, reason: "invalid step" };
   if (rider.resource === "progress") {
     if (!s.track?.id) return { ok: false, reason: "invalid step" };
-    const { ok, reason, error } = await applyProgressRider(rider, s.track);
+    const { ok, reason, error } = await applyProgressRider(rider, s.track, { by: payoffStepBy(s.by) });
     // The track the step names by id deleted since, or finished — nothing
     // reopens one: `final`, told once with no Retry. It went on a fresh Retry
     // card each time (issue #364 PAYOFF-RETRY-SUFFER-TARGET-GONE).

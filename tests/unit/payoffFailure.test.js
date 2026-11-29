@@ -263,7 +263,7 @@ describe('a vow fulfilled on the sheet: a step that does not land goes to the GM
     await fulfilOnSheet();
 
     const card = theFailCard();
-    expect(card.flags[MODULE_ID].steps).toEqual([{ step: 'deepen', connectionName: 'Rook', marks: 1 }]);
+    expect(card.flags[MODULE_ID].steps).toEqual([{ step: 'deepen', connectionName: 'Rook', marks: 1, by: { move: 'fulfill_your_vow', res: null } }]);
     expect(card.content).toContain('renamed or deleted');
     expect(rookTicks()).toBe(0);
   });
@@ -318,7 +318,7 @@ describe('a vow fulfilled on the sheet: a step that does not land goes to the GM
     const card = theFailCard();
     expect(card.flags[MODULE_ID].steps).toEqual([
       { step: 'legacy', track: 'quests', ticks: 2 },
-      { step: 'deepen', connectionName: 'Rook', marks: 1 },
+      { step: 'deepen', connectionName: 'Rook', marks: 1, by: { move: 'fulfill_your_vow', res: null } },
       { step: 'reward' },
     ]);
     expect(card.content).toContain('could not be marked paid');

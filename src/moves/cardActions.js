@@ -1370,7 +1370,9 @@ export async function applyRecommitOffer(payload = {}, ctx = {}) {
       return { applied: false, reason: "claim-refused" };
     }
     const { performRecommit } = await import("../index.js");
-    const res = await performRecommit(f.trackId);
+    // The recommit is the Finish an Expedition miss's it was offered for (the session record's `by`, D12).
+    const res = await performRecommit(f.trackId, { by: { move: "finish_an_expedition",
+      res: typeof f.resolutionId === "string" && f.resolutionId ? f.resolutionId : null } });
     if (res?.reason === "write-refused") {
       await message.update({ [`flags.${MODULE_ID}.recommitted`]: false })
         .catch(e => console.warn(`${MODULE_ID} | recommit: releasing the claim failed:`, e?.message ?? e));
@@ -2033,7 +2035,7 @@ export async function applyFightVowDeepenBond(payload = {}, ctx = {}) {
       // Made by a button as Develop Your Relationship (the session record's `by`, D12).
       by: { move: "develop_your_relationship", res: null },
     });
-    return { ...res, step: "deepen", connectionName: f.connectionName, marks };
+    return { ...res, step: "deepen", connectionName: f.connectionName, marks, by: { move: "develop_your_relationship", res: null } };
   });
 }
 

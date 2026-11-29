@@ -1548,7 +1548,7 @@ async function rollAndApply({
         { trackId: interpretation.moveTargetId ?? null });
       if (track) {
         // Under the miss it is offered for, as every card a roll causes.
-        afterMoveCard.push(() => postRecommitOfferCard(track).catch(err =>
+        afterMoveCard.push(() => postRecommitOfferCard(track, { resolutionId: resolution._id ?? null }).catch(err =>
           console.warn(`${MODULE_ID} | recommit offer card failed:`, err?.message ?? err)));
       } else {
         console.debug(`${MODULE_ID} | recommit offer skipped — no open expedition matched "${interpretation.moveTarget ?? "?"}".`);

@@ -449,6 +449,10 @@ async function runSufferCall(call, actor, opts) {
   // a companion's health and a vehicle's integrity were the module's, each a
   // beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
   const cause = sufferCause(opts);
+  // What a pick's track marks were made by — the session record's `by`
+  // (overhaul 4, D12): the card's move, with its resolution (RECORD-BY-GAPS).
+  const by = opts.recordMove || opts.recordRes || opts.resolutionId
+    ? { move: opts.recordMove ?? null, res: opts.recordRes ?? opts.resolutionId ?? null } : null;
   switch (call.kind) {
     case "suffer": {
       const r = await executeSuffer(call.sufferId, actor, {
@@ -597,7 +601,7 @@ async function runSufferCall(call, actor, opts) {
       const track = await getProgressTrack(call.trackId);
       if (!track) return { kind: "clear-progress", trackId: call.trackId, ok: false, reason: "track-gone" };
       if (track.completed) return { kind: "clear-progress", trackId: call.trackId, ok: false, reason: "track-done" };
-      const cleared = await adjustProgressById(call.trackId, -1);
+      const cleared = await adjustProgressById(call.trackId, -1, { by });
       if (!cleared) return { kind: "clear-progress", trackId: call.trackId, ok: false, reason: "track-gone" };
       return { kind: "clear-progress", trackId: call.trackId, before: Number(track.ticks ?? 0), after: Number(cleared.ticks ?? 0) };
     }
@@ -608,7 +612,7 @@ async function runSufferCall(call, actor, opts) {
         console.warn(`${MODULE_ID} | combat-progress executor: ${reason} — progress not marked.`);
         return { kind: "combat-progress", count: call.count, skipped: true, ok: false, reason };
       }
-      for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(fight.id);
+      for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(fight.id, 1, { by });
       return { kind: "combat-progress", count: call.count, trackId: fight.id };
     }
     case "expedition-progress": {
@@ -625,12 +629,12 @@ async function runSufferCall(call, actor, opts) {
           console.warn(`${MODULE_ID} | expedition-progress executor: the move's expedition ${opts.expeditionTrackId} is ${own ? "over" : "gone"} — progress not marked.`);
           return { kind: "expedition-progress", count: call.count, skipped: true, ok: false, reason };
         }
-        for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(own.id);
+        for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(own.id, 1, { by });
         return { kind: "expedition-progress", count: call.count, trackId: own.id };
       }
       const open = allTracks.filter(t => t.type === 'expedition' && !t.completed);
       if (open.length === 1) {
-        for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(open[0].id);
+        for (let i = 0; i < (call.count ?? 1); i++) await markProgressById(open[0].id, 1, { by });
         return { kind: "expedition-progress", count: call.count, trackId: open[0].id };
       }
       if (open.length === 0) {
