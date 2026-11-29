@@ -397,11 +397,16 @@ scenario written against hand-made replies meets what the model does:
   reply is asked for once more (an UNEXPECTED second call) — re-record a
   scenario's recap step after the recap's prompt changes. The session
   summary is the same since slice 3 (a cited JSON list, from the session's
-  numbered beats): first-session's End step re-records both calls, its
-  declarations (the summary's `"THE SESSION": "[1]"`, the recap's `"THE
-  RECORD": "[s1-"`) changed with its recording in one commit
-  (`playthroughReplay.test.js` plays each against the other). Both calls are
-  made through a local `ask`, so the runner names them `callNarratorAPI>ask`.
+  numbered beats): first-session's End step declares both calls with what
+  their replies cite — the summary's `"THE SESSION": "[1]"`, the recap's
+  `"THE RECORD": "[s1-"` — and its recording (re-recorded 2026-11-26)
+  carries them; a declared section's text is checked against the recorded
+  request wherever the recording keeps that section (its user turn, as
+  here: `playthroughReplay.test.js`), so a declaration and a recording that
+  part are caught on every PR, not first in the Docker run. Both calls are
+  made through a local `ask`, which the runner looks through (`lib/claude.mjs`
+  `PASS_THROUGH`): they are `callNarratorAPI>getRollingSessionSummary` and
+  `callNarratorAPI>getCampaignRecap`.
 - The step's wait for its required calls is five times longer in record mode:
   a session's end makes its calls one after another, and each live reply
   takes seconds.

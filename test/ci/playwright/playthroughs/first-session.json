@@ -121,9 +121,9 @@
       ] },
     { "id": "end", "do": "endSession", "as": "player", "questFocus": "Find the courier",
       "calls": [
-        { "kind": "callNarratorAPI>getRollingSessionSummary", "carries": ["THE SESSION"] },
+        { "kind": "callNarratorAPI>getRollingSessionSummary", "section": { "THE SESSION": "[1]" } },
         { "kind": "callNarratorAPI>narrateSessionVignette" },
-        { "kind": "callNarratorAPI>getCampaignRecap", "section": { "THE RECORD": "[" } }
+        { "kind": "callNarratorAPI>getCampaignRecap", "section": { "THE RECORD": "[s1-" } }
       ],
       "optionalCalls": ["callHaiku>defaultCallTierAPI"],
       "then": [
