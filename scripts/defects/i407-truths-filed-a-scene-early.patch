@@ -1,0 +1,21 @@
+Defect: a beat that begins a scene keeps the scene its first event was stamped with — its line and move are recorded before the scene turns, so the narration's truths are filed under the scene before in `!truth list` and left out of the opening's What binds (TRUTHS-FILED-A-SCENE-EARLY)
+Tests: tests/unit/truthsFiledInTheSceneTheyOpened.test.js tests/unit/truthOfAnEarlierSceneCorrected.test.js
+Catches: the night line's truth is listed under the night's scene, not the stall's
+Catches: the opening's What binds holds the truths of the beat that began the last scene
+Catches: a move that begins a fight
+Catches: !truth list files the night line's truth under the scene it began
+Catches: lists it under its scene, strikes it by the listed id
+
+diff --git a/src/record/read.js b/src/record/read.js
+--- a/src/record/read.js
++++ b/src/record/read.js
+@@ -348,8 +348,7 @@
+     beat.toldIn = e.scene ?? null;
+     if (!beat.toldIn || beat.scene === beat.toldIn) return;
+     if (scenes.findLastIndex(sc => sc.sceneId === beat.toldIn) < beat.scenesBefore) return;
+-    beat.scene = beat.toldIn;
+-    beat.where = where;
++    // DEFECT: the beat stays in the scene its first event was stamped with
+   };
+   // `join(beat)` with the beat of the narration `nar` names — now, or once
+   // that narration is read; with none the session records, a table beat.

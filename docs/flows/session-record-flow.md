@@ -142,7 +142,15 @@ A beat's `lasting` is what it changed for good — a move's lasting change
 fulfilled or forsaken, a bond forged, a connection made or lost, an arrival, a
 fight decided, an expedition finished): the turning points a recap tells. A
 beat carries the scene frame as of it (`where`) and its scene; the session
-lists its scenes.
+lists its scenes. A beat's scene is the one its first telling was told in,
+when that scene began after the beat did — and its `where` that scene's
+frame as of the telling (`read.js` `firstTelling`): a beat that begins a
+scene opens before the scene turns (its line and move are stamped with the
+scene before; the turn comes at its narration), and its truths were filed a
+scene early in `!truth list` and left out of the opening's What binds
+(known-issues TRUTHS-FILED-A-SCENE-EARLY). A later telling — an upgrade's,
+after another beat turned the scene — places nothing; a superseded first
+telling still does.
 
 **Corrections**, in order, the stored events untouched:
 1. *Removals* — every `narration.removed` of the campaign: an X-Card's beat

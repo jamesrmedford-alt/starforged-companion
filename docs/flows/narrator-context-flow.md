@@ -259,7 +259,8 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   issue #402 change 2, `stopPronouns`), what binds there (the truths its beats
   established — the player's, the dice's, the GM's, the premise's, labelled;
   never colour; an answered yes/no question among the dice's, issue #402
-  change 1a), the
+  change 1a; the beat that began the scene is the scene's, its truths among
+  them — `read.js` `firstTelling`, TRUTHS-FILED-A-SCENE-EARLY), the
   question still open (the last frame's, unanswered) and what play let go,
   the ship from its live record — "WHERE THE LAST SESSION STOPPED — session
   N's record, the table's facts" — then the last narration "as the table read

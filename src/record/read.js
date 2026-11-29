@@ -327,8 +327,29 @@ function sessionBeats(events, { xcarded, superseded }) {
     const beat = newBeat(kind, e);
     beat.where = where;
     beat.scene = e.scene ?? null;
+    beat.scenesBefore = scenes.length;
     beats.push(beat);
     return beat;
+  };
+  // A beat is in the scene its first telling was told in, when that scene
+  // began after the beat did — with the scene's frame as of that telling. A
+  // beat that begins a scene opens before the scene turns: its line and its
+  // move are recorded in the scene before (record.js stamps an event with the
+  // scene current as it is recorded), and the scene turns at its narration
+  // (narrator.js ensureCurrentScene), whose truths are the new scene's. Read
+  // by the scene its first event was stamped with, the beat and all it set
+  // were the scene before's — in `!truth list` (earlierScenes.js) and the
+  // opening's What binds (galleyVignette.js recordedStop) — known-issues
+  // TRUTHS-FILED-A-SCENE-EARLY, the long haul's rounds 7, 10, 11 and 12. A
+  // later telling (an upgrade's) places nothing: a burn made after another
+  // beat turned the scene is told in that scene, but was played before it.
+  const firstTelling = (beat, e) => {
+    if (!beat || beat.toldIn !== undefined) return;
+    beat.toldIn = e.scene ?? null;
+    if (!beat.toldIn || beat.scene === beat.toldIn) return;
+    if (scenes.findLastIndex(sc => sc.sceneId === beat.toldIn) < beat.scenesBefore) return;
+    beat.scene = beat.toldIn;
+    beat.where = where;
   };
   // `join(beat)` with the beat of the narration `nar` names — now, or once
   // that narration is read; with none the session records, a table beat.
@@ -362,8 +383,12 @@ function sessionBeats(events, { xcarded, superseded }) {
   for (const e of events) {
     const d = e.d ?? {};
     const nar = e.ref?.nar ?? null;
-    // What a superseded narration wrote is gone; the re-narration stands in its beat.
-    if (nar && superseded.has(nar)) continue;
+    // What a superseded narration wrote is gone; the re-narration stands in
+    // its beat. Its beat was still first told where it was told (above).
+    if (nar && superseded.has(nar)) {
+      if (e.k === 'narration' && e.ref?.res) firstTelling(byRes.get(e.ref.res), e);
+      continue;
+    }
     const viaXCard = !!nar && (xcarded.has(nar) || e.removed === true);
     let beat = null;
 
@@ -485,6 +510,8 @@ function sessionBeats(events, { xcarded, superseded }) {
         if (!beat && d.mode === 'scene_answer' && nar) beat = questionOf.get(nar) ?? null;
         if (!beat && d.mode === 'paced') beat = lineOf(d.actorId ?? e.who?.actor);
         if (!beat) beat = open(CUTAWAY_MODES.has(d.mode) ? 'cutaway' : 'play', e);
+        // A round's telling is the first of every beat the round holds.
+        for (const b of new Set([beat, ...(round ? beats.filter(x => x.round === round) : [])])) firstTelling(b, e);
         if (res) byRes.set(res, beat);
         if (nar) byNar.set(nar, beat);
         // What this narration wrote before it was recorded joins it now.
@@ -594,6 +621,8 @@ function sessionBeats(events, { xcarded, superseded }) {
 
   for (const b of beats) {
     delete b.claimed;
+    delete b.scenesBefore;
+    delete b.toldIn;
     b.lasting = lastingOf(b);
   }
   const removed = beats.filter(b => b.removed === BY_XCARD).length;

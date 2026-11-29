@@ -141,9 +141,14 @@ describe('a truth an earlier scene of this session set is listed, struck by its 
     const standing = body.split('<h3>Established and standing</h3>')[1]?.split('<h3>')[0] ?? '';
     expect(standing).toContain(NEW);
     expect(standing).not.toContain('Ashen Wake');
+    // The night line is the night's scene's first beat (TRUTHS-FILED-A-SCENE-EARLY):
+    // it was listed under scene 1, whose one beat — the `!truth set` — the page
+    // lists under "Established and standing", not as a line.
     const labels = [...body.matchAll(/<em>A new scene[^<]*<\/em>/g)].map(m => m[0]);
-    expect(labels.length).toBeGreaterThanOrEqual(2);
-    expect(labels.join('\n')).toContain('Cinder Wren');
+    const night = labels.find(l => l.includes('time has passed'));
+    expect(night, 'the scene the night line began').toBeTruthy();
+    expect(body.indexOf(night)).toBeLessThan(body.indexOf('drift off the ring until the next morning.”</li>'));
+    expect(night).toContain('Cinder Wren');
     expect(labels.join('\n'), 'the scene the night line began, labelled with the new name').not.toContain('Ashen Wake');
 
     // The recap's source agrees: the new name established, the old one only as struck.
