@@ -96,13 +96,18 @@ function measure() {
     if (!existsSync(f)) continue;
     const exchanges = JSON.parse(readFileSync(f, 'utf8')).recording?.exchanges ?? [];
     const onRecord = new Map();
+    // Since #402's change 2 a fact block's frame gives each person's pronouns (`sceneFrame.pronouns`), and
+    // the module records those, never the prose's: a run whose frames carry them is read so, and a person
+    // its frame gives none (long haul 13's "two figures in dock coats") has none on record.
+    const framed = exchanges.some(e => NARR.test(e.kind) && (extractSidecar(textOf(e)).sidecar?.sceneFrame?.pronouns ?? []).length > 0);
     for (const e of exchanges) {
       if (!NARR.test(e.kind)) continue;
       const text = textOf(e);
       if (!text) continue;
       const { prose, sidecar } = extractSidecar(text);
       const frame = sidecar?.sceneFrame ?? null;
-      const people = [...(frame?.present ?? []), ...(frame?.remote ?? [])].filter(n => !PCS.some(p => p.toLowerCase() === n.toLowerCase()));
+      const given = new Map((frame?.pronouns ?? []).map(p => [String(p?.name ?? '').toLowerCase(), String(p?.pronouns ?? '')]));
+      const people = [...(frame?.present ?? []), ...(frame?.remote ?? [])].map(String).filter(n => !PCS.some(p => p.toLowerCase() === n.toLowerCase()));
       const recorded = people.map(n => onRecord.get(n.toLowerCase())).filter(Boolean);
       if (recorded.length) {
         const others = [...people.filter(n => !onRecord.has(n.toLowerCase())), ...PCS];
@@ -110,7 +115,7 @@ function measure() {
       }
       for (const n of people) {
         if (onRecord.has(n.toLowerCase())) continue;
-        const set = givenIn(prose ?? text, n, [...people.filter(x => x !== n), ...PCS]);
+        const set = framed ? given.get(n.toLowerCase()) : givenIn(prose ?? text, n, [...people.filter(x => x !== n), ...PCS]);
         if (set) onRecord.set(n.toLowerCase(), { name: n, pronouns: set });
       }
     }
@@ -119,7 +124,7 @@ function measure() {
 }
 
 describe('the pronoun-change check, measured on the kept runs (issue #402, change 2)', () => {
-  it('flags eleven times over the twelve kept long hauls, each a real change — round 11\'s a90 no longer (issue #404)', () => {
+  it('flags eleven times over the thirteen kept long hauls, each a real change — round 11\'s a90 no longer (issue #404)', () => {
     expect(measure()).toEqual([
       // Round 6: the customs officer, "she" at a41 and a48 — right.
       '20261125-232143 a60 customs officer: she/her → he',

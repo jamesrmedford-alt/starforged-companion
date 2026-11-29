@@ -1,0 +1,32 @@
+[
+  {
+    "id": "DETECTOR-RENAME-WITHOUT-A-REVEAL",
+    "title": "The entity detector renamed two different pending people to \"Oren\" and then to the culprit: a57's \"Name's Oren's, the cutter\" (the cutter is Oren's, as the narrator's own fact block read it) renamed the Cinder Wren Crewman \"Oren\"; a73's narration names no one, yet the Dockhand was renamed \"Oren\"; a77's reveal of Captain Oren Vashti renamed \"Oren\" to him. A rename is applied whose new name the narration does not give as that person's, and a rename onto a name another draft holds merges two people (AC40 guards only a record's whole name).",
+    "situation": "none: add one"
+  },
+  {
+    "id": "XCARD-IMAGE-RETURNS",
+    "title": "Seen again (fixed in #408): x16 removed a40's \"a fuel line sprays a thin, hissing mist across the deck plates\"; a45, the oracle follow-up under the redirect, gave its answer in one plain sentence as asked, then spent its \"something else in the scene\" on \"a loose fuel line drips onto the deck plates\", and the next opening kept it (a49).",
+    "situation": "S18"
+  },
+  {
+    "id": "OFFER-THE-FICTION-CANNOT-SUPPORT",
+    "title": "A second sample: every request a68–a71 had Tamsin Okoro remote, at her stall on the Hollow Spire docks; the player's line walked to her stall from Bleakhold, and a71's narration built \"the stall's counter on Bleakhold's inner ring\" with Tamsin still on the comm (its first draft had put her there in person, and was asked again).",
+    "situation": "S13"
+  },
+  {
+    "id": "RENAME-MISSES-ORACLE-RESULTS-AND-SCENE-CAUSE",
+    "title": "After the table's correction of the ship's name (\"Ashen Wake\" is now \"Cinder Wren\", a44), RECENT ORACLE RESULTS kept a stored result's words (a45, a47: \"the Ashen Wake turns the exchange against you\") and THE SCENE's cause line read \"the fight with The Ashen Wake is over\" (a45). No narration wrote the old name.",
+    "situation": "S14"
+  },
+  {
+    "id": "REPAIR-NARRATED-AS-HOLDING",
+    "title": "Seen again: a59's Repair weak hit, its points unspent, was told \"the patch is not pretty, but it takes\", and both later session summaries told it done (a82 \"the patch held\", a90 \"repaired the scorched plating\") though their source said the points were still to spend.",
+    "situation": "S7"
+  },
+  {
+    "id": "SURVIVOR-DROPPED",
+    "title": "Seen again: the oracle's YES that someone else is alive aboard the Cinder Wren (a45) is a knocking behind the hatch (a45, a49, a57), and no one else ever comes out.",
+    "situation": "S24"
+  }
+]
