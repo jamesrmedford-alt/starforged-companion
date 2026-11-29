@@ -1,3 +1,4 @@
+/* global withUser -- tests/setup.js */
 /**
  * STARFORGED COMPANION
  * tests/unit/speaker.test.js
@@ -245,6 +246,26 @@ describe('messageAuthorId', () => {
   it('returns null for author-less / null messages', () => {
     expect(messageAuthorId({ content: '!x' })).toBeNull();
     expect(messageAuthorId(null)).toBeNull();
+  });
+
+  // Known-issues CHATMESSAGE-USER-DEPRECATED: on a v13 ChatMessage `user` is a
+  // deprecated getter that logs a warning at every read, and isAuthoringClient
+  // asks for every message created, on every client.
+  it('never reads the deprecated `user` of a message whose `author` or `_source.author` names its author', () => {
+    let reads = 0;
+    const v13 = (fields) => Object.defineProperty({ ...fields }, 'user', {
+      get() { reads += 1; return fields.author ?? null; },
+    });
+    const messages = [
+      v13({ author: { id: 'u1' }, _source: { author: 'u1' } }),
+      v13({ author: null, _source: { author: 'u2' } }),   // its author's User gone: the source keeps the id
+    ];
+    expect(messages.map(m => messageAuthorId(m))).toEqual(['u1', 'u2']);
+    const restore = withUser({ id: 'u1' });
+    try {
+      expect(messages.map(m => isAuthoringClient(m))).toEqual([true, false]);
+    } finally { restore(); }
+    expect(reads).toBe(0);
   });
 });
 
