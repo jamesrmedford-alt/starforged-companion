@@ -92,7 +92,9 @@ Three cross-cutting facts to hold onto:
   outcome and stamped the card `originalApplied` (until then the button is
   disabled and the GM handler refuses — issue #300 F02). A stamp the world
   refuses is tried again once, then goes to the GMs' payoff card as an
-  `upgradeOpen` step whose Retry opens the card; a Batch Mode round keeps the
+  `upgradeOpen` step whose Retry opens the card — and a held card so reported
+  is kept by the automatic keeps above like an opened one (its record is
+  done; `heldResult.js` recordedCard — HELD-RESULT-UNOPENED-CARD, issue #407); a Batch Mode round keeps the
   stamp it owes on the entry (`rolled.stampOwed`), offers the upgrade all the
   same, and a press opens the card from that record (`resultUpgrade.js`
   `openOwedUpgrade`) — the refusal was a warning, and the round closed a

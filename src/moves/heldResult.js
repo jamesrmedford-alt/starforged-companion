@@ -317,10 +317,34 @@ async function keepCards(cards, by, except) {
     if (except && f.resolutionId === except) continue;
     // Not while its own pipeline is still recording it: it stays held, and
     // the next line — or its button — keeps it.
-    if (f.burn?.originalApplied !== true && f.improve?.originalApplied !== true) continue;
+    if (!recordedCard(card)) continue;
     if ((await keepHeldResult(card, by)).applied) kept += 1;
   }
   return kept;
+}
+
+/**
+ * Whether a held move card's pipeline has recorded its original outcome: the
+ * stamp that opens its Burn / Improve (`originalApplied`, recordMove), or —
+ * the world refusing that stamp twice — the GMs' Retry card that names it on
+ * an `upgradeOpen` step (resultUpgrade.js reportUnopenedUpgrades, issue #344
+ * A02), posted only once the record is done. Such a card was kept by its Keep
+ * button alone, or once the Retry opened it: the roller's next line, End a
+ * Session and Batch Mode switched on passed it over as one still being
+ * recorded (HELD-RESULT-UNOPENED-CARD). Only a GM's Retry card counts.
+ *
+ * @param {ChatMessage} card — a held move card
+ * @returns {boolean}
+ */
+function recordedCard(card) {
+  const f = card?.flags?.[MODULE_ID] ?? {};
+  if (f.burn?.originalApplied === true || f.improve?.originalApplied === true) return true;
+  const id = card?.id ?? null;
+  return !!id && allMessages().some(m => {
+    const pf = m?.flags?.[MODULE_ID];
+    return pf?.payoffFailureCard === true && m.author?.isGM === true
+      && Array.isArray(pf.steps) && pf.steps.some(s => s?.step === "upgradeOpen" && s.messageId === id);
+  });
 }
 
 /**

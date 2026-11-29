@@ -62,7 +62,7 @@ vi.mock('../../src/moves/resolver.js', async (importOriginal) => {
 });
 
 import { simulateTable, USERS, MODULE_ID } from '../helpers/multiClient.js';
-import { scriptClaude, failWrites } from '../helpers/faults.js';
+import { scriptClaude, failWrites, holdWrites } from '../helpers/faults.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 import { upgradeStampOwed } from '../../src/batch/round.js';
 
@@ -242,6 +242,76 @@ describe('issue #344 A02 — free-flow: a card the world would not open goes to 
     await table.drain();
     expect(burnFlags(card._id).consumed).toBe(true);
     expect(momentum()).toBe(3);
+  }, 30_000);
+});
+
+describe('HELD-RESULT-UNOPENED-CARD — the automatic keeps take a held card the world would not open', () => {
+  const awaiting = (cardId) => table.world.message(cardId).flags[MODULE_ID].awaitingUpgrade;
+  const LINE = 'I slip through the vent before the drones turn.';
+
+  async function kiraHeldUnopened() {
+    failWrites(table, openStamp, { times: 1_000 });
+    await table.client('pl-1').chat(LINE, { speaker: { actor: 'pc-kira' } });
+    await table.settle(); await table.drain();
+    const card = kirasCards().at(-1);
+    expect(awaiting(card._id)?.open, 'setup: held for her Burn / Keep').toBe(true);
+    expect(burnFlags(card._id).originalApplied, 'setup: the world would not open it').not.toBe(true);
+    expect(unopenedNotices(), 'setup: the GMs were told, with a Retry').toHaveLength(1);
+    return card;
+  }
+
+  it('Kira\'s next line keeps it — its price paid and its narration posted first — as it keeps an opened card', async () => {
+    const card = await kiraHeldUnopened();
+    const told = () => table.cards(f => f.narratorCard && f.resolutionId === card.flags[MODULE_ID].resolutionId);
+    expect(told(), 'setup: not narrated while held').toHaveLength(0);
+
+    await table.client('pl-1').chat('I keep low and make for the hangar doors.', { speaker: { actor: 'pc-kira' } });
+    await table.settle(); await table.drain();
+    expect(awaiting(card._id)).toMatchObject({ open: false, resolvedBy: 'later' });
+    expect(told(), 'the kept result is narrated').toHaveLength(1);
+  }, 30_000);
+
+  it('End a Session\'s keep takes it too', async () => {
+    const card = await kiraHeldUnopened();
+    const gm = table.client('gm-1');
+    const held = await gm.import('../../src/moves/heldResult.js');
+    const kept = await gm.run(() => held.keepEveryHeldResult('session-end'));
+    await table.settle(); await table.drain();
+    expect(kept).toBe(1);
+    expect(awaiting(card._id)).toMatchObject({ open: false, resolvedBy: 'session-end' });
+  }, 30_000);
+
+  it('control: a held card its pipeline is still recording is not kept — it stays for its roller', async () => {
+    const opening = holdWrites(table, openStamp);
+    await table.client('pl-1').chat(LINE, { speaker: { actor: 'pc-kira' } });
+    await opening.arrived;                    // the record is opening the card
+    await table.settle();
+    const card = kirasCards().at(-1);
+    expect(awaiting(card._id)?.open).toBe(true);
+    const gm = table.client('gm-1');
+    const held = await gm.import('../../src/moves/heldResult.js');
+    const kept = await gm.run(() => held.keepEveryHeldResult('session-end'));
+    expect(kept).toBe(0);
+    expect(awaiting(card._id)?.open).toBe(true);
+    opening.release();
+    await table.settle(); await table.drain();
+    expect(burnFlags(card._id).originalApplied).toBe(true);
+    expect(awaiting(card._id)?.open, 'still Kira\'s to decide').toBe(true);
+  }, 30_000);
+
+  it('control: a Retry card a player posted does not count', async () => {
+    const card = await kiraHeldUnopened();
+    await table.client('pl-1').run(() => globalThis.ChatMessage.create({ content: 'not a GM card',
+      flags: { [MODULE_ID]: { payoffFailureCard: true, steps: [{ step: 'upgradeOpen', messageId: card._id, kinds: ['burn'] }] } } }));
+    await table.settle();
+    // The GMs' own card is still there: drop it from the view the keep reads.
+    const gm = table.client('gm-1');
+    const gmCard = unopenedNotices().find(m => m.author === 'gm-1' || m.author === 'gm-2');
+    await gm.run(() => globalThis.game.messages.get(gmCard._id).delete());
+    await table.settle();
+    const held = await gm.import('../../src/moves/heldResult.js');
+    expect(await gm.run(() => held.keepEveryHeldResult('session-end'))).toBe(0);
+    expect(awaiting(card._id)?.open).toBe(true);
   }, 30_000);
 });
 
