@@ -2995,6 +2995,9 @@ function sceneRingText(cards, scene, limit, beforeMax) {
 /** What heads a cutaway's entry in the ring and the summary's source (ringEntryText, issue #381). */
 const CUTAWAY_LINE = 'CUTAWAY — the table saw this; the characters did not, and know nothing of it:';
 
+/** The session vignettes told out of the characters' sight: Begin's spotlight, End's closing. */
+const CUTAWAY_VIGNETTES = new Set(['spotlight_begin', 'npc_end']);
+
 /** How many cards the last narration the table read is told in. */
 const LAST_STORY_CARDS = 2;
 /** …and the most of it told, the newest kept. */
@@ -3100,8 +3103,11 @@ function ringEntryText(message) {
   if (!prose) return '';
   // A spotlight vignette is a cutaway the characters are not in (issue #381
   // D3): its entry says so, so the beats after it — the ring, the session
-  // summary's source — do not have them know it.
-  if (f.sessionVignetteCard === true && f.vignetteKind === 'spotlight_begin') return `${CUTAWAY_LINE}\n${prose}`;
+  // summary's source — do not have them know it. So is End's closing — the
+  // last card of its session, read unmarked by a narration posted late into
+  // it (known-issues CLOSING-CUTAWAY-RING-LINE; the record reads both as
+  // cutaways, record/read.js CUTAWAY_MODES).
+  if (f.sessionVignetteCard === true && CUTAWAY_VIGNETTES.has(f.vignetteKind)) return `${CUTAWAY_LINE}\n${prose}`;
   // A Batch Mode round's card (issue #340): one line for each player who
   // acted, in the round's order, then the prose.
   if (Array.isArray(f.roundEntries) && f.roundEntries.length) {

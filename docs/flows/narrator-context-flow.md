@@ -319,7 +319,11 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   counts read that line). Deleted: the "architect of" the sector's trouble
   and "familiar adversary" tiers, the list of mundane tasks, the list of
   gestures, the role's three example closings, `selectEndSessionNPC`. Kept
-  (D4): EARLIER CLOSINGS and `vignetteNpc`.
+  (D4): EARLIER CLOSINGS and `vignetteNpc`. In the ring its entry is headed
+  as a cutaway the characters did not see, as the spotlight's is
+  (`ringEntryText`, `CUTAWAY_VIGNETTES`): it is its session's last card, and a
+  narration posted late into the ended session read it unmarked
+  (CLOSING-CUTAWAY-RING-LINE).
   **How a set-piece ends is its material's** (known-issues
   SET-PIECES-SHAPED-BY-THEIR-PROMPT): no shape is given. Told "It stops when
   the small thing is done, or put down", every closing of the fourth live run
