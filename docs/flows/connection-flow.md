@@ -461,7 +461,11 @@ vow's target start it the same way; `generatePortrait` handles finishing late
   asked by the moves a button makes (`moves/contracts/pressGate.js`
   `gatePress`): the won fight's 🤝 (`cardActions.applyFightVowDeepenBond`,
   Develop Your Relationship with the card's connection — refused, nothing
-  deepened, the presser and the GMs told "Not made" and why), `!bond` with a
+  deepened, the presser and the GMs told "Not made" and why; and offered on
+  the victory card only where that press would be made, `pressGate.js`
+  `offerable` with the press's own reading, so the inciting vow's target —
+  a person linked to the vow, no connection (D5) — is offered none: issue
+  #407 BUTTON-OFFERED-THEN-REFUSED), `!bond` with a
   bond (named, or the table's one — refused before the dice, its author and
   the GMs told; a rank-only `!bond` names no one and is not asked), and a
   Forge a Bond rolled on the sheet (`index.js payNativeProgressRoll` — a

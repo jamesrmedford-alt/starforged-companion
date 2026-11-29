@@ -718,7 +718,17 @@ fulfilled / gone checks, before the claim) and the won fight's ⚑
 refuses a player's press (`ROOM_ON_VOW`, soft: a GM's press is the GM's
 word), a closed one any press (`OPEN_VOW`). A refusal marks nothing, and the
 presser and the GMs are told in its one line ("Not made", gmRelay
-`refusePress` "cannot", the notice carrying `cannotMake`). A vow's progress
+`refusePress` "cannot", the notice carrying `cannotMake`). A card offers such
+a button only where its press would be made (`pressGate.js` `offerable` —
+the press's own read and check, with no GM's word and nothing told; issue
+#407 BUTTON-OFFERED-THEN-REFUSED): the milestone picker
+(`index.js applyReachMilestone`, its plan's "pick") lists only the vows a pick
+may mark — a full vow is left off, and with none left no picker is posted
+(`"none"`) — and the won fight's victory card (`postFightVowMilestoneCard`)
+builds ⚑ only for a vow with room, 🤝 only for the roller's connection. The
+presses still ask: the sheet may change between. An upgrade's raise of the
+card's milestone count finds no ⚑ on a card that never offered one, and
+raises nothing (`upgradeFightVowMilestone`). A vow's progress
 roll made **on the sheet** asks the gate before its payoff
 (`index.js registerNativeFulfilConsequenceHook` → `payNativeProgressRoll`):
 with no open vow, nothing is paid, and the GMs are whispered "No payoff" and

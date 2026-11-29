@@ -212,6 +212,21 @@ describe("issue #362 D7 — a weak-hit win burned or improved to a strong hit pa
     expect(table.cards(f => f.rewardGrantCard && f.rewardUpgraded)).toEqual([]);
   }, 30_000);
 
+  // Issue #407 BUTTON-OFFERED-THEN-REFUSED: a full vow's victory card offers
+  // no ⚑ — its press would be refused — so there is no count to raise.
+  it("a full vow's victory card offers no ⚑: burned, nothing says its milestone was raised; the reward still gets its point", async () => {
+    await seat();
+    beacon.system.current = 40;
+    const card = await battleWeak();
+    expect(fightCard().content, "no ⚑ for a full vow").not.toContain("sf-mark-milestone");
+    expect(fightCard().content).toContain('data-action="sf-fulfill-vow"');
+    await click(card, BURN);
+    expect(live(card).flags[MODULE_ID].burn.consumed, "burned (setup)").toBe(true);
+    expect(String(live(card).content)).not.toMatch(/milestone toward Bring the beacon home raised/);
+    expect(beacon.system.current, "nothing marked on the full vow").toBe(40);
+    expect(kira.system.supply.value).toBe(3);
+  }, 30_000);
+
   it("a dangerous fight marks one milestone on either hit — no mark is added; the reward still gets its point", async () => {
     await seat({ fightRank: "dangerous" });
     const card = await battleWeak();

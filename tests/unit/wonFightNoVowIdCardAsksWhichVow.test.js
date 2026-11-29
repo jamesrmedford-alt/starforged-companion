@@ -138,7 +138,10 @@ describe("issue #364 NO-VOW-ID-CARD-MARKS-WRONG-VOW — a fight linked by id, it
     const card = victory();
     expect(card, "the win posted its victory card").toBeTruthy();
     expect(card.flags[MODULE_ID].vowId).toBe("v-beacon");
-    expect(table.client("pl-1").render(card._id).querySelector(MARK).disabled).toBe(true);
+    // Its vow gone when the card was posted, ⚑ is not offered at all: its press
+    // would be refused (issue #407 BUTTON-OFFERED-THEN-REFUSED). A vow gone
+    // after the card was posted retires the ⚑ it had (fightCardVowById.test.js).
+    expect(table.client("pl-1").render(card._id).querySelector(MARK)).toBeNull();
 
     await gm.run(() => index.markFightVowMilestoneOnce({ cardId: card._id, ...card.flags[MODULE_ID] }));
     await table.settle(); await table.drain();

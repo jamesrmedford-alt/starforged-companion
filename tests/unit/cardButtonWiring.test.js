@@ -98,6 +98,12 @@ function makeVow(id, name, { rank = 'dangerous', completed = false, flags = {} }
   return item;
 }
 
+/** A PC's bond Item with a connection, keyed to the connection's record id. */
+function bondOf(id, name, connectionId) {
+  return { id, name, type: 'progress', system: { subtype: 'bond', rank: 'dangerous', current: 0, completed: false },
+    flags: { [MODULE_ID]: { connectionId } } };
+}
+
 let pcA, pcB, messages;
 
 beforeEach(() => {
@@ -470,9 +476,35 @@ describe('independent same-name vows — every payoff resolves the roller\'s own
   });
 
   it('the won-fight card names the roller\'s vow rank and connection — 🤝 Deepen acts on it', async () => {
+    // Bex's bond with Sable: 🤝 is offered only for the roller's own
+    // connection, as its press asks the gate (issue #407 BUTTON-OFFERED-THEN-REFUSED).
+    pcB.items.contents.push(bondOf('b-sable', 'Sable', 'rec-conn-sable'));
     await postFightVowMilestoneCard('Background Vow', 2, 'pc-b');
     const card = ChatMessage._created.find(m => m.flags?.[MODULE_ID]?.fightVowCard);
     expect(card.flags[MODULE_ID]).toMatchObject({ vowRank: 'troublesome', connectionName: 'Sable', actorId: 'pc-b' });
+    expect(card.content).toContain('Deepen your bond with Sable');
+  });
+
+  // Issue #407 BUTTON-OFFERED-THEN-REFUSED: the card offered what its press
+  // then refused — 🤝 for a person linked to the vow who is no connection of
+  // the roller's (overhaul 4, D5: the inciting vow's target), ⚑ for a vow
+  // already full. Each is offered only where the gate lets its press through.
+  it('🤝 is not offered for a person linked to the vow who is no connection of the roller\'s — ⚑ and 🏁 are', async () => {
+    await postFightVowMilestoneCard('Background Vow', 2, 'pc-b');
+    const card = ChatMessage._created.find(m => m.flags?.[MODULE_ID]?.fightVowCard);
+    expect(card.flags[MODULE_ID].connectionName, 'the vow is still linked to her').toBe('Sable');
+    expect(card.content).not.toContain('sf-deepen-bond');
+    expect(card.content).toContain('data-action="sf-mark-milestone"');
+    expect(card.content).toContain('data-action="sf-fulfill-vow"');
+  });
+
+  it('⚑ is not offered for a vow already full — 🏁 is', async () => {
+    pcB.items.contents.push(bondOf('b-sable', 'Sable', 'rec-conn-sable'));
+    vowB.system.current = 40;
+    await postFightVowMilestoneCard('Background Vow', 2, 'pc-b');
+    const card = ChatMessage._created.find(m => m.flags?.[MODULE_ID]?.fightVowCard);
+    expect(card.content).not.toContain('sf-mark-milestone');
+    expect(card.content).toContain('data-action="sf-fulfill-vow"');
     expect(card.content).toContain('Deepen your bond with Sable');
   });
 

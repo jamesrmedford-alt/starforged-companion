@@ -108,6 +108,7 @@ import {
 import { applyExpeditionProgress, legacyRewardTicks, planRecommit, selectExpeditionTrack, UNNAMED_EXPEDITION_LABEL } from "./moves/expedition.js";
 import { courseReroutedText } from "./moves/travel.js";
 import { refusalNote } from "./moves/contracts/obligations.js";
+import { offerable } from "./moves/contracts/pressGate.js";
 import { siteNamedExactly } from "./sectors/precursorSites.js";
 import { shouldPayFulfilledVow, selectVowTrack } from "./moves/vow.js";
 import { isBattleStationsCommand, renderBattleStationsCardHtml } from "./moves/battleStations.js";
@@ -3487,6 +3488,10 @@ async function upgradeFightVowMilestone({ cardId = null, marks = 1, lacking = nu
   const pressed = !f || !!f.resolvedActions?.markMilestone
     || payoffStepLanded(payoffVowCopies(vow), `milestone:${cardId}`);
   if (!pressed) {
+    // A card that never offered ⚑ — its vow full when the card was posted
+    // (postFightVowMilestoneCard, issue #407 BUTTON-OFFERED-THEN-REFUSED) —
+    // has no milestone to raise: none can be pressed, and none is owed.
+    if (!/⚑ Mark milestone \(×\d+\)/.test(String(card.content ?? ""))) return { ok: true, skipped: true };
     const what = `the strong hit's milestone ×${marks} on the victory card`;
     try {
       await card.update({
@@ -6513,15 +6518,31 @@ export async function postFightVowMilestoneCard(vowName, marks, actorId = null, 
   // The connection's card, by its id: the name is what the button says, the
   // id is whose bond it deepens (known-issues VOW-CONNECTION-LINK-BY-NAME).
   const connectionId   = connectionName ? vowLinkedConnectionId(item) : null;
+  // ⚑ and 🤝 are offered only where their press would be made, each asked of
+  // the gate with its press's own reading (cardActions.applyFightVowMarkMilestone,
+  // applyFightVowDeepenBond — issue #407 BUTTON-OFFERED-THEN-REFUSED): ⚑ is a
+  // Reach a Milestone on the card's vow, so a full vow gets none — it was
+  // offered, and its press refused; 🤝 is a Develop Your Relationship with the
+  // vow's person, offered only when they are the roller's connection — the
+  // inciting vow's target is a person linked to the vow, not a connection
+  // (overhaul 4, D5), and its 🤝 was offered and refused. The presses still ask.
+  const [markOffered] = await offerable("reach_a_milestone", [{ targetId: vowId ?? null, target: vowName ?? null }], { actorId });
+  const [deepenOffered] = connectionName
+    ? await offerable("develop_your_relationship", [{ targetId: connectionId ?? vowConnectionLinkOf({ vowId, vowName, actorId }),
+      target: connectionName }], { actorId })
+    : [false];
   const safeVow   = escapeChatHtml(vowName ?? "your vow");
-  const deepenBtn = connectionName
+  const markBtn = markOffered
+    ? `<button type="button" class="entity-btn" data-action="sf-mark-milestone">⚑ Mark milestone (×${marks})</button> `
+    : "";
+  const deepenBtn = deepenOffered
     ? ` <button type="button" class="entity-btn" data-action="sf-deepen-bond">🤝 Deepen your bond with ${escapeChatHtml(connectionName)}</button>`
     : "";
   try {
     await ChatMessage.create({
       content: `<div class="sf-card sf-fight-vow"><div class="sf-card-header">⚔ Victory — a milestone toward your vow</div>`
         + `<div class="sf-card-body"><p>You won the fight serving &ldquo;${safeVow}&rdquo;.</p>`
-        + `<p><button type="button" class="entity-btn" data-action="sf-mark-milestone">⚑ Mark milestone (×${marks})</button> `
+        + `<p>${markBtn}`
         + `<button type="button" class="entity-btn" data-action="sf-fulfill-vow">🏁 Attempt to Fulfill</button>${deepenBtn}</p></div></div>`,
       // actorId: the PC whose winning roll ended the fight — the milestone
       // marks their copy of the vow (credit the roller). vowId: the vow whose
@@ -8527,9 +8548,9 @@ async function postDevelopRelationshipCard(plan) {
  * @param {number} [marks]
  * @param {{ itemId?: string|null, askUnnamed?: boolean, post?: Function|null }} [opts] — `post`: what
  *   schedules its card after the move's roll card (the pipeline's), else it posts at once
- * @returns {Promise<"mark"|"pick"|"none"|null>} what it did — null when it
- *   could not act here (no PC, not a GM client); rejects when the mark's
- *   write is refused
+ * @returns {Promise<"mark"|"pick"|"none"|null>} what it did — "none": no open
+ *   vow, or none the gate lets a pick mark (each full); null when it could not
+ *   act here (no PC, not a GM client); rejects when the mark's write is refused
  */
 async function applyReachMilestone(actor, target, marks = 1, { itemId = null, askUnnamed = false, res = null, post = null } = {}) {
   // GM-only: vow Item writes are GM-gated (PERSIST-001), and the result card
@@ -8558,9 +8579,17 @@ async function applyReachMilestone(actor, target, marks = 1, { itemId = null, as
     await markVowProgress(actor, plan.vow.id, ticks, recordCause({ kind: "move", move: "reach_a_milestone", res }));
     await show(() => postReachMilestoneCard(plan.vow, ticks));
   } else if (plan.action === "pick") {
+    // The picker offers only the vows a pick may mark, each asked as its pick
+    // asks the gate (milestonePicker.applyMilestonePick → gatePress): a full
+    // vow was offered and its pick refused, the picker left open (issue #407
+    // BUTTON-OFFERED-THEN-REFUSED). None left: no picker.
+    const can = await offerable("reach_a_milestone",
+      plan.vows.map(v => ({ targetId: v.id ?? null, target: v.name ?? null })), { actorId: actor.id ?? null });
+    const offered = plan.vows.filter((_, i) => can[i]);
+    if (!offered.length) return "none";
     // The marks ride the picker: a won fight's ×2 that falls to the picker
     // (its vow renamed since) marked the picked vow once (issue #326 W43).
-    await show(() => postMilestonePickerCard(plan.vows, actor.id, marks));
+    await show(() => postMilestonePickerCard(offered, actor.id, marks));
   }
   // action "none" → no open vow to mark; the move card's otherEffect already
   // tells the player Reach a Milestone marks vow progress.

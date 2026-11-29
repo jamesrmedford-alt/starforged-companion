@@ -235,14 +235,14 @@ describe('across a booted table', () => {
   }, 30_000);
   afterAll(() => table?.teardown());
 
-  /** Pat (pl-1, owns Bex) narrates a Reach a Milestone; the GM's pipeline posts the picker. */
-  async function pickerFromPipeline() {
+  /** Pat (pl-1, owns Bex) narrates a Reach a Milestone; the GM's pipeline posts the picker. `more`: Bex's other vows. */
+  async function pickerFromPipeline({ more = [] } = {}) {
     await table.reset({ world: { settings: {
       campaignState: { ...CampaignStateSchema, sessionActive: true },
     } } });
     archive = makeVow('v-b1', 'Find the Archive', 'formidable');   // 4 ticks
     kade    = makeVow('v-b2', 'Avenge Kade', 'dangerous');         // 8 ticks
-    table.addActor({ id: 'pc-b', name: 'Bex', ownership: { 'pl-1': 3 }, items: { contents: [archive, kade] } });
+    table.addActor({ id: 'pc-b', name: 'Bex', ownership: { 'pl-1': 3 }, items: { contents: [archive, kade, ...more] } });
     await table.client('pl-1').chat('Another step closer to the truth of it.', { speaker: { actor: 'pc-b' } });
     await table.settle();
     const pickers = table.cards(f => f.milestonePicker);
@@ -261,6 +261,18 @@ describe('across a booted table', () => {
       { vowId: 'v-b1', actorId: 'pc-b', marks: 1 },
       { vowId: 'v-b2', actorId: 'pc-b', marks: 1 },
     ]);
+  });
+
+  // Issue #407 BUTTON-OFFERED-THEN-REFUSED: the picker listed every open vow,
+  // and a full one's pick was refused by the move gate (buttonMovesAskTheGate
+  // .test.js) — the picker left open with a button that could never mark.
+  it('a full vow is left off the picker — its pick would be refused; the others are offered as before', async () => {
+    const charted = makeVow('v-b3', 'Chart the Maw', 'dangerous', 40);   // full: ready to be fulfilled
+    const card = await pickerFromPipeline({ more: [charted] });
+    expect(card.flags[MODULE_ID].choices.map(c => c.vowId)).toEqual(['v-b1', 'v-b2']);
+    const offered = table.client('pl-1').render(card._id).querySelectorAll('[data-action="sf-milestone-pick"]');
+    expect(offered.map(b => b.dataset.vowId)).toEqual(['v-b1', 'v-b2']);
+    expect(card.content).not.toContain('Chart the Maw');
   });
 
   it('a player picks on their own client: the GM marks that vow once, posts the result, resolves the picker everywhere', async () => {

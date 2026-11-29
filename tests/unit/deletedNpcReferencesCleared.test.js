@@ -113,6 +113,10 @@ async function fulfilOnSheet() {
 
 describe('issue #364 DELETED-NPC-NAME-REFERENCES — a deleted NPC\'s vow links go with the card', () => {
   it('control: before the delete, the vow\'s won fight offers to deepen the bond', async () => {
+    // Kira's bond with Sable: 🤝 is offered only for the roller's connection
+    // (issue #407 BUTTON-OFFERED-THEN-REFUSED — its press asks the gate so).
+    kira.items.contents.push({ id: 'b-sable', name: 'Sable', type: 'progress',
+      system: { subtype: 'bond', rank: 'dangerous', current: 0, completed: false }, flags: { [MODULE_ID]: { connectionId: 'rec-sable' } } });
     const card = await postVictoryCard();
     expect(card.flags[MODULE_ID].connectionName).toBe('Sable');
     expect(card.content).toContain('Deepen your bond with Sable');
