@@ -33,7 +33,7 @@
 /* global silenceConsoleErrors */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 
-const control = vi.hoisted(() => ({ finalize: null }));
+const control = vi.hoisted(() => ({ summary: null, summaryCalls: 0 }));
 vi.mock('../../src/pacing/router.js', async (orig) => ({
   ...(await orig()), routePacedInput: vi.fn(async () => ({ runMove: true, decision: 'MOVE', suggestedMove: null })),
 }));
@@ -49,20 +49,33 @@ vi.mock('../../src/moves/abilityScanner.js', async (orig) => ({
 vi.mock('../../src/ui/settingsPanel.js', async (orig) => ({
   ...(await orig()), confirmInterpretation: vi.fn(async () => true),
 }));
-vi.mock('../../src/narration/narrator.js', async (orig) => ({
-  ...(await orig()),
-  // A test may hold the session roll's summary finalise (an await inside the ready mint).
-  finalizeSessionSummary: vi.fn(async () => { if (control.finalize) await control.finalize; }),
-  getCampaignRecap:       vi.fn(async () => ''),
-  postCampaignRecap:      vi.fn(async () => ''),
-}));
+vi.mock('../../src/narration/narrator.js', async (orig) => {
+  const actual = await orig();
+  return {
+    ...actual,
+    // A test may hold the closing session's summary: the session roll's
+    // await inside the ready mint (session/lifecycle.js rollSessionIfDue —
+    // `getRollingSessionSummary(…, { forceRefresh: true })`). It stubbed
+    // `finalizeSessionSummary`, a name src/ no longer has, so nothing was
+    // held (known-issues READY-RESET-LIVE-LOCK-TEST-HOLLOW). Otherwise the
+    // real summary runs, as it did.
+    getRollingSessionSummary: vi.fn(async (...args) => {
+      if (!control.summary) return actual.getRollingSessionSummary(...args);
+      control.summaryCalls += 1;
+      await control.summary;
+      return null;
+    }),
+    getCampaignRecap:  vi.fn(async () => ''),
+    postCampaignRecap: vi.fn(async () => ''),
+  };
+});
 
 import { simulateTable, USERS } from '../helpers/multiClient.js';
 import { scriptClaude, deferred, campaignStateWrite } from '../helpers/faults.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 
 let table;
-afterEach(() => { control.finalize = null; table?.teardown(); });
+afterEach(() => { control.summary = null; control.summaryCalls = 0; table?.teardown(); });
 
 const world = () => table.world.campaignState();
 const LINE = 'Kira slips past the sentry and forces the hatch open.';
@@ -163,10 +176,10 @@ describe('issue #335 Y07 — the ready-time stale-lock reset', () => {
   it('a move claimed while the load is still minting the session keeps its lock', async () => {
     silenceConsoleErrors();
     // A session idle past the gap: the load closes it out (its summary
-    // finalise, held here) before minting the next — the stale lock's reset
-    // is written with the mint.
-    const finalise = deferred();
-    control.finalize = finalise.promise;
+    // brought up to date, held here) before minting the next — the stale
+    // lock's reset is written with the mint.
+    const summary = deferred();
+    control.summary = summary.promise;
     table = await simulateTable({
       users: [USERS.GM, USERS.P1], boot: false,
       world: { settings: { ...SETTINGS, campaignState: liveSession({
@@ -176,13 +189,20 @@ describe('issue #335 Y07 — the ready-time stale-lock reset', () => {
     });
     await table.client('gm-1').boot();
 
+    // The mint is parked at the summary: nothing of it written yet, and the
+    // stale lock still stored — so the claim below is made during the mint.
+    expect(control.summaryCalls).toBe(1);
+    expect(world().currentSessionId).toBe('rl-s1');
+    expect(world().pendingMoveClaim).toBe('crashed-claim');
+
     // Meanwhile a move claims the lock — the pipeline's own claim, a fresh token.
     await table.client('gm-1').setSetting('campaignState', { ...world(), pendingMove: true, pendingMoveBy: 'gm-1', pendingMoveClaim: 'live-claim' });
-    finalise.resolve();
+    summary.resolve();
     await table.settle(); await table.drain();
 
     expect(world().currentSessionId).not.toBe('rl-s1');    // the mint landed …
     expect(world().pendingMove).toBe(true);               // … and left the live claim alone
+    expect(world().pendingMoveBy).toBe('gm-1');
     expect(world().pendingMoveClaim).toBe('live-claim');
   }, 60_000);
 });
