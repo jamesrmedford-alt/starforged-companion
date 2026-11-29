@@ -3082,8 +3082,11 @@ async function applyOutcomeEffects({
   // hit's +1 heals 2.
   const companionDelta = Number(next.companionHealthChange ?? 0) - Number(orig.companionHealthChange ?? 0);
   if (companionDelta !== 0 && rollerActor) {
+    // The move's (an upgrade's), on the session record: it was the module's,
+    // a beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
     const healed = await applyCompanionHealthChange(rollerActor, companionDelta,
-      { itemId: interpretation?.companionItemId ?? null });
+      { itemId: interpretation?.companionItemId ?? null,
+        options: recordCause({ kind: upgrade ? "upgrade" : "move", move: resolution.moveId ?? null, res: resolution._id ?? null }) });
     const signed = `${companionDelta > 0 ? "+" : ""}${companionDelta}`;
     if (!healed.ok) {
       // Why, in words — its code was printed, "(no-companion)" (issue #364

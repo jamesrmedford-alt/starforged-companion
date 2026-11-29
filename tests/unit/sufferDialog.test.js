@@ -25,6 +25,9 @@ vi.mock("../../src/moves/sufferExecutor.js", () => ({
     executeCalls.push({ sufferId, args });
     return { sufferId, before: 5, after: 5 - (args.amount ?? 1), ...args };
   }),
+  // The pick's cause for the session record rides each write's options
+  // (sessionRecord tests cover it — sheetChangesCarryTheirMove.test.js); none here.
+  sufferCause: vi.fn(() => undefined),
 }));
 
 // Mock actorBridge so meter / debility writes register without a live Foundry.

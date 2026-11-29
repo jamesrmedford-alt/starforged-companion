@@ -17,7 +17,7 @@
  * Source: issue #214 (Suffer-move Pipeline) §5.3.
  */
 
-import { executeSuffer, SUFFER_EXECUTORS, rollImpactTable, offerAtZeroChoiceAfterMiss, clearUnprepared, crewClearedNote, overflowToMomentum, markUnprepared } from "./sufferExecutor.js";
+import { executeSuffer, SUFFER_EXECUTORS, rollImpactTable, offerAtZeroChoiceAfterMiss, clearUnprepared, crewClearedNote, overflowToMomentum, markUnprepared, sufferCause } from "./sufferExecutor.js";
 import { findThresholdCard, stashPositionOnThresholdCard as stashOnOwnThresholdCard } from "./combatThreshold.js";
 
 const MODULE_ID = "starforged-companion";
@@ -444,6 +444,11 @@ async function runSufferCall(call, actor, opts) {
   // and the Retry is told once (sufferTargetGoneForGood).
   const namedFor = sufferCallBeneficiaryId(call, opts);
   if (namedFor && !(await namedPlayerCharacter(namedFor))) return { kind: call.kind, ok: false, skipped: true, reason: "no-pc" };
+  // What a pick's sheet writes were caused by, for the session record: the
+  // pick on its suffer card, with its move — the executors' rule. Its meters,
+  // a companion's health and a vehicle's integrity were the module's, each a
+  // beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
+  const cause = sufferCause(opts);
   switch (call.kind) {
     case "suffer": {
       const r = await executeSuffer(call.sufferId, actor, {
@@ -458,7 +463,7 @@ async function runSufferCall(call, actor, opts) {
       if (call.meterKey === "momentum" && call.delta > 0) {
         const ally = await aidedAllyActor(opts);
         if (ally) {
-          await applyMeterChanges(ally, { momentum: call.delta });
+          await applyMeterChanges(ally, { momentum: call.delta }, cause);
           return { kind: "meter", meterKey: call.meterKey, delta: call.delta, actorId: ally.id };
         }
       }
@@ -467,12 +472,12 @@ async function runSufferCall(call, actor, opts) {
       if (call.meterKey === "health" && call.delta > 0 && opts.patientCompanionItemId) {
         const { applyCompanionHealthChange } = await import("../character/actorBridge.js");
         return { kind: "meter", meterKey: call.meterKey, delta: call.delta, companionItemId: opts.patientCompanionItemId,
-          ...(await applyCompanionHealthChange(actor, call.delta, { itemId: opts.patientCompanionItemId })) };
+          ...(await applyCompanionHealthChange(actor, call.delta, { itemId: opts.patientCompanionItemId, options: cause })) };
       }
       if (call.meterKey === "health" && call.delta > 0) {
         const patient = await healPatientActor(opts);
         if (patient) {
-          await applyMeterChanges(patient, { health: call.delta });
+          await applyMeterChanges(patient, { health: call.delta }, cause);
           return { kind: "meter", meterKey: call.meterKey, delta: call.delta, actorId: patient.id };
         }
       }
@@ -486,18 +491,18 @@ async function runSufferCall(call, actor, opts) {
       if (call.meterKey === "integrity" && opts.vehicleItemId) {
         const { applyVehicleAssetIntegrityChange } = await import("../character/actorBridge.js");
         return { kind: "meter", meterKey: call.meterKey, delta: call.delta,
-          ...(await lossPastZero(actor, call.delta, await applyVehicleAssetIntegrityChange(actor, call.delta, { itemId: opts.vehicleItemId }), opts)) };
+          ...(await lossPastZero(actor, call.delta, await applyVehicleAssetIntegrityChange(actor, call.delta, { itemId: opts.vehicleItemId, options: cause }), opts)) };
       }
       if (call.meterKey === "integrity") {
         return { kind: "meter", meterKey: call.meterKey, delta: call.delta,
-          ...(await lossPastZero(actor, call.delta, await applyVehicleIntegrity(opts.vehicleActorId ?? null, call.delta), opts)) };
+          ...(await lossPastZero(actor, call.delta, await applyVehicleIntegrity(opts.vehicleActorId ?? null, call.delta, cause), opts)) };
       }
       if (call.meterKey === "companionHealth") {
         const { applyCompanionHealthChange } = await import("../character/actorBridge.js");
         return { kind: "meter", meterKey: call.meterKey, delta: call.delta,
-          ...(await lossPastZero(actor, call.delta, await applyCompanionHealthChange(actor, call.delta, { itemId: opts.companionItemId ?? null }), opts)) };
+          ...(await lossPastZero(actor, call.delta, await applyCompanionHealthChange(actor, call.delta, { itemId: opts.companionItemId ?? null, options: cause }), opts)) };
       }
-      await applyMeterChanges(actor, { [call.meterKey]: call.delta });
+      await applyMeterChanges(actor, { [call.meterKey]: call.delta }, cause);
       return { kind: "meter", meterKey: call.meterKey, delta: call.delta };
     }
     case "mark":
@@ -944,13 +949,14 @@ async function lossPastZero(actor, delta, res, opts = {}) {
  *
  * @param {string|null} vehicleActorId
  * @param {number} delta
+ * @param {Object} [options] — the write's options: what caused it (sufferCause)
  * @returns {Promise<{ ok: boolean, vehicleActorId?: string, name?: string, before?: number, after?: number, reason?: string, error?: string }>}
  */
-async function applyVehicleIntegrity(vehicleActorId, delta) {
+async function applyVehicleIntegrity(vehicleActorId, delta, options = undefined) {
   const { getCommandVehicleActorId, changeIntegrity } = await import("../entities/ship.js");
   const id = vehicleActorId
     ?? getCommandVehicleActorId(globalThis.game?.settings?.get?.(MODULE_ID, "campaignState") ?? {});
-  const res = await changeIntegrity(id ?? null, delta);
+  const res = await changeIntegrity(id ?? null, delta, { options });
   if (res.reason === "no-vehicle") {
     console.warn(`${MODULE_ID} | integrity change: no vehicle found — ${delta >= 0 ? "+" : ""}${delta} integrity not applied.`);
     return res;

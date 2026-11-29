@@ -24,6 +24,7 @@
  */
 
 import { applyMeterChanges, readCharacterSnapshot, invalidateActorCache } from "../character/actorBridge.js";
+import { recordCause } from "../record/sheetWatch.js";
 import { markUnprepared, crewUnpreparedNote, isUnprepared } from "./sufferExecutor.js";
 import { assetMatchMove } from "./sceneChallenge.js";
 import { topLevelObjects } from "./abilityScanner.js";
@@ -274,7 +275,7 @@ export async function applyMeterRiders(riders, { characterActor, shipActorId, re
   const { character, integrity } = sumMeterDeltas(meterRiders);
   const onShip = (r) => r.resource === "integrity";
   const characterResult = meterRiders.some(r => !onShip(r)) ? await writeCharacterMeters(characterActor, character, { resolutionId }) : null;
-  const shipResult      = meterRiders.some(onShip) ? await writeShipIntegrity(shipActorId, integrity) : null;
+  const shipResult      = meterRiders.some(onShip) ? await writeShipIntegrity(shipActorId, integrity, { resolutionId }) : null;
   // A redirected supply loss is its riders' own outcome; the rest of the
   // character's riders rode the write.
   const { supplyRedirect = null, ...written } = characterResult ?? {};
@@ -306,7 +307,7 @@ async function writeCharacterMeters(actor, deltas, { resolutionId = null } = {})
   const supplyRedirect = lost ? await redirectSupplyLoss(actor, lost, resolutionId) : null;
   const write = lost ? { ...deltas, supply: 0 } : deltas;
   try {
-    await applyMeterChanges(actor, write);
+    await applyMeterChanges(actor, write, riderCause(resolutionId));
   } catch (err) {
     console.warn(`${MODULE_ID} | consequenceRiders: meter write on ${actor.name ?? actor.id} failed:`, err?.message ?? err);
     return { ok: false, reason: "refused", error: String(err?.message ?? err), ...(supplyRedirect ? { supplyRedirect } : {}) };
@@ -382,16 +383,24 @@ function escapeHtml(s) {
 }
 
 /**
+ * What a move's riders change is the move's, on the session record: they
+ * were the module's, each a beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
+ */
+function riderCause(resolutionId) {
+  return recordCause({ kind: "move", res: resolutionId ?? null });
+}
+
+/**
  * The ship's summed integrity delta, as one write, through the ship record's
  * integrity writer: a rise is refused while the vehicle is battered (issue
  * #315 S05 — this path wrote the value directly, so a battered ship at 0
  * gained integrity), and updateShip keeps it within 0..max.
  */
-async function writeShipIntegrity(shipActorId, delta) {
+async function writeShipIntegrity(shipActorId, delta, { resolutionId = null } = {}) {
   const { getShip, changeIntegrity } = await import("../entities/ship.js");
   if (!shipActorId || !getShip(shipActorId)) return { ok: false, reason: "no-vehicle" };
   if (!delta) return { ok: true };
-  const { ok, reason, error, name } = await changeIntegrity(shipActorId, delta);
+  const { ok, reason, error, name } = await changeIntegrity(shipActorId, delta, { options: riderCause(resolutionId) });
   if (reason === "refused") console.warn(`${MODULE_ID} | consequenceRiders: integrity write on ${name ?? shipActorId} failed:`, error);
   return ok ? { ok } : { ok, reason, ...(error ? { error } : {}) };
 }

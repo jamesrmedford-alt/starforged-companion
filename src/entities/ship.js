@@ -395,7 +395,18 @@ function birthIntegrity(actor) {
     : { integritySheetReconciled: false };
 }
 
-export async function updateShip(actorId, updates) {
+/**
+ * Write a ship's record — and, for its integrity, the STARSHIP asset's track
+ * first (below). `options` ride the track's write: what caused the change,
+ * for the session record (record/sheetWatch.js recordCause —
+ * RECORD-SHEET-CHANGE-NO-CAUSE).
+ *
+ * @param {string} actorId
+ * @param {Object} updates
+ * @param {{ options?: Object }} [opts]
+ * @returns {Promise<Object>} the record as written
+ */
+export async function updateShip(actorId, updates, { options = undefined } = {}) {
   const document = getEntityDocument("ship", actorId);
   if (!document) throw new Error(`Ship actor not found: ${actorId}`);
 
@@ -458,7 +469,7 @@ export async function updateShip(actorId, updates) {
     updated.integrity = Math.max(sheet?.min ?? 0, Math.min(updated.integrityMax ?? 5, updated.integrity));
   }
   if (writeSheet) {
-    await setCommandVehicleIntegrity(document, updated.integrity);
+    await setCommandVehicleIntegrity(document, updated.integrity, options);
   }
 
   // Write battered/cursed onto the native debility fields (ImpactField) —
@@ -578,20 +589,25 @@ export async function repairIntegrity(actorId, amount) {
  * took (resultUpgrade.js revertPayThePrice, issue #354 P2-09) — damage the
  * upgraded result says never happened — so the battered rule does not refuse it.
  *
+ * `options`: what caused the change — the move, the pick, the upgrade — for
+ * the session record (record/sheetWatch.js recordCause): without it the
+ * change was the module's, a beat of its own, never its move's
+ * (RECORD-SHEET-CHANGE-NO-CAUSE).
+ *
  * @param {string|null} actorId
  * @param {number} delta
- * @param {{ restore?: boolean }} [opts]
+ * @param {{ restore?: boolean, options?: Object }} [opts]
  * @returns {Promise<{ ok: boolean, reason?: "no-vehicle"|"battered"|"refused", error?: string,
  *   name?: string|null, before?: number, after?: number }>}
  */
-export async function changeIntegrity(actorId, delta, { restore = false } = {}) {
+export async function changeIntegrity(actorId, delta, { restore = false, options = undefined } = {}) {
   const ship = actorId ? getShip(actorId) : null;
   if (!ship) return { ok: false, reason: "no-vehicle" };
   const before = Number(ship.integrity ?? 0);
   const at = { name: ship.name ?? null, before };
   if (delta > 0 && !restore && isShipBattered(actorId)) return { ok: false, reason: "battered", ...at };
   try {
-    const updated = await updateShip(actorId, { integrity: before + delta });
+    const updated = await updateShip(actorId, { integrity: before + delta }, { options });
     return { ok: true, ...at, after: Number(updated?.integrity ?? before + delta) };
   } catch (err) {
     return { ok: false, reason: "refused", error: String(err?.message ?? err), ...at };

@@ -1,0 +1,47 @@
+Defect: a companion's health, a vehicle's integrity and a sworn vow are recorded as the module's, each a beat of its own, not their move's — the cause their writers pass is dropped before the write (RECORD-SHEET-CHANGE-NO-CAUSE)
+Tests: tests/unit/sheetChangesCarryTheirMove.test.js
+Catches: Companion Takes a Hit's strong hit: the companion's +1 health is the move's
+Catches: Withstand Damage's pick on the command vehicle
+Catches: a suffer card's picks of companion health and integrity
+Catches: an asset's rider on a move
+Catches: a reverted price's restore of integrity
+Catches: the inciting vow, sworn by its roll
+Catches: the vow a Sojourn's need card writes
+
+diff --git a/src/entities/ship.js b/src/entities/ship.js
+--- a/src/entities/ship.js
++++ b/src/entities/ship.js
+@@ -607,7 +607,7 @@
+   const at = { name: ship.name ?? null, before };
+   if (delta > 0 && !restore && isShipBattered(actorId)) return { ok: false, reason: "battered", ...at };
+   try {
+-    const updated = await updateShip(actorId, { integrity: before + delta }, { options });
++    const updated = await updateShip(actorId, { integrity: before + delta });   // DEFECT: the change's cause is dropped
+     return { ok: true, ...at, after: Number(updated?.integrity ?? before + delta) };
+   } catch (err) {
+     return { ok: false, reason: "refused", error: String(err?.message ?? err), ...at };
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -2856,8 +2856,7 @@
+     // The move's (an upgrade's), on the session record: it was the module's,
+     // a beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
+     const healed = await applyCompanionHealthChange(rollerActor, companionDelta,
+-      { itemId: interpretation?.companionItemId ?? null,
+-        options: recordCause({ kind: upgrade ? "upgrade" : "move", move: resolution.moveId ?? null, res: resolution._id ?? null }) });
++      { itemId: interpretation?.companionItemId ?? null });   // DEFECT: no cause — the module's
+     const signed = `${companionDelta > 0 ? "+" : ""}${companionDelta}`;
+     if (!healed.ok) {
+       // Why, in words — its code was printed, "(no-companion)" (issue #364
+diff --git a/src/character/actorBridge.js b/src/character/actorBridge.js
+--- a/src/character/actorBridge.js
++++ b/src/character/actorBridge.js
+@@ -2310,7 +2310,7 @@
+         system,
+         flags:  Object.keys(moduleFlags).length ? { [MODULE_ID]: moduleFlags } : {},
+       },
+-      { ...(options ?? {}), parent: actor, suppressLog: true },
++      { parent: actor, suppressLog: true },   // DEFECT: the vow's cause is dropped
+     ));
+     invalidateActorCache(actor.id);
+     return item ?? null;

@@ -1384,7 +1384,10 @@ async function rollAndApply({
     }
     // The oath scene is the roller's, as the move narration is.
     if (incitingMsg) {
-      await swearSharedVowForAll(incitingMsg, { speakerActorId: rollerActor?.id ?? null }).catch(err =>
+      // Its vow is this move's on the session record (RECORD-SHEET-CHANGE-NO-CAUSE).
+      const { recordCause } = await import("../record/sheetWatch.js");
+      await swearSharedVowForAll(incitingMsg, { speakerActorId: rollerActor?.id ?? null,
+        cause: recordCause({ kind: "move", move: "swear_an_iron_vow", res: resolution._id ?? null }) }).catch(err =>
         console.warn(`${MODULE_ID} | inciting swear creation failed:`, err?.message ?? err));
     } else {
       // A vow sworn from its "New vow recorded" card names it by id (its
