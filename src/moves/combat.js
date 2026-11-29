@@ -106,12 +106,14 @@ export function selectRollerFight(allTracks, actorId) {
  * which fight before rolling.
  *
  * @param {{ moveTarget?: string|null, moveTargetId?: string|null, combatRank?: string|null,
- *   markCount?: number, beginsFight?: boolean }} opts
+ *   markCount?: number, objective?: string|null, linkedVowName?: string|null, linkedVowId?: string|null,
+ *   beginsFight?: boolean }} opts — `linkedVowId` / `linkedVowName`: the vow a fight begun serves, by its
+ *   id across copies and its name (the threshold card's link — SCENE-VOW-THRESHOLD-LINK-BY-NAME)
  * @param {{ listTracks: Function, createTrack: Function, markProgress: Function }} deps
  * @returns {Promise<{track: object|null, created: boolean, marksApplied: number, reason?: string}>}
  */
 export async function applyCombatProgress(
-  { moveTarget, moveTargetId = null, combatRank, markCount = 1, objective = null, linkedVowName = null, beginsFight = false },
+  { moveTarget, moveTargetId = null, combatRank, markCount = 1, objective = null, linkedVowName = null, linkedVowId = null, beginsFight = false },
   deps,
 ) {
   const { listTracks, createTrack, markProgress } = deps;
@@ -135,6 +137,7 @@ export async function applyCombatProgress(
       rank:          normalizeCombatRank(combatRank),
       objective,        // #241 stakes/link, captured at Enter the Fray
       linkedVowName,
+      linkedVowId,      // the link's canonical half: the vow by its id (issue #407)
     });
     created = true;
   }

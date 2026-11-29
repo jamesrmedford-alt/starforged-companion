@@ -28,16 +28,17 @@ describe('buildCombatThresholdHtml', () => {
       .toContain('<option value="dangerous" selected>dangerous</option>');
   });
 
-  it('lists open vows as link options plus a "not tied" default', () => {
-    const html = buildCombatThresholdHtml({ label: 'foe', vowNames: ['Rescue the hostages'] });
+  it('lists open vows as link options plus a "not tied" default — each by its id, its name on the option (SCENE-VOW-THRESHOLD-LINK-BY-NAME)', () => {
+    const html = buildCombatThresholdHtml({ label: 'foe', vows: [{ id: 'v-hostages', name: 'Rescue the hostages' }] });
     expect(html).toContain('(not tied to a vow)');
-    expect(html).toContain('Rescue the hostages');
+    expect(html).toContain('<option value="v-hostages" data-vow-name="Rescue the hostages">Rescue the hostages</option>');
   });
 
   it('escapes HTML in the label and vow names', () => {
-    const html = buildCombatThresholdHtml({ label: '<b>x</b>', vowNames: ['"q"'] });
+    const html = buildCombatThresholdHtml({ label: '<b>x</b>', vows: [{ id: 'v-q', name: '"q"' }] });
     expect(html).not.toContain('<b>x</b>');
     expect(html).toContain('&lt;b&gt;');
+    expect(html).toContain('data-vow-name="&quot;q&quot;"');
   });
 });
 

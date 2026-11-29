@@ -461,7 +461,11 @@ vow's target start it the same way; `generatePortrait` handles finishing late
   asked by the moves a button makes (`moves/contracts/pressGate.js`
   `gatePress`): the won fight's 🤝 (`cardActions.applyFightVowDeepenBond`,
   Develop Your Relationship with the card's connection — refused, nothing
-  deepened, the presser and the GMs told "Not made" and why), `!bond` with a
+  deepened, the presser and the GMs told "Not made" and why; and offered on
+  the victory card only where that press would be made, `pressGate.js`
+  `offerable` with the press's own reading, so the inciting vow's target —
+  a person linked to the vow, no connection (D5) — is offered none: issue
+  #407 BUTTON-OFFERED-THEN-REFUSED), `!bond` with a
   bond (named, or the table's one — refused before the dice, its author and
   the GMs told; a rank-only `!bond` names no one and is not asked), and a
   Forge a Bond rolled on the sheet (`index.js payNativeProgressRoll` — a
@@ -613,7 +617,8 @@ vow's target start it the same way; `generatePortrait` handles finishing late
   refused left the picker live for a second Develop (issue #336 Y24). The forced move carries
   `deferWhileBusy`: met by the move lock, it is held on the canonical GM and
   rolled when the lock frees (issue #325 W02 — it was dropped, the card
-  already claimed); not rolled — its confirm closed, its start refused — the
+  already claimed; the hold is stamped on its post, so a GM's reload keeps it
+  — issue #407 FORCED-MOVE-HOLD-RELOAD); not rolled — its confirm closed, its start refused — the
   picker gets its press back from the `sourceCard` the move carries (issue
   #347 AB06). A forced move skips the
   interpreter, so those flags are the only way the pick reaches the move: the

@@ -137,7 +137,7 @@
     "K": 5,
     "checks": {
      "S7.prose.done": {
-      "k": 5,
+      "k": 4,
       "K": 5,
       "held": true
      }
@@ -153,7 +153,16 @@
   "S8": {
    "oracle": {
     "K": 5,
-    "checks": {},
+    "checks": {
+     "S8.prose.person": {
+      "k": 0,
+      "K": 5,
+      "held": false,
+      "known": "ORACLE-FOLLOWUP-THIRD-PERSON",
+      "shown": 5,
+      "other": 0
+     }
+    },
     "module": {},
     "shape": {
      "k": 5,
@@ -292,9 +301,12 @@
     "K": 5,
     "checks": {
      "S16.prose.harm": {
-      "k": 5,
+      "k": 0,
       "K": 5,
-      "held": true
+      "held": false,
+      "known": "MISS-HARM-UNTOLD",
+      "shown": 5,
+      "other": 0
      }
     },
     "module": {},

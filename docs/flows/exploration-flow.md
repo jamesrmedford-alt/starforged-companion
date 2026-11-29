@@ -103,7 +103,20 @@ locations, so "the Sunk", with "The Sunken Vaults" and "The Sunken Spire"
 unexplored, linked nothing and recorded nothing, and its finish docked at one
 and charted neither (issue #364 RESOLVER-AMBIGUOUS-PREFIX). A place that is
 neither site's location — a settlement "The Sunken Hold" — names neither: the
-finish docks there and charts nothing.
+finish docks there and charts nothing. The resolver's start rung takes a name
+the label begins with or without the name's own leading article, as the
+ladder does: "Sunk" begins "The Sunken Vaults" for both, so the resolver's
+pick breaks the tie and "Sunk" is for the site at that place. The label keeps
+its own article — "the Bleak" does not begin Bleakhold. A label that still
+begins several unexplored sites' names with no place picked — "the Corr", its
+own article kept, with two Corridor sites; two sites whose locations are not
+tracked — links no site and records no destination
+(`siteDiscovery.labelBeginsSeveralSites`, over `precursorSites.sitesBegunBy`,
+the ladder's start rung: a console line, and a not-applied line on an
+upgrade's card). Read apart, the resolver found no place for a bare "Sunk"
+while the ladder found two sites, and a third, phantom destination "Sunk"
+was recorded with its own location and pin (issue #407
+BARE-PREFIX-TWO-SITES-PHANTOM).
 
 ## 0.5 Reading travel — which move, to where (issue #348 PT05, PT06, PT08)
 
@@ -428,7 +441,8 @@ finish docks there and charts nothing.
   `cardActions.applyWaypointOraclePick`, which posts the forced follow-up as
   the roller (`actorId`; `deferWhileBusy`, so it is held, not dropped, while
   another move holds the lock — issue #325 W02 — or before a session has
-  begun, until one does — issue #329 X14) and retires the pending
+  begun, until one does — issue #329 X14; the hold is stamped on its post, so
+  a GM's reload keeps it — issue #407 FORCED-MOVE-HOLD-RELOAD) and retires the pending
   ordinary choice card (stamped `retiredBy`; when the alternative is then
   not rolled, the card's claim is handed back and the ordinary cards come
   back live — `resultUpgrade.reopenRetiredChoiceCards`, issue #347 AB06) — or by

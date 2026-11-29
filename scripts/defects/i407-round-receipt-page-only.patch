@@ -1,0 +1,17 @@
+Defect: the round reads an unsaved upgrade's receipt only from the page and the card, never the world setting — a reload or a GM takeover reads the burn as not there (ROUND-RECEIPTS-PAGE-ONLY, A01)
+Tests: tests/unit/roundUpgradeUnsavedReceipt.test.js
+Catches: the canonical GM's page reloads before the round decides
+Catches: the other GM takes the round over before it decides
+
+diff --git a/src/batch/driver.js b/src/batch/driver.js
+--- a/src/batch/driver.js
++++ b/src/batch/driver.js
+@@ -1847,7 +1847,7 @@
+   if (!cardId || !entry.upgrade || entry.upgrade.decided) return null;
+   const f = game.messages?.get?.(cardId)?.flags?.[MODULE_ID];
+   if (!f || !(f.burn?.consumed || f.improve?.consumed)) return null;
+-  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? storedReceiptOf(round.id, userId);
++  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? null;
+   if (!receipt || receipt.roundId !== round.id || receipt.userId !== userId) return null;
+   if (!["burn", "improve"].includes(receipt.decision) || !receipt.narrationInput) return null;
+   return receipt;

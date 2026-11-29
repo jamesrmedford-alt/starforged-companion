@@ -28,20 +28,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 
+// Each fingerprint's kept replies, in the order the run was given them: the
+// kept reply is judged K times by one request, and each asking's verdict (and
+// the line it quotes) is its own reply's — the n-th asking is served the n-th.
 const kept = new Map();
+const served = new Map();
 const misses = [];
 // judges.mjs's requestHash, written out: the mock cannot import judges.mjs, which imports the module it mocks.
 const fingerprint = (body) => createHash('sha256').update(JSON.stringify(body)).digest('hex').slice(0, 24);
 vi.mock('../../src/api-proxy.js', () => ({
   apiPost: vi.fn(async (_url, _headers, body) => {
-    const reply = kept.get(fingerprint(body));
+    const hash = fingerprint(body);
+    const replies = kept.get(hash) ?? [];
+    const at = served.get(hash) ?? 0;
+    served.set(hash, at + 1);
+    const reply = replies[Math.min(at, replies.length - 1)];
     if (!reply) { misses.push(String(body?.system ?? '').slice(0, 80)); throw new Error('no kept verdict for this request'); }
     return reply;
   }),
 }));
 
 import { loadSituations, askedBeats } from '../../test/ci/playwright/lib/situations.mjs';
-import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, factBlockShape } from '../../test/ci/playwright/lib/situationsAsk.mjs';
+import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, factBlockShape, flaggedQuotes } from '../../test/ci/playwright/lib/situationsAsk.mjs';
 import { requestHash, judgePass, auditPass } from '../../test/ci/playwright/lib/judges.mjs';
 
 const HERE = path.resolve(__dirname, '../../test/ci/playwright/situations');
@@ -52,7 +60,7 @@ const ASKINGS = LATEST ? JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'ask
 const RESULTS = LATEST ? JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'results.json'), 'utf8')) : null;
 const requestsOf = (id) => JSON.parse(fs.readFileSync(path.join(HERE, 'requests', `${id}.json`), 'utf8'));
 const bodyOf = (id, beat) => requestsOf(id).beats?.[beat]?.body ?? null;
-const assigned = LIST.situations.filter(s => !/^owed\b/.test(s.depths['2']));
+const assigned = LIST.situations.filter(s => !/^(owed|none)\b/.test(s.depths['2']));
 
 describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () => {
   it('a run is kept', () => {
@@ -91,21 +99,25 @@ describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () 
   it('the judges\' verdicts replay from the kept calls', async () => {
     if (!ASKINGS.judged) return;
     expect(fingerprint({ system: 'x' }), 'the replay\'s fingerprint is judges.mjs\'s').toBe(requestHash({ system: 'x' }));
-    for (const c of ASKINGS.judgeCalls ?? []) kept.set(c.hash, { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage });
+    kept.clear();
+    served.clear();
+    for (const c of ASKINGS.judgeCalls ?? []) kept.set(c.hash, [...(kept.get(c.hash) ?? []), { content: c.reply.content, stop_reason: c.reply.stop_reason, usage: c.usage }]);
     misses.length = 0;
     const again = [];
     for (const s of assigned) {
       for (const beat of askedBeats(s)) {
         const body = bodyOf(s.id, beat);
-        const replies = ASKINGS.askings.filter(a => a.situation === s.id && a.beat === beat).map(a => ({ on: 'live', raw: replyTextOf(a.reply) }));
+        const replies = ASKINGS.askings.filter(a => a.situation === s.id && a.beat === beat).map(a => ({ on: 'live', n: a.n, raw: replyTextOf(a.reply) }));
         const keptRaw = ASKINGS.keptReplies?.[`${s.id}@${beat}`] ?? null;
-        const runs = [...replies, ...(keptRaw ? Array.from({ length: RESULTS.meta.asks }, () => ({ on: 'kept', raw: keptRaw })) : [])];
+        const runs = [...replies, ...(keptRaw ? Array.from({ length: RESULTS.meta.asks }, (_, i) => ({ on: 'kept', n: i + 1, raw: keptRaw })) : [])];
+        // A run kept before verdicts kept their asking and quotes is replayed as it was kept.
+        const quoting = (ASKINGS.verdicts ?? []).some(v => v.quotes);
         for (const r of runs) {
           const entry = entryOf(body, r.raw, `${s.id}@${beat}`);
           for (const [pass, run] of [['judge', judgePass], ['audit', auditPass]]) {
             const v = await run(entry, { apiKey: 'sk-replay' });
             if (pass === 'judge' ? !(v.tripped ?? []).length : (!v.audited && !v.error)) continue;
-            again.push({ situation: s.id, beat, on: r.on, pass, flagged: v.flagged ?? [], error: v.error ?? null });
+            again.push({ situation: s.id, beat, on: r.on, pass, flagged: v.flagged ?? [], ...(quoting ? { n: r.n, quotes: flaggedQuotes(pass, v) } : {}), error: v.error ?? null });
           }
         }
       }

@@ -1,0 +1,18 @@
+Defect: CULPRIT-A-JOB-TITLE after long haul 12 — who the story has met ignores a draft's reading of its narration (`named`) and reads every draft by the role test alone, as before the fix: round 12's "Spire priest" counts as someone met
+Tests: tests/unit/draftNamedByItsNarration.test.js
+Catches: with the reading on each draft card, the story reads every pending one of the 18 right
+Catches: the reading wins over the role test both ways
+Catches: round 12's a2, through the detection pass
+
+diff --git a/src/world/storyPeople.js b/src/world/storyPeople.js
+--- a/src/world/storyPeople.js
++++ b/src/world/storyPeople.js
+@@ -97,7 +97,7 @@
+     // role: the oath offered it as someone met, and the reveal's R3 found its
+     // one culprit met.
+     for (const p of pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []) {
+-      const byRole = p?.named === false || (p?.named !== true && namedByRole(p?.name, p?.description));
++      const byRole = namedByRole(p?.name, p?.description);
+       if (byRole) notNames.push(p.name);
+       else drafts.push(p?.name);
+     }

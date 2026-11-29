@@ -21,7 +21,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  AFTER_STEP, SETUP_STEP, callerKind, createClaudeHarness, normalizeHeading, promptFingerprint,
+  AFTER_STEP, SETUP_STEP, callerKind, createClaudeHarness, findSection, normalizeHeading, promptFingerprint,
   recordingProblem, requestContract, scenarioRevision, validateScenario,
 } from '../../test/ci/playwright/lib/claude.mjs';
 
@@ -136,6 +136,31 @@ describe.each(SCENARIOS)('the %s scenario and its recording agree', (_name, scen
     }
     const missing = [...headings].filter(h => !SRC_TEXT.includes(`## ${h}`));
     expect(missing).toEqual([]);
+  });
+
+  it('every section text a step declares is in its recorded request, where the recording keeps that section', () => {
+    // The replay holds a call to a prompt made from its own contract
+    // (promptFor), so a declaration its recording does not meet passed every
+    // PR and failed only in the Docker run. A recording keeps a request's user
+    // turn whole and its system prompt by headings alone: a section of the
+    // user turn — the summary's THE SESSION, the recap's THE RECORD — is
+    // checked here (known-issues SUMMARY-RECAP-RUNNER-CHECKS). The n-th
+    // declared call of a kind is the step's n-th recorded call of it.
+    const unmet = [];
+    for (const step of scenario.steps) {
+      const seen = new Map();
+      for (const call of step.calls ?? []) {
+        const n = seen.get(call.kind) ?? 0;
+        seen.set(call.kind, n + 1);
+        const user = recordedFor(recording, step.id).filter(x => x.kind === call.kind)[n]?.user ?? '';
+        for (const [heading, texts] of Object.entries(call.section ?? {})) {
+          const s = findSection(user, heading);
+          if (s === null) continue;
+          for (const t of [].concat(texts)) if (!s.includes(t)) unmet.push(`${step.id} ${call.kind}: ${heading} should say "${t}"`);
+        }
+      }
+    }
+    expect(unmet).toEqual([]);
   });
 
   it('every required call has a recorded reply in its step, and every recording is declared', async () => {

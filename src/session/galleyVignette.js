@@ -278,9 +278,9 @@ export function buildGalleyVignetteUserMessage(participants, campaignState, { ea
  * Where the last session stopped — the one read of it. Three things say so:
  *
  *   - the last session's record (overhaul 2 §9 — recordedStop): its last
- *     scene's place, who was there at the end, what binds there, the question
- *     still open, what play let go — the table's facts, which the opening may
- *     not contradict;
+ *     scene's place, where in it the characters were at the end, who was
+ *     there, what binds there, the question still open, what play let go —
+ *     the table's facts, which the opening may not contradict;
  *   - the last narration the table read, word for word, from the chat's cards
  *     (narrator.js getLastStoryNarration — the ring's own source, no store of
  *     its own): how it read, its details the narration's own;
@@ -337,7 +337,9 @@ const STOP_BASIS = Object.freeze({ player: "the player", dice: "the dice", gm: "
  * Where the last session stopped, by its record (overhaul 2 §9): its last
  * scene that was played — never a cutaway's (a closing's or a spotlight's,
  * `cause: "cutaway"`) — the place it began at (`scene.started`'s place, else the session's
- * end's), who was with them at the end (its last frame's `present`), what binds
+ * end's), where in it the characters were at the end (its last frame's
+ * `location`: the spot the same End told the closing, endSessionVignette.js —
+ * OPENING-WHERE-SHE-WAS-NOT), who was with them at the end (its last frame's `present`), what binds
  * there (the truths its beats established — the player's, the dice's, the
  * GM's, the premise's; never the narration's colour, which no view tells), the
  * question still open (its last frame's, unanswered — the player's) and what
@@ -347,7 +349,7 @@ const STOP_BASIS = Object.freeze({ player: "the player", dice: "the dice", gm: "
  *
  * @param {string|null} sessionId — null: the newest earlier session the record says a table began
  * @param {Object|null} campaignState
- * @returns {Promise<{ place: string, ship: string, present: string[], remote: string[], pronouns: Array<{ name: string, pronouns: string }>,
+ * @returns {Promise<{ place: string, spot: string, ship: string, present: string[], remote: string[], pronouns: Array<{ name: string, pronouns: string }>,
  *   binds: Array<{ subject: string, fact: string, basis: string }>, open: string, letGo: string[], number: number|null }|null>}
  */
 async function recordedStop(sessionId, campaignState) {
@@ -371,6 +373,12 @@ async function recordedStop(sessionId, campaignState) {
     const scene = played.length ? played[played.length - 1] : null;
     const where = scene?.last ?? scene?.where ?? null;
     const place = oneLine(scene?.place?.name) || oneLine(session.ended?.place?.name);
+    // Where in the place they were at the end: the last frame's Where, as the
+    // same End told the closing ("Where the characters are as the session
+    // ends: …"). Round 9's a95 and every opening of long haul 12 were told the
+    // settlement alone, and a95 sat Mira outside the lock a81 had sealed
+    // behind her (OPENING-WHERE-SHE-WAS-NOT).
+    const spot = oneLine(where?.location);
     // Who was with them: the frame's Present line, less the player characters
     // themselves — "them" are the characters (the frame lists Mira beside
     // Tamsin; told "With them at the end: Mira Kestrel, Tamsin Okoro" the
@@ -390,8 +398,8 @@ async function recordedStop(sessionId, campaignState) {
     const letGo = (Array.isArray(session.letGo) ? session.letGo : []).map(oneLine).filter(Boolean);
     const shipLine = oneLine(sceneForReading(campaignState).ship);
     const ship = /^not yet established\b/i.test(shipLine) ? "" : shipLine;
-    if (!place && !present.length && !remote.length && !binds.length && !open && !letGo.length) return null;
-    return { place, ship, present, remote, pronouns, binds, open, letGo, number: Number.isFinite(session.number) ? session.number : null };
+    if (!place && !spot && !present.length && !remote.length && !binds.length && !open && !letGo.length) return null;
+    return { place, spot, ship, present, remote, pronouns, binds, open, letGo, number: Number.isFinite(session.number) ? session.number : null };
   } catch (err) {
     console.warn(`${MODULE_ID} | opening scene: the last session's record could not be read:`, err?.message ?? err);
     return null;
@@ -445,10 +453,13 @@ function sessionCarry(record, { outranked = false } = {}) {
  *
  *   WHERE THE LAST SESSION STOPPED — session 1's record, the table's facts:
  *     Place: Hollow Spire — Kobayashi IV docked at Hollow Spire.
+ *     Where they were at the end: Tamsin's stall.
  *     With them at the end: Tamsin Vey.
  *     What binds: the manifest — Mira left it with Tamsin for safekeeping (the player); …
  *     Still open: What will Mira tell the hauler crew about the raiders? (the player's)
  *     Let go — never bring these back: "Who else knew Mira was coming?".
+ *
+ * The spot is left out when it is only the place's name.
  *
  * @param {Object} record — recordedStop's
  * @param {number|null} sessionNumber
@@ -459,6 +470,12 @@ function recordedStopLines(record, sessionNumber) {
   const lines = [`WHERE THE LAST SESSION STOPPED — ${which}, the table's facts:`];
   if (record.place || record.ship) {
     lines.push(`  Place: ${record.place || "not recorded"}${record.ship ? ` — ${record.ship}` : ""}.`);
+  }
+  // Where in it they were at the end, in the words the closing was told
+  // (OPENING-WHERE-SHE-WAS-NOT).
+  const spot = String(record.spot ?? "").replace(/[\s.]+$/, "");
+  if (spot && spot.toLowerCase() !== String(record.place ?? "").trim().toLowerCase()) {
+    lines.push(`  Where they were at the end: ${spot}.`);
   }
   // Each with their pronouns, as the scene was given them (issue #402, change 2).
   const named = (n) => withPronouns(n, { frame: record.pronouns });

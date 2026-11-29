@@ -1,0 +1,18 @@
+Defect: the opening's WHERE THE LAST SESSION STOPPED says the place and the ship's berth, never where in the place the characters were at the end — the last frame's Where the same End told the closing (OPENING-WHERE-SHE-WAS-NOT; round 9's a95 sat Mira outside the lock a81 sealed behind her)
+Tests: tests/unit/openingFromTheRecord.test.js tests/unit/situationOpeningWhereTheyAre.test.js
+Catches: where in the place they were is the last frame's Where
+Catches: run 4's session 1
+Catches: played through a81, End and Begin
+
+diff --git a/src/session/galleyVignette.js b/src/session/galleyVignette.js
+--- a/src/session/galleyVignette.js
++++ b/src/session/galleyVignette.js
+@@ -378,7 +378,7 @@
+     // ends: …"). Round 9's a95 and every opening of long haul 12 were told the
+     // settlement alone, and a95 sat Mira outside the lock a81 had sealed
+     // behind her (OPENING-WHERE-SHE-WAS-NOT).
+-    const spot = oneLine(where?.location);
++    const spot = "";   // DEFECT: the last frame's Where is not read — the stop names the place alone
+     // Who was with them: the frame's Present line, less the player characters
+     // themselves — "them" are the characters (the frame lists Mira beside
+     // Tamsin; told "With them at the end: Mira Kestrel, Tamsin Okoro" the

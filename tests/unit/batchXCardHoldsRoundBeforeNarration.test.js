@@ -84,11 +84,14 @@ const STRONG = [0.25, 0.35, 0.9];
 let table;
 const world = () => table.world.campaignState();
 const round = () => table.world.getSetting('batchMode.round');
-// Round 1 is the one round each test narrates; its card names it by its id
-// (the card's round number left it with the `!recap session` card's reading
-// of the chat — issue #382 slice 5).
+// Round 1 is the one round each test narrates; its card and its paused notice
+// name it by its id (the card's round number left it with the `!recap
+// session` card's reading of the chat — issue #382 slice 5; the notice's had
+// no reader — known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY). A filter on
+// the number would match nothing, and every "no paused notice" below would
+// pass blind.
 const roundOneNarrations = () => table.cards(f => !!f.roundId && f.narratorCard === true);
-const roundOnePaused     = () => table.cards(f => f.roundNumber === 1 && f.narrationPaused === true);
+const roundOnePaused     = () => table.cards(f => !!f.roundId && f.narrationPaused === true);
 const narrations = () => table.claude.calls.filter(c => c.model === NARRATION_MODEL);
 
 beforeAll(async () => {

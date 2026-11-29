@@ -1384,7 +1384,10 @@ async function rollAndApply({
     }
     // The oath scene is the roller's, as the move narration is.
     if (incitingMsg) {
-      await swearSharedVowForAll(incitingMsg, { speakerActorId: rollerActor?.id ?? null }).catch(err =>
+      // Its vow is this move's on the session record (RECORD-SHEET-CHANGE-NO-CAUSE).
+      const { recordCause } = await import("../record/sheetWatch.js");
+      await swearSharedVowForAll(incitingMsg, { speakerActorId: rollerActor?.id ?? null,
+        cause: recordCause({ kind: "move", move: "swear_an_iron_vow", res: resolution._id ?? null }) }).catch(err =>
         console.warn(`${MODULE_ID} | inciting swear creation failed:`, err?.message ?? err));
     } else {
       // A vow sworn from its "New vow recorded" card names it by id (its
@@ -1545,7 +1548,7 @@ async function rollAndApply({
         { trackId: interpretation.moveTargetId ?? null });
       if (track) {
         // Under the miss it is offered for, as every card a roll causes.
-        afterMoveCard.push(() => postRecommitOfferCard(track).catch(err =>
+        afterMoveCard.push(() => postRecommitOfferCard(track, { resolutionId: resolution._id ?? null }).catch(err =>
           console.warn(`${MODULE_ID} | recommit offer card failed:`, err?.message ?? err)));
       } else {
         console.debug(`${MODULE_ID} | recommit offer skipped — no open expedition matched "${interpretation.moveTarget ?? "?"}".`);
@@ -2249,15 +2252,15 @@ export function narrationInputFrom(resolution, relevance = null) {
  * narration; a round records before it narrates.
  *
  * The stamp that opens Burn / Improve is tried again once when the world
- * refuses it; refused again, the GMs' card says so, with a Retry, and the
- * kinds it did not open are returned — a Batch Mode round keeps them on its
- * entry and waits for the roller's decision all the same (issue #344 A02: the
- * refusal was a console warning, and the round read the card as offering no
- * upgrade and closed it).
+ * refuses it; refused again, the GMs' card says so, with a Retry — and a
+ * Batch Mode round reads the stamp it owes from its record and the card
+ * (batch/round.js upgradeStampOwed), and waits for the roller's decision all
+ * the same (issue #344 A02: the refusal was a console warning, and the round
+ * read the card as offering no upgrade and closed it).
  *
  * @param {Object} rolled — rollMove's result
  * @param {Object} campaignState — the working copy
- * @returns {Promise<{ unopened: Array<"burn"|"improve"> }>}
+ * @returns {Promise<void>}
  */
 export async function recordMove(rolled, campaignState) {
   const { reportUnsavedMoveRecord } = pipelineHost();
@@ -2293,14 +2296,12 @@ export async function recordMove(rolled, campaignState) {
   // on top of it (issue #300 F02). The click handlers diff the upgraded
   // outcome against the recorded original.
   const kinds = [...(burnState ? ["burn"] : []), ...(improveState ? ["improve"] : [])];
-  let unopened = [];
   if (moveResultMessage && kinds.length) {
-    // Once more on a refusal; refused again, the GMs are told, with a Retry,
-    // and the caller learns which stayed shut (issue #344 A02).
+    // Once more on a refusal; refused again, the GMs are told, with a Retry
+    // (issue #344 A02).
     let opened = await openRecordedUpgrades(moveResultMessage, kinds);
     if (!opened.ok) opened = await openRecordedUpgrades(moveResultMessage, kinds);
     if (!opened.ok) {
-      unopened = kinds;
       await reportUnopenedUpgrades(moveResultMessage, kinds, {
         actorId: rollerActor?.id ?? null, moveName: resolution.moveName ?? null, error: opened.error ?? "",
       });
@@ -2311,7 +2312,6 @@ export async function recordMove(rolled, campaignState) {
   // #326 D4). Canonical GM: the pipeline runs there.
   await closeUpgradesForLaterMove(rollerActor?.id ?? null, resolution._id ?? null).catch(err =>
     console.warn(`${MODULE_ID} | closing earlier move cards' upgrades failed:`, err?.message ?? err));
-  return { unopened };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

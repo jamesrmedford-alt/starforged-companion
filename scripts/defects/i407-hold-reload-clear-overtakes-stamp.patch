@@ -1,0 +1,16 @@
+Defect: a held move's stamp writes are not kept in order: a clear sent while its stamp is on its way reads no stamp and writes nothing, and the stamp lands after it, so a hold that ran is read back at the next load (FORCED-MOVE-HOLD-RELOAD)
+Tests: tests/unit/heldMoves.test.js
+Catches: a clear waits for the stamp still on its way
+
+diff --git a/src/moves/heldMoves.js b/src/moves/heldMoves.js
+--- a/src/moves/heldMoves.js
++++ b/src/moves/heldMoves.js
+@@ -80,7 +80,7 @@
+  */
+ function onChain(id, task, fallback) {
+   const prev = _chains.get(id) ?? null;
+-  const next = (prev ? settledWithin(prev, WORLD_WRITE_WAIT_MS, `held move: message ${id}'s earlier stamp`) : Promise.resolve())
++  const next = Promise.resolve()
+     .then(task)
+     .catch(err => {
+       console.warn(`${MODULE_ID} | held move: message ${id}'s stamp:`, err?.message ?? err);

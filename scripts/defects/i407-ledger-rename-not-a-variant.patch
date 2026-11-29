@@ -1,0 +1,18 @@
+Defect: the long haul's ledger takes no rename's new name as a variant — a right answer that calls the renamed person by her new name ("Okoro's ledger") is scored lost (LEDGER-RENAME-NOT-A-VARIANT)
+Tests: tests/unit/exploreLongHaul.test.js
+Catches: a rename's new name is a variant from the rename on
+Catches: and only from the rename on; a refusal said of her by the new name refuses
+Catches: a run's renames are its done `renamed` beats
+
+diff --git a/test/ci/playwright/lib/ledger.mjs b/test/ci/playwright/lib/ledger.mjs
+--- a/test/ci/playwright/lib/ledger.mjs
++++ b/test/ci/playwright/lib/ledger.mjs
+@@ -127,7 +127,7 @@
+     ...(Array.isArray(fact.anchor) ? { anchor: extend(fact.anchor) } : {}),
+     ...(Array.isArray(fact.refusals) ? { refusals: fact.refusals.map(r => (Array.isArray(r?.subject) ? { ...r, subject: extend(r.subject) } : r)) } : {}),
+   };
+-  return changed ? next : fact;
++  return fact;
+ }
+ 
+ /**

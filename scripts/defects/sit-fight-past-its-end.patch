@@ -1,0 +1,26 @@
+Defect: issue #405 situation S22 — a blow in an open fight is told nothing of the fight's end, as before 49303521's FIGHT-PAST-ITS-END fix: Gain Ground, Strike, Clash and React Under Fire oblige no NOT SO [foe], so a hit struck before Take Decisive Action is never told the fight is not decided (round 8's a38–a43, the track full from a39: the cutter told "drifting dead", a "hulk", "a dead thing with no guns left")
+Tests: tests/unit/situationFightBlowNotItsEnd.test.js
+Catches: its contract holds
+
+diff --git a/src/moves/contracts/table.js b/src/moves/contracts/table.js
+index 83262f3..08f6dd5 100644
+--- a/src/moves/contracts/table.js
++++ b/src/moves/contracts/table.js
+@@ -150,13 +150,13 @@ export const MOVE_CONTRACTS = Object.freeze({
+   // ── Combat ──────────────────────────────────────────────────────────────
+   enter_the_fray: row({ group: "combat", target: "fight", makes: ["fight"], obliges: ["fight"],
+     trigger: "When you initiate combat or are forced into a fight, envision your objective and give it a rank." }),
+-  gain_ground: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("in_control", { instead: "react_under_fire" })], makes: ["progress:fight"], obliges: ["foe"],
++  gain_ground: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("in_control", { instead: "react_under_fire" })], makes: ["progress:fight"],
+     trigger: "When you are in control and take action in a fight to reinforce your position or move toward an objective, envision your approach and roll." }),
+-  strike: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("in_control", { instead: "clash" })], makes: ["progress:fight"], obliges: ["foe"],
++  strike: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("in_control", { instead: "clash" })], makes: ["progress:fight"],
+     trigger: "When you are in control and assault a foe at close quarters, roll +iron; when you attack at a distance, roll +edge." }),
+-  clash: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("bad_spot", { instead: "strike" })], makes: ["progress:fight"], obliges: ["foe"],
++  clash: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("bad_spot", { instead: "strike" })], makes: ["progress:fight"],
+     trigger: "When you are in a bad spot and fight back against a foe at close quarters, roll +iron; when you exchange fire at a distance, roll +edge." }),
+-  react_under_fire: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("bad_spot", { instead: "gain_ground" })], obliges: ["foe"],
++  react_under_fire: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT, POSITION("bad_spot", { instead: "gain_ground" })],
+     trigger: "When you are in a bad spot and take action in a fight to avoid danger or overcome an obstacle, envision your approach and roll." }),
+   take_decisive_action: row({ group: "combat", target: "fight", requires: [OPEN_FIGHT], ends: ["fight"],
+     trigger: "When you seize an objective in a fight, envision how you take decisive action." }),

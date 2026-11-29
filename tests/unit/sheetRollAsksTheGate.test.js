@@ -6,9 +6,11 @@
  * progress roll made on the system's own sheet has happened — the module's
  * payoff for it (index.js registerNativeFulfilConsequenceHook →
  * payNativeProgressRoll) asks the move gate first. A Forge a Bond on a bond
- * the sheet holds forged already, a Fulfill Your Vow with no open vow, pays
- * nothing, and the GMs are whispered why (it was a debug line). On the
- * multi-client harness: the canonical GM pays, once.
+ * the sheet holds forged already pays nothing, and the GMs are whispered why
+ * (it was a debug line). A Fulfill Your Vow is asked of the vow it rolled, by
+ * its id: a vow ticked complete by hand before its roll is paid by a hit, once
+ * (issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL); a forsaken or paid one is not.
+ * On the multi-client harness: the canonical GM pays, once.
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from "vitest";
@@ -19,6 +21,7 @@ import { CampaignStateSchema } from "../../src/schemas.js";
 let table, vow, bondItem;
 const notices = () => table.cards(f => f.cannotMake);
 const sheet   = (actorId) => table.actors.get(actorId);
+const quests  = () => table.world.campaignState().legacyTracks?.quests?.ticks ?? 0;
 
 /** The vendor's progress-roll card: JSON HTML-escaped inside a single-quoted attribute. */
 function nativeProgressCard({ source, value, dice }) {
@@ -94,12 +97,56 @@ describe("a progress roll on the sheet: its payoff asks the move gate", () => {
     expect(notice.whisper).toEqual(["gm-1"]);
   }, 30_000);
 
-  it("a Fulfill Your Vow with no open vow anywhere: no payoff, the GMs told why", async () => {
+  // Issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL — the maintainer's decision
+  // (2026-11-29): a vow ticked complete on the sheet by hand before its
+  // Fulfill Your Vow roll, not yet paid and not forsaken, is paid when that
+  // roll comes. The gate was asked of no vow: with no other vow open the
+  // payoff was refused ("no open vow"), and the GMs whispered "No payoff".
+  it("a vow ticked complete by hand before its roll, no other vow open: the hit pays it, once", async () => {
     vow.system.completed = true;
+    await rollOnSheet("Find Chen", { value: 8, dice: [1, 2] });
+    expect(notices(), "no refusal").toEqual([]);
+    expect(vow.flags[MODULE_ID].fulfilPaid).toBe(true);
+    expect(quests(), "the quests legacy is marked").toBeGreaterThan(0);
+  }, 30_000);
+
+  it("…and a second roll of it is told it is fulfilled: no second payoff", async () => {
+    vow.system.completed = true;
+    await rollOnSheet("Find Chen", { value: 8, dice: [1, 2] });
+    const paid = quests();
     await rollOnSheet("Find Chen", { value: 8, dice: [1, 2] });
     const told = notices();
     expect(told).toHaveLength(1);
-    expect(told[0].flags[MODULE_ID].cannotMake).toMatchObject({ moveId: "fulfill_your_vow", code: "open-vow" });
+    expect(told[0].flags[MODULE_ID].cannotMake).toMatchObject({ moveId: "fulfill_your_vow", code: "open-vow", why: '"Find Chen" is fulfilled' });
+    expect(told[0].content).toContain("No payoff");
+    expect(quests()).toBe(paid);
+  }, 30_000);
+
+  it("a forsaken vow rolled on the sheet while another vow is open pays nothing — the GMs told it was forsaken", async () => {
+    vow.system.completed = true;
+    vow.flags[MODULE_ID].forsaken = true;
+    sheet("pc-kira").items.contents.push(progressItem("vow-ship", "Guard the Ship", "vow", 8, { [MODULE_ID]: { vowId: "vow-ship" } }));
+    await rollOnSheet("Find Chen", { value: 8, dice: [1, 2] });
+    const told = notices();
+    expect(told).toHaveLength(1);
+    expect(told[0].flags[MODULE_ID].cannotMake).toMatchObject({ moveId: "fulfill_your_vow", code: "open-vow", why: '"Find Chen" was forsaken' });
     expect(vow.flags[MODULE_ID].fulfilPaid).toBeUndefined();
+    expect(quests()).toBe(0);
+  }, 30_000);
+
+  it("a miss on a vow ticked by hand, another vow open: no recommit offered — its press refuses a closed vow", async () => {
+    vow.system.completed = true;
+    sheet("pc-kira").items.contents.push(progressItem("vow-ship", "Guard the Ship", "vow", 8, { [MODULE_ID]: { vowId: "vow-ship" } }));
+    await rollOnSheet("Find Chen", { value: 1, dice: [9, 10] });
+    expect(table.cards(f => f.vowRecommitOfferCard)).toEqual([]);
+    expect(notices().map(n => n.flags[MODULE_ID].cannotMake.why)).toEqual(['"Find Chen" is fulfilled']);
+  }, 30_000);
+
+  it("control: an open vow's miss still offers the recommit, and its hit pays it", async () => {
+    await rollOnSheet("Find Chen", { value: 1, dice: [9, 10] });
+    expect(table.cards(f => f.vowRecommitOfferCard)).toHaveLength(1);
+    await rollOnSheet("Find Chen", { value: 8, dice: [1, 2] });
+    expect(vow.flags[MODULE_ID].fulfilPaid).toBe(true);
+    expect(notices()).toEqual([]);
   }, 30_000);
 });

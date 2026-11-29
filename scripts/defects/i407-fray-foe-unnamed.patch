@@ -1,0 +1,16 @@
+Defect: a forced Enter the Fray whose card named no foe keeps only its reading's stat and stakes, so the fight it offers is "the enemy" (FIGHT-FOE-UNNAMED)
+Tests: tests/unit/statEnrichment.test.js tests/unit/situationFightOpenedByFiring.test.js
+Catches: an Enter the Fray its card named no foe takes the reading's foe and rank
+Catches: its contract holds: the player's own shots are told as made
+
+diff --git a/src/moves/statEnrichment.js b/src/moves/statEnrichment.js
+--- a/src/moves/statEnrichment.js
++++ b/src/moves/statEnrichment.js
+@@ -565,7 +565,6 @@
+     return null;
+   }
+   if (reading?.stakes && typeof reading.stakes === "object") interpretation.stakes = reading.stakes;
+-  readFrayFoe(interpretation, reading);
+   if (stats.length < 2 || !stats.includes(reading?.statUsed)) return null;
+   interpretation.statUsed = reading.statUsed;
+   // A forced Heal's situation is read with its stat (issue #330 D4).

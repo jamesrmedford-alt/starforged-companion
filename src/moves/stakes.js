@@ -274,6 +274,20 @@ export function statedTargetLands(stakes, move = null) {
   return !(s.move === "companion_takes_a_hit" && move?.moveId === "heal");
 }
 
+/**
+ * Whether the stated hit promises a name — "You find a name or trail showing
+ * who sent the Cinder Wren." (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT): a
+ * search's hit on such stakes, while a who-vow's plan is hidden, owes that
+ * plan the name it finds (narrator.js vowPlanOwedFor → [named]). The word
+ * "name" or "names", whole, in the hit line. Pure.
+ *
+ * @param {Object|null} stakes — the interpretation's (normaliseStakes')
+ * @returns {boolean}
+ */
+export function stakesPromiseAName(stakes) {
+  return /\bnames?\b/i.test(String(stakes?.hit ?? ""));
+}
+
 /** The lines a dialog shows: the hit, and the miss when it is the price. Empty for no stakes. */
 export function stakesShown(stakes) {
   if (!stakes) return [];

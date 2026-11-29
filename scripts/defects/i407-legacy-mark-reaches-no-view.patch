@@ -1,0 +1,19 @@
+Defect: a move's legacy mark is the shared track's mirror on every sheet — no sheet write carries the move's cause, so the session record holds it as mirror changes alone and the Session Log, the recap's and the summary's sources and the Chronicle's facts tell it nowhere (LEGACY-MARK-REACHES-NO-VIEW)
+Tests: tests/unit/legacyMarkOnTheRecord.test.js
+Catches: on the record: the roller's sheet change is the move's
+Catches: in every view: the Session Log page
+Catches: `!bond`'s strong hit
+Catches: a vow fulfilled on the sheet
+
+diff --git a/src/multiplayer/sharedLegacies.js b/src/multiplayer/sharedLegacies.js
+--- a/src/multiplayer/sharedLegacies.js
++++ b/src/multiplayer/sharedLegacies.js
+@@ -81,7 +81,7 @@
+   const written = [];
+   const failed  = [];
+   const sheets = pcs ?? getPlayerActors();
+-  const credited = cause ? (sheets.find(a => a?.id === creditedTo) ?? sheets[0] ?? null) : null;
++  const credited = null;   // DEFECT: every sheet's mark is the mirror's
+   for (const actor of sheets) {
+     try {
+       const options = actor === credited

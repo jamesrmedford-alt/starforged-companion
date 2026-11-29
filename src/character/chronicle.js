@@ -37,11 +37,20 @@ const JOURNAL_PREFIX = 'Chronicle — ';
  * @returns {Promise<void>}
  */
 export async function addChronicleEntry(actorId, entry) {
+  // An automatic entry is a view of its narration event (`eventId`): one
+  // whose narration no longer tells its beat — an upgrade superseded it while
+  // the scribe's call was out — is not written. One written before the
+  // supersede landed is taken back by it, queued behind this write on the
+  // actor's chain (record/chronicleView.js retractSuperseded;
+  // CHRONICLE-SUPERSEDED-ENTRY-STAYS).
+  const tells = entry?.automated === true && typeof entry.eventId === 'string' && entry.eventId
+    ? (await import('../record/chronicleView.js')).entryTellsItsBeat
+    : null;
   // Checked at the write's turn on the actor's chain: an automatic entry
   // whose narration the X-Card removed meanwhile is not written — one written
   // before the pause landed is taken back by the X-Card's finish, queued
   // behind it (retractNarrationChronicle, XCARD-CHRONICLE).
-  return writeChronicle(actorId, entries => (isNarrationXCarded(entry?.narrationId)
+  return writeChronicle(actorId, entries => (isNarrationXCarded(entry?.narrationId) || (tells && !tells(entry))
     ? null
     : [...entries, buildEntry(entry)]), { create: true });
 }
@@ -77,15 +86,22 @@ export async function retractNarrationChronicle(narrationIds) {
  * (record/chronicleView.js), and it is the Chronicle's one writer — on each
  * actor's write chain. Never creates a journal. Fail-open per character.
  *
- * @param {{ narrationIds?: string[], eventIds?: string[] }} from
+ * A supersede (Burn Momentum, Improve Result) takes back the same way the
+ * superseded narrations' entries that no longer read their beat —
+ * `stillReads(entry)`, the entry's `sourceHash` against the record
+ * (record/chronicleView.js entryReadsItsBeat): one that does stays
+ * (CHRONICLE-SUPERSEDED-ENTRY-STAYS).
+ *
+ * @param {{ narrationIds?: string[], eventIds?: string[], stillReads?: (entry: Object) => boolean }} from
  * @returns {Promise<number>} entries removed
  */
-export async function retractChronicleOfNarrations({ narrationIds = [], eventIds = [] } = {}) {
+export async function retractChronicleOfNarrations({ narrationIds = [], eventIds = [], stillReads = null } = {}) {
   const narrations = new Set((narrationIds ?? []).filter(id => typeof id === 'string' && id));
   const events = new Set((eventIds ?? []).filter(id => typeof id === 'string' && id));
   if (!narrations.size && !events.size) return 0;
   return removeChronicleEntries(entry => entry?.automated === true && entry.pinned !== true && entry.playerEdited !== true
-    && (narrations.has(entry.narrationId) || events.has(entry.eventId)));
+    && (narrations.has(entry.narrationId) || events.has(entry.eventId))
+    && !(typeof stillReads === 'function' && stillReads(entry)));
 }
 
 /** Remove the entries `drop` names from every character's Chronicle. */
@@ -325,6 +341,18 @@ function addableEntry(raw, gm) {
     automated: raw.automated === true,
     // The narration an automatic entry was written from (XCARD-CHRONICLE).
     ...(typeof raw.narrationId === 'string' && /^[\w-]{1,64}$/.test(raw.narrationId) ? { narrationId: raw.narrationId } : {}),
+    // …its event on the session record, and the hash of what the scribe was
+    // given (issue #382 slice 4): read by a strike and a supersede. Dropped
+    // here, neither was ever stored (CHRONICLE-SUPERSEDED-ENTRY-STAYS).
+    ...entrySourceOf(raw),
+  };
+}
+
+/** An automatic entry's record source — its narration event and the hash of what its scribe was given — as it may be stored. */
+function entrySourceOf(raw) {
+  return {
+    ...(typeof raw?.eventId === 'string' && /^[\w-]{1,64}$/.test(raw.eventId) ? { eventId: raw.eventId } : {}),
+    ...(typeof raw?.sourceHash === 'string' && /^[0-9a-f]{8}$/.test(raw.sourceHash) ? { sourceHash: raw.sourceHash } : {}),
   };
 }
 
@@ -537,6 +565,7 @@ function buildEntry(entry) {
     pinned:     false,
     playerEdited: false,
     ...(typeof entry.narrationId === 'string' && entry.narrationId ? { narrationId: entry.narrationId } : {}),
+    ...entrySourceOf(entry),
   };
 }
 

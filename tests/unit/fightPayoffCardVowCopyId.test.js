@@ -195,7 +195,7 @@ describe('the fulfilment\'s payoff-failure card names a sheet vow whose vowId st
     failWrites(table, w => w.kind === 'actor.update' && w.id === 'conn-sable');
     await fulfilOnSheet();
     const [card] = failCards();
-    expect(card.flags[MODULE_ID].steps, 'the deepen was refused (setup)').toEqual([{ step: 'deepen', connectionName: 'Sable', marks: 2 }]);
+    expect(card.flags[MODULE_ID].steps, 'the deepen was refused (setup)').toEqual([{ step: 'deepen', connectionName: 'Sable', marks: 2, by: { move: 'fulfill_your_vow', res: null } }]);
     expect(ticks()).toBe(0);
 
     await pressDeepen(victory);

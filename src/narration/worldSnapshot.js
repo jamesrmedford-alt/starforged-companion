@@ -17,7 +17,9 @@
  * entity card, a faction, a threat, a lore entry, an earlier session's
  * summary, a hidden plan — each `{ key, section, text }`, its key a stable id.
  *   - collectWorldUnits reads the world into units (Foundry reads; fail-open
- *     a section);
+ *     a section) — a person's card with where the session record has them,
+ *     as the per-beat card is (whereabouts.js withCardWhereabouts): a change
+ *     of it rides under CHANGED SINCE THE SNAPSHOT as any changed card does;
  *   - renderWorldSnapshot lays units out as the block: sections in a fixed
  *     order, units sorted by key, so the same records give the same text in
  *     any input order. No timestamp and no count is rendered;
@@ -51,6 +53,8 @@ import {
 import { listSkeletons, skeletonsEnabled } from '../world/secrets.js';
 import { tableVows, distinctOpenVows, trackVowName } from '../session/openThreads.js';
 import { earlierSessionStories } from '../record/summaryView.js';
+import { readRecord } from '../record/read.js';
+import { withCardWhereabouts } from '../factContinuity/whereabouts.js';
 import { formatEntityCard, formatSnapshotPlan, SNAPSHOT_BLOCK_HEADING, SNAPSHOT_PLANS_HEADING, loreLine } from './narratorPrompt.js';
 
 const MODULE_ID = 'starforged-companion';
@@ -165,6 +169,16 @@ function safely(label, fn) {
   }
 }
 
+/** The campaign's session record (record/read.js), or null when it cannot be read — the people's cards then say what their records hold. */
+function campaignRecord() {
+  try {
+    return readRecord({ session: 'campaign' });
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | world snapshot: the record was not read for where people are:`, err?.message ?? err);
+    return null;
+  }
+}
+
 /** The host ids of the sites no expedition has charted yet: each sector's discovery records not yet discovered. */
 function unchartedSiteIds(campaignState) {
   const ids = new Set();
@@ -195,9 +209,20 @@ function recordedEntities(campaignState) {
   return out;
 }
 
-/** An entity's card, its heading carrying the id IN PLAY NOW names it by. */
-function entityUnit(entity) {
-  const card = formatEntityCard(entity.record, entity.type);
+/**
+ * An entity's card, its heading carrying the id IN PLAY NOW names it by. A
+ * person's card says where the record has them (`whereabouts`, read once by
+ * collectWorldUnits — whereabouts.js withCardWhereabouts): with the snapshot
+ * on, the default, this is the card the narrator reads, and it was the stored
+ * record alone — a LAST KNOWN spot with no place, and never a LAST SEEN line
+ * (LAST-KNOWN-SPOT-WITH-NO-PLACE).
+ *
+ * @param {{ id: string, type: string, name: string, record: Object }} entity
+ * @param {{ campaignState: Object, read: Object|null }|null} [whereabouts]
+ */
+function entityUnit(entity, whereabouts = null) {
+  const record = entity.type === 'connection' && whereabouts ? withCardWhereabouts(entity.record, whereabouts) : entity.record;
+  const card = formatEntityCard(record, entity.type);
   if (!card) return null;
   const [heading, ...rest] = card.split('\n');
   return unit(entityUnitKey(entity.id), 'entities', [`${heading} (id ${entity.id})`, ...rest].join('\n'),
@@ -384,10 +409,15 @@ function memoryUnits(campaignState, { progressTracks = [], summaries = true } = 
   return out;
 }
 
-/** Every active plan: a decided one as UNREVEALED shows it, an undecided one by its rolls. */
-function planUnits() {
+/**
+ * Every active plan: a decided one as UNREVEALED shows it, an undecided one by
+ * its rolls — its subject by the name it goes by now (narratorPrompt.js
+ * planSubjectName: by its id where it has one, else in the names the table
+ * changed — known-issues PLAN-SUBJECT-KEEPS-OLD-NAME).
+ */
+function planUnits(nameChanges = null) {
   if (!skeletonsEnabled()) return [];
-  return listSkeletons().map(record => unit(planUnitKey(record.id), 'plans', formatSnapshotPlan(record),
+  return listSkeletons().map(record => unit(planUnitKey(record.id), 'plans', formatSnapshotPlan(record, { nameChanges }),
     { label: record.subject?.name ?? '', decided: !!record.truth }));
 }
 
@@ -406,14 +436,16 @@ function planUnits() {
  */
 export function collectWorldUnits(campaignState, { progressTracks = [], summaries = true, include = {} } = {}) {
   const entities = safely('recorded entities', () => recordedEntities(campaignState));
+  // Where the record has the people, for their cards: the campaign's record, read once.
+  const whereabouts = entities.some(e => e.type === 'connection') ? { campaignState, read: campaignRecord() } : null;
   return [
     ...safely('sectors',  () => [...(campaignState?.sectors ?? []).map(s => sectorUnit(s, entities)), noSectorPeopleUnit(entities)]),
-    ...safely('entity cards', () => entities.map(entityUnit)),
+    ...safely('entity cards', () => entities.map(e => entityUnit(e, whereabouts))),
     ...(include.factions === false ? [] : safely('factions', () => factionUnits(campaignState))),
     ...(include.threats  === false ? [] : safely('threats',  () => threatUnits())),
     ...(include.lore     === false ? [] : safely('lore',     () => loreUnits(campaignState))),
     ...safely('earlier sessions', () => memoryUnits(campaignState, { progressTracks, summaries })),
-    ...safely('hidden plans', () => planUnits()),
+    ...safely('hidden plans', () => planUnits(campaignState?.nameChanges ?? null)),
   ];
 }
 

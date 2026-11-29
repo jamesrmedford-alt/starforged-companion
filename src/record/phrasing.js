@@ -60,7 +60,7 @@ export function moveText(move) {
     ? `${OUTCOMES[move.upgraded.from] ?? move.upgraded.from ?? '?'}, made a ${OUTCOMES[move.outcome] ?? move.outcome ?? '?'} by ${move.upgraded.how === 'burn' ? 'burning momentum' : 'an asset'}`
     : (OUTCOMES[move.outcome] ?? move.outcome ?? '');
   const hit = move.outcome === 'strong_hit' || move.outcome === 'weak_hit';
-  const spend = hit && SPENDS[move.moveId] ? ` — ${SPENDS[move.moveId]}` : '';
+  const spend = hit && SPENDS[move.moveId] ? ` — ${move.spent ? SPENT[move.moveId] : SPENDS[move.moveId]}` : '';
   return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}${spend}`;
 }
 
@@ -72,6 +72,13 @@ export function moveText(move) {
  * work not yet done (issue #404, REPAIR-TOLD-DONE-BY-THE-SUMMARY).
  */
 const SPENDS = Object.freeze({ repair: 'the work begun, its repair points still to spend' });
+
+/**
+ * …and once its card's spend is on record (`move.spent`, read.js): the points
+ * spent. "Still to spend" stood beside what they mended (issue #407,
+ * REPAIR-SPENT-TOLD-UNSPENT); what they mended is the spend's own line.
+ */
+const SPENT = Object.freeze({ repair: 'the work begun, its repair points spent' });
 
 const TRACK_KINDS = Object.freeze({
   combat: 'fight', expedition: 'expedition', scene_challenge: 'scene challenge', connection: 'connection', vow: 'vow',

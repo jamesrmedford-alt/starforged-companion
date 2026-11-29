@@ -57,6 +57,21 @@ async function decidedThreat(over = {}) {
   return plansOf(table).find(p => p.kind === 'threat');
 }
 
+/**
+ * The plan's subject linked to an NPC card that goes by another name now — a
+ * card renamed since the plan was made (known-issues PLAN-SUBJECT-KEEPS-OLD-
+ * NAME): the plan keeps the name it was made under, "the escort".
+ */
+async function linkedToCaptainReyes(plan) {
+  table.addActor({ id: 'npc-reyes', name: 'Captain Reyes', type: 'character',
+    flags: { [MODULE_ID]: { entityType: 'connection', connection: { _id: 'rec-reyes', name: 'Captain Reyes' } } } });
+  const { updateSkeleton } = await secrets();
+  await gmOf(table).run(() => updateSkeleton(plan.id, r => ({ ...r, subject: { type: 'entity', id: 'npc-reyes', name: r.subject.name } }),
+    { byGm: true, keepStamp: true }));
+  expect(planOf(plan.id).subject).toEqual({ type: 'entity', id: 'npc-reyes', name: 'the escort' });
+  return planOf(plan.id);
+}
+
 describe('issue #353 Phase 3 — a threat\'s escalation is paced by its clock', () => {
   it('a decided threat gets a 4-segment tension clock, stamped with the narration that decided it', async () => {
     const plan = await decidedThreat();
@@ -88,6 +103,19 @@ describe('issue #353 Phase 3 — a threat\'s escalation is paced by its clock', 
     expect(planOf(plan.id).escalation.every(e => e.done)).toBe(true);
     expect(stored().clocks.find(c => c._id === plan.clockId).active).toBe(false);
   }, 60_000);
+
+  it('the vignette names the plan it paces by its subject\'s name now — a card renamed since it was made (PLAN-SUBJECT-KEEPS-OLD-NAME)', async () => {
+    const plan = await linkedToCaptainReyes(await decidedThreat());
+    const { narrateClockAdvancement } = await gmOf(table).import('../../src/narration/narrator.js');
+    table.replies = reply({});
+    const clocks = await gmOf(table).import('../../src/clocks/clocks.js');
+    await onGm(table, () => clocks.adjustClockSegments(plan.clockId, 4));
+    await onGm(table, () => narrateClockAdvancement({
+      clock: { _id: plan.clockId, name: 'the escort', type: 'tension', filled: 4, segments: 4, triggered: true },
+      campaignState: foundry.utils.deepClone(game.settings.get(MODULE_ID, 'campaignState')),
+    }));
+    expect(lastCall().userText).toContain('It paces Captain Reyes under UNREVEALED: what happens now is its next escalation step — "It asks again, closer"');
+  }, 40_000);
 
   it('a significant threat\'s clock is the campaign\'s (6 segments, rolled at Begin a Session)', async () => {
     const s = await secrets();
@@ -192,6 +220,16 @@ describe('issue #353 Phase 3 — a chosen complication plays the plan\'s next st
     const call = narrationCallsOf(table).find(c => /The player chose a complication/.test(c.userText ?? ''));
     expect(call.userText).toContain('It is the next escalation step of the escort under UNREVEALED: "It asks again, closer"');
     expect(planOf(plan.id).escalation[0].done).toBe(true);
+  }, 40_000);
+
+  it('the step is told by the plan\'s subject\'s name now — a card renamed since it was made (PLAN-SUBJECT-KEEPS-OLD-NAME)', async () => {
+    await linkedToCaptainReyes(await decidedThreat());
+    const { runSufferResolution } = await gmOf(table).import('../../src/moves/sufferDialog.js');
+    table.replies = reply({});
+    await onGm(table, () => runSufferResolution([{ kind: 'complication', scope: 'destination', label: 'Complication at destination' }],
+      game.actors.get('pc-kira')));
+    const call = narrationCallsOf(table).find(c => /The player chose a complication/.test(c.userText ?? ''));
+    expect(call.userText).toContain('It is the next escalation step of Captain Reyes under UNREVEALED: "It asks again, closer"');
   }, 40_000);
 });
 

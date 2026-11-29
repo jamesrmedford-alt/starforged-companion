@@ -145,3 +145,38 @@ describe("issue #364 ATTEMPT-FULFIL-NO-ID-CARD — 🏁 on a victory card with n
     expect(vowOf(kira, "v-guard").system.completed).toBe(false);
   }, 30_000);
 });
+
+// Issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW: a 🏁 with nothing to roll — the
+// card's vow on no sheet by its name, and no vow open to ask among. At a
+// table with no player character, a GM's press on a card with no actor
+// rolled Fulfill Your Vow against no progress — a certain miss — and offered
+// a recommit for a vow on no sheet (the move gate read no roller, and an
+// unknown holds); with one, the forced move was posted and the gate's
+// not-rolled notice refused it. Now the press itself is refused, in plain words.
+describe("issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW — 🏁 pressed by a GM, no actor on the card, no open vow left", () => {
+  const refused = () => table.cards(f => f.pressRefusedNotice);
+
+  it.each([
+    ["no player character at the table", () => { table.actors.delete("pc-kira"); }],
+    ["a player character holding no open vow", () => { dropVow(kira, "v-beacon"); dropVow(kira, "v-guard"); }],
+  ])("%s: nothing is rolled — the GM is told why, and the 🏁 is not spent", async (_what, clear) => {
+    clear();
+    await gm.run(() => index.postFightVowMilestoneCard("Bring the beacon home", 2, null, {}));
+    await table.settle(); await table.drain();
+    const card = victory();
+    expect(card.flags[MODULE_ID], "a card with no actor and no vow id (setup)").toMatchObject({ actorId: null, vowId: null });
+
+    control.dice = [0.25, 0.45, 0.9];
+    await table.client("gm-1").click(card._id, FULFIL);
+    await table.settle(); await table.drain();
+
+    expect(forced(), "no Fulfill Your Vow posted").toEqual([]);
+    expect(table.cards(f => f.moveResolution), "nothing rolled").toEqual([]);
+    expect(table.cards(f => f.vowRecommitOfferCard), "no recommit for a vow on no sheet").toEqual([]);
+    expect(refused()).toHaveLength(1);
+    expect(refused()[0].flags[MODULE_ID].cannotMake).toMatchObject({ moveId: "fulfill_your_vow", code: "open-vow", hard: true });
+    expect(refused()[0].content).toContain("No Fulfill Your Vow — the vow this victory served, “Bring the beacon home”, is on no character's sheet");
+    expect(refused()[0].whisper).toContain("gm-1");
+    expect(table.world.message(card._id).flags[MODULE_ID].fulfilAttempted ?? false, "the card is not claimed").toBe(false);
+  }, 30_000);
+});

@@ -50,7 +50,7 @@ describe("the waypoint's \"Mark expedition progress\" with no expedition open", 
     listProgressTracks.mockResolvedValue([{ id: "e1", type: "expedition", label: "To the Drift", completed: false }]);
     const [result] = await runSufferResolution([{ kind: "expedition-progress", count: 1 }], game.actors.get("pc-mira"), {});
     expect(result).toMatchObject({ kind: "expedition-progress", trackId: "e1" });
-    expect(markProgressById).toHaveBeenCalledWith("e1");
+    expect(markProgressById).toHaveBeenCalledWith("e1", 1, { by: null });   // a pick with no card: no `by` (RECORD-BY-GAPS)
   });
 });
 

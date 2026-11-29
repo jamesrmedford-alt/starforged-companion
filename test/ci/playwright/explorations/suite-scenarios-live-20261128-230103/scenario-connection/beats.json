@@ -1,0 +1,182 @@
+[
+  {
+    "id": "c1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "c2",
+    "n": 2,
+    "session": 1,
+    "title": "Meet someone and make them a connection",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a3",
+      "a4",
+      "a5"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a5",
+    "detail": "Tamsin Vey is a dangerous connection held by Mira Kestrel; its bond Item reads 0 ticks; make_a_connection was rolled and there is still one card",
+    "progress": 1,
+    "sinceProgress": 2,
+    "lines": 2,
+    "linesAtProgress": 1,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a5",
+        "moveId": "make_a_connection",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "c3",
+    "n": 3,
+    "session": 1,
+    "title": "Develop Your Relationship: a favour for her",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a6",
+      "a7"
+    ],
+    "enteredAt": "a5",
+    "doneAt": "a7",
+    "detail": "the relationship with Tamsin Vey went from 0 to 8 of 40 ticks",
+    "progress": 1,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 1,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a7",
+        "moveId": "develop_your_relationship",
+        "outcome": null,
+        "noRoll": true
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "c4",
+    "n": 4,
+    "session": 1,
+    "title": "Develop Your Relationship again: a risk for her",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a8",
+      "a9",
+      "a10"
+    ],
+    "enteredAt": "a7",
+    "doneAt": "a10",
+    "detail": "the relationship with Tamsin Vey went from 8 to 16 of 40 ticks",
+    "progress": 0,
+    "sinceProgress": 3,
+    "lines": 2,
+    "linesAtProgress": 0,
+    "lastResort": true,
+    "lastResortGivenAt": 1,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 2,
+        "step": "a10"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a9",
+        "moveId": "compel",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a10",
+        "moveId": "develop_your_relationship",
+        "outcome": null,
+        "noRoll": true
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "c5",
+    "n": 5,
+    "session": 1,
+    "title": "Forge a Bond",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a11",
+      "a12"
+    ],
+    "enteredAt": "a10",
+    "doneAt": "a12",
+    "detail": "a bond is forged with Tamsin Vey (dangerous), its track at 16 ticks",
+    "progress": 16,
+    "sinceProgress": 2,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": true,
+    "lastResortGivenAt": 1,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a12",
+        "moveId": "forge_a_bond",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  }
+]

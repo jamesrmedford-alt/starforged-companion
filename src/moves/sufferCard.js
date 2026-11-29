@@ -893,8 +893,11 @@ async function handleSufferPick(message, dataset) {
   // forced move that names this card, so a roll that is then not made
   // re-opens it (cardActions.js releaseSourceCard — issue #347 AB06).
   // `recordRes`: the move this pick pays for, as the session record groups
-  // its sheet changes (issue #382) — a key of the record's alone.
-  const results = await runSufferResolution(calls, actor, { ...executorOpts, sufferCardId: message.id ?? null, recordRes: f.resolutionId ?? null });
+  // its sheet changes (issue #382) — a key of the record's alone; and
+  // `recordMove`, that move's id, for the `by` of a track it marks (D12,
+  // RECORD-BY-GAPS).
+  const results = await runSufferResolution(calls, actor, { ...executorOpts, sufferCardId: message.id ?? null, recordRes: f.resolutionId ?? null,
+    recordMove: typeof f.moveId === "string" && f.moveId ? f.moveId : null });
   // A resist roll whose post the world refused rolled nothing: the card is
   // handed back, and its move's Burn / Improve with it, as when a posted roll
   // is then not made (cardActions.js releaseSourceCard, issue #347 AB06). It

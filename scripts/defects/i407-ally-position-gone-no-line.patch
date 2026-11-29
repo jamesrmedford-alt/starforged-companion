@@ -1,0 +1,18 @@
+Defect: an upgraded Aid Your Ally in a fight skips a gone ally's position change and its card says nothing (ALLY-COMBAT-POSITION-GONE-NO-LINE)
+Tests: tests/unit/upgradeAllyGoneBenefitToNobody.test.js
+Catches: Burn Momentum with the ally gone: their position is nobody's
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -3100,9 +3100,7 @@
+   // upgrade holds to the fight its card named: over, there is none.
+   const allyPosition = next.allyCombatPosition ?? null;
+   const allyMoved = !!allyPosition && allyPosition !== (orig.allyCombatPosition ?? null);
+-  if (allyMoved && allyGone) {
+-    notApplied.push(`${allyPosition === "in_control" ? "in control" : "in a bad spot"} for the character ${rollerActor?.name ?? "the roller"} aided — ${payoffReasonWords("no-pc", { final: true })}`);
+-  } else if (allyMoved && isPlayerCharacterActor(allyActor)) {
++  if (allyMoved && isPlayerCharacterActor(allyActor)) {
+     try {
+       const fight = out.moveFight ?? (upgrade ? null : selectCombatTrack(await listProgressTracks(), moveTarget,
+         { trackId: interpretation?.moveTargetId ?? null }));

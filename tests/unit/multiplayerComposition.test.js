@@ -1,3 +1,4 @@
+/* global expectConsoleError -- tests/setup.js */
 /**
  * STARFORGED COMPANION
  * tests/unit/multiplayerComposition.test.js
@@ -19,6 +20,8 @@
  *   `!truth set` (player, relayed)          → move narration prompt (GM)
  *   Take a Break "move on" (player)         → next action roll's adds (GM pipeline)
  *   move pipeline's roll, on the session record (GM) → `!recap session` (GM)
+ *   move narration card's moveId / outcome (GM) = that roll on the record
+ *                                            (the cards' test seam, issue #407)
  *   Claude key entered / cleared (GM)       → CLAUDE-policy command routing (all)
  *
  * The custom-oracle hop (`!oracle-add` on the GM → `!oracle <id>` on a player)
@@ -62,6 +65,7 @@ vi.mock('../../src/moves/resolver.js', async (importOriginal) => {
 });
 
 import { simulateTable, USERS } from '../helpers/multiClient.js';
+import { claudeFault, scriptClaude } from '../helpers/faults.js';
 import { parseHTML } from '../helpers/cardDom.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 import { resolveMove } from '../../src/moves/resolver.js';
@@ -222,15 +226,19 @@ describe('the move pipeline\'s roll → the session record → the session recap
     (await table.client('gm-1').import('../../src/record/record.js'))._resetRecordForTests();
   });
 
-  /** The session's moves as the GM's record has them: [moveId, match] each. */
-  async function recordedMoves() {
+  /** The session's rolled moves as the GM's record has them, `pick`ed from each beat's move. */
+  async function recordedBeatMoves(pick) {
     const gm = table.client('gm-1');
     const record = await gm.import('../../src/record/record.js');
     await gm.run(() => record.recordSettled());
     const { readRecord } = await gm.import('../../src/record/read.js');
     return gm.run(() => (readRecord({ session: 'sess-1' }).sessions[0]?.beats ?? [])
-      .filter(b => b.move).map(b => [b.move.moveId, b.move.match]));
+      .filter(b => b.move).map(b => pick(b.move)));
   }
+  /** …[moveId, match] each. */
+  const recordedMoves = () => recordedBeatMoves(m => [m.moveId, m.match]);
+  /** …[moveId, outcome] each: the move as resolved, after any upgrade. */
+  const recordedRolls = () => recordedBeatMoves(m => [m.moveId, m.outcome]);
 
   it('a match rolled in the session is named in !recap session', async () => {
     control.dice = [0.65, 0.65, 0.9];   // challenge 7 and 7 — a match
@@ -252,6 +260,28 @@ describe('the move pipeline\'s roll → the session record → the session recap
     expect(recap[0].content).toContain('1 move resolved.');
     expect(recap[0].content).toContain('Kira — Face Danger → Strong Hit');
     expect(recap[0].content).not.toContain('A match was rolled');
+  });
+
+  // The narrator cards' test seam (decisions.md, issue #407): a move narration
+  // card's `moveId` / `outcome` — its fallback card's too — have no module
+  // reader (the record holds the roll), but the playtest runner and the unit
+  // suite read them as the move as resolved. Kept only while they say what the
+  // record says.
+  it("a move's narration card names the move and the outcome its roll has on the record", async () => {
+    control.dice = [0.35, 0.75, 0.4];   // challenge 4 and 8, action die 3 (+iron 2 = 5): a weak hit
+    await narrateMove();
+    const told = table.cards(f => f.narratorCard && f.resolutionId).map(c => c.flags[MODULE_ID]);
+    expect(told.map(f => [f.moveId, f.outcome])).toEqual([['face_danger', 'weak_hit']]);
+    expect(await recordedRolls()).toEqual(told.map(f => [f.moveId, f.outcome]));
+  });
+
+  it('…and so does its fallback card, when the narration fails', async () => {
+    expectConsoleError(/narrateResolution failed/);
+    scriptClaude(table).when(c => c.model === NARRATION_MODEL, claudeFault.serverError());
+    await narrateMove();
+    const told = table.cards(f => f.narrationFallback && f.resolutionId).map(c => c.flags[MODULE_ID]);
+    expect(told.map(f => [f.moveId, f.outcome])).toEqual([['face_danger', 'strong_hit']]);
+    expect(await recordedRolls()).toEqual(told.map(f => [f.moveId, f.outcome]));
   });
 });
 

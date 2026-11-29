@@ -135,6 +135,14 @@ export function normaliseSkeleton(raw) {
     // say that a "new" enemy was this one (issue #354 P2-30). Read wherever
     // the subject's name is: secrets.js subjectNames, selectRelevantSkeletons.
     aliases:       normaliseAliases(raw.aliases, subject.name),
+    // The people a [named] beat wrote into a who-vow's truth (issue #407,
+    // GO-BETWEEN-COUNTED-AS-CULPRIT, the maintainer's call: mark and skip) —
+    // someone acting for the one behind the vow. They stay in the truth; the
+    // readers of whom the truth names as that one leave them out
+    // (goBetweensLeftOut: narrator.js strangersOfWhoPlans, noteRevealFaults).
+    // Written by secrets.js applyPlanSideData; the X-Card's undo restores the
+    // plan as it was, without them.
+    goBetweens:    normaliseGoBetweens(raw.goBetweens),
     question:      text(raw.question, QUESTION_MAX),
     truth,
     wants:         text(raw.wants, TEXT_MAX),
@@ -203,6 +211,21 @@ export function normaliseSkeleton(raw) {
     createdAt:     typeof raw.createdAt === "string" ? raw.createdAt : null,
     updatedAt:     typeof raw.updatedAt === "string" ? raw.updatedAt : null,
   };
+}
+
+/** A plan's go-betweens: trimmed, each once (case aside), at most ALIASES_MAX. */
+function normaliseGoBetweens(names) {
+  const seen = new Set();
+  const out = [];
+  for (const n of Array.isArray(names) ? names : []) {
+    const name = text(n, SUBJECT_MAX);
+    const key = name.toLowerCase();
+    if (!name || seen.has(key)) continue;
+    seen.add(key);
+    out.push(name);
+    if (out.length >= ALIASES_MAX) break;
+  }
+  return out;
 }
 
 /** A plan's other names: trimmed, each once (case aside), never the subject's own, at most ALIASES_MAX. */
@@ -514,20 +537,31 @@ export function applyRevealToSkeleton(record, reveal, { narrationId = null } = {
  *     shows the plan's next clue not yet shown, a line the narration must
  *     tell; and a who-vow's culprit the story has not met (`stranger`) enters
  *     the story by name, on the first milestone that finds them a stranger;
- *   - a Fulfill Your Vow that misses plays the plan's next escalation step.
+ *   - a Fulfill Your Vow that misses plays the plan's next escalation step;
+ *   - a search's hit on stakes that promise a name (`nameOwed`: narrator.js
+ *     vowPlanOwedFor — a Gather Information hit, its vow the roller's one
+ *     open who-vow with a plan), while the truth is hidden: the name it finds
+ *     is someone acting for the one behind the vow, written into the plan by
+ *     the reply that tells it ([named]; CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT,
+ *     the maintainer's call: a go-between only). It forces nothing.
  * What the beat is made to play is marked as it plays (`reveals` — forced:
  * narrator.js applyNarratorSidecar's ctx.reveals), stamped with the
  * narration, so the X-Card on it takes it back. An active, decided vow plan
  * only, and none whose truth the X-Card withheld. Pure.
  *
  * @param {Object|null} plan — normaliseSkeleton's
- * @param {{ moveId?: string|null, outcome?: string|null, stranger?: string|null }} [beat]
- * @returns {{ lines: Array<{ kind: "clue"|"culprit"|"escalation", text: string }>,
- *   reveals: Array<{ id: string, revealed?: string[], advanced?: string }> }}
+ * @param {{ moveId?: string|null, outcome?: string|null, stranger?: string|null, nameOwed?: boolean, vowName?: string|null }} [beat] —
+ *   `vowName`: the vow's name as it stands (its subject's, else)
+ * @returns {{ lines: Array<{ kind: "clue"|"culprit"|"escalation"|"named", text: string, id?: string }>,
+ *   reveals: Array<{ id: string, revealed?: string[], advanced?: string }> }} — `id`: the plan a [named] line writes into
  */
-export function vowPlanOwed(plan, { moveId = null, outcome = null, stranger = null } = {}) {
+export function vowPlanOwed(plan, { moveId = null, outcome = null, stranger = null, nameOwed = false, vowName = null } = {}) {
   const none = { lines: [], reveals: [] };
   if (plan?.kind !== "vow" || plan.status !== "active" || !String(plan.truth ?? "").trim() || plan.truthWithheldBy) return none;
+  if (nameOwed === true) {
+    const vow = String(vowName ?? "").trim() || String(plan.subject?.name ?? "").trim();
+    return plan.truthRevealed || !vow ? none : { lines: [{ kind: "named", text: vow, id: plan.id }], reveals: [] };
+  }
   if (moveId === "reach_a_milestone") {
     const out = { lines: [], reveals: [] };
     const clue = (plan.clues ?? []).find(c => !c.revealed && c.text);
@@ -710,6 +744,56 @@ export function peopleNamedIn(truth, { people = [], exact = [], notNames = [] } 
   const strangers = namesWrittenIn(text, notNames)
     .filter(n => !words(n).some(w => metWords.has(w)) && !met.some(m => m.toLowerCase() === n.toLowerCase()));
   return [...met.map(name => ({ name, met: true })), ...strangers.map(name => ({ name, met: false }))];
+}
+
+/**
+ * The people a who-vow's truth names that a [named] beat's rewrite added
+ * (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT): the names the truth after it
+ * writes or holds of the story's people (peopleNamedIn), and each word of it
+ * written as a name in no sentence's first place — "the broker's runner,
+ * Quint" — that the truth before it did not have. Pure.
+ *
+ * @param {string} before — the truth before the beat
+ * @param {string} after — the truth the beat's reply wrote
+ * @param {{ people?: string[], exact?: string[], notNames?: string[] }} [opts] — storyPeople's
+ * @returns {string[]}
+ */
+export function namesAddedToTruth(before, after, { people = [], exact = [], notNames = [] } = {}) {
+  const old = String(before ?? "");
+  const now = String(after ?? "");
+  if (!now.trim()) return [];
+  const had = new Set(peopleNamedIn(old, { people, exact, notNames }).map(p => p.name.toLowerCase()));
+  const oldWords = new Set(words(old).map(w => w.replace(/['’]s$/, "")));
+  const blocked = new Set((notNames ?? []).flatMap(n => String(n ?? "").toLowerCase().split(/[^\p{L}\p{N}]+/u)).filter(w => w.length >= 3));
+  const out = peopleNamedIn(now, { people, exact, notNames }).map(p => p.name).filter(n => !had.has(n.toLowerCase()));
+  for (const m of now.matchAll(/(?<![.!?]\s|^)(?<=[\s,;:("'“‘—-])\p{Lu}[\p{L}'’-]{2,}/gu)) {
+    const w = m[0].replace(/['’]s$/, "");
+    const key = w.toLowerCase();
+    if (oldWords.has(key) || blocked.has(key) || NOT_A_NAME.has(key) || TITLE_RE.test(w)) continue;
+    if (out.some(n => words(n).includes(key))) continue;
+    out.push(w);
+  }
+  return [...new Set(out)];
+}
+
+/**
+ * What a reader of whom a who-vow's truth names as the one behind it reads
+ * with, its go-betweens left out (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT):
+ * none of the story's people a go-between's name matches, and the go-betweens'
+ * words no name. Pure.
+ *
+ * @param {{ people?: string[], drafts?: string[], notNames?: string[] }} story — storyPeople's
+ * @param {string[]} [goBetweens] — the plan's
+ * @returns {{ people: string[], exact: string[], notNames: string[] }}
+ */
+export function goBetweensLeftOut(story, goBetweens = []) {
+  const gone = new Set((Array.isArray(goBetweens) ? goBetweens : []).flatMap(n => words(n)).filter(w => w.length >= 3));
+  const keep = (n) => !words(n).some(w => gone.has(w));
+  return {
+    people:   (story?.people ?? []).filter(keep),
+    exact:    (story?.drafts ?? []).filter(keep),
+    notNames: [...(story?.notNames ?? []), ...(Array.isArray(goBetweens) ? goBetweens : [])],
+  };
 }
 
 /**

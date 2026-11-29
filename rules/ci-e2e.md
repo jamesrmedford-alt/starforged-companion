@@ -118,7 +118,11 @@ multi-client harness (`tests/helpers/multiClient.js`).
   #340: the window opening in the player's browser, a typed line kept as
   table talk, the GM's Send now, one round card credited to the roller —
   Claude answered by a stub on the GM page's `fetch`, since the canonical GM
-  reads and narrates); a Notes-tab removal crossing clients (issue #364
+  reads and narrates; the stub reads each request with `lib/claude.mjs`
+  `parseRequest`, exposed through `openClient`'s `prepare` hook, because a
+  request's `system` is a string or a list of blocks, and the scenario fails
+  on a consistency-check call that failed in it —
+  MULTIPLAYER-STUB-SYSTEM-STRING); a Notes-tab removal crossing clients (issue #364
   QUENCH-CROSS-CLIENT-STAMP: the GM makes an NPC card with
   `createConnection` and makes the player its owner; the player adds a
   paragraph, then takes one off — the GM's `updateActor` gets the stamp the
@@ -393,11 +397,16 @@ scenario written against hand-made replies meets what the model does:
   reply is asked for once more (an UNEXPECTED second call) — re-record a
   scenario's recap step after the recap's prompt changes. The session
   summary is the same since slice 3 (a cited JSON list, from the session's
-  numbered beats): first-session's End step re-records both calls, its
-  declarations (the summary's `"THE SESSION": "[1]"`, the recap's `"THE
-  RECORD": "[s1-"`) changed with its recording in one commit
-  (`playthroughReplay.test.js` plays each against the other). Both calls are
-  made through a local `ask`, so the runner names them `callNarratorAPI>ask`.
+  numbered beats): first-session's End step declares both calls with what
+  their replies cite — the summary's `"THE SESSION": "[1]"`, the recap's
+  `"THE RECORD": "[s1-"` — and its recording (re-recorded 2026-11-26)
+  carries them; a declared section's text is checked against the recorded
+  request wherever the recording keeps that section (its user turn, as
+  here: `playthroughReplay.test.js`), so a declaration and a recording that
+  part are caught on every PR, not first in the Docker run. Both calls are
+  made through a local `ask`, which the runner looks through (`lib/claude.mjs`
+  `PASS_THROUGH`): they are `callNarratorAPI>getRollingSessionSummary` and
+  `callNarratorAPI>getCampaignRecap`.
 - The step's wait for its required calls is five times longer in record mode:
   a session's end makes its calls one after another, and each live reply
   takes seconds.
@@ -871,7 +880,15 @@ and the rules that go with each:
   Every prompt that carries it is listed (`carried`; the scorecard's "A
   corrected value in later prompts"); in an answer, or in what a helper
   wrote, it refuses outright. A probe is looked for among the lines of the
-  beat that asks it: a short question's words turn up in play.
+  beat that asks it: a short question's words turn up in play. **A card the
+  table renamed is held by its new name too**, from the step its `renamed`
+  beat was done (`factAfterRenames`, from `scoreLongRun`'s done `renamed`
+  beats): a variant, an anchor word or a refusal's subject that names the
+  old name — whole or a word of it — takes the new name and its own words,
+  never the old name, and a refusal's `anywhere` is left alone. Round 10's
+  F3-C answered "The manifest is under Okoro's ledger" and was scored lost,
+  its variants holding "Tamsin" alone (LEDGER-RENAME-NOT-A-VARIANT, issue
+  #407): the rule is general, not a charter's hand-written variant.
 - **What a real narrator taught the checks** (the first live run; each is a
   test in `exploreLongHaul.test.js`, in the run's own words). Check the
   table as it is *after* the thing the beat is about — the X-Card's check
@@ -1407,9 +1424,30 @@ without paying to read them again.
 
 ### The situations: a fixed list checked at three depths every round (issue #405)
 
-`test/ci/playwright/situations/list.json` is what play must get right — S1 to S16, each with
+`test/ci/playwright/situations/list.json` is what play must get right — S1 to S24, each with
 its start, its beats and its contract — read by every depth (`lib/situations.mjs`), so they
-cannot drift apart. A fault the long haul finds that no situation covers adds one.
+cannot drift apart. A fault the long haul finds that no situation covers adds one, under the
+next number.
+
+- **A check read at depth 2 or 3 is shown to fail** (`failsOn`, required there;
+  `lib/situationsProof.mjs`, `tests/unit/situationsFailOn.test.js`): samples it must fail on —
+  a kept exchange (`{ run, step, kind, user? }`; a kept suite's scenario is
+  `"<suite>/<scenario>"`), a kept depth-2 asking (`{ askings, situation, beat, n }`), or a
+  request depth 1 exported (`{ request, beat }`, where a known fault is open). A real breach is
+  preferred; a seeded one (`edit: [{ from, to }]`) must hold on the sample as kept, so the edit
+  is what breaks it; `"none: <why>"` where neither can be had. A check no breach can fail is
+  not a check: S16's harm check matched "cutter" in every reply.
+- **A situation's start is checked before its contract** (`premise`, required with depth 3):
+  depth 1 asserts it, and at depth 3 a premise that fails makes the situation **not staged** —
+  never held, never broken: the scenario is to be restaged. A premise that names the checks it
+  is the start of (`guards`) leaves only those unread (not staged) and the rest are read: S14's
+  rename reaches the request whether or not a fact naming her in its words still binds.
+- **A known fault is shown only by its signature** (`knownShows`): a known check that fails
+  without it in its failure's detail is broken, and one that holds is "not shown".
+- **Views:** a beat's `request`; the consistency `audit`'s request after it (S23); the
+  `record` (with `draft pending:` lines); the `recap`'s source; the `prose` (`outside:
+  "speech"` takes its quoted speech out) and the fact block. A depth past the first is a test,
+  a tool or a scenario, or `"owed: …"` or `"none: …"` with its why.
 
 - **Depth 1, the played beat, in `npm test`:** `tests/unit/situation<Name>.test.js` plays a
   situation on a booted table (`tests/helpers/situationTable.js`) through the real pipeline,
@@ -1423,7 +1461,8 @@ cannot drift apart. A fault the long haul finds that no situation covers adds on
   situation's prose and fact-block checks, the module's certain checks on the request's lines,
   and the fact block's shape (none, where the request asks for none: an `@scene` answer);
   `SITUATIONS_JUDGES=1` asks the judge and the audit on each live
-  reply and K times on the kept run's own. Kept in `situations/runs/situations-live-<stamp>/`;
+  reply and K times on the kept run's own, each verdict kept with its asking's number and the
+  lines it quoted (`n`, `quotes`). Kept in `situations/runs/situations-live-<stamp>/`;
   `tests/unit/situationsMeasure.test.js` replays the newest with no key and fails on a request
   asked that is no longer the kept one — ask again. A check changed since is scored again with
   no key: `node test/ci/playwright/situations.mjs --rescore <run>`. An overloaded or

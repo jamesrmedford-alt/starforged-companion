@@ -1,0 +1,17 @@
+Defect: the session summary is told nothing of whose ship the Kobayashi IV is, so the player's "the hull and the systems the cutter's fire damaged" reads as the cutter's (SUMMARY-PUTS-THE-REPAIR-ON-THE-CUTTER)
+Tests: tests/unit/summaryView.test.js tests/unit/situationSummaryRepairBegun.test.js
+Catches: each scene's ship line, once
+Catches: played through session 3's first beats and End a Session
+
+diff --git a/src/record/summaryView.js b/src/record/summaryView.js
+--- a/src/record/summaryView.js
++++ b/src/record/summaryView.js
+@@ -147,7 +147,7 @@
+   const struck = (session.corrections ?? []).filter(c => c.kind === 'strike')
+     .map(c => `- ${subjectText(c.subject) ? `${subjectText(c.subject)} — ` : ''}${clean(c.fact)}${c.replacedBy ? ` (now: ${clean(c.replacedBy)})` : (c.now?.length ? ` (now: ${c.now.join(', ')})` : '')}`);
+   const out = [];
+-  const ships = shipLinesOf(session);
++  const ships = [];
+   if (ships.length) {
+     out.push(`## THE CHARACTERS' SHIP — their own: its hull, its systems and the work done on them are theirs, never another ship's\n\n${ships.map(l => `- ${l}`).join('\n')}`);
+   }

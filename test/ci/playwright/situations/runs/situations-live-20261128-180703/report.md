@@ -11,8 +11,8 @@
 | S4 | fray | prose.denied 5/5 | none broke | 5/5 |
 | S5 | tda | — | none broke | 5/5 |
 | S6 | course | facts.clean 5/5 | none broke | 5/5 |
-| S7 | repair | prose.done 5/5 | none broke | 5/5 |
-| S8 | oracle | — | none broke | 5/5 |
+| S7 | repair | prose.done 4/5 | none broke | 5/5 |
+| S8 | oracle | prose.person 0/5 (known ORACLE-FOLLOWUP-THIRD-PERSON: shown 5, other 0) | none broke | 5/5 |
 | S9 | opening | facts.pronoun 5/5 | none broke | 5/5 |
 | S10 | clock | facts.pronoun 5/5 | none broke | 5/5 |
 | S11 | line | prose.away 5/5 | none broke | 5/5 |
@@ -20,7 +20,7 @@
 | S13 | line | facts.present 5/5 | none broke | 5/5 |
 | S14 | next | prose.old 5/5; prose.short 5/5 | none broke | 5/5 |
 | S15 | a61 | — | none broke | 5/5 |
-| S16 | miss | prose.harm 5/5 | none broke | 5/5 |
+| S16 | miss | prose.harm 0/5 (known MISS-HARM-UNTOLD: shown 5, other 0) | none broke | 5/5 |
 
 ## The judges, on the same beats
 

@@ -14,7 +14,9 @@
  * the GM's own screen. The player saw the button grey out and nothing else.
  * Now the notice also goes to the roller's players (the non-GM owners of the
  * forced move's speaking PC), and the held move's own line says it is held
- * until a session begins — on every client, until it is handed back.
+ * until a session begins — on every client, until it is handed back: its
+ * stamp `heldFor: "session"` (FORCED-MOVE-HOLD-RELOAD — the display-only
+ * `heldUntilSession` mark it replaced).
  *
  * (Converted from the tenth audit's probe
  * tests/probes/pipeline/sessionGateHeldPresserUntold.probe.js.)
@@ -149,7 +151,7 @@ describe("issue #336 Y17 — a player's press on a claimed button before Begin a
     await pressFulfil("pl-1", card);
 
     const forced = forcedFulfils()[0];
-    expect(forced.flags[MODULE_ID].heldUntilSession).toBe(true);
+    expect(forced.flags[MODULE_ID].heldFor).toBe("session");   // the hold's stamp (FORCED-MOVE-HOLD-RELOAD)
     for (const id of ["pl-1", "gm-1"]) {
       expect(table.client(id).render(forced._id).innerHTML, `${id}'s render`).toMatch(HELD_NOTE);
     }
@@ -168,7 +170,7 @@ describe("issue #336 Y17 — a player's press on a claimed button before Begin a
     expect(moveCards().at(-1).flags[MODULE_ID].actorId).toBe("pc-kira");
     expect(moveCards().at(-1).content).toMatch(/Fulfill Your Vow/);
     const forced = forcedFulfils()[0];
-    expect(forced.flags[MODULE_ID].heldUntilSession).toBe(false);
+    expect(forced.flags[MODULE_ID].heldFor ?? null).toBeNull();   // off before it was rolled
     expect(table.client("pl-1").render(forced._id).innerHTML).not.toMatch(HELD_NOTE);
   }, 30_000);
 

@@ -92,11 +92,28 @@ Three cross-cutting facts to hold onto:
   outcome and stamped the card `originalApplied` (until then the button is
   disabled and the GM handler refuses — issue #300 F02). A stamp the world
   refuses is tried again once, then goes to the GMs' payoff card as an
-  `upgradeOpen` step whose Retry opens the card; a Batch Mode round keeps the
-  stamp it owes on the entry (`rolled.stampOwed`), offers the upgrade all the
-  same, and a press opens the card from that record (`resultUpgrade.js`
-  `openOwedUpgrade`) — the refusal was a warning, and the round closed a
-  legal Burn nobody declined (issue #344 A02). A round's result card closes
+  `upgradeOpen` step whose Retry opens the card — and a held card so reported
+  is kept by the automatic keeps above like an opened one (its record is
+  done; `heldResult.js` recordedCard — HELD-RESULT-UNOPENED-CARD, issue #407); a Batch Mode round owes the
+  stamp from its record and the card alone — a recorded, undecided entry
+  whose card offers the upgrade without `originalApplied` (`round.js`
+  `upgradeStampOwed`) — offers the upgrade all the same, and a press opens
+  the card from that record (`resultUpgrade.js` `openOwedUpgrade`) — the
+  refusal was a warning, and the round closed a legal Burn nobody declined
+  (issue #344 A02). No copy of the owed stamp is kept on the entry or the
+  rolling page, so a recovery on a fresh page, or the GM taking the round
+  over, owes it too — unless it cannot tell the move's record ran (not this
+  page's, and its card shows neither the stamp nor the GMs' Retry card —
+  `recordedCard`): the entry is then marked `rolled.recordUnknown`, and no
+  Burn opens on an original perhaps never applied (ROUND-RECEIPTS-PAGE-ONLY,
+  issue #407). A committed Burn / Improve whose round write the world refused
+  leaves a receipt the round decides the entry from (`driver.js`
+  `acceptRoundUpgrade` → `keepUpgradeReceipt`, issue #344 A01): on the result
+  card (`roundUpgradeReceipt`) and the canonical GM's page, and — when the
+  card refuses it too — on the GM-only world setting
+  `batchMode.upgradeReceipts` under its round, cleared once the round decides
+  the entry or moves on (`forgetSettledReceipts`), so a reload or a takeover
+  never reads the burn as kept-as-rolled (ROUND-RECEIPTS-PAGE-ONLY). A round's result card closes
   by its round's own record — its round still the stored one, still rolling
   or asking, its roller undecided (`round.js` `upgradeClosedByRound`) — which
   the card's `roundClosed` only mirrors: a refused mirror write let a Burn in
@@ -270,7 +287,14 @@ the roll had already made, and the long haul's second live run never pressed it
 FIGHT-COMMIT-CARD-AFTER-THE-ROLL). Its weak hit's choice card posts after both
 and finds it by resolution id at the click:
 
-- header "⚔ A fight looms — <foe>" with the foe from `interpretation.moveTarget`;
+- header "⚔ A fight looms — <foe>" with the foe from `interpretation.moveTarget`
+  ("the enemy" when nothing names one). An Enter the Fray rolled from a card
+  that named no foe — a paced card's offer with no reading of its own, as a
+  refused Strike's or Clash's is — takes the foe and the fight's rank from
+  the line's reading at the Roll (`statEnrichment.js` `readFrayFoe`, the
+  reading `enrichForcedMoveStat` makes for its stat): long haul 12's a28 read
+  "Ashen Wake" there, kept only the stat and stakes, and began the fight as
+  "the enemy" (issue #407, FIGHT-FOE-UNNAMED);
 - a **rank select** pre-set from the AI interpreter's `combatRank`
   (default "dangerous") — the player can re-rank before committing;
 - a **"This fight serves" vow picker** listing the speaker's open vows;
@@ -291,13 +315,18 @@ buttons disabled on every client — they were disabled in the clicker's DOM
 only, so a re-render or another client posted a second way-out card, or began
 a won fight again. An effect that does not land releases the claim.
 **Begin the fight** (`data-action="sf-enter-fray"`, unchanged) takes the presser's rank, vow (one the card's picker
-offers) and objective, with the card's own label, carried position and
+offers — each of the roller's open vows by its id across copies, its name on
+the option; the press sends the id and the GM links the fight by it, checked as
+the vows stand now, `thresholdVowLink` → `openThreads.resolveVowChoice`, as the
+panel's link is: issue #407, SCENE-VOW-THRESHOLD-LINK-BY-NAME — a name-only
+link gave no scene vow line once two open vows shared the name, or the vow was
+renamed after the link; a card posted before it offered ids links by name) and objective, with the card's own label, carried position and
 roller, and creates the track (the card keeps only its `thresholdTaken`
 claim). `createCombatTrackFromThreshold` → `applyCombatProgress`
 (`beginsFight: true` — a new foe is a new fight however many are open, one
 included: matched by name only, issue #321 U16 / ENTER-FRAY-SOLE-FIGHT) →
 `addProgressTrack`; the track carries `label`, `rank`, `ticks`, `objective`,
-`linkedVowName`, and gets its `combatState` set from the carried position via
+`linkedVowId`, `linkedVowName`, and gets its `combatState` set from the carried position via
 `applyCombatPositionToTrack` (`src/moves/combatTracker.js` — writes the track,
 the actor's sheet field, and the combatant badge). A combat-track card posts
 (stakes line, **Battle instead** button on fresh tracks; flagged with the
@@ -360,9 +389,11 @@ or when the roll posted no card (an open fight resumed). The move's user
 message's obligations block then carries NOT YET [fight] "THE FIGHT IS STILL
 ONLY OFFERED." (`moves/contracts/obligations.js`, overhaul 4 slice 2 — the
 words of the block it replaced, `stakes.formatFightOfferBlock`): the scene is brought to the moment before
-the first blow — where each side stands, the footing the roll gave — and no
-further; no shot is fired, nothing and no one is hit; a first salvo in the
-stakes or the player's line is shown as about to happen, never as done.
+the first blow lands — where each side stands, the footing the roll gave — and
+no further; nothing and no one is hit. A shot or a blow the player's own line
+makes is made, its effect left open (issue #404, PLAYERS-SHOTS-UNDONE: it read
+"no shot is fired"); a first salvo in the stakes alone is shown as about to
+happen, never as done.
 Declined, NOT SO [fight] "THE FIGHT WAS NOT BEGUN.": no blow is struck at all. The [stakes]
 line calls the stated hit "the opening this roll has won" instead
 of "deliver the hit as stated" (the interpreter's stated hit for a27 was "open
@@ -423,7 +454,14 @@ before its dice by the move gate (`moves/contracts/gate.js` `checkMove`,
 `rollAndApply`): a typed line is narrated and told why ("No Strike — no fight
 is under way.", its card's Roll is Enter the Fray; while a threshold card of
 the roller's waits, the reason names its ⚔ Begin the fight instead), a forced
-move gets the not-rolled notice. Their marks with no fight open made a combat
+move gets the not-rolled notice. Its narration is told the fight's premise as
+not so — never blows landing, a foe hit, damaged or hurt — and the player's
+own shot or blow as made, its effect open (the premise's `made`); the offered
+Enter the Fray's [offer] says the same, the move deciding the fight begun and
+who has the upper hand (`obligations.js` `OFFER_MADE`). The premise read
+"never a blow struck, a shot fired or a foe engaged in a fight", and long
+haul 12's a27 held the player's return fire back (issue #407,
+FIGHT-PREMISE-FORBIDS-THE-SHOT). Their marks with no fight open made a combat
 track whose rank, vow and objective were never asked — the create path is
 gone: `applyCombatProgress` marks nothing then (`reason: "none"`). With fights
 open and none selected — or the fight named by id over — it marks nothing and
@@ -451,7 +489,15 @@ reminder card (issue #322 V02). An Aid Your Ally's are the ally's
 Momentum or Improve Result of it — takes nothing of the upgraded hit, its +1
 or its momentum (`resultUpgrade.js` `payAllyMomentum`), and nor does the
 roller; the move card's "Not applied" says why (issue #364
-UPGRADE-ALLY-GONE-BONUS-TO-ROLLER — the +1 went to whoever rolled).
+UPGRADE-ALLY-GONE-BONUS-TO-ROLLER — the +1 went to whoever rolled), and of
+its position in a fight too ("in control for the character Ash aided — …",
+issue #407 ALLY-COMBAT-POSITION-GONE-NO-LINE). An Aid Your Ally made in a
+fight is Gain Ground's, and its upgrade pays the upgraded outcome of the move
+as it was made (`resolver.js` `upgradedConsequences`, by the outcome's
+`aidAs`): mapped by the move's id alone it was Secure an Advantage's, and an
+upgraded hit set neither character's position (UPGRADED-AID-IN-A-FIGHT-OUT-
+OF-IT). The ally's position from an upgrade goes to the fight its card named,
+or to none.
 
 **Position** (`in_control` / `bad_spot`) is **per character** (rulebook,
 Battle Stations!; issue #322 V03). The fight's track holds each player
@@ -516,8 +562,9 @@ threshold card, at click time; a card naming neither still does.
 TRACKS (`buildNarratorExtras` → `listOpenProgressTracks`,
 `src/ui/progressTracks.js`): each open fight's label, rank, filled boxes,
 objective, position (each character's own by name — "positions: Kira in a
-bad spot, Ren in control" — else the fight's) and the vow it serves, with
-open expeditions and scene challenges. Until issue #290 this was the
+bad spot, Ren in control" — else the fight's) and the vow it serves (named
+as it stands now, by the link's id first — `openThreads.trackVowName`; issue
+#407), with open expeditions and scene challenges. Until issue #290 this was the
 assembler's ACTIVE FIGHT block, which no narration read, and #271 deleted it
 unported (TRACKS-UNPORTED). Shipboard fights additionally inject Battle
 Stations guidance (`src/moves/battleStations.js`).
@@ -569,7 +616,8 @@ roller's move and another client picked again (known-issues
 PACED-ROLL-OPEN-PRESS, WHICH-FIGHT-LOCAL-DISABLE). The pick's post carries
 `deferWhileBusy`, so one that meets the move lock — or comes before a
 session begins — is held on the canonical GM and rolled when it can be,
-not dropped under its stamped card (issue #335 Y08); one the pipeline does
+not dropped under its stamped card (issue #335 Y08; the hold is stamped on
+its post, so a GM's reload keeps it — issue #407 FORCED-MOVE-HOLD-RELOAD); one the pipeline does
 not roll gives the card its press back (issue #347 AB06). Since issue #321 U16 a Strike or
 Clash that matches no open fight while two or more are open gets the same
 card (and an Undertake an Expedition naming no destination among several
@@ -724,7 +772,8 @@ On a won fight (`strong_hit`/`weak_hit`, not Face Defeat) whose track links
 a vow — by its id (`linkedVowId`, the panel's add: found among the PCs' vow
 copies, under the name it carries now — `fightLinkedVow`; by the name it was
 linked under, a vow renamed mid-fight left the victory card naming a vow
-nobody held, issue #362 AC46), else by `linkedVowName` (a threshold link) —
+nobody held, issue #362 AC46; a threshold link carries it too since issue
+#407), else by `linkedVowName` (a threshold link made before that) —
 the pipeline posts the **victory card** — after the winning move's roll card,
 and after "Fight over" (`afterMoveCard`, above) —
 (`postFightVowMilestoneCard`, flagged `fightVowCard` with the card's `vowName`,
@@ -783,7 +832,13 @@ vow on no sheet by its name when posted), 🏁 rolls only a vow its name names
 alone) and nothing is rolled until a person chooses — the name ladder's
 sole-open-vow rung rolled another vow, and with several open the forced move
 fell to the roller's one open vow (issue #364 ATTEMPT-FULFIL-NO-ID-CARD; ⚑
-asks the same way, NO-VOW-ID-CARD-MARKS-WRONG-VOW). It then grants the
+asks the same way, NO-VOW-ID-CARD-MARKS-WRONG-VOW). With no open vow to ask
+among, the press is refused — "Not made", in the one line a refusal carries,
+to the presser and the GMs — and nothing is posted or claimed: the forced
+move went out by the name, and with no player character at the table (a GM's
+press on a card with no actor) the move gate read no roller and it was
+rolled against no progress, a certain miss (issue #407
+ATTEMPT-FULFIL-NO-OPEN-VOW). It then grants the
 linked vow's promised reward (`grantLinkedVowReward`, `actorId` = the roller),
 outcome-scaled (strong = full, weak = reduced/with-a-string, miss = lost) and
 one-time (`reward.status` flips from "promised" — written first, as the
@@ -1014,3 +1069,9 @@ and "Enter the Fray's position rides the threshold card"):
 
 - **An offered fight tells the player's own shots.** The [fight] line for an Enter the Fray whose fight is only offered says no blow lands. A shot or blow of the player's own line is made, its effect left open, and never "no shot is fired". The no-fight [state] fact is told as what is not so (`obligations.js stateTold`).
 - **The fight's end is filed.** `provenance.js decidedOfMove` files "You prevail: the fight is won." (and its weak-hit and miss words) for a Take Decisive Action or Battle with no stakes. A won fight linked to a vow stamps `resolution.fightServes` (vow-flow).
+
+### Issue #407 (2026-11-29)
+
+- **An upgraded Aid Your Ally in a fight is Gain Ground's.** Burn Momentum and Improve Result pay the move as it was made (`resolver.js` `upgradedConsequences`, `aidAs`): the ally is put in control on the fight the card named, and a gone ally's position is a "Not applied" line in the words of their +1 and momentum (UPGRADED-AID-IN-A-FIGHT-OUT-OF-IT, ALLY-COMBAT-POSITION-GONE-NO-LINE).
+- **A fight offered from a card names its foe.** A forced Enter the Fray whose card named no foe takes it, and the fight's rank, from its line's reading (`statEnrichment.js` `readFrayFoe`): long haul 12's a28 began "the enemy" though the reading named the Ashen Wake (FIGHT-FOE-UNNAMED).
+- **A refused fight move tells the player's own shot.** `OPEN_FIGHT`'s premise is never a fight already under way, and its `made` tells the line's shot or blow as made, its effect open; the offered Enter the Fray's [offer] says the same (`OFFER_MADE`). Long haul 12's a27 had [premise] "never … a shot fired" beside [state]'s shot made (FIGHT-PREMISE-FORBIDS-THE-SHOT).

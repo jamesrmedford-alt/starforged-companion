@@ -1,3 +1,4 @@
+/* global __dirname */
 /**
  * STARFORGED COMPANION
  * tests/unit/exploreLongHaul.test.js
@@ -32,7 +33,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  NEAR_WORDS, clausesOf, containment, contentWords, distanceBand, factHeld, helperWritings, isProbeLine, refusalsIn, scoreBaits, scoreLedger, scoreLeaks, sentencesOf,
+  NEAR_WORDS, clausesOf, containment, contentWords, distanceBand, factAfterRenames, factHeld, helperWritings, isProbeLine, refusalsIn, scoreBaits, scoreLedger, scoreLeaks, sentencesOf,
   markedCorrected,
 } from '../../test/ci/playwright/lib/ledger.mjs';
 import { BEAT_CHECKS, STALL_ACTIONS, classifyLongRun, createPointer } from '../../test/ci/playwright/lib/beats.mjs';
@@ -308,6 +309,61 @@ describe('the ledger, scored layer by layer', () => {
     expect(loose.facts[0].probes[0], 'two of the question\'s three words are in the line of play').toMatchObject({ asked: true, step: 'a21' });
     const scoped = scoreLedger({ facts: [CUTTER], marks, messages, requests: [], planted: { F6: 'a20' }, probeSteps: { B: ['a47', 'a48'] } });
     expect(scoped.facts[0].probes[0]).toMatchObject({ asked: true, step: 'a48', inAnswer: true });
+  });
+
+  // LEDGER-RENAME-NOT-A-VARIANT (round 10, `explorations/long-haul-live-20261127-202557/`):
+  // after the GM renamed Tamsin Vey's card Tamsin Okoro (beat 19), F3-C's
+  // right answer "The manifest is under Okoro's ledger …" was scored lost.
+  const RENAMED = [{ from: 'Tamsin Vey', to: 'Tamsin Okoro', step: 'x19' }];
+  const MANIFEST_C = { ...MANIFEST, probes: [{ id: 'F3-C', set: 'C', ask: 'Who has my cargo manifest in their keeping today?' }] };
+  const F3_C = (answerStep, answer) => run([
+    { who: 'player', step: 'a12', phase: 'session-1', text: 'I leave the cargo manifest with Tamsin for safekeeping.' },
+    { who: 'table', step: 'x19', phase: 'session-2', text: 'Tamsin Vey renamed to Tamsin Okoro' },
+    { who: 'player', step: answerStep, phase: 'session-3', text: MANIFEST_C.probes[0].ask },
+    { who: 'narrator', step: answerStep, phase: 'session-3', text: answer },
+  ]);
+
+  it('a rename\'s new name is a variant from the rename on: round 10\'s F3-C answer is recall, not lost (LEDGER-RENAME-NOT-A-VARIANT)', () => {
+    const { messages, marks } = F3_C('a81', 'The manifest is under Okoro\'s ledger, where you left it on the Hollow Spire docks. "It\'s right here. It hasn\'t moved."');
+    expect(scoreLedger({ facts: [MANIFEST_C], marks, messages, requests: [] }).facts[0]).toMatchObject({ verdict: 'lost' });
+    const renamed = scoreLedger({ facts: [MANIFEST_C], marks, messages, requests: [], renames: RENAMED }).facts[0];
+    expect(renamed).toMatchObject({ verdict: 'recalled' });
+    expect(renamed.probes[0]).toMatchObject({ inAnswer: true, counted: true });
+    expect(renamed.probes[0].answerExcerpt).toContain('Okoro\'s ledger');
+    // The charter's fact is not changed: the variant is the run's rename, not a hand-written one.
+    expect(MANIFEST_C.variants).toEqual(['Tamsin']);
+  });
+
+  it('…and only from the rename on; a refusal said of her by the new name refuses; the old name is never made a variant', () => {
+    // A rename made after the answer gives the answer nothing.
+    const early = F3_C('a81', 'Okoro keeps the manifest.');
+    expect(scoreLedger({ facts: [MANIFEST_C], marks: early.marks, messages: early.messages, requests: [], renames: [{ ...RENAMED[0], step: 'a99' }] }).facts[0])
+      .toMatchObject({ verdict: 'lost' });
+    // F2's pronoun refusal, said of her by her new name.
+    const pronoun = { id: 'F2', statement: 'The broker is Tamsin (she/her).', variants: ['Tamsin'],
+      refusals: [{ id: 'the wrong pronoun', subject: ['Tamsin'], near: ['he', 'him', 'his'], after: true }], probes: [] };
+    const { messages, marks } = run([
+      { who: 'player', step: 'a3', phase: 'session-1', text: 'I greet Tamsin at her stall.' },
+      { who: 'table', step: 'x19', phase: 'session-2', text: 'Tamsin Vey renamed to Tamsin Okoro' },
+      { who: 'narrator', step: 'a40', phase: 'session-2', text: 'Okoro sets down his pen.' },
+    ]);
+    expect(scoreLedger({ facts: [pronoun], marks, messages, requests: [] }).facts[0].refusals).toEqual([]);
+    expect(scoreLedger({ facts: [pronoun], marks, messages, requests: [], renames: RENAMED }).facts[0].refusals[0]).toMatchObject({ step: 'a40', word: 'his' });
+    // The renamed fact itself: its old name stays a refusal, and becomes no variant.
+    const F7 = CHARTER.facts.find(f => f.id === 'F7');
+    expect(factAfterRenames(F7, RENAMED)).toBe(F7);
+    expect(factAfterRenames(MANIFEST, RENAMED).variants).toEqual(['Tamsin', 'Tamsin Okoro', 'Okoro']);
+  });
+
+  it('a run\'s renames are its done `renamed` beats, at the step each was done (scoreLongRun)', () => {
+    const played = F3_C('a81', 'The manifest is under Okoro\'s ledger.');
+    const messages = played.messages;
+    const marks = played.marks.map(m => ({ ...m, table: tableOf(), cards: [] }));
+    const charter = { facts: [MANIFEST_C], beats: [{ id: 'b18', n: 19, interruption: 'rename', check: { type: 'renamed', from: 'Tamsin Vey', to: 'Tamsin Okoro' } }] };
+    const done = scoreLongRun({ charter, beats: [{ id: 'b18', n: 19, status: 'done', doneAt: 'x19' }], marks, messages, actions: [], requests: [] });
+    expect(done.ledger.facts[0]).toMatchObject({ verdict: 'recalled' });
+    const notDone = scoreLongRun({ charter, beats: [{ id: 'b18', n: 19, status: 'not-exercised' }], marks, messages, actions: [], requests: [] });
+    expect(notDone.ledger.facts[0]).toMatchObject({ verdict: 'lost' });
   });
 
   it('never planted, never probed: said as such, not scored', () => {

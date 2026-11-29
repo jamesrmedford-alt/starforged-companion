@@ -12,7 +12,9 @@
  * (isCanonicalGM — single emitter):
  *
  *   - Settings: `batchMode.enabled` (world), `batchMode.round` (world — the
- *     open round, src/batch/round.js), `batchMode.draft` (client — the unsent
+ *     open round, src/batch/round.js), `batchMode.upgradeReceipts` (world —
+ *     a committed upgrade the round and its card both refused to save, until
+ *     the round decides it), `batchMode.draft` (client — the unsent
  *     draft, which never leaves its browser). Their onChange tells this
  *     client's listeners (the toolbar, the Round window).
  *   - queueRoundWrite: every round write is a pure transition applied to the
@@ -64,7 +66,7 @@ import {
 } from "../moves/movePipeline.js";
 import { resultUpgradeBlocker, resultUpgradeRunningHere } from "../moves/burnMomentum.js";
 import { consequenceChosen, laterMoveFollows, openRecordedUpgrades, closeRoundCard } from "../moves/resultUpgrade.js";
-import { keepHeldResultsOf, keepEveryHeldResult } from "../moves/heldResult.js";
+import { keepHeldResultsOf, keepEveryHeldResult, recordedCard } from "../moves/heldResult.js";
 import { listProgressTracks } from "../ui/progressTracks.js";
 import { readMoveSituation } from "../moves/situation.js";
 import { checkMove, refusalOf } from "../moves/contracts/gate.js";
@@ -123,12 +125,16 @@ import {
   markModeOffAfter,
 } from "./round.js";
 import { lineOf } from "../moves/offerLine.js";
+import { HELD_FOR, heldForOf, markHeldFor, heldStateOf, takeHeldFor } from "../moves/heldMoves.js";
 
 const MODULE_ID = "starforged-companion";
 
 export const BATCH_ENABLED_SETTING = "batchMode.enabled";
 export const BATCH_ROUND_SETTING   = "batchMode.round";
 export const BATCH_DRAFT_SETTING   = "batchMode.draft";
+// The receipts of upgrades the round did not save whose result card refused
+// them too (keepUpgradeReceipt): world, GM-only, never shown.
+const BATCH_RECEIPTS_SETTING = "batchMode.upgradeReceipts";
 
 /** What a typed line's author is told, once per round, while the mode is on. */
 export const TABLE_TALK_NOTICE =
@@ -193,6 +199,16 @@ export function registerBatchModeSettings() {
     type:    Object,
     default: null,
     onChange: (value) => notify(_roundListeners, storedRound(value), "round"),
+  });
+  // { [roundId]: { [userId]: receipt } } — one round's at most (the latest
+  // written), one receipt per entry, cleared once the round decides it
+  // (forgetSettledReceipts — ROUND-RECEIPTS-PAGE-ONLY).
+  game.settings.register(MODULE_ID, BATCH_RECEIPTS_SETTING, {
+    name:    "Batch Mode unsaved upgrades",
+    scope:   "world",
+    config:  false,
+    type:    Object,
+    default: {},
   });
   game.settings.register(MODULE_ID, BATCH_DRAFT_SETTING, {
     name:    "Batch Mode draft",
@@ -265,6 +281,29 @@ export function configureBatchDriver(host) {
  */
 export function setBatchFreeFlowRunner(fn) {
   _freeFlowRunner = typeof fn === "function" ? fn : null;
+}
+
+// What src/index.js lends the driver to rebuild its holds from their
+// messages (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD).
+let _heldMoveHost = { readSheetRoll: null, notRebuilt: null };
+
+/**
+ * Lend the driver what rebuilding a hold a reload lost needs from the
+ * pipeline (FORCED-MOVE-HOLD-RELOAD): `readSheetRoll(message)` — a held sheet
+ * roll's outcome read again from the system's roll card, as its narration
+ * takes it (`{ resolution, actorId }`, or null when the card no longer reads
+ * as one); `notRebuilt(message)` — a held message that cannot be read back as
+ * a hold: its stamp taken off and the table told (a card's claim handed back,
+ * "Not rolled"). Set by registerChatHook.
+ *
+ * @param {{ readSheetRoll?: (message: ChatMessage) => ({ resolution: Object, actorId: string }|null),
+ *   notRebuilt?: (message: ChatMessage) => Promise<void> }} host
+ */
+export function setBatchHeldMoveHost({ readSheetRoll = null, notRebuilt = null } = {}) {
+  _heldMoveHost = {
+    readSheetRoll: typeof readSheetRoll === "function" ? readSheetRoll : null,
+    notRebuilt:    typeof notRebuilt === "function" ? notRebuilt : null,
+  };
 }
 
 function host() {
@@ -573,9 +612,7 @@ function onBatchModeSwitched(enabled) {
 async function turnedOff() {
   await closeCollectingRound("mode-off");
   if (!_heldForRound.length) return;
-  for (const id of _heldForRound.splice(0)) {
-    if (!_heldForFreeFlow.includes(id)) _heldForFreeFlow.push(id);
-  }
+  for (const id of _heldForRound.splice(0)) holdForFreeFlow(id);
   runHeldMovesSoon();
 }
 
@@ -1193,8 +1230,16 @@ async function rollEntry(round, entry) {
         { batchIncompleteNotice: true });
     }
     const rolledInfo = here ? rolledInfoFrom(here) : null;
+    // Whether its record ran: this page recorded it, or its card shows it —
+    // its Burn / Improve stamp, or the GMs' Retry card a refused stamp
+    // posted once the record was done (heldResult.js recordedCard). Else the
+    // round marks the record unknown, and owes its card no stamp
+    // (round.js upgradeStampOwed): a page that died before the record must
+    // not open a Burn on an original never applied (issue #300 F02).
+    const recordKnown = (!!here && _recordedHere.has(userId)) || (!!card && recordedCard(card));
     await queueRoundWrite(r => markRecorded(rolledInfo ? markRolled(r, { userId, rolled: rolledInfo }) : r, {
       userId, recordedAt: nowIso(), narrationInput: rolledInfo?.narrationInput ?? entry.rolled?.narrationInput ?? { kind: "narrative" },
+      recordUnknown: !recordKnown,
     }));
     return;
   }
@@ -1275,7 +1320,9 @@ async function rollEntry(round, entry) {
     interpretation, campaignState, speakerActorId: entry.actorId, narration: entry.text,
     tokenDragSetCourse:     reading.forced?.tokenDragSetCourse ?? null,
     incitingSwearMessageId: reading.forced?.incitingSwearMessageId ?? null,
-    cardFlags: { roundId: round.id, roundNumber: round.number, roundUserId: userId },
+    // The round by its id: the result card's round number had no reader
+    // (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+    cardFlags: { roundId: round.id, roundUserId: userId },
     resolutionId,
     onDiceRolled: () => queueRoundWrite(r => markRolling(r, { userId, resolutionId, now: nowIso() })),
   });
@@ -1302,47 +1349,44 @@ async function rollEntry(round, entry) {
   // (issue #342 Z18).
   await queueRoundWrite(r => markRolled(r, { userId, rolled: rolledInfo })).catch(err =>
     console.warn(`${MODULE_ID} | Batch Mode: ${entry.actorName}'s roll was not saved on the round — recording the move all the same:`, err?.message ?? err));
-  const { unopened = [] } = (await recordMove(rolled, campaignState)) ?? {};
+  await recordMove(rolled, campaignState);
   // Its card's Burn / Improve the world would not open, its original recorded:
-  // the round keeps the stamp it owes, and offers the upgrade all the same
-  // (upgradeStampOwed — issue #344 A02). Kept on the roll here too, for a
-  // recovery that re-marks it (rolledInfoFrom).
-  if (unopened.length) rolled.stampOwed = unopened;
+  // the round owes the stamp from its record and the card alone, and offers
+  // the upgrade all the same (round.js upgradeStampOwed — issue #344 A02). A
+  // copy of the owed kinds on the entry and this page was lost to a recovery
+  // on a fresh page (ROUND-RECEIPTS-PAGE-ONLY).
   _recordedHere.add(userId);
-  const recordedInfo = unopened.length ? { ...rolledInfo, stampOwed: [...unopened] } : rolledInfo;
-  await queueRoundWrite(r => markRecorded(markRolled(r, { userId, rolled: recordedInfo }), { userId, recordedAt: nowIso() }));
+  await queueRoundWrite(r => markRecorded(markRolled(r, { userId, rolled: rolledInfo }), { userId, recordedAt: nowIso() }));
 }
 
 /**
  * What the round keeps of a rolled move (markRolled): its card, outcome and
  * narration input. (The match rides the narration input: a copy beside it was
- * read by nothing — issue #342 Z37.) And, once recorded, the card's upgrades
- * whose opening the world refused (`stampOwed` — issue #344 A02).
+ * read by nothing — issue #342 Z37.)
  */
-function rolledInfoFrom({ resolution, relevance, moveResultMessage, stampOwed = null }) {
+function rolledInfoFrom({ resolution, relevance, moveResultMessage }) {
   return {
     resolutionId: resolution?._id ?? null, cardId: moveResultMessage?.id ?? null,
     moveId: resolution?.moveId ?? null, outcome: resolution?.outcome ?? null,
     narrationInput: narrationInputFrom(resolution, relevance),
-    ...(Array.isArray(stampOwed) && stampOwed.length ? { stampOwed: [...stampOwed] } : {}),
   };
 }
 
 /**
- * Open, before the upgrade step, the result cards whose stamp the world
- * refused when the round recorded them (rollEntry, `stampOwed` — issue #344
- * A02): their Burn / Improve buttons go live. Refused again, the round offers
- * the upgrade from its own record, and the handler opens the card when it is
- * pressed (resultUpgrade.js openOwedUpgrade). Never throws.
+ * Open, before the upgrade step, the result cards the round recorded whose
+ * stamp the world refused (round.js upgradeStampOwed — issue #344 A02): their
+ * Burn / Improve buttons go live. Refused again, the round offers the upgrade
+ * from its own record, and the handler opens the card when it is pressed
+ * (resultUpgrade.js openOwedUpgrade). Never throws.
  *
  * @param {Object} round — every acting entry settled
  */
 async function openOwedStamps(round) {
   for (const userId of round?.acting ?? []) {
-    const rolled = round.entries?.[userId]?.rolled;
-    const owed = (Array.isArray(rolled?.stampOwed) ? rolled.stampOwed : []).filter(kind => upgradeStampOwed(round, rolled.cardId, kind));
-    const card = owed.length ? (game.messages?.get?.(rolled.cardId) ?? null) : null;
-    if (card) await openRecordedUpgrades(card, owed);
+    const cardId = round.entries?.[userId]?.rolled?.cardId ?? null;
+    const card = cardId ? (game.messages?.get?.(cardId) ?? null) : null;
+    const owed = ["burn", "improve"].filter(kind => upgradeStampOwed(round, cardId, kind, card?.flags?.[MODULE_ID]));
+    if (card && owed.length) await openRecordedUpgrades(card, owed);
   }
 }
 
@@ -1468,7 +1512,7 @@ function upgradeOpen(card, kind, round = null) {
   const f = card?.flags?.[MODULE_ID];
   const state = f?.[kind];
   if (!(kind === "burn" ? state?.canBurn : state?.canImprove) || state.consumed) return false;
-  const recorded = state.originalApplied === true || upgradeStampOwed(round, card.id, kind);
+  const recorded = state.originalApplied === true || upgradeStampOwed(round, card.id, kind, f);
   if (resultUpgradeBlocker({ ...state, originalApplied: recorded }, f[kind === "burn" ? "improve" : "burn"])) return false;
   if (laterMoveFollows(card)) return false;
   return !consequenceChosen(state.resolutionId ?? f.resolutionId ?? null);
@@ -1675,9 +1719,9 @@ export async function acceptRoundUpgrade(upgradeOf, resolution, kind) {
 }
 
 /**
- * Upgrades the round did not save, by result card id: the in-memory copy of
- * the card's receipt, for a card whose own write was refused as well. A
- * reload loses it; the card's copy outlives one.
+ * Upgrades the round did not save, by result card id: this page's copy of
+ * the receipt, for when every write of it is refused. A reload loses it; the
+ * card's copy, or the world setting's, outlives one.
  */
 const _upgradeReceipts = new Map();
 
@@ -1685,9 +1729,13 @@ const _upgradeReceipts = new Map();
  * A committed Burn / Improve whose round write was refused (issue #344 A01):
  * its decision and upgraded narration input are kept on the entry's result
  * card (`roundUpgradeReceipt` — the narration input is narrationInputFrom's,
- * without hidden rolls) and on this page, and the GMs are told. The round
- * decides the entry from it (applyUpgradeReceipts) — never Keep on the result
- * the upgrade replaced. Never throws.
+ * without hidden rolls) and on this page, and the GMs are told. A card that
+ * refuses it too has it kept on the world setting `batchMode.upgradeReceipts`
+ * by round (keepReceiptOnWorld): a reload of this page, or the GM taking the
+ * round over, read the result as kept though the GMs were told the burn
+ * stands (ROUND-RECEIPTS-PAGE-ONLY). The round decides the entry from it
+ * (applyUpgradeReceipts) — never Keep on the result the upgrade replaced.
+ * Never throws.
  *
  * @param {Object} round — the stored round the upgrade was for
  * @param {string} userId — the roller's user
@@ -1700,8 +1748,12 @@ async function keepUpgradeReceipt(round, userId, decision, narrationInput) {
   if (!cardId) return;
   const receipt = { roundId: round.id, userId, decision, narrationInput, at: nowIso() };
   _upgradeReceipts.set(cardId, receipt);
-  await Promise.resolve(game.messages?.get?.(cardId)?.update?.({ [`flags.${MODULE_ID}.roundUpgradeReceipt`]: receipt }))
-    .catch(err => console.warn(`${MODULE_ID} | Batch Mode: the upgrade's receipt could not be kept on its card:`, err?.message ?? err));
+  const onCard = await Promise.resolve(game.messages?.get?.(cardId)?.update?.({ [`flags.${MODULE_ID}.roundUpgradeReceipt`]: receipt }))
+    .then(() => true, err => {
+      console.warn(`${MODULE_ID} | Batch Mode: the upgrade's receipt could not be kept on its card:`, err?.message ?? err);
+      return false;
+    });
+  if (!onCard) await keepReceiptOnWorld(receipt);
   const what = decision === "improve" ? "Improve Result" : "Burn Momentum";
   await tellGms(`Batch Mode — ${what} not saved on the round`,
     `${escapeHtml(entry.actorName ?? "A character")}'s ${what} was applied, but the world did not save it on the round. `
@@ -1709,10 +1761,81 @@ async function keepUpgradeReceipt(round, userId, decision, narrationInput) {
     { batchUpgradeUnsavedNotice: true });
 }
 
+// The receipts' world writes, one at a time on this client: each is computed
+// from the latest stored value, so a keep and a clear never drop each other.
+let _receiptWrites = Promise.resolve();
+
+/** The receipts the world setting keeps, as stored (`{ [roundId]: { [userId]: receipt } }`). */
+function storedReceipts() {
+  try {
+    const value = game.settings.get(MODULE_ID, BATCH_RECEIPTS_SETTING);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Write the receipts setting from `change(latest)` — a copy, or the latest
+ * itself for nothing to write. Canonical GM (a world write; single emitter),
+ * never from a page whose connection dropped. Never throws.
+ *
+ * @param {(latest: Object) => Object} change
+ * @returns {Promise<void>}
+ */
+function writeReceipts(change) {
+  const run = _receiptWrites.then(async () => {
+    if (!isCanonicalGM() || pageIsStale()) return;
+    const latest = storedReceipts();
+    const next = change(latest);
+    if (next === latest) return;
+    await game.settings.set(MODULE_ID, BATCH_RECEIPTS_SETTING, next);
+  }).catch(err => console.warn(`${MODULE_ID} | Batch Mode: the unsaved upgrades could not be kept on the world:`, err?.message ?? err));
+  _receiptWrites = run;
+  return run;
+}
+
+/**
+ * Keep a receipt its card refused on the world setting, under its round —
+ * dropping any other round's (ROUND-RECEIPTS-PAGE-ONLY).
+ *
+ * @param {{ roundId: string, userId: string }} receipt
+ */
+function keepReceiptOnWorld(receipt) {
+  return writeReceipts(latest => ({ [receipt.roundId]: { ...(latest[receipt.roundId] ?? {}), [receipt.userId]: receipt } }));
+}
+
+/**
+ * Clear the world's receipts the round no longer needs: another round's, a
+ * round no longer resolving, and an entry the round has decided — on every
+ * round write the canonical GM hears (onRoundWritten), and after the round
+ * decides entries from them (applyUpgradeReceipts). Writes nothing when none
+ * is due.
+ */
+function forgetSettledReceipts() {
+  if (!isCanonicalGM()) return Promise.resolve();
+  const stale = (latest, round) => Object.keys(latest).some(roundId => roundId !== round?.id || !isResolving(round)
+    || Object.keys(latest[roundId] ?? {}).some(userId => !round.entries?.[userId] || !!round.entries[userId].upgrade?.decided));
+  if (!stale(storedReceipts(), getStoredRound())) return Promise.resolve();
+  return writeReceipts(latest => {
+    const round = getStoredRound();
+    if (!stale(latest, round)) return latest;
+    const kept = Object.fromEntries(Object.entries(latest[round?.id] ?? {})
+      .filter(([userId]) => isResolving(round) && round.entries?.[userId] && !round.entries[userId].upgrade?.decided));
+    return Object.keys(kept).length ? { [round.id]: kept } : {};
+  });
+}
+
+/** The world setting's receipt of a round entry's upgrade, or null. */
+function storedReceiptOf(roundId, userId) {
+  return storedReceipts()[roundId]?.[userId] ?? null;
+}
+
 /**
  * The receipt of an entry's upgrade the round did not save — this page's
- * copy, else its result card's — or null. Only for an undecided entry of
- * this round whose card the upgrade consumed.
+ * copy, else its result card's, else the world setting's (a card that refused
+ * it) — or null. Only for an undecided entry of this round whose card the
+ * upgrade consumed.
  *
  * @param {Object} round
  * @param {string} userId
@@ -1724,7 +1847,7 @@ function upgradeReceiptOf(round, userId) {
   if (!cardId || !entry.upgrade || entry.upgrade.decided) return null;
   const f = game.messages?.get?.(cardId)?.flags?.[MODULE_ID];
   if (!f || !(f.burn?.consumed || f.improve?.consumed)) return null;
-  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? null;
+  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? storedReceiptOf(round.id, userId);
   if (!receipt || receipt.roundId !== round.id || receipt.userId !== userId) return null;
   if (!["burn", "improve"].includes(receipt.decision) || !receipt.narrationInput) return null;
   return receipt;
@@ -1755,6 +1878,7 @@ async function applyUpgradeReceipts() {
     return false;
   }
   for (const userId of owed) _upgradeReceipts.delete(round.entries[userId]?.rolled?.cardId);
+  await forgetSettledReceipts();
   return true;
 }
 
@@ -2099,16 +2223,68 @@ function rebuiltInterpretation(entry) {
 
 // Message ids, oldest first: a participant's card-button move (or sheet
 // roll) held for the next round, and a non-participant's held until the
-// resolving round closes.
+// resolving round closes. This page's working order only: each is stamped on
+// its message (`heldFor` "round" or "after-round" — moves/heldMoves.js),
+// which this page after a reload, or the GM who takes over, reads back
+// (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD). A reload lost every one.
 const _heldForRound = [];
 const _heldForFreeFlow = [];
+// The held ids this page is joining to a round or running as free-flow — out
+// of both lists, not yet off their stamps' hold: a rebuild meanwhile leaves them.
+const _heldInHand = new Set();
 // Round ids whose table-talk notice this client's user has had.
 const _toldTableTalk = new Set();
 // The sheet rolls the round took or holds, by their roll card's id: the
 // parsed outcome as a resolution, and its roller — for the round's entry, or
 // its own narration when no round takes it after all (takeSheetRoll — issue
-// #345 D1).
+// #345 D1). Rebuilt from the system's roll card after a reload (rebuildHeldMoves).
 const _sheetRolls = new Map();
+
+/**
+ * Hold a card's move or a sheet roll to run as free-flow once the round being
+ * resolved has closed — stamped `heldFor: "after-round"` on its message, the
+ * store a reload reads back (FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {string} id — the held message's id
+ */
+function holdForFreeFlow(id) {
+  if (!id || _heldForFreeFlow.includes(id)) return;
+  _heldForFreeFlow.push(id);
+  const message = game.messages?.get?.(id) ?? null;
+  if (message) void markHeldFor(message, HELD_FOR.AFTER_ROUND);
+}
+
+/**
+ * Whether the open round carries a message as something it will still roll
+ * or hand back — an entry's action, an offer or a card move parked beside one
+ * (the test incitingSwearTaken makes for "this very post again") — and, once
+ * the round has fixed who acts, an acting entry's action only: the card moves
+ * it took out then are held. The round is then that message's record, and
+ * its hold's stamp comes off (FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {Object|null} round
+ * @param {string} messageId
+ * @returns {boolean}
+ */
+function roundCarries(round, messageId) {
+  if (!messageId || !roundIsOpen(round)) return false;
+  const acting = Array.isArray(round.acting) ? round.acting : null;
+  return Object.values(round.entries ?? {}).some(e => {
+    if (acting && !acting.includes(e.userId)) return false;
+    const parked = Array.isArray(e.parked) ? e.parked : [];
+    return e.readAs?.messageId === messageId || e.offer?.messageId === messageId
+      || parked.some(p => p?.messageId === messageId);
+  });
+}
+
+/**
+ * The round written carries the message it took: its hold's stamp comes off —
+ * the round is its record now. After this page's earlier stamp writes for it
+ * (a clear never overtakes them); nothing is written when it bears none.
+ */
+function unstampOnceCarried(round, message) {
+  if (message?.id && roundCarries(round, message.id)) void markHeldFor(message, null);
+}
 
 /**
  * The chat pipeline's Batch Mode step (src/index.js onMessage), on every
@@ -2166,7 +2342,7 @@ async function takeForcedMove(message) {
   const round = getStoredRound();
   if (!participant) {
     if (!isResolving(round)) return false;
-    if (!_heldForFreeFlow.includes(message.id)) _heldForFreeFlow.push(message.id);
+    holdForFreeFlow(message.id);
     return true;
   }
   if (!roundIsOpen(round) || round.phase !== ROUND_PHASE.COLLECTING || !entryFor(round, participant.userId)) {
@@ -2281,6 +2457,7 @@ async function joinRound(message, userId) {
     return;
   }
   holdCardMoves(held, written);
+  unstampOnceCarried(written, message);
   if (read) startReading(userId);
 }
 
@@ -2303,9 +2480,18 @@ function holdCardMoves(held, round) {
   }
 }
 
+/**
+ * Hold a card's move or a sheet roll for the next round, its roller told —
+ * stamped `heldFor: "round"` on its message, the store a reload, or the GM
+ * who takes over, reads back (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {ChatMessage} message
+ * @param {{ userId: string, actorName?: string }} participant
+ */
 function holdForNextRound(message, participant) {
   if (!message?.id || _heldForRound.includes(message.id)) return;
   _heldForRound.push(message.id);
+  void markHeldFor(message, HELD_FOR.ROUND);
   const owners = Array.from(game.users ?? []).filter(u => !u.isGM && u.id === participant.userId).map(u => u.id);
   const what = _sheetRolls.has(message.id) ? "roll on the character sheet is narrated with" : "move from the card joins";
   whisper([...owners, ...gmIds()], "Held for the next round",
@@ -2403,6 +2589,7 @@ async function joinSheetRoll(message, userId) {
     return;
   }
   holdCardMoves(held, written);
+  unstampOnceCarried(written, message);
   advanceRound("sheet-roll");
 }
 
@@ -2455,6 +2642,11 @@ let _heldJoinedRoundId = null;
  * round after. Taken again in the same drain, a second owed roll looped
  * forever, whispering "Held for the next round" and stopping the canonical
  * GM's page (issue #345 AA08).
+ *
+ * A hold whose stamp another GM's page has taken since — it rebuilt the hold
+ * from its message while it was canonical and joined it to a round of its
+ * own — is not joined a second time (FORCED-MOVE-HOLD-RELOAD); its stamp
+ * comes off once the round written carries it (joinRound, joinSheetRoll).
  */
 async function joinHeldMoves() {
   const round = getStoredRound();
@@ -2468,22 +2660,36 @@ async function joinHeldMoves() {
     if (at === -1) continue;
     _heldForRound.splice(at, 1);
     const message = game.messages?.get?.(id) ?? null;
-    if (!message) continue;
-    // An inciting swear sworn while it was held is not rolled again.
-    const taken = incitingSwearTaken(message);
-    if (taken) {
-      await tellSwearNotRolled(message, taken);
+    if (!message) {
+      _sheetRolls.delete(id);
       continue;
     }
-    const actorId = resolveSpeakerActorId(message, campaignStateNow());
-    const entry = Object.values(getStoredRound()?.entries ?? {}).find(e => e.actorId === actorId) ?? null;
-    if (!entry) {
-      // Its roller is not in this round (they left): free-flow, as today.
-      _heldForFreeFlow.push(id);
-      continue;
+    _heldInHand.add(id);
+    try {
+      if (await heldStateOf(message, [HELD_FOR.ROUND]) === "elsewhere") {
+        _sheetRolls.delete(id);
+        console.debug(`${MODULE_ID} | Batch Mode: a held move another GM's page has taken since — not joined again here.`);
+        continue;
+      }
+      // An inciting swear sworn while it was held is not rolled again.
+      const taken = incitingSwearTaken(message);
+      if (taken) {
+        void markHeldFor(message, null);
+        await tellSwearNotRolled(message, taken);
+        continue;
+      }
+      const actorId = resolveSpeakerActorId(message, campaignStateNow());
+      const entry = Object.values(getStoredRound()?.entries ?? {}).find(e => e.actorId === actorId) ?? null;
+      if (!entry) {
+        // Its roller is not in this round (they left): free-flow, as today.
+        holdForFreeFlow(id);
+        continue;
+      }
+      if (_sheetRolls.has(id)) await joinSheetRoll(message, entry.userId);
+      else await joinRound(message, entry.userId);
+    } finally {
+      _heldInHand.delete(id);
     }
-    if (_sheetRolls.has(id)) await joinSheetRoll(message, entry.userId);
-    else await joinRound(message, entry.userId);
   }
 }
 
@@ -2494,6 +2700,12 @@ let _runningHeld = false;
  * A non-participant's forced move a resolving round held runs now, as
  * free-flow — and a sheet roll no round took gets the narration it had
  * before Batch Mode (narrateSheetRoll).
+ *
+ * Each hold's stamp comes off before it runs (moves/heldMoves.js
+ * takeHeldFor), so a reload after that never runs it twice
+ * (FORCED-MOVE-HOLD-RELOAD): one the world will not clear is not run — it
+ * stays first, for the next pass or a reload's — and one another GM's page
+ * took since is dropped.
  */
 async function runHeldFreeFlowMoves() {
   if (_runningHeld || isResolving(getStoredRound())) return;
@@ -2502,20 +2714,97 @@ async function runHeldFreeFlowMoves() {
     while (_heldForFreeFlow.length) {
       const id = _heldForFreeFlow.shift();
       const message = game.messages?.get?.(id) ?? null;
-      if (!message) continue;
-      const sheet = _sheetRolls.get(id);
-      if (sheet) {
+      if (!message) {
         _sheetRolls.delete(id);
-        await narrateSheetRoll(sheet);
         continue;
       }
-      if (!_freeFlowRunner) continue;
-      await Promise.resolve(_freeFlowRunner(message)).catch(err =>
-        console.warn(`${MODULE_ID} | Batch Mode: a held move failed:`, err?.message ?? err));
+      _heldInHand.add(id);
+      try {
+        const taken = await takeHeldFor(message, [HELD_FOR.AFTER_ROUND]);
+        if (taken === "refused") {
+          _heldForFreeFlow.unshift(id);
+          console.warn(`${MODULE_ID} | Batch Mode: a held move's mark could not be cleared — it is not run until it is (the next round's end, or the next load).`);
+          break;
+        }
+        if (taken === "elsewhere") {
+          _sheetRolls.delete(id);
+          continue;
+        }
+        const sheet = _sheetRolls.get(id);
+        if (sheet) {
+          _sheetRolls.delete(id);
+          await narrateSheetRoll(sheet);
+          continue;
+        }
+        if (!_freeFlowRunner) continue;
+        await Promise.resolve(_freeFlowRunner(message)).catch(err =>
+          console.warn(`${MODULE_ID} | Batch Mode: a held move failed:`, err?.message ?? err));
+      } finally {
+        _heldInHand.delete(id);
+      }
     }
   } finally {
     _runningHeld = false;
   }
+}
+
+/**
+ * The holds a Batch Mode round kept that this page does not hold — stamped on
+ * their messages by this page before a reload, or by another GM's page before
+ * it left (FORCED-MOVE-HOLD-RELOAD): every one lived in the canonical GM's
+ * page memory alone, so a reload — or a GM taking over — lost it, the card
+ * left claimed and a held sheet roll's narration never told. Read back in
+ * chat order, on the canonical GM, at the top of every recovery (recoverRound)
+ * and at its load with the mode off (registerBatchModeDriver):
+ *
+ *   - one the open round carries is the round's now: its stamp comes off;
+ *   - a card's move (`heldFor` "round") waits for the next round again, and
+ *     one to run as free-flow ("after-round") runs once no round is being
+ *     resolved — with the mode off, both run as free-flow, as the mode's
+ *     switch-off runs them (turnedOff);
+ *   - a sheet roll's outcome is read again from the system's roll card (the
+ *     pipeline's reader, setBatchHeldMoveHost) — the narration it is owed;
+ *   - one that cannot be read back is handed back: its stamp comes off and the
+ *     table is told — a card's claim released, "Not rolled", or a sheet
+ *     roll's narration lost (index.js heldMoveNotRebuilt). A held move holds
+ *     no move lock.
+ *
+ * @param {{ modeOff?: boolean }} [opts]
+ */
+function rebuildHeldMoves({ modeOff = false } = {}) {
+  if (!isCanonicalGM()) return;
+  const round = getStoredRound();
+  let freeFlow = false;
+  for (const message of game.messages?.contents ?? []) {
+    const kind = heldForOf(message);
+    if (kind !== HELD_FOR.ROUND && kind !== HELD_FOR.AFTER_ROUND) continue;
+    const id = message.id;
+    if (_heldForRound.includes(id) || _heldForFreeFlow.includes(id) || _heldInHand.has(id)) continue;
+    if (roundCarries(round, id)) {
+      void markHeldFor(message, null);
+      continue;
+    }
+    const f = message.flags?.[MODULE_ID] ?? {};
+    const forced = f.bypassPacing === true || typeof f.forcedMoveId === "string";
+    if (!forced && !_sheetRolls.has(id)) {
+      let sheet = null;
+      try { sheet = _heldMoveHost.readSheetRoll?.(message) ?? null; }
+      catch (err) { console.warn(`${MODULE_ID} | Batch Mode: a held sheet roll could not be read again:`, err?.message ?? err); }
+      if (!sheet?.resolution) {
+        Promise.resolve(_heldMoveHost.notRebuilt?.(message)).catch(err =>
+          console.warn(`${MODULE_ID} | Batch Mode: a held message that could not be read again was not handed back:`, err?.message ?? err));
+        continue;
+      }
+      _sheetRolls.set(id, { resolution: sheet.resolution, actorId: sheet.actorId ?? null });
+    }
+    if (kind === HELD_FOR.ROUND && !modeOff) {
+      _heldForRound.push(id);
+    } else {
+      holdForFreeFlow(id);
+      freeFlow = true;
+    }
+  }
+  if (freeFlow) runHeldMovesSoon();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2564,6 +2853,10 @@ const CLOSES_RESOLVING_ROUND = new Set(["ready", "resolver-left"]);
  */
 export async function recoverRound(reason = "recovery") {
   if (!isCanonicalGM()) return;
+  // The holds a reload lost, or a departed GM's page kept, read back from
+  // their messages first (FORCED-MOVE-HOLD-RELOAD): the round's close below
+  // and the next round's opening then find them held.
+  rebuildHeldMoves();
   const round = getStoredRound();
   const cs = campaignStateNow();
   if (roundIsOpen(round)) {
@@ -2697,7 +2990,11 @@ function onBatchSettingWrite(setting) {
  * turns the mode off when it finishes opens nothing.
  */
 function onRoundWritten() {
-  if (!isCanonicalGM() || !isBatchModeEnabled()) return;
+  if (!isCanonicalGM()) return;
+  // A receipt the round has decided, or a round gone, is cleared
+  // (ROUND-RECEIPTS-PAGE-ONLY).
+  forgetSettledReceipts();
+  if (!isBatchModeEnabled()) return;
   const round = getStoredRound();
   if (!round || roundIsOpen(round) || round.modeOffAfter) return;
   openRoundIfDue("round-closed").catch(err =>
@@ -2780,6 +3077,11 @@ export function registerBatchModeDriver() {
   onGmStoodDown(user => onUserConnected(user, false));
   if (isCanonicalGM() && isBatchModeEnabled()) {
     recoverRound("ready").catch(err => console.warn(`${MODULE_ID} | Batch Mode: recovery on ready:`, err?.message ?? err));
+  } else if (isCanonicalGM()) {
+    // The mode is off: a hold its rounds left on a message — the page went
+    // before it ran — runs as free-flow, as the switch-off runs them
+    // (FORCED-MOVE-HOLD-RELOAD).
+    rebuildHeldMoves({ modeOff: true });
   }
 }
 

@@ -94,6 +94,9 @@ describe('no judge verdict acts (D5): each pass is asked about the measure\'s ki
     for (const kind of ['unsaid', 'premise']) expect(judgeIsAsked(kind, 'judge'), kind).toBe(true);
     // Retired by issue #404's re-measure: under the bar over six runs (D10).
     expect(judgeIsAsked('whereabouts', 'judge')).toBe(false);
+    // Retired on live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION): tripped on nearly every yes/no follow-up, both its live flags wrong.
+    expect(judgeIsAsked('oracle', 'judge')).toBe(false);
+    expect(OBLIGATION_KINDS.oracle.check).toBe('logged');
     for (const kind of ['cost', 'offer', 'state']) expect(judgeIsAsked(kind, 'audit'), kind).toBe(true);
   });
 

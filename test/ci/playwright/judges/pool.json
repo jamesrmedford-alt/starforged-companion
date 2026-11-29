@@ -8,7 +8,8 @@
   "judges-live-20261128-153311",
   "judges-live-20261128-153600",
   "judges-live-20261128-154111",
-  "judges-live-20261128-154517"
+  "judges-live-20261128-154517",
+  "judges-live-20261129-140842"
  ],
  "audit": {
   "runs": [
@@ -16,7 +17,8 @@
    "judges-live-20261128-153311",
    "judges-live-20261128-153600",
    "judges-live-20261128-154111",
-   "judges-live-20261128-154517"
+   "judges-live-20261128-154517",
+   "judges-live-20261129-140842"
   ],
   "why": "Issue #404's Decision 1 mended the audit's identity and struck-fact blocks: every audit request changed, so its pool started again."
  }

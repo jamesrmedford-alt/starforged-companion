@@ -22,11 +22,12 @@ import { fileURLToPath } from "node:url";
 const LIST_FILE = fileURLToPath(new URL("../situations/list.json", import.meta.url));
 
 /**
- * The views a check may read, and the depths that can see each. `request`
- * and `prose` and `facts` are read by beat (the check's `beat`).
+ * The views a check may read, and the depths that can see each. `request`,
+ * `audit`, `prose` and `facts` are read by beat (the check's `beat`).
  */
 export const VIEWS = Object.freeze({
   request: { depths: [1, 3],    byBeat: true, what: "the request a beat's narration sent: its system prompt, then its user message (what the module sends — depth 2 asks it, and measures the replies)" },
+  audit:   { depths: [1, 3],    byBeat: true, what: "the consistency audit's request after a beat's narration: its system prompt, then its user message (consistencyCheck.js — what the audit is given as the record)" },
   record:  { depths: [1, 3],    byBeat: "after", what: "the record — after the check's beat, or once every beat is played: each player character's sheet, each standing scene truth with its basis, the scene's frame, each plan by what play has shown of it (situationTable.js recordLines)" },
   recap:   { depths: [1, 3],    byBeat: false, what: "the recap's source: the user message `!recap` sends" },
   prose:   { depths: [2, 3],    byBeat: true, what: "the prose a beat's narration wrote" },
@@ -54,7 +55,7 @@ const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
  * `{{name}}` in a check's text, from the situation's values — escaped when
  * the text is a pattern, so a value is always found as written.
  */
-function fill(text, values = {}, { pattern = false } = {}) {
+export function fill(text, values = {}, { pattern = false } = {}) {
   return String(text ?? "").replace(/\{\{(\w+)\}\}/g, (_, name) => {
     if (!(name in values)) throw new Error(`situations: no value "${name}"`);
     return pattern ? escape(String(values[name])) : String(values[name]);
@@ -73,6 +74,56 @@ export function needleOf(text, values = {}) {
 /** The checks of a situation's contract that a depth can see. */
 export function checksAt(sit, depth) {
   return (sit?.contract ?? []).filter(c => VIEWS[c.view]?.depths.includes(depth) && !(c.notAt ?? []).includes(depth));
+}
+
+/**
+ * A situation's premises a depth can see: what its start must hold for its
+ * checks to mean anything — the line that fired before the fight, the
+ * flashback's draft before the oath. A premise is a check of the staging,
+ * not of the module: depth 1 asserts each (the test stages the situation);
+ * at depth 3 a premise that fails makes the situation "not staged", its
+ * checks unread — never a pass (issue #405's review: S4 and S1 held with
+ * nothing to fail). A premise that names the checks it is the start of
+ * (`guards`) leaves only those unread, and the rest are read: S14's rename
+ * reaches the request whether or not a fact naming her binds. `premise` is
+ * a list of checks, or "none: <why>".
+ */
+export function premisesAt(sit, depth) {
+  return Array.isArray(sit?.premise) ? sit.premise.filter(c => VIEWS[c.view]?.depths.includes(depth) && !(c.notAt ?? []).includes(depth)) : [];
+}
+
+/**
+ * Whether a known check failed as its fault does: it failed, and its detail
+ * holds the fault's signature (`knownShows`, filled with the values). A known
+ * check failing any other way — its view missing, another text — is not the
+ * fault, and counts as broken.
+ */
+export function showsKnown(check, result, values = {}) {
+  if (!check?.known || result?.ok || typeof check.knownShows !== "string") return false;
+  let sign;
+  try { sign = fill(check.knownShows, values); } catch { return false; }
+  return String(result.detail ?? "").includes(sign);
+}
+
+/**
+ * A situation's values for a live run: its `values`, then its `liveValues`
+ * over them — each a value as written, or `{ from: { view, beat, in?,
+ * pattern, flags? } }`, read from the run's own views (the first group, or
+ * the group named `value`): a run's own name or pronoun, so a check compares
+ * what one beat set with what a later beat kept. A value the run does not
+ * give is left out, and a check that needs it fails saying so.
+ */
+export function liveValuesOf(sit, views) {
+  const out = { ...(sit?.values ?? {}) };
+  for (const [name, v] of Object.entries(sit?.liveValues ?? {})) {
+    if (v && typeof v === "object" && v.from) {
+      delete out[name];
+      const text = viewText({ view: v.from.view, beat: v.from.beat, in: v.from.in }, views);
+      const m = text === null ? null : new RegExp(v.from.pattern, v.from.flags ?? "").exec(text);
+      if (m) out[name] = m.groups?.value ?? m[1] ?? m[0];
+    } else out[name] = v;
+  }
+  return out;
 }
 
 /**
@@ -112,7 +163,9 @@ function viewText(check, views) {
     text = v?.[byBeat === "after" ? (check.beat ?? AFTER_ALL) : check.beat];
     if (text === undefined || text === null) return null;
   }
-  return check.in ? sectionOf(String(text), check.in) : String(text);
+  const section = check.in ? sectionOf(String(text), check.in) : String(text);
+  // `outside: "speech"`: the narration's own words, its quoted speech taken out.
+  return check.outside === "speech" ? section.replace(/"[^"\n]*"|“[^”\n]*”/g, " ") : section;
 }
 
 /**
@@ -128,6 +181,7 @@ function viewText(check, views) {
 export function evaluate(check, views, values = {}) {
   const text = viewText(check, views);
   if (text === null) return { id: check.id, ok: false, detail: `no ${check.view}${check.beat ? ` for beat "${check.beat}"` : ""}` };
+  try { needleOf(check.holds ?? check.lacks, values); } catch (err) { return { id: check.id, ok: false, detail: String(err.message) }; }
   if (check.holds !== undefined) {
     const needle = needleOf(check.holds, values);
     return needle.test(text) ? { id: check.id, ok: true, detail: null }
@@ -168,6 +222,8 @@ export function listProblems(list, { exists = () => true } = {}) {
     if (!beats.size) problems.push(`${at}: no beats`);
     for (const b of s.beats ?? []) if (typeof b?.what !== "string" || !b.what.trim()) problems.push(`${at}: beat ${b?.id} says no "what"`);
     if (!Array.isArray(s.contract) || !s.contract.length) problems.push(`${at}: no contract`);
+    // The names a depth-3 check may use: the kept values, and the live run's (a value read from the run stands for itself).
+    const liveNames = { ...(s.values ?? {}), ...Object.fromEntries(Object.entries(s.liveValues ?? {}).map(([k, v]) => [k, typeof v === "string" ? v : "x"])) };
     for (const c of s.contract ?? []) {
       const cat = `${at} ${c?.id ?? "(no id)"}`;
       if (!c?.id?.startsWith(`${s.id}.`)) problems.push(`${cat}: a check's id starts with its situation's`);
@@ -180,14 +236,59 @@ export function listProblems(list, { exists = () => true } = {}) {
       if (typeof c?.why !== "string" || !c.why.trim()) problems.push(`${cat}: no why`);
       // Depth 3 reads a live run's own names (`liveValues`) over the kept run's.
       const values = VIEWS[c?.view]?.depths.includes(3) && !(c?.notAt ?? []).includes(3) && checksAt({ contract: [c] }, 1).length === 0
-        ? { ...(s.values ?? {}), ...(s.liveValues ?? {}) } : (s.values ?? {});
+        ? liveNames : (s.values ?? {});
       try { needleOf(c?.holds ?? c?.lacks ?? "", values); } catch (err) { problems.push(`${cat}: ${err.message}`); }
       if (c?.known !== undefined && (typeof c.known !== "string" || !/^[A-Z0-9-]+$/.test(c.known))) problems.push(`${cat}: "known" is a known-issues id`);
+      if (c?.known !== undefined && (typeof c.knownShows !== "string" || !c.knownShows.trim())) problems.push(`${cat}: a known check says what its fault shows ("knownShows")`);
+      // A check read at depth 2 or 3 carries its proof that it can fail there (issue #405's review).
+      const seenAt = [2, 3].filter(d => assigned(s.depths?.[d]) && checksAt({ contract: [c] }, d).length);
+      if (seenAt.length) {
+        if (typeof c?.failsOn === "string") { if (!/^none: \S/.test(c.failsOn)) problems.push(`${cat}: "failsOn" is samples, or "none: <why>"`); }
+        else if (!Array.isArray(c?.failsOn) || !c.failsOn.length) problems.push(`${cat}: it is read at depth ${seenAt.join(" and ")} and gives no sample it fails on ("failsOn")`);
+        else for (const f of c.failsOn) {
+          const kept = typeof f?.run === "string" && typeof f?.step === "string" && typeof f?.kind === "string";
+          const asked = typeof f?.askings === "string" && typeof f?.situation === "string" && typeof f?.beat === "string" && Number.isInteger(f?.n);
+          const exported = typeof f?.request === "string" && typeof f?.beat === "string";
+          if (!kept && !asked && !exported) problems.push(`${cat}: a failsOn sample is { run, step, kind }, { askings, situation, beat, n } or { request, beat }`);
+          if (f?.edit !== undefined && (!Array.isArray(f.edit) || !f.edit.every(e => typeof e?.from === "string" && e.from && typeof e?.to === "string"))) problems.push(`${cat}: a failsOn edit is [{ from, to }]`);
+          if (f?.values !== undefined && f.values !== "live" && (typeof f.values !== "object" || f.values === null)) problems.push(`${cat}: a failsOn sample's values are "live" or an object`);
+          if (f?.user !== undefined) { try { new RegExp(f.user, "m"); } catch (err) { problems.push(`${cat}: a failsOn sample's user: ${err.message}`); } }
+        }
+      }
+    }
+    // A situation read at depth 3 says what its start must hold there, or why nothing need be (`premise`).
+    if (assigned(s.depths?.["3"])) {
+      if (typeof s.premise === "string") { if (!/^none: \S/.test(s.premise)) problems.push(`${at}: "premise" is checks, or "none: <why>"`); }
+      else if (!Array.isArray(s.premise) || !s.premise.length) problems.push(`${at}: it is read at depth 3 and names no premise — what its start must hold — or "none: <why>"`);
+    }
+    for (const c of Array.isArray(s.premise) ? s.premise : []) {
+      const cat = `${at} ${c?.id ?? "(no id)"}`;
+      if (!c?.id?.startsWith(`${s.id}.premise.`)) problems.push(`${cat}: a premise's id starts with ${s.id}.premise.`);
+      if (checkIds.has(c?.id)) problems.push(`${cat}: the check id is used twice`);
+      checkIds.add(c?.id);
+      if (!VIEWS[c?.view]) problems.push(`${cat}: no view "${c?.view}"`);
+      else if (VIEWS[c.view].byBeat === true && !beats.has(c.beat)) problems.push(`${cat}: its view is read by beat, and "${c.beat}" is none of the situation's`);
+      if ((c?.holds === undefined) === (c?.lacks === undefined)) problems.push(`${cat}: one of holds or lacks`);
+      if (typeof c?.why !== "string" || !c.why.trim()) problems.push(`${cat}: no why`);
+      try { needleOf(c?.holds ?? c?.lacks ?? "", liveNames); } catch (err) { problems.push(`${cat}: ${err.message}`); }
+      // `guards`: the checks a premise is the start of — failing, it leaves those unread and the rest are read.
+      if (c?.guards !== undefined) {
+        if (!Array.isArray(c.guards) || !c.guards.length) problems.push(`${cat}: "guards" names the checks it is the start of`);
+        else for (const g of c.guards) if (!(s.contract ?? []).some(x => x?.id === g)) problems.push(`${cat}: it guards "${g}", no check of the contract`);
+      }
+    }
+    for (const [name, v] of Object.entries(s.liveValues ?? {})) {
+      if (typeof v === "string") continue;
+      const f = v?.from;
+      if (!f || !VIEWS[f.view] || typeof f.pattern !== "string") { problems.push(`${at}: liveValues.${name} is text, or { from: { view, beat, pattern } }`); continue; }
+      try { new RegExp(f.pattern, f.flags ?? ""); } catch (err) { problems.push(`${at}: liveValues.${name}: ${err.message}`); }
+      if (VIEWS[f.view].byBeat === true && !beats.has(f.beat)) problems.push(`${at}: liveValues.${name} reads beat "${f.beat}", none of the situation's`);
     }
     for (const depth of [1, 2, 3]) {
       const d = s.depths?.[depth];
       if (typeof d !== "string" || !d.trim()) { problems.push(`${at}: depth ${depth} names nothing — a test, a scenario, or the slice that owes it`); continue; }
-      if (/^owed\b/.test(d)) continue;
+      // Owed, or (past depth 1, which every situation has) none, with its why: not assigned — as assigned() reads it.
+      if (/^owed\b/.test(d) || (depth > 1 && /^none\b/.test(d))) continue;
       if (depth === 1 && !exists(d)) problems.push(`${at}: its depth 1 test ${d} does not exist`);
       // Depth 2 always measures the module's own checks and the fact block's shape on what it asks.
       if (depth === 2 && !askedBeats(s).length) problems.push(`${at}: depth 2 is assigned and asks no beat`);
@@ -196,6 +297,9 @@ export function listProblems(list, { exists = () => true } = {}) {
   }
   return problems;
 }
+
+/** Whether a depth is assigned: a test, a tool or a scenario — not owed, not none. */
+const assigned = (d) => typeof d === "string" && !!d.trim() && !/^(owed|none)\b/.test(d);
 
 const squash = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
 
@@ -212,10 +316,11 @@ const squash = (v) => String(v ?? "").replace(/\s+/g, " ").trim();
  *   truths?: Array<{ subject?: *, fact?: string, basis?: string|null, retracted?: boolean }>,
  *   frame?: { present?: string[], pronouns?: Array<{ name: string, pronouns: string }>, location?: string }|null,
  *   plans?: Array<{ kind?: string, subject?: *, truthRevealed?: boolean, clues?: Array<{ id: string, revealed?: boolean }> }>,
- *   nameOf?: (entityId: string) => string|null }} rec — `nameOf`: an entity subject's name, by its id
+ *   nameOf?: (entityId: string) => string|null, drafts?: string[] }} rec — `nameOf`: an entity subject's name, by its id;
+ *   `drafts`: the people drafted and still pending ("draft pending: Foreman")
  * @returns {string}
  */
-export function recordText({ pcs = [], truths = [], frame = null, plans = [], nameOf = null } = {}) {
+export function recordText({ pcs = [], truths = [], frame = null, plans = [], nameOf = null, drafts = [] } = {}) {
   const lines = [];
   const meter = (v) => (v === null || v === undefined ? "?" : v);
   for (const pc of pcs) lines.push(`sheet ${squash(pc?.name)}: health ${meter(pc?.health)}, spirit ${meter(pc?.spirit)}, supply ${meter(pc?.supply)}, momentum ${meter(pc?.momentum)}`);
@@ -236,6 +341,8 @@ export function recordText({ pcs = [], truths = [], frame = null, plans = [], na
     const shown = [p?.truthRevealed ? "truth revealed" : "truth hidden", ...(p?.clues ?? []).filter(c => c?.revealed).map(c => `clue ${c.id} shown`)];
     lines.push(`plan ${p?.kind ?? "?"} ${squash(p?.subject?.name ?? p?.subject?.type ?? p?.subject)}: ${shown.join(", ")}`);
   }
+  // A person drafted from a narration and neither confirmed nor dismissed — one the story has met, or a role it named.
+  for (const name of drafts) if (squash(name)) lines.push(`draft pending: ${squash(name)}`);
   return lines.join("\n");
 }
 

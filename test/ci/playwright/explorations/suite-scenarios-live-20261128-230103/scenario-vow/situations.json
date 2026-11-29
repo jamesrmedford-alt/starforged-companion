@@ -1,0 +1,111 @@
+[
+  {
+    "id": "S1",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "swear": "a4"
+    },
+    "staged": false,
+    "notStaged": [
+      {
+        "id": "S1.premise.roleDraft",
+        "detail": "situations: no value \"notMet\""
+      }
+    ],
+    "checks": [],
+    "held": 0,
+    "broke": 0
+  },
+  {
+    "id": "S2",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "milestone": "a7"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S2.request.clueAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S2.record.shownAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S3",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "fulfil": "a9"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S3.request.ends",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S3.record.boundAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S3.record.revealed",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S12",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "ask": "a5"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S12.request.plans",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S12.request.unrevealed",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]

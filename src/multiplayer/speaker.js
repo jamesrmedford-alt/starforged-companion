@@ -52,18 +52,21 @@ const OWNERSHIP_OWNER = 3;
  * id on `author` / `user`, or only the raw `_source.author`. Only string ids
  * are accepted — an author object without an id is "unknown", not a match.
  *
+ * Each place is read only when the one before it named no one, and the
+ * legacy `user` last: on a v13 ChatMessage it is a deprecated getter that
+ * logs "ChatMessage#user … migrated to ChatMessage#author" at every read, and
+ * this runs for every message on every client (isAuthoringClient) — read
+ * eagerly, it warned on both clients all through play (known-issues
+ * CHATMESSAGE-USER-DEPRECATED). A real v13 message names its author by
+ * `author` (or `_source.author`), so `user` is read only on a plain object.
+ *
  * @param {ChatMessage|Object|null} message
  * @returns {string|null}
  */
 export function messageAuthorId(message) {
-  const candidates = [
-    message?.author?.id,
-    message?.author,
-    message?.user?.id,
-    message?.user,
-    message?._source?.author,
-  ];
-  return candidates.find(c => typeof c === "string" && c.length > 0) ?? null;
+  const id = (c) => (typeof c === "string" && c.length > 0 ? c : null);
+  return id(message?.author?.id) ?? id(message?.author) ?? id(message?._source?.author)
+    ?? id(message?.user?.id) ?? id(message?.user);
 }
 
 /**

@@ -1,0 +1,34 @@
+Defect: a plan's subject is named by the name it was made under — after the GM renames her card, "NPC agenda — Tamsin Vey" stays in every heading, the quiet-thread line, ALREADY PLANNED and the step lines (PLAN-SUBJECT-KEEPS-OLD-NAME)
+Tests: tests/unit/planSubjectNamedNow.test.js tests/unit/narrativeSkeletonMechanics.test.js
+Catches: by its id: the card's name now
+Catches: no id: the name it was filed under, in the names the table changed
+Catches: the six places a plan is named
+Catches: a plan about no id names its subject in the names the table changed
+Catches: a decided plan of hers is named by her new name in IN PLAY FOR THIS NARRATION
+Catches: a thread gone quiet is brought back by her new name
+Catches: a plan changed since the world snapshot was taken
+Catches: a plan of hers still to decide is listed under DECIDE NOW by her new name
+Catches: the vignette names the plan it paces by its subject's name now
+Catches: the step is told by the plan's subject's name now
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -3088,7 +3088,7 @@
+  */
+ export function planSubjectName(subject, { nameChanges = null } = {}) {
+   const stored = typeof subject?.name === 'string' ? subject.name.trim() : '';
+-  const id = typeof subject?.id === 'string' ? subject.id.trim() : '';
++  const id = '';
+   if (id) {
+     try {
+       const now = subject.type === 'entity' ? entityNameById(id)
+@@ -3098,7 +3098,7 @@
+       console.debug?.('starforged-companion | a plan\'s subject could not be named by its id:', err?.message ?? err);
+     }
+   }
+-  return inTheNamesNow(stored, nameChanges);
++  return stored;
+ }
+ 
+ /**

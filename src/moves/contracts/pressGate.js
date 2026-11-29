@@ -18,6 +18,10 @@
  *
  * The table's own hand is never asked (D7): the Progress Tracks panel's Add,
  * edit and delete, the sheet's own ticks.
+ *
+ * A card asks the same before it offers such a button (`offerable`, issue
+ * #407 BUTTON-OFFERED-THEN-REFUSED): the read and the check below are the
+ * press's own, so a card offers only what its press can make.
  */
 
 import { readMoveSituation } from "../situation.js";
@@ -25,6 +29,17 @@ import { checkMove, refusalOf } from "./gate.js";
 import { refusalNote } from "./obligations.js";
 
 const MODULE_ID = "starforged-companion";
+
+/** The situation a button's move is asked of — the PC it is made by, over the stored campaignState — read once. */
+async function situationFor(actorId, campaignState) {
+  const stored = campaignState ?? globalThis.game?.settings?.get?.(MODULE_ID, "campaignState") ?? null;
+  return readMoveSituation(actorId, { campaignState: stored });
+}
+
+/** The gate's verdict on a button's move: at the roll stage, `override` the GM's word over a soft precondition (D2). */
+function verdictOn(moveId, situation, reading, override) {
+  return checkMove(moveId, situation, reading ?? {}, { stage: "roll", override });
+}
 
 /**
  * Ask the gate of a button's move, for the PC it is made by; on a refusal,
@@ -39,9 +54,8 @@ const MODULE_ID = "starforged-companion";
 export async function gatePress(moveId, { actorId = null, reading = {}, ctx = null, campaignState = null, label = "press", sheetRoll = false, alsoTell = [] } = {}) {
   let verdict;
   try {
-    const stored = campaignState ?? globalThis.game?.settings?.get?.(MODULE_ID, "campaignState") ?? null;
-    const situation = await readMoveSituation(actorId, { campaignState: stored });
-    verdict = checkMove(moveId, situation, reading, { stage: "roll", override: ctx?.requesterIsGM === true });
+    const situation = await situationFor(actorId, campaignState);
+    verdict = verdictOn(moveId, situation, reading, ctx?.requesterIsGM === true);
   } catch (err) {
     console.warn(`${MODULE_ID} | ${label}: the move gate could not be asked — the ${moveId} is made:`, err?.message ?? err);
     return { ok: true, note: null };
@@ -58,6 +72,33 @@ export async function gatePress(moveId, { actorId = null, reading = {}, ctx = nu
     await tellGms(note, refusal, sheetRoll, alsoTell);
   }
   return { ok: false, refusal };
+}
+
+/**
+ * Whether a card may offer a button's move — one answer a reading, asked
+ * before the card is posted, through the same read and check its press makes
+ * (gatePress), so a card offers only what its press can make (issue #407
+ * BUTTON-OFFERED-THEN-REFUSED: the milestone picker listed a full vow, and the
+ * won fight's 🤝 a person who is no connection of the roller's, and each press
+ * was refused). No GM's word: the button is offered to whoever may press it,
+ * and a soft precondition refuses a player's press. Nothing is told, and the
+ * press still asks — the sheet may change between. An unknown holds, as at
+ * the press: the gate unread, every reading is offered.
+ *
+ * @param {string} moveId
+ * @param {Array<Object>} readings — each the reading its press would make
+ * @param {{ actorId?: string|null, campaignState?: Object|null }} [opts] — `actorId`: the PC the press is made by
+ * @returns {Promise<boolean[]>} one a reading
+ */
+export async function offerable(moveId, readings, { actorId = null, campaignState = null } = {}) {
+  const list = Array.isArray(readings) ? readings : [];
+  try {
+    const situation = await situationFor(actorId, campaignState);
+    return list.map(reading => verdictOn(moveId, situation, reading, false).ok === true);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | the move gate could not be asked what a card may offer — every ${moveId} is offered:`, err?.message ?? err);
+    return list.map(() => true);
+  }
 }
 
 /** Whisper the GMs (and `alsoTell` — a command's author) a refusal no press carries: a roll on the sheet, a typed command. Never throws. */

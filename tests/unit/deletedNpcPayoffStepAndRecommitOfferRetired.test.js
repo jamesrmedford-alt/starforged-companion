@@ -123,7 +123,7 @@ async function press(clientId, id, selector) {
 describe('issue #364 PAYOFF-CARD-DEEPEN-DELETED-NPC — a payoff failure card\'s deepen with a deleted NPC is retired', () => {
   it('control: before the delete the card lists the deepen, and its Retry is live', async () => {
     const card = await fulfilWithRefused(rookWrite);
-    expect(card.flags[MODULE_ID].steps).toEqual([{ step: 'deepen', connectionName: 'Rook', marks: 1 }]);
+    expect(card.flags[MODULE_ID].steps).toEqual([{ step: 'deepen', connectionName: 'Rook', marks: 1, by: { move: 'fulfill_your_vow', res: null } }]);
     expect(rendered('gm-1', card._id).querySelector(RETRY).disabled).toBeFalsy();
   }, 30_000);
 

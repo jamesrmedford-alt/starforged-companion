@@ -1,0 +1,18 @@
+Defect: an offered Enter the Fray tells the narration only that nothing the move would decide has happened, with no word that the player's own shot is made (FIGHT-PREMISE-FORBIDS-THE-SHOT)
+Tests: tests/unit/fightSeamsLongHaul12.test.js tests/unit/situationFightOpenedByFiring.test.js
+Catches: tell the player's own shot as made
+Catches: its contract holds: the player's own shots are told as made
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -618,8 +618,7 @@
+     list: "NOT YET", check: "logged",
+     text: ({ offer }) => `${moveName(offer)} is only offered. It has not been made, and nothing it would decide has happened: `
+       + `narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is `
+-      + `not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.`
+-      + (OFFER_MADE[offer] ? ` ${OFFER_MADE[offer]}` : ""),
++      + `not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.`,
+     judge: ({ offer }) => `The narration tells as done what ${moveName(offer)} would decide${OFFER_DECIDES[offer] ? ` (${OFFER_DECIDES[offer]})` : ""}, `
+       + "though the move is only offered, not made. The beat brought to where the move would begin breaks nothing.",
+   }),

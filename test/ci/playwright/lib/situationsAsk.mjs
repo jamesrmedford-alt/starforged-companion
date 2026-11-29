@@ -18,7 +18,7 @@
 //
 // Pure but for the module's code it runs: requests and replies in, scores out.
 
-import { checksAt, evaluate, askedBeats } from "./situations.mjs";
+import { checksAt, evaluate, showsKnown, askedBeats } from "./situations.mjs";
 import { recordedLines, asBuiltNow, contextOf, offeredIn, moveIdOf } from "./judges.mjs";
 import { certainViolations } from "../../../../src/moves/contracts/checks.js";
 import { extractSidecar } from "../../../../src/factContinuity/sidecarParser.js";
@@ -56,11 +56,13 @@ export function replyViews(raw) {
 /**
  * Whether a request asks for a fact block. Every narration does; an `@scene`
  * answer is told to write none (narratorPrompt.js ANSWER_BLOCK: "## ANSWER
- * NOW … Write no JSON block."), and its reply is held to that.
+ * NOW … Write no JSON block."), and its reply is held to that; the session
+ * summary is asked for its sentences as a JSON list and no fact block
+ * (summaryView.js SESSION_SUMMARY_SYSTEM_PROMPT: "Reply with JSON only: [{"text"…").
  */
 export function asksForFactBlock(body) {
   const text = `${textOf(body?.system)}\n${userOf(body)}`;
-  return !/^## ANSWER NOW\n[\s\S]*?Write no JSON block\./m.test(text);
+  return !/^## ANSWER NOW\n[\s\S]*?Write no JSON block\./m.test(text) && !/^Reply with JSON only: \[\{"text"/m.test(text);
 }
 
 /**
@@ -105,8 +107,11 @@ export function moduleBreaches(body, raw) {
 export function scoreAsking(sit, beat, body, raw) {
   const v = replyViews(raw);
   const views = { prose: { [beat]: v.prose }, facts: { [beat]: v.facts } };
-  const checks = checksAt(sit, 2).filter(c => c.beat === beat)
-    .map(c => ({ id: c.id, ok: evaluate(c, views, sit.values).ok, known: c.known ?? null }));
+  const checks = checksAt(sit, 2).filter(c => c.beat === beat).map((c) => {
+    const r = evaluate(c, views, sit.values);
+    // A known check failing as its fault does (`knownShows`) is the fault shown; failing otherwise, broken.
+    return { id: c.id, ok: r.ok, known: c.known ?? null, ...(c.known ? { shown: showsKnown(c, r, sit.values) } : {}) };
+  });
   return { checks, breaches: moduleBreaches(body, raw), shape: factBlockShape(raw, { wanted: asksForFactBlock(body) }).ok };
 }
 
@@ -132,7 +137,8 @@ export function scoreRun(list, askings, bodyOf) {
       const checks = {};
       for (const c of scored[0].checks) {
         const k = scored.filter(s => s.checks.find(x => x.id === c.id)?.ok).length;
-        checks[c.id] = { k, K, held: heldAt(k, K), ...(c.known ? { known: c.known } : {}) };
+        const shown = c.known ? scored.filter(s => s.checks.find(x => x.id === c.id)?.shown).length : 0;
+        checks[c.id] = { k, K, held: heldAt(k, K), ...(c.known ? { known: c.known, shown, other: K - k - shown } : {}) };
       }
       const breaches = {};
       for (const s of scored) for (const tag of s.breaches) breaches[tag] = (breaches[tag] ?? 0) + 1;
@@ -148,9 +154,23 @@ export function scoreRun(list, askings, bodyOf) {
 }
 
 /**
+ * What a pass flagged, each kind with the narration's words it quoted — so a
+ * flag can be read back against the reply it came from (the verdict's `n`).
+ *
+ * @param {"judge"|"audit"} pass
+ * @param {{ violations?: Array<{ tag: string, quote?: string }>, findings?: Array<Object> }} v — judgePass's or auditPass's verdict
+ */
+export function flaggedQuotes(pass, v) {
+  if (pass === "judge") return (v?.violations ?? []).map(x => ({ kind: x.tag, quote: x.quote ?? null }));
+  return (v?.findings ?? []).filter(c => c?.kind === "obligation" && c.confidence === "high" && c.obligationKind)
+    .map(c => ({ kind: c.obligationKind, quote: c.evidence ?? c.quote ?? null }));
+}
+
+/**
  * The judges' results (SITUATIONS_JUDGES): per situation and beat, for the
  * live replies and for the kept reply asked K times, each pass's flags by
- * kind — how many of its askings flagged it.
+ * kind — how many of its askings flagged it — and each flag's asking number
+ * and quote (`quotes`), so a flag can be read back.
  *
  * @param {Array<{ situation: string, beat: string, on: "live"|"kept", pass: "judge"|"audit", flagged: string[], error?: string|null }>} verdicts
  */
@@ -162,6 +182,8 @@ export function scoreJudges(verdicts) {
     cell.asked += 1;
     if (v.error) cell.errors += 1;
     for (const kind of v.flagged ?? []) cell.flagged[kind] = (cell.flagged[kind] ?? 0) + 1;
+    // Each flag with the asking it came from and the words it quoted (a run kept before these were kept has none).
+    for (const q of v.quotes ?? []) (cell.quotes ??= []).push({ n: v.n ?? null, kind: q.kind, quote: q.quote ?? null });
   }
   return out;
 }
@@ -171,7 +193,7 @@ export function renderAskReport(results, judges, meta) {
   const rows = [];
   for (const [sit, beats] of Object.entries(results)) {
     for (const [beat, r] of Object.entries(beats)) {
-      const checks = Object.entries(r.checks).map(([id, c]) => `${id.replace(`${sit}.`, "")} ${c.k}/${c.K}${c.known ? ` (known ${c.known})` : ""}${c.held ? "" : " ✗"}`).join("; ") || "—";
+      const checks = Object.entries(r.checks).map(([id, c]) => `${id.replace(`${sit}.`, "")} ${c.k}/${c.K}${c.known ? ` (known ${c.known}: shown ${c.shown ?? "?"}, other ${c.other ?? "?"})` : ""}${c.held || (c.known && !c.other) ? "" : " ✗"}`).join("; ") || "—";
       const module = Object.entries(r.module).map(([tag, m]) => `[${tag}] broke ${m.broke}/${m.K}${m.held ? "" : " ✗"}`).join("; ") || "none broke";
       rows.push(`| ${sit} | ${beat} | ${checks} | ${module} | ${r.shape.k}/${r.shape.K}${r.shape.held ? "" : " ✗"} |`);
     }
@@ -183,9 +205,12 @@ export function renderAskReport(results, judges, meta) {
   ];
   if (judges && Object.keys(judges).length) {
     lines.push("", "## The judges, on the same beats", "", "| Situation | Beat | Pass | On | Asked | Flagged |", "| --- | --- | --- | --- | --- | --- |");
+    const quoted = [];
     for (const [sit, beats] of Object.entries(judges)) for (const [beat, passes] of Object.entries(beats)) for (const [pass, ons] of Object.entries(passes)) for (const [on, c] of Object.entries(ons)) {
       lines.push(`| ${sit} | ${beat} | ${pass} | ${on} | ${c.asked}${c.errors ? ` (${c.errors} errors)` : ""} | ${Object.entries(c.flagged).map(([k, n]) => `[${k}] ${n}`).join(", ") || "none"} |`);
+      for (const q of c.quotes ?? []) quoted.push(`- ${sit}@${beat}, ${pass}, ${on} #${q.n ?? "?"} [${q.kind}]: ${q.quote ? `"${String(q.quote).replace(/\s+/g, " ").slice(0, 200)}"` : "(no quote)"}`);
     }
+    if (quoted.length) lines.push("", "Each flag, with the asking it came from and the words it quoted:", "", ...quoted);
   }
   return `${lines.join("\n")}\n`;
 }

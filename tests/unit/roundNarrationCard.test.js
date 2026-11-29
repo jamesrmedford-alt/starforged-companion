@@ -143,6 +143,24 @@ describe('the fallback round card', () => {
   });
 });
 
+describe('the paused round notice', () => {
+  it('names its round by its id alone — its number is on its face, and had no reader as a flag', async () => {
+    const res = await narrateRound({
+      round: { id: 'round-9', number: 9, acting: ['pl-1'], entries: { 'pl-1': {
+        userId: 'pl-1', actorId: 'pc-kira', actorName: 'Kira', text: 'I slip through.', rolled: { narrationInput: entries()[0].input },
+      } } },
+      campaignState: { ...CS, xCardActive: true },
+    });
+    expect(res.posted).toBe('paused');
+    const notice = ChatMessage._created.at(-1);
+    // The round driver finds it by its id (batch/driver.js roundNarrationPosted).
+    expect(notice.flags[MODULE_ID]).toMatchObject({ narrationPaused: true, roundId: 'round-9' });
+    expect(notice.flags[MODULE_ID]).not.toHaveProperty('roundNumber');   // known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY
+    expect(notice.content).toContain('◈ Round 9');
+    expect(notice.flags[MODULE_ID].narratorCard).toBeUndefined();
+  });
+});
+
 describe('a Burn Momentum\'s supersede', () => {
   it('never matches a round card — its own resolutionId is empty, its entries\' are not searched', async () => {
     const card = await postCard();

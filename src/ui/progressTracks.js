@@ -1379,11 +1379,13 @@ export async function getProgressTrack(trackId) {
  * @returns {Promise<object|null>}  Updated track or null if not found
  */
 export async function completeProgressTrack(trackId, { by = null } = {}) {
+  // `by` reaches the save: it was taken and dropped here, so a move's close
+  // of a track was recorded without what made it (RECORD-BY-GAPS).
   const completed = await updateTrack(trackId, async (track) => {
     await retirePairedClock(track);
     track.completed   = true;
     track.completedAt = Date.now();
-  });
+  }, { by });
   if (completed) await closeTrackPlans(completed.id, 'resolved');
   return completed;
 }
@@ -1411,9 +1413,11 @@ export async function markProgressById(trackId, times = 1, { by = null } = {}) {
  * @returns {Promise<object|null>}  Updated track or null if not found
  */
 export async function adjustProgressById(trackId, marks, { by = null } = {}) {
+  // `by` reaches the save: dropped here, every mark through this and
+  // markProgressById was recorded without what made it (RECORD-BY-GAPS).
   return updateTrack(trackId, (track) => {
     track.ticks = Math.max(0, Math.min(track.ticks + ticksPerMark(track) * Math.trunc(marks), MAX_TICKS));
-  });
+  }, { by });
 }
 
 /**
@@ -1423,10 +1427,12 @@ export async function adjustProgressById(trackId, marks, { by = null } = {}) {
  *
  * @param {string} trackId
  * @param {object} [patch]
+ * @param {{ by?: Object|string|null }} [opts] — what made the change, for the session record (D12):
+ *   a recommit's, its move's
  * @returns {Promise<object|null>}  Updated track or null if not found
  */
-export async function updateTrackFields(trackId, patch = {}) {
-  return updateTrack(trackId, (track) => { Object.assign(track, patch); });
+export async function updateTrackFields(trackId, patch = {}, { by = null } = {}) {
+  return updateTrack(trackId, (track) => { Object.assign(track, patch); }, { by });
 }
 
 // ---------------------------------------------------------------------------

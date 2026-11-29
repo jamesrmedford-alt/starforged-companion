@@ -137,7 +137,7 @@ export async function openRecordedUpgrades(message, kinds) {
  * @returns {Promise<boolean>} whether the card is open now
  */
 export async function openOwedUpgrade(message, kind) {
-  if (!upgradeStampOwed(storedRound(), message?.id ?? null, kind)) return false;
+  if (!upgradeStampOwed(storedRound(), message?.id ?? null, kind, message?.flags?.[MODULE_ID])) return false;
   return (await openRecordedUpgrades(message, [kind])).ok;
 }
 
@@ -251,11 +251,11 @@ export function upgradeButtonNames(kinds) {
  * what it did to each clock (clocks.js revertTensionClocksForBurn), which the
  * reversal card says (tensionClockLine).
  *
- * @param {{ effect: "meters", pcId: string, changes: Object }
+ * @param {{ effect: "meters", pcId: string, changes: Object, res?: string|null }
  *   | { effect: "tensionClocks", clocks: Array<{ _id: string, name?: string, triggered?: true, vignetteNarrationId?: string }> }
  *   | { effect: "vowClocks", entries: Array<{ actorId: string, itemId: string, name?: string }> }
  *   | { effect: "unprepared", pcIds: string[], momentumBack?: Object<string, number> }
- *   | { effect: "assetTrack", track: "integrity"|"health", amount: number, pcId: string|null, vehicleActorId?: string, itemId?: string, name?: string|null }
+ *   | { effect: "assetTrack", track: "integrity"|"health", amount: number, pcId: string|null, vehicleActorId?: string, itemId?: string, name?: string|null, res?: string|null }
  *   | { effect: "choiceCard", pcId: string, sufferPrompt: Object, executorOpts: Object, moveId: string|null, resolutionId: string|null }} step
  * @param {Array<Object>} failures
  * @param {{ untriggered?: Array<Object>, fates?: Object<string, Object> }|null} [report] — filled in by a clock rewind
@@ -397,22 +397,26 @@ async function runUpgradeStep(step) {
  * a support vehicle or a companion through actorBridge, each as a `restore`.
  * Kept within the track's bounds by its writer. Reports, never throws.
  *
- * @param {{ track: "integrity"|"health", amount: number, pcId?: string|null, vehicleActorId?: string, itemId?: string }} step
+ * The restore is the upgrade's, with its move (`res`), on the session record:
+ * it was the module's, a beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
+ *
+ * @param {{ track: "integrity"|"health", amount: number, pcId?: string|null, vehicleActorId?: string, itemId?: string, res?: string|null }} step
  * @returns {Promise<{ ok: boolean, reason?: string, error?: string, name?: string|null, before?: number, after?: number }>}
  */
 async function restoreAssetTrack(step) {
   const amount = Number(step.amount);
   if (!Number.isInteger(amount) || amount <= 0) return { ok: false, reason: "invalid step" };
+  const options = recordCause({ kind: "upgrade", res: step.res ?? null });
   if (step.track === "integrity" && typeof step.vehicleActorId === "string" && step.vehicleActorId) {
     const { changeIntegrity } = await import("../entities/ship.js");
-    return changeIntegrity(step.vehicleActorId, amount, { restore: true });
+    return changeIntegrity(step.vehicleActorId, amount, { restore: true, options });
   }
   const pc = step.pcId ? (globalThis.game?.actors?.get?.(step.pcId) ?? null) : null;
   if (!pc || typeof step.itemId !== "string" || !step.itemId) return { ok: false, reason: "no-target" };
   const { applyVehicleAssetIntegrityChange, applyCompanionHealthChange } = await import("../character/actorBridge.js");
   return step.track === "integrity"
-    ? applyVehicleAssetIntegrityChange(pc, amount, { itemId: step.itemId, restore: true })
-    : applyCompanionHealthChange(pc, amount, { itemId: step.itemId });
+    ? applyVehicleAssetIntegrityChange(pc, amount, { itemId: step.itemId, restore: true, options })
+    : applyCompanionHealthChange(pc, amount, { itemId: step.itemId, options });
 }
 
 /**
@@ -818,7 +822,7 @@ export async function revertPayThePrice(ptpReversals, actor, { kind = "burn", fa
   }
   const refunded = new Set();
   for (const [refundTo, changes] of byPc) {
-    if (await applyUpgradeStep({ effect: "meters", pcId: refundTo.id, changes }, failures)) {
+    if (await applyUpgradeStep({ effect: "meters", pcId: refundTo.id, changes, res: resolutionId }, failures)) {
       refunded.add(refundTo.id);
       for (const [meterKey, amount] of Object.entries(changes)) reverted.push(`${meterKey} +${amount} refunded`);
     }
@@ -832,7 +836,7 @@ export async function revertPayThePrice(ptpReversals, actor, { kind = "burn", fa
   for (const delta of assetDeltas(ptpReversals)) {
     const step = { effect: "assetTrack", track: delta.track, amount: delta.amount, pcId: delta.actorId ?? actor?.id ?? null,
       name: delta.name ?? null, ...(delta.vehicleActorId ? { vehicleActorId: delta.vehicleActorId } : {}),
-      ...(delta.itemId ? { itemId: delta.itemId } : {}) };
+      ...(delta.itemId ? { itemId: delta.itemId } : {}), res: resolutionId };
     if (await applyUpgradeStep(step, failures)) {
       reverted.push(`${escapeHtml(delta.name ?? (delta.track === "health" ? "The companion" : "The vehicle"))}: ${delta.track === "health" ? "health" : "integrity"} +${delta.amount} restored`);
     }
@@ -873,7 +877,7 @@ export async function revertPayThePrice(ptpReversals, actor, { kind = "burn", fa
   // momentum, as it does the price's momentum receipts. One meters step per
   // PC, for the GMs' Retry.
   for (const [pcId, amount] of clampsToGiveBack(ptpReversals, clearedIds, kind === "burn" ? (actor?.id ?? null) : null)) {
-    if (await applyUpgradeStep({ effect: "meters", pcId, changes: { momentum: amount } }, failures)) {
+    if (await applyUpgradeStep({ effect: "meters", pcId, changes: { momentum: amount }, res: resolutionId }, failures)) {
       reverted.push(`${escapeHtml(game.actors?.get?.(pcId)?.name ?? pcId)}: momentum +${amount} given back`);
     }
   }

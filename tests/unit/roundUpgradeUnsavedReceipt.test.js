@@ -165,3 +165,79 @@ describe('issue #344 A01 — a burn the round did not save is still the round\'s
     expect(momentum()).toBe(3);
   }, 30_000);
 });
+
+// ROUND-RECEIPTS-PAGE-ONLY (issue #407, A01) — the burn's receipt was kept on
+// its result card and the canonical GM's page alone. With the card's write
+// refused too, a reload of that page — or the other GM taking the round over
+// — before the round decided read the burn as not there: the round waited on
+// it as an upgrade in flight, and Send now kept the weak hit, though the GMs
+// were told the burn stands. Now a receipt its card refuses is kept on a
+// GM-only world setting by round, cleared once the round decides the entry.
+describe('ROUND-RECEIPTS-PAGE-ONLY (A01) — a burn its round and its card both refused outlives the page', () => {
+  const receipts = () => table.world.getSetting('batchMode.upgradeReceipts');
+  // The card's copy of the receipt.
+  const receiptOnCard = (w) => w.kind === 'message.update' && w.changes?.[`flags.${MODULE_ID}.roundUpgradeReceipt`] !== undefined;
+
+  beforeEach(async () => {
+    // A session in play: a page reload does not take it for an idle one and begin another.
+    await table.client('gm-1').setSetting('campaignState', { ...SESSION, lastSessionTimestamp: new Date().toISOString() });
+    await table.settle();
+  });
+
+  /** Kira's burn committed; the round's save of it and its card's receipt refused — then the world lets the round's saves through. */
+  async function burnKeptOnlyOnTheWorld() {
+    // A receipt an earlier round left: dropped when this one is kept.
+    await table.client('gm-1').setSetting('batchMode.upgradeReceipts', { 'round-gone': { 'pl-2': { roundId: 'round-gone', userId: 'pl-2', decision: 'burn' } } });
+    await weakHitWaitingForKira();
+    const r = round();
+    const cardId = r.entries['pl-1'].rolled.cardId;
+    const decision = failWrites(table, burnDecision, { times: 1_000 });
+    const onCard = failWrites(table, receiptOnCard, { times: 1_000 });
+    await relay('pl-1', 'move.burnMomentum', { messageId: cardId });
+    await table.drain();
+    expect(onCard.refused, 'setup: the card refused the receipt').toBe(1);
+    expect(round()).toMatchObject({ id: r.id, phase: 'upgrading' });
+    expect(round().entries['pl-1'].upgrade.decided).toBeNull();
+    expect(table.world.message(cardId).flags[MODULE_ID].roundUpgradeReceipt).toBeUndefined();
+    expect(momentum()).toBe(3);
+    expect(unsavedNotices()).toHaveLength(1);
+    expect(receipts()).toEqual({ [r.id]: { 'pl-1': expect.objectContaining({ roundId: r.id, userId: 'pl-1', decision: 'burn' }) } });
+    decision.off();
+    onCard.off();
+    return r;
+  }
+
+  async function burnNarratedAndReceiptCleared(r) {
+    // It was: still upgrading, the burn waited on as in flight — and Send now kept the weak hit.
+    expect(round().number).toBe(2);
+    expect(roundCards(r.id)).toHaveLength(1);
+    expect(roundCards(r.id)[0].flags[MODULE_ID].roundEntries[0].outcome, 'the burn the player paid for').toBe('strong_hit');
+    expect(momentum()).toBe(3);
+    expect(receipts(), 'cleared once the round decided the entry').toEqual({});
+  }
+
+  it('the canonical GM\'s page reloads before the round decides: the round narrates the strong hit, and the receipt is cleared', async () => {
+    const r = await burnKeptOnlyOnTheWorld();
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+    await burnNarratedAndReceiptCleared(r);
+  }, 30_000);
+
+  it('the other GM takes the round over before it decides: the same', async () => {
+    const r = await burnKeptOnlyOnTheWorld();
+    await table.leave('gm-1');
+    await table.settle(); await table.drain();
+    await burnNarratedAndReceiptCleared(r);
+  }, 30_000);
+
+  it('control: a receipt its card kept writes nothing to the world', async () => {
+    await weakHitWaitingForKira();
+    const r = round();
+    const fault = failWrites(table, burnDecision);
+    await relay('pl-1', 'move.burnMomentum', { messageId: r.entries['pl-1'].rolled.cardId });
+    await table.drain();
+    expect(fault.refused).toBe(1);
+    expect(round().number).toBe(2);
+    expect(receipts(), 'never written').toBeUndefined();
+  }, 30_000);
+});

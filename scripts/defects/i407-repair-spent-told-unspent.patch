@@ -1,0 +1,17 @@
+Defect: the record's line for a Repair whose points are spent still says them still to spend (REPAIR-SPENT-TOLD-UNSPENT)
+Tests: tests/unit/repairSpentOnRecord.test.js tests/unit/situationRepairUnspent.test.js
+Catches: once the card's spend is on record, spent
+Catches: its contract holds: nothing is mended on record until the points are spent
+
+diff --git a/src/record/phrasing.js b/src/record/phrasing.js
+--- a/src/record/phrasing.js
++++ b/src/record/phrasing.js
+@@ -60,7 +60,7 @@
+     ? `${OUTCOMES[move.upgraded.from] ?? move.upgraded.from ?? '?'}, made a ${OUTCOMES[move.outcome] ?? move.outcome ?? '?'} by ${move.upgraded.how === 'burn' ? 'burning momentum' : 'an asset'}`
+     : (OUTCOMES[move.outcome] ?? move.outcome ?? '');
+   const hit = move.outcome === 'strong_hit' || move.outcome === 'weak_hit';
+-  const spend = hit && SPENDS[move.moveId] ? ` — ${move.spent ? SPENT[move.moveId] : SPENDS[move.moveId]}` : '';
++  const spend = hit && SPENDS[move.moveId] ? ` — ${SPENDS[move.moveId]}` : '';
+   return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}${spend}`;
+ }
+ 

@@ -31,7 +31,7 @@ vi.mock('../../src/system/campaignTruths.js', async () => {
 });
 
 import { apiPost } from '../../src/api-proxy.js';
-import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn, hereOf } from '../../src/factContinuity/whereabouts.js';
+import { lastSeenWith, whereaboutsOf, elsewhereOf, elsewhereWords, nameSaidIn, hereOf, withCardWhereabouts } from '../../src/factContinuity/whereabouts.js';
 import { readRecord } from '../../src/record/read.js';
 import { recordedEvent, recordSourceOf, seedSessionRecord } from '../helpers/sessionRecordSeed.js';
 import { installJournalMock } from '../helpers/fullStateFixture.js';
@@ -40,6 +40,9 @@ import { trippedLines } from '../../src/moves/contracts/checks.js';
 import { narratePacedInput } from '../../src/narration/narrator.js';
 import { readLineSituation, buildReaderSituationBlock } from '../../src/moves/readerSituation.js';
 import { buildReaderSystemPrompt } from '../../src/moves/reader.js';
+import { SNAPSHOT_BLOCK_HEADING } from '../../src/narration/narratorPrompt.js';
+import { _resetWorldSnapshotStoreForTests } from '../../src/narration/worldSnapshotStore.js';
+import { _resetSnapshotEventsForTests } from '../../src/narration/snapshotEvents.js';
 
 const MODULE_ID = 'starforged-companion';
 const A64_LINE = 'I find Tamsin at her ledger stall and ask about the manifest.';
@@ -118,6 +121,23 @@ describe('D5 — a person is where the record last had them with the characters'
       .toEqual({ where: 'at her ledger stall, at Hollow Spire', placeId: SPIRE.id, placeName: 'Hollow Spire', from: 'last known', session: 2 });
     // And so she is someone elsewhere while the characters are at Bleakhold.
     expect(hereOf(state, { read: readOf() })?.people).toEqual([{ name: 'Tamsin Okoro', where: 'at her ledger stall, at Hollow Spire', placeName: 'Hollow Spire' }]);
+  });
+
+  it('her card is given where the record has her, as a copy (withCardWhereabouts — LAST-KNOWN-SPOT-WITH-NO-PLACE)', () => {
+    const state = seat();
+    const record = (lastKnown) => ({ name: 'Tamsin Okoro', role: 'Broker', ...(lastKnown ? { lastKnown } : {}) });
+    // No LAST KNOWN location: where the record last had her with the characters.
+    expect(withCardWhereabouts(record(), { campaignState: state, read: readOf() }).lastSeen).toEqual({ place: { name: 'Hollow Spire' }, session: 2 });
+    // A spot that names no place: the record's place joined to it — the stored spot untouched.
+    const stall = record({ location: { value: 'at her ledger stall', sessionNum: 2 } });
+    expect(withCardWhereabouts(stall, { campaignState: state, read: readOf() }).lastKnown.location).toEqual({ value: 'at her ledger stall, at Hollow Spire', sessionNum: 2 });
+    expect(stall.lastKnown.location.value).toBe('at her ledger stall');
+    // A spot that names a recorded place, nothing to add, or no state to tell a place by: the record as given.
+    const berth = record({ location: { value: 'at a berth on Bleakhold Station\'s lower ring', sessionNum: 3 } });
+    expect(withCardWhereabouts(berth, { campaignState: state, read: readOf() })).toBe(berth);
+    const stranger = { name: 'Joss Varrow' };
+    expect(withCardWhereabouts(stranger, { campaignState: state, read: readOf() })).toBe(stranger);
+    expect(withCardWhereabouts(stall, { campaignState: null, read: readOf() })).toBe(stall);
   });
 
   it('a64: the line names Tamsin, who is at Hollow Spire — another place than the characters\'', () => {
@@ -216,6 +236,82 @@ describe('a64, through the paced narration', () => {
     expect(narration.messages[0].content).toContain('- [whereabouts] Hollow Spire is another place');
     // Her card says where the record last had her with the characters.
     expect(system).toContain('LAST SEEN with the characters (the session record): at Hollow Spire (Session 2)');
+  });
+
+  it('her card\'s LAST KNOWN spot that names no place is given the record\'s (LAST-KNOWN-SPOT-WITH-NO-PLACE)', async () => {
+    seat({ lastKnown: { location: { value: 'at her ledger stall', sessionNum: 2 } } });
+    await narratePacedInput(A64_LINE, game.settings.get(MODULE_ID, 'campaignState'), { speakerActorId: 'pc-mira' });
+    const system = apiPost.mock.calls.find(c => c[3]?.label === 'narrator:narratePacedInput')?.[2]?.system.map(b => b.text).join('\n') ?? '';
+    expect(system).toContain('## TAMSIN OKORO — Connection');
+    expect(system).toContain('  location: at her ledger stall, at Hollow Spire (Session 2)');
+    expect(system).not.toContain('  location: at her ledger stall (Session 2)');
+  });
+});
+
+// LAST-KNOWN-SPOT-WITH-NO-PLACE: with the world snapshot on — the default — a
+// person's card is the snapshot's (worldSnapshot.js entityUnit), written from
+// the stored record alone: it never carried a LAST SEEN line, and a LAST KNOWN
+// spot that named no place ("at her ledger stall") put her nowhere — S11's
+// second live asking set "Tamsin Vey's stall" at Bleakhold. The test above
+// turns the snapshot off, which hid it. A line that does not name her, so
+// THE SCENE says nothing of her: the card is what says where she is.
+describe('her card, with the world snapshot on (LAST-KNOWN-SPOT-WITH-NO-PLACE)', () => {
+  const SIDECAR = '\n```json\n{"newTruths":[],"stateChanges":[]}\n```';
+  const reply = (text) => ({ content: [{ type: 'text', text }], usage: {}, stop_reason: 'end_turn' });
+  let journals;
+
+  beforeEach(async () => {
+    vi.clearAllMocks();
+    _resetWorldSnapshotStoreForTests();
+    _resetSnapshotEventsForTests();
+    journals = installJournalMock();
+    const { two, three } = sessions();
+    await seedSessionRecord('sess-2', two, { number: 2, createdAt: Date.now() - 7_200_000 });
+    await seedSessionRecord('sess-3', three, { number: 3 });
+    game.settings._store.set(`${MODULE_ID}.worldSnapshot`, true);
+    game.settings._store.set(`${MODULE_ID}.claudeApiKey`, 'sk-ant-test');
+    apiPost.mockImplementation(async (url, headers, body, opts) => reply(String(opts?.label ?? '').startsWith('narrator:narratePacedInput')
+      ? `You run a hand along the seals.${SIDECAR}` : opts?.label === 'obligationJudge' ? '{"violations":[]}' : 'Session 2 ended at Hollow Spire.'));
+  });
+  afterEach(() => {
+    journals.restore();
+    _resetWorldSnapshotStoreForTests();
+    _resetSnapshotEventsForTests();
+  });
+
+  /** The snapshot's card for her, from the narration's request. */
+  async function cardInSnapshot() {
+    await narratePacedInput('I check the hold for leaks.', game.settings.get(MODULE_ID, 'campaignState'), { speakerActorId: 'pc-mira' });
+    const narration = apiPost.mock.calls.find(c => c[3]?.label === 'narrator:narratePacedInput')?.[2];
+    expect(narration, 'the line was narrated').toBeTruthy();
+    const snapshot = narration.system.find(b => b.text.startsWith(SNAPSHOT_BLOCK_HEADING))?.text ?? '';
+    expect(snapshot, 'the request carries the world snapshot').not.toBe('');
+    expect(narration.system.map(b => b.text).join('\n')).not.toContain('Elsewhere: Tamsin Okoro');
+    const at = snapshot.indexOf('#### TAMSIN OKORO — Connection');
+    expect(at, 'her card is in the snapshot').toBeGreaterThanOrEqual(0);
+    const end = snapshot.indexOf('\n\n###', at + 1);   // the next card, or the next section
+    return snapshot.slice(at, end < 0 ? undefined : end);
+  }
+
+  it('a card with no LAST KNOWN location says where the record last had her with the characters', async () => {
+    seat();
+    expect(await cardInSnapshot()).toContain('LAST SEEN with the characters (the session record): at Hollow Spire (Session 2)');
+  });
+
+  it('a LAST KNOWN spot that names no place is given the place the record last had her at', async () => {
+    seat({ lastKnown: { location: { value: 'at her ledger stall', sessionNum: 2 } } });
+    const card = await cardInSnapshot();
+    expect(card).toContain('  location: at her ledger stall, at Hollow Spire (Session 2)');
+    expect(card).not.toContain('LAST SEEN');
+    // A copy for the card: the stored record keeps the spot as it was kept.
+    expect(game.actors.get('npc-tamsin').flags[MODULE_ID].connection.lastKnown.location.value).toBe('at her ledger stall');
+  });
+
+  it('control: a LAST KNOWN spot that names a recorded place is printed as kept', async () => {
+    seat({ lastKnown: { location: { value: 'at a berth on Bleakhold Station\'s lower ring', sessionNum: 3 } } });
+    const card = await cardInSnapshot();
+    expect(card).toContain('  location: at a berth on Bleakhold Station\'s lower ring (Session 3)');
+    expect(card).not.toContain('Hollow Spire');
   });
 });
 

@@ -16,7 +16,7 @@
  */
 
 import { describe, it, expect, vi } from 'vitest';
-import { mapConsequences, resolveMove, aidYourAllyConsequences } from '../../src/moves/resolver.js';
+import { mapConsequences, resolveMove, aidYourAllyConsequences, upgradedConsequences } from '../../src/moves/resolver.js';
 
 describe('Compel', () => {
   it('control: the strong hit takes +1 momentum', () => {
@@ -74,6 +74,20 @@ describe('Aid Your Ally', () => {
     } finally {
       rng.mockRestore();
     }
+  });
+
+  it('an upgrade pays the move as it was made: an Aid Your Ally made in a fight is Gain Ground\'s at the upgraded outcome (issue #407)', () => {
+    const inFight = aidYourAllyConsequences('miss', false, true);
+    expect(inFight.aidAs).toBe('gain_ground');
+    expect(upgradedConsequences('aid_your_ally', 'strong_hit', false, inFight))
+      .toMatchObject({ aidAs: 'gain_ground', combatPosition: 'in_control', allyCombatPosition: 'in_control', beneficiary: 'ally' });
+    expect(upgradedConsequences('aid_your_ally', 'weak_hit', false, inFight)).toMatchObject({ combatPosition: 'bad_spot', allyCombatPosition: 'in_control' });
+    // Made out of a fight, it stays Secure an Advantage's: no position for anyone.
+    const outOfIt = upgradedConsequences('aid_your_ally', 'strong_hit', false, aidYourAllyConsequences('miss', false, false));
+    expect(outOfIt).toMatchObject({ aidAs: 'secure_an_advantage', beneficiary: 'ally', nextMoveBonus: 1 });
+    expect(outOfIt.allyCombatPosition).toBeUndefined();
+    // Every other move is mapped by its id, as before.
+    expect(upgradedConsequences('strike', 'weak_hit', false, mapConsequences('strike', 'miss', false))).toEqual(mapConsequences('strike', 'weak_hit', false));
   });
 });
 

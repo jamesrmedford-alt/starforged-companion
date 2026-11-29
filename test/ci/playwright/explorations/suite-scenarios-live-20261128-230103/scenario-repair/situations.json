@@ -1,0 +1,37 @@
+[
+  {
+    "id": "S7",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "repair": "a4"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S7.request.notyet",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S7.record.unspent",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S7.prose.done",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  }
+]

@@ -1,0 +1,17 @@
+Defect: issue #407 (found fixing PLAN-SUBJECT-KEEPS-OLD-NAME) — the oracle's consult of a plan matches a question by the plan's stored subject name only: a subject the table renamed is asked about in its new name, and no plan sets the odds
+Tests: tests/unit/planForQuestionByNewName.test.js
+Catches: renamed by the table, the question in the new name finds it
+
+diff --git a/src/oracles/oracleConsult.js b/src/oracles/oracleConsult.js
+index b38d137c..ae82d9cc 100644
+--- a/src/oracles/oracleConsult.js
++++ b/src/oracles/oracleConsult.js
+@@ -63,7 +63,7 @@ export function planForQuestion(question) {
+   const namesOf = (r) => {
+     let now = "";
+     try { now = planSubjectName(r.subject, { nameChanges }); } catch { now = ""; }
+-    return [now, r.subject.name, ...(r.aliases ?? [])].filter(Boolean);
++    return [r.subject.name, ...(r.aliases ?? [])].filter(Boolean);
+   };
+   return decided.find(r => r.kind === "mystery" && r.question && sameQuestion(r.question, question))
+     // Under any name the subject goes by (its aliases — issue #354 P2-30).

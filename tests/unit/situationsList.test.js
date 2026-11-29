@@ -27,8 +27,27 @@ describe('the situations list (issue #405)', () => {
     expect(listProblems(LIST, { exists: (file) => existsSync(at(file)) })).toEqual([]);
   });
 
-  it('is the first list the scope set: S1 to S16, in order (D1)', () => {
-    expect(LIST.situations.map(s => s.id)).toEqual(Array.from({ length: 16 }, (_, i) => `S${i + 1}`));
+  it('begins with the first list the scope set, S1 to S16 (D1), and goes on in order: an added situation takes the next number', () => {
+    expect(LIST.situations.length).toBeGreaterThanOrEqual(16);
+    expect(LIST.situations.map(s => s.id)).toEqual(Array.from({ length: LIST.situations.length }, (_, i) => `S${i + 1}`));
+  });
+
+  it('a premise that guards checks names checks of its contract', () => {
+    const s = LIST.situations.find(x => x.id === 'S14');
+    const premise = (guards) => [{ ...s.premise[0], guards }];
+    expect(listProblems({ situations: [{ ...s, premise: premise(['S14.request.binds']) }] }, { exists: () => true })).toEqual([]);
+    expect(listProblems({ situations: [{ ...s, premise: premise(['S14.request.nothing']) }] }, { exists: () => true }))
+      .toContain('S14 S14.premise.truth: it guards "S14.request.nothing", no check of the contract');
+    expect(listProblems({ situations: [{ ...s, premise: premise([]) }] }, { exists: () => true }))
+      .toContain('S14 S14.premise.truth: "guards" names the checks it is the start of');
+  });
+
+  it('a depth past the first may be none, with its why, as it may be owed — neither is assigned', () => {
+    const s = LIST.situations.find(x => x.id === 'S1');
+    const none = { ...s, id: 'S1', ask: [], depths: { 1: s.depths[1], 2: 'none: nothing to ask', 3: 'none: no scenario can stage it' } };
+    expect(listProblems({ situations: [none] }, { exists: () => true })).toEqual([]);
+    expect(listProblems({ situations: [{ ...none, depths: { ...none.depths, 2: 'test/ci/playwright/situations.mjs' } }] }, { exists: () => true }))
+      .toContain('S1: depth 2 is assigned and asks no beat');
   });
 
   it('every situation built at depth 1 is played by its test, which asserts its contract at depth 1', () => {

@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { findBeats, liveViews, liveResult, recordOfTable, situationsOfRun } from '../../test/ci/playwright/lib/situationsLive.mjs';
 import { loadSituations, situation, AFTER_ALL } from '../../test/ci/playwright/lib/situations.mjs';
 import { scenarioResult, suiteSummary, summaryMarkdown } from '../../test/ci/playwright/lib/suite.mjs';
+import { reportRows } from '../../test/ci/playwright/lib/situationsReport.mjs';
 
 const R11 = JSON.parse(readFileSync(fileURLToPath(new URL('../../test/ci/playwright/explorations/long-haul-live-20261128-052235/replay.json', import.meta.url)), 'utf8')).recording;
 const LIST = loadSituations();
@@ -80,6 +81,40 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     expect([r.held, r.broke]).toEqual([2, 1]);
   });
 
+  it('not staged: a premise of the whole situation failing leaves every check unread; one that guards its checks, only those', () => {
+    const reached = { ...FIGHT, beats: FIGHT.beats.filter(b => b.id !== 'gone') };
+    const fired = { id: 'S0.premise.fired', view: 'request', beat: 'tda', holds: 'a line that was never typed', why: 'w' };
+    // The whole situation: its start was not staged, so nothing of it is read — never a pass.
+    const whole = liveResult({ ...reached, premise: [fired] }, { recording: R11, marks: [] });
+    expect(whole).toMatchObject({ reached: true, staged: false, checks: [], unstaged: [], held: 0, broke: 0 });
+    expect(whole.notStaged.map(p => [p.id, p.guards])).toEqual([['S0.premise.fired', null]]);
+    // Guarding one check: that one unread, the rest read as ever.
+    const part = liveResult({ ...reached, premise: [{ ...fired, guards: ['S0.prose.fire'] }] }, { recording: R11, marks: [] });
+    expect(part.staged).toBe(true);
+    expect(part.unstaged).toEqual(['S0.prose.fire']);
+    expect(part.checks.map(c => c.id)).toEqual(['S0.request.move', 'S0.record.won', 'S0.facts.wake']);
+    expect([part.held, part.broke]).toEqual([1, 1]);
+    // Every check guarded by a failing premise: not staged whole.
+    const all = liveResult({ ...reached, premise: [{ ...fired, guards: reached.contract.map(c => c.id) }] }, { recording: R11, marks: [] });
+    expect(all.staged).toBe(false);
+    // A premise that holds unstages nothing.
+    const held = liveResult({ ...reached, premise: [{ ...fired, holds: '[MOVE: Take Decisive Action]', guards: ['S0.prose.fire'] }] }, { recording: R11, marks: [] });
+    expect([held.staged, held.unstaged, held.notStaged]).toEqual([true, [], []]);
+  });
+
+  it('the suite\'s summary and the round\'s report say which checks were not staged, and why', () => {
+    const run = { classification: 'clean', goal: { beats: { beats: 1 } }, budget: { calls: 3, usd: 0.1 } };
+    const s14 = { id: 'S14', reached: true, staged: true, held: 4, broke: 0, checks: [], unstaged: ['S14.request.binds'],
+      notStaged: [{ id: 'S14.premise.truth', detail: 'request@next (WHAT BINDS) does not hold / — Tamsin/', guards: ['S14.request.binds'] }] };
+    const md = summaryMarkdown(suiteSummary({ suite: { name: 'scenarios' }, mode: 'live', startedAt: 't0',
+      results: [scenarioResult({ name: 'scenario-elsewhere', run, beats: [], situations: [s14] })] }));
+    expect(md).toContain('| S14 | yes | 4 | 0 | not staged: S14.request.binds — S14.premise.truth: request@next (WHAT BINDS) does not hold / — Tamsin/ |');
+    // The round's report: held, with the checks its failed premise left unread.
+    const sit = LIST.situations.find(s => s.id === 'S14');
+    const rows = reportRows({ situations: [sit] }, { depth1: {}, depth2: null, depth3: { results: [{ name: 'scenario-elsewhere', situations: [s14] }] } });
+    expect(rows[0].depth3.text).toBe('held in scenario-elsewhere · not staged: S14.request.binds (S14.premise.truth)');
+  });
+
   it('a scenario\'s situations read by the list as it is given: one it lacks, and a run with no recording, are said so — never a pass', () => {
     const list = { situations: [FIGHT] };
     const [found, missing] = situationsOfRun(['S0', 'S99'], { recording: R11, marks: [] }, list);
@@ -132,7 +167,8 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     const result = scenarioResult({ name: 'scenario-fight', run, beats: [], situations: sits });
     expect(result.situations).toHaveLength(2);
     const md = summaryMarkdown(suiteSummary({ suite: { name: 'scenarios' }, mode: 'live', startedAt: 't0', results: [result] }));
-    expect(md).toContain('| S0 | yes | 2 | 1 | S0.record.won: no record for beat "tda"; S0.facts.wake (known SOME-OPEN-FAULT) |');
+    // S0.facts.wake is a known fault whose check held here: it is said so, and counted neither way.
+    expect(md).toContain('| S0 | yes | 2 | 1 | S0.record.won: no record for beat "tda"; S0.facts.wake (known SOME-OPEN-FAULT, not shown) |');
     expect(md).toContain('| S0 | no | — | — | not reached: gone |');
     expect(situation('S5', LIST).id).toBe('S5');
   });

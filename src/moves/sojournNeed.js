@@ -487,7 +487,11 @@ async function writeNeedVow(message, actor, payload) {
   const name = String(payload?.vowName ?? "").replace(/\s+/g, " ").trim().slice(0, NEED_VOW_NAME_MAX);
   const rank = RANKS.includes(payload?.rank) ? payload.rank : "dangerous";
   // A blank name is the sheet's own "still to be named" (createCharacterVowItem's default).
-  const item = await createCharacterVowItem(actor, { name, rank, sojournNeedCard: message.id }).catch(err => {
+  // The card's pick, with its Sojourn: the vow is sworn on the Sojourn's beat
+  // of the session record (RECORD-SHEET-CHANGE-NO-CAUSE).
+  const { recordCause } = await import("../record/sheetWatch.js");
+  const cause = recordCause({ kind: "choice", card: message.id ?? null, res: message.flags?.[MODULE_ID]?.resolutionId ?? null });
+  const item = await createCharacterVowItem(actor, { name, rank, sojournNeedCard: message.id }, cause).catch(err => {
     console.warn(`${MODULE_ID} | sojourn: the vow could not be written on ${actor.name}'s sheet:`, err?.message ?? err);
     return null;
   });

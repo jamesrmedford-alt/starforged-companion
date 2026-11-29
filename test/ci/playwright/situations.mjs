@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSituations, askedBeats } from "./lib/situations.mjs";
-import { scoreRun, scoreJudges, renderAskReport, entryOf, replyTextOf } from "./lib/situationsAsk.mjs";
+import { scoreRun, scoreJudges, renderAskReport, entryOf, replyTextOf, flaggedQuotes } from "./lib/situationsAsk.mjs";
 import { requestHash, judgePass, auditPass, ANTHROPIC_URL } from "./lib/judges.mjs";
 import { costOf } from "./lib/budget.mjs";
 
@@ -149,10 +149,10 @@ for (const p of plan) {
     console.log(`situations: ${p.sit.id}@${p.beat} ${n}/${K} — $${spent.toFixed(4)}`);
   }
   if (JUDGES && !stopped) {
-    const live = askings.filter(a => a.situation === p.sit.id && a.beat === p.beat).map(a => ({ on: "live", raw: replyTextOf(a.reply) }));
+    const live = askings.filter(a => a.situation === p.sit.id && a.beat === p.beat).map(a => ({ on: "live", n: a.n, raw: replyTextOf(a.reply) }));
     const keptRaw = keptReplyOf(p.sit, p.beat);
     if (keptRaw) keptReplies[`${p.sit.id}@${p.beat}`] = keptRaw;
-    const kept = keptRaw ? Array.from({ length: K }, () => ({ on: "kept", raw: keptRaw })) : [];
+    const kept = keptRaw ? Array.from({ length: K }, (_, i) => ({ on: "kept", n: i + 1, raw: keptRaw })) : [];
     for (const r of [...live, ...kept]) {
       if (stopped) break;
       const entry = entryOf(p.body, r.raw, `${p.sit.id}@${p.beat}`);
@@ -160,7 +160,7 @@ for (const p of plan) {
         const v = await run(entry, { apiKey: key });
         // A pass with nothing to ask makes no call: the judge trips no line, the audit has no line to read.
         if (pass === "judge" ? !(v.tripped ?? []).length : (!v.audited && !v.error)) continue;
-        verdicts.push({ situation: p.sit.id, beat: p.beat, on: r.on, pass, flagged: v.flagged ?? [], error: v.error ?? null });
+        verdicts.push({ situation: p.sit.id, beat: p.beat, on: r.on, n: r.n, pass, flagged: v.flagged ?? [], quotes: flaggedQuotes(pass, v), error: v.error ?? null });
       }
     }
   }

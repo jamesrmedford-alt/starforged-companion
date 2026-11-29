@@ -1,0 +1,19 @@
+Defect: the refusal of a fight move with no fight open tells the narration "never a blow struck, a shot fired or a foe engaged in a fight" again, beside [state]'s shot made (FIGHT-PREMISE-FORBIDS-THE-SHOT)
+Tests: tests/unit/fightSeamsLongHaul12.test.js tests/unit/situationFightOpenedByFiring.test.js tests/unit/moveGate.test.js
+Catches: tell the player's own shot as made
+Catches: its contract holds: the player's own shots are told as made
+Catches: refusalOf keeps the verdict's words as plain JSON
+
+diff --git a/src/moves/contracts/predicates.js b/src/moves/contracts/predicates.js
+--- a/src/moves/contracts/predicates.js
++++ b/src/moves/contracts/predicates.js
+@@ -209,8 +209,7 @@
+   // engaged in a fight", beside [state]'s "A shot or a blow the player's own
+   // line makes is made", and long haul 12's a27 held the player's return fire
+   // back (issue #407, FIGHT-PREMISE-FORBIDS-THE-SHOT).
+-  premise: () => ({ claim: "a fight under way", never: "blows landing, a foe hit, damaged or hurt",
+-    made: "A shot or a blow the player's own line makes is made, as the line says, its effect left open." }),
++  premise: () => ({ claim: "a fight under way", never: "a blow struck, a shot fired or a foe engaged in a fight" }),
+   offer: (s, r) => (r?.targetId || (s?.tracks?.fightsOffered ?? []).length ? null : "enter_the_fray"),
+ });
+ 

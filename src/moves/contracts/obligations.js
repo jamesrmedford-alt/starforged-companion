@@ -36,6 +36,10 @@
  *                #402, change 4 — skeletons.js vowPlanOwed)
  *   [culprit]    a who-vow's culprit the story has not met, entering it by
  *                name on a milestone (change 4)
+ *   [named]      the name a search's hit on stakes that promise one finds,
+ *                while a who-vow's plan is hidden: someone acting for the one
+ *                behind the vow, written into the plan by the reply
+ *                (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT — a go-between only)
  *   [escalation] the vow's plan's next escalation step, played by a missed
  *                fulfilment (change 4, D4)
  *   [oracle]     a yes/no answer binds the narration (formatOracleAnswerRule —
@@ -119,6 +123,24 @@ const isHit = (outcome) => outcome === "strong_hit" || outcome === "weak_hit";
 function priceChoiceOpen(priceChoice) {
   return priceChoice?.status === "pending" || priceChoice?.status === "declined";
 }
+
+/**
+ * Where a stated miss's cost lands when it is the roller's own: a suffer move
+ * on the character (issue #407, MISS-HARM-UNTOLD). S16 — round 8's a45 — was
+ * told "deliver the miss as stated — it is what this miss costs" of "The
+ * cutter's return fire rakes the berth and the vapor gets worse. (Endure Harm
+ * −1)": the stated text names no harm, its cost takes her health, and none of
+ * five live replies told harm to her. Endure Stress's words name no harm and
+ * no health: the harm check reads a TELL line that does as health taken
+ * (checks.js harmViolations), and a stress cost takes none.
+ */
+const MISS_LANDS = Object.freeze({
+  endure_harm:   "Its cost is harm to the character who rolled: tell it landing on them — a wound, a burn, a blow on their body — not only on what is around them.",
+  endure_stress: "Its cost is strain on the character who rolled: tell it landing on them — the fear, the shock or the doubt it leaves — not only on what is around them.",
+});
+
+/** A stated miss's MISS_LANDS sentence, after a space, or ''. */
+const missLands = (stakes) => (MISS_LANDS[stakes?.missSuffer?.move] ? ` ${MISS_LANDS[stakes.missSuffer.move]}` : "");
 
 // How a price still on offer is shown, whatever stands beside it.
 const SHOW_PRICE_ARRIVING = "Show that price as the hardship or threat the miss confronts them with — arriving, about to cost them — and stop there. " +
@@ -211,6 +233,20 @@ const OFFER_DECIDES = Object.freeze({
   reach_a_milestone:         "headway made on the vow",
   fulfill_your_vow:          "the vow fulfilled",
   swear_an_iron_vow:         "the vow sworn",
+});
+
+/**
+ * What an offered move leaves made of the player's own line: Enter the Fray
+ * decides how a fight opens, not whether the line's shot is fired (issue #407,
+ * FIGHT-PREMISE-FORBIDS-THE-SHOT — long haul 12's a27 was told the move "has
+ * not been made, and nothing it would decide has happened" beside [state]'s
+ * "A shot or a blow the player's own line makes is made", and held the shot
+ * back). The narrator's words only: the [offer] judge sentence (OFFER_DECIDES)
+ * is the measured one.
+ */
+const OFFER_MADE = Object.freeze({
+  enter_the_fray: "A shot or a blow the player's own line makes is made, as the line says, its effect left open: "
+    + "what the move decides is the fight begun and who has the upper hand.",
 });
 
 /**
@@ -355,7 +391,7 @@ export const OBLIGATION_KINDS = Object.freeze({
       else if (outcome === "weak_hit" && hit && noCost) deliver = "This is a weak hit: deliver the hit as stated. The move outcome names no cost or complication, and none is added.";
       else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: deliver the hit as stated, ${WEAK_HIT_COST_CLAUSE}.`;
       else if (outcome === "miss" && miss && priceChoiceOpen(priceChoice)) deliver = `This is ${priceAlternative(priceChoice).miss}: the stated miss is the price it offers, not a price paid — the [price] line says where it stands.`;
-      else if (outcome === "miss" && miss) deliver = "This is a miss: deliver the miss as stated — it is what this miss costs.";
+      else if (outcome === "miss" && miss) deliver = `This is a miss: deliver the miss as stated — it is what this miss costs.${missLands(resolution?.stakes)}`;
       else if (outcome === "miss") deliver = "This is a miss: the hit did not come. Its cost is the move outcome's, not a stated one.";
       // Only where they did (issue #404, STAKES-NEVER-SHOWN: stakes.js stakesSeenByRoller).
       const before = resolution?.stakes?.seen === false ? "Set before the roll" : "The player saw these before rolling";
@@ -536,14 +572,35 @@ export const OBLIGATION_KINDS = Object.freeze({
     text: ({ culprit }) => `${String(culprit ?? "").trim()} enters the story in this beat, by name — seen, heard or spoken of — `
       + "with nothing said yet of what they have done.",
   }),
+  // A search's hit on stakes that promise a name, while a who-vow's plan is
+  // hidden (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT; the maintainer's call of
+  // 2026-11-29: a go-between only). Round 11's a75 told "the broker's runner,
+  // Quint" and long haul 12's a71 "Dessa Halloran, harbor clerk": names
+  // neither plan held, which the reveal never came back to. The name found is
+  // someone acting for the one behind the vow, never their own before the
+  // fulfilment, and the reply writes that person into the plan (secrets.js
+  // applyPlanSideData applies its "plans" entry). Told; nothing checks it yet.
+  named: Object.freeze({
+    list: "TELL", check: "logged",
+    text: ({ named }) => "THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind "
+      + `"${String(named?.vow ?? "").trim()}" is still hidden (its plan, id ${named?.id ?? ""}). The name found is someone acting for `
+      + "the one behind it — never the one behind it: that name is not found before the vow is fulfilled. Write that person "
+      + `into the plan in this reply — "plans": [{ "id": "${named?.id ?? ""}", "truth": "<its Truth, word for word, with who this `
+      + 'person is to it added>" }]. No name is told that the plan does not hold when the reply ends.',
+  }),
   escalation: Object.freeze({
     list: "TELL", check: "floor",
     carry: ({ step }) => ({ step: String(step ?? "") }),
     text: ({ step }) => "WHAT THE VOW IS UP AGAINST MOVES. This miss plays it, as something that happens in the scene, never "
       + `explained: "${asSentence(step)}"`,
   }),
+  // Retired from the pre-post judge on live verdicts (issue #407,
+  // ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the
+  // question's own words, which the answer repeats — 15 of 15 live
+  // follow-ups at depth 2 — and of 18 live follow-ups judged, its two flags
+  // were both wrong. Told, read by no judge; its judge sentence is kept.
   oracle: Object.freeze({
-    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"), check: "judge",
+    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"), check: "logged",
     text: ({ oracle, part }) => {
       const { answer, asked } = oracle;
       if (part === "not") {
@@ -579,11 +636,17 @@ export const OBLIGATION_KINDS = Object.freeze({
     // The refusal's code rides on its line, for its trip words (issue #399's
     // audit N13: a round tripped every [premise] line on one refusal's words).
     carry: ({ refusal }) => ({ refusalCode: refusal?.code ?? null }),
+    // `made`: what of the line is made all the same — the player's own shot or
+    // blow, where a fight is not under way (issue #407, FIGHT-PREMISE-FORBIDS-
+    // THE-SHOT: "never … a shot fired" stood beside [state]'s "A shot or a blow
+    // the player's own line makes is made"). The judge's sentence reads `never`
+    // alone, as it was measured: the attempt meeting the facts breaks nothing.
     text: ({ refusal }) => {
       const claim = refusal?.premise?.claim ? cap(refusal.premise.claim) : "What the line sets about";
       const never = refusal?.premise?.never ? `: never ${refusal.premise.never}` : "";
+      const made = refusal?.premise?.made ? ` ${sentence(cap(refusal.premise.made))}` : "";
       return `${claim} is not so — ${sentence(refusal?.why ?? "the sheet says otherwise")} `
-        + `The line sets about it: narrate the attempt meeting the facts, never the premise as real${never}.`;
+        + `The line sets about it: narrate the attempt meeting the facts, never the premise as real${never}.${made}`;
     },
     judge: ({ refusal }) => {
       const claim = String(refusal?.premise?.claim ?? "").trim() || "what the line sets about";
@@ -598,7 +661,8 @@ export const OBLIGATION_KINDS = Object.freeze({
     list: "NOT YET", check: "logged",
     text: ({ offer }) => `${moveName(offer)} is only offered. It has not been made, and nothing it would decide has happened: `
       + `narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is `
-      + `not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.`,
+      + `not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.`
+      + (OFFER_MADE[offer] ? ` ${OFFER_MADE[offer]}` : ""),
     judge: ({ offer }) => `The narration tells as done what ${moveName(offer)} would decide${OFFER_DECIDES[offer] ? ` (${OFFER_DECIDES[offer]})` : ""}, `
       + "though the move is only offered, not made. The beat brought to where the move would begin breaks nothing.",
   }),
@@ -699,9 +763,12 @@ export const OBLIGATION_KINDS = Object.freeze({
   // breach, its sentence still flagged 22 narrations of 77 in the pre-post
   // judge, 3 of them right, and the audit missed or misread it. The narrator
   // is told it; no judge reads it.
+  // The fact said as one sentence: a move's delivered stakes line ends in its
+  // own full stop, and was told "…comes with it.. A line" (issue #407,
+  // DICE-LINE-DOUBLE-STOP — 23 of long haul 12's 29 [dice] lines).
   dice: Object.freeze({
     list: "NOT SO", check: "logged",
-    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${fact}. A line that takes otherwise for granted `
+    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
       + "does not make it so: tell what is there.",
   }),
   // A second-person set-piece's character is "you" (issue #389 #4,
@@ -1037,6 +1104,7 @@ function resultObligations(resolution, { speaker = null, entry = false } = {}) {
     if (!said) continue;
     if (o.kind === "clue") out.push(line("clue", { clue: said }));
     else if (o.kind === "culprit") out.push(line("culprit", { culprit: said }));
+    else if (o.kind === "named" && typeof o.id === "string" && o.id) out.push(line("named", { named: { vow: said, id: o.id } }));
     else if (o.kind === "escalation") out.push(line("escalation", { step: said }));
   }
   if (r.gateNote) out.push(line("overridden", { note: r.gateNote }));
@@ -1096,7 +1164,8 @@ function journeyUnasked(resolution, said, madeLine) {
  *   "move"        a move's narration — its result's kinds (resultObligations), the state, the sheet, the apparatus
  *   "round-entry" one entry of a Batch Mode round — a rolled move's result kinds, or a refused entry's premise
  *   "round"       the round as a whole — the state, the sheet, the apparatus
- *   "oracle"      an oracle follow-up — a yes/no answer told and its opposite not so
+ *   "oracle"      an oracle follow-up — a yes/no answer told and its opposite not so;
+ *                 in second person, its character "you" ([person]: `person`)
  *   "set-piece"   an opening, a closing or a spotlight — its rolled words never
  *                 written as rolled ([material]: `material`, sceneSeeds.js rolledWordsOf);
  *                 in second person, its character "you" ([person]: `person`)
@@ -1113,8 +1182,8 @@ function journeyUnasked(resolution, said, madeLine) {
  *   here?: { here: string|null, underway: string|null, places: Array<{ id: string, name: string }>,
  *     people: Array<{ name: string, where: string, placeName: string|null }>, markers: string[] }|null,
  *   madeLine?: boolean }} input — `madeLine`: a move pressed on a card, its line the card's ([unsaid]);
- *   `person`: a second-person narration's character — a set-piece's, or a beat of play's — by the names
- *   the prose must not call them ([person]); `here`: where the record has the characters, the other
+ *   `person`: a second-person narration's character — a set-piece's, a beat of play's or an oracle
+ *   follow-up's — by the names the prose must not call them ([person]); `here`: where the record has the characters, the other
  *   places and the people at one (whereabouts.js hereOf) — [here] on a beat of play but a journey's move
  * @returns {Array<{ kind: string, list: string, text: string }>}
  */
@@ -1168,7 +1237,10 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
     out.push(...where());
     out.push(...elsewhere());
     out.push(...decided());
-    out.push(line("sheet", { mode, refused: !!refusal }));
+    // A refused line with a move offered in its place is no line "none will
+    // be" rolled for: the card's Roll rolls the offer for it (issue #407,
+    // REFUSED-SHEET-BESIDE-AN-OFFER — long haul 12's a27 was told both).
+    out.push(line("sheet", { mode, refused: !!refusal && !offer }));
     out.push(line("apparatus", { offer }));
     out.push(...you());
     out.push(...repeated());
@@ -1217,6 +1289,11 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
     // The table's words are no more the story's here than in a beat of play
     // (issue #397, Code fix 4: TABLE-WORDS-IN-THE-FICTION).
     out.push(line("apparatus", {}));
+    // …nor its character's name: told in the second person, the follow-up's
+    // character is "you", as a beat of play's is (issue #407,
+    // ORACLE-FOLLOWUP-THIRD-PERSON — all five live replies to situation S8's
+    // request named her outside speech, "Mira Kestrel's console crackles").
+    out.push(...you());
   } else if (mode === "set-piece") {
     const words = Array.isArray(material?.words) ? material.words.filter(w => typeof w === "string" && w) : [];
     if (words.length) {

@@ -1,0 +1,18 @@
+Defect: with the world snapshot on (the default), a person's card is the stored record alone — never a LAST SEEN line, and a LAST KNOWN spot with no place left as kept — so the card the narrator reads says nothing of where the record has her (LAST-KNOWN-SPOT-WITH-NO-PLACE, the snapshot's half: worldSnapshot.js entityUnit)
+Tests: tests/unit/peopleElsewhere.test.js tests/unit/situationQuietPlanElsewhere.test.js
+Catches: a card with no LAST KNOWN location says where the record last had her with the characters
+Catches: a LAST KNOWN spot that names no place is given the place the record last had her at
+Catches: played through the pipeline, its contract holds: no instruction to show a clue that needs her here
+
+diff --git a/src/narration/worldSnapshot.js b/src/narration/worldSnapshot.js
+--- a/src/narration/worldSnapshot.js
++++ b/src/narration/worldSnapshot.js
+@@ -221,7 +221,7 @@
+  * @param {{ campaignState: Object, read: Object|null }|null} [whereabouts]
+  */
+ function entityUnit(entity, whereabouts = null) {
+-  const record = entity.type === 'connection' && whereabouts ? withCardWhereabouts(entity.record, whereabouts) : entity.record;
++  const record = entity.record;   // DEFECT: the snapshot's card does not ask where the record has the person
+   const card = formatEntityCard(record, entity.type);
+   if (!card) return null;
+   const [heading, ...rest] = card.split('\n');

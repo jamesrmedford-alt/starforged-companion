@@ -1,0 +1,50 @@
+Defect: four track and connection writes set no `by` — the suffer dialog's choice marks, an asset rider's track adjust, an expedition's recommit and the payoff Retry's deepen (RECORD-BY-GAPS)
+Tests: tests/unit/trackWritesSayWhatMadeThem.test.js
+Catches: a suffer card's pick of Mark progress
+Catches: an asset's rider on a move
+Catches: an expedition's recommit
+Catches: the payoff Retry's deepen
+
+diff --git a/src/moves/sufferDialog.js b/src/moves/sufferDialog.js
+--- a/src/moves/sufferDialog.js
++++ b/src/moves/sufferDialog.js
+@@ -451,8 +451,7 @@
+   const cause = sufferCause(opts);
+   // What a pick's track marks were made by — the session record's `by`
+   // (overhaul 4, D12): the card's move, with its resolution (RECORD-BY-GAPS).
+-  const by = opts.recordMove || opts.recordRes || opts.resolutionId
+-    ? { move: opts.recordMove ?? null, res: opts.recordRes ?? opts.resolutionId ?? null } : null;
++  const by = null;   // DEFECT: a pick's marks say nothing of what made them
+   switch (call.kind) {
+     case "suffer": {
+       const r = await executeSuffer(call.sufferId, actor, {
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -5807,7 +5807,7 @@
+   const dice = rollChallengeDice();
+   const plan = planRecommit(track.ticks, track.rank, dice);
+   try {
+-    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank }, { by });
++    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank });   // DEFECT: the recommit's `by` is dropped
+   } catch (err) {
+     console.warn(`${MODULE_ID} | recommit failed — the track was not changed:`, err?.message ?? err);
+     return { ok: false, reason: "write-refused" };
+@@ -8106,7 +8106,7 @@
+         { connectionId: (typeof s.connectionId === "string" && s.connectionId ? s.connectionId : null) ?? linkedConnectionIdOf(copies),
+           actorId: typeof card?.actorId === "string" && card.actorId ? card.actorId : null,
+           // What made it, as the step that failed recorded it (RECORD-BY-GAPS).
+-          by: payoffStepBy(s.by) });
++          by: null });   // DEFECT: the Retry's deepen says nothing of its move
+     case "reward":
+       if (!copies.length) return VOW_GONE;
+       return grantLinkedVowReward(card.vowName ?? null, card.outcome ?? null, { actorId: card.actorId ?? null, copies });
+@@ -9934,7 +9934,7 @@
+   const resolutionId = resolution._id ?? null;
+   // What a rider's track mark was made by, for the session record's `by`
+   // (overhaul 4, D12): this move (RECORD-BY-GAPS).
+-  const riderBy = { move: resolution.moveId ?? null, res: resolutionId };
++  const riderBy = null;   // DEFECT: a rider's mark says nothing of its move
+   outcomes.push(...withShip(await applyMeterRiders(automatic, { characterActor, shipActorId, resolutionId })));
+ 
+   // Progress riders: a mark that is the outcome's own — not "you may", not one

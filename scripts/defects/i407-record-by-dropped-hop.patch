@@ -1,0 +1,27 @@
+Defect: adjustProgressById (and so markProgressById) and completeProgressTrack take a `by` and never pass it to the save — every move's mark and close of a track through them is recorded without what made it, the pipeline's own among them (RECORD-BY-GAPS)
+Tests: tests/unit/trackWritesSayWhatMadeThem.test.js
+Catches: a move's own mark and close carry its `by`
+Catches: a suffer card's pick of Mark progress
+Catches: an asset's rider on a move
+
+diff --git a/src/ui/progressTracks.js b/src/ui/progressTracks.js
+--- a/src/ui/progressTracks.js
++++ b/src/ui/progressTracks.js
+@@ -1385,7 +1385,7 @@
+     await retirePairedClock(track);
+     track.completed   = true;
+     track.completedAt = Date.now();
+-  }, { by });
++  });   // DEFECT: `by` is dropped
+   if (completed) await closeTrackPlans(completed.id, 'resolved');
+   return completed;
+ }
+@@ -1417,7 +1417,7 @@
+   // markProgressById was recorded without what made it (RECORD-BY-GAPS).
+   return updateTrack(trackId, (track) => {
+     track.ticks = Math.max(0, Math.min(track.ticks + ticksPerMark(track) * Math.trunc(marks), MAX_TICKS));
+-  }, { by });
++  });   // DEFECT: `by` is dropped
+ }
+ 
+ /**

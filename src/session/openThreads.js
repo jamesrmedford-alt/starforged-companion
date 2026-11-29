@@ -19,7 +19,8 @@
  *     link a choice makes, checked against the vows as they stand
  *     (`resolveVowChoice`) — an expedition or a scene challenge linked to the
  *     vow it serves, as a fight is — and the vow a track serves, by its link's
- *     id first (`trackVowName`) (R3);
+ *     id first (`trackVowName`) (R3); a vow's name now by its id
+ *     (`vowNameById`: a track's link, a plan about the vow);
  *   - the Session panel's "what's open" rows (`openThreadRows`) and the
  *     connections End a Session offers as a focus (`tableConnectionNames`)
  *     (R4). The panel adds the narrative skeleton's revealed rows itself
@@ -106,11 +107,13 @@ export function questVows(vows) {
 const LINKED_TRACK_ORDER = Object.freeze(["combat", "scene_challenge", "expedition"]);
 
 /**
- * The open vow a track serves: by its `linkedVowId` (any copy's), else — a
- * fight linked at its threshold card carries a name — the one open vow of
- * its `linkedVowName`. A vow linked by id that is closed or gone serves no
- * scene, and a name two open vows share names neither: neither is a guess
- * (rules/reachability.md §6).
+ * The open vow a track serves: by its `linkedVowId` (any copy's) — a vow
+ * renamed since the link is still the one it serves — else, a link that
+ * carries a name alone (a fight linked at its threshold card before the card
+ * offered each vow by its id, issue #407 SCENE-VOW-THRESHOLD-LINK-BY-NAME),
+ * the one open vow of its `linkedVowName`. A vow linked by id that is closed
+ * or gone serves no scene, and a name two open vows share names neither:
+ * neither is a guess (rules/reachability.md §6).
  */
 function linkedOpenVow(track, open, all) {
   const id = typeof track?.linkedVowId === "string" ? track.linkedVowId.trim() : "";
@@ -280,22 +283,36 @@ const TRACK_KIND_LABELS = Object.freeze({ combat: "Fight", expedition: "Expediti
 const boxes = (n) => Math.max(0, Math.min(10, Math.floor(Number(n) || 0)));
 
 /**
+ * A vow's name as it stands now, by its id — a copy's `vowId`, or an Item's
+ * own id (vowKey's rule) — open or closed; '' when no character holds it.
+ * What a link or a plan stored by the vow's id is named by: a vow renamed on
+ * the sheet keeps its id (rules/reachability.md §6).
+ *
+ * @param {string} id
+ * @param {Object[]} [vows] — tableVows' (read now when not given)
+ * @returns {string}
+ */
+export function vowNameById(id, vows = tableVows()) {
+  const want = typeof id === "string" ? id.trim() : "";
+  if (!want) return "";
+  const copy = (Array.isArray(vows) ? vows : []).find(v => v && (vowKey(v) === want || v.id === want));
+  return String(copy?.name ?? "").trim();
+}
+
+/**
  * The name of the vow a track serves: its linked vow's name now (by its
- * `linkedVowId`, so a renamed vow is named as it is), else the name it was
- * linked under (a fight's threshold link carries the name only); null for a
- * track that serves none.
+ * `linkedVowId`, so a renamed vow is named as it is — vowNameById), else the
+ * name it was linked under (a fight linked at its threshold card before the
+ * card carried the vow's id has the name only); null for a track that serves
+ * none.
  *
  * @param {Object} track
  * @param {Object[]} [vows] — tableVows' (read now when not given)
  * @returns {string|null}
  */
 export function trackVowName(track, vows = tableVows()) {
-  const id = typeof track?.linkedVowId === "string" ? track.linkedVowId : "";
-  if (id) {
-    const copy = (Array.isArray(vows) ? vows : []).find(v => v && (vowKey(v) === id || v.id === id));
-    const now = String(copy?.name ?? "").trim();
-    if (now) return now;
-  }
+  const now = vowNameById(typeof track?.linkedVowId === "string" ? track.linkedVowId : "", vows);
+  if (now) return now;
   const name = typeof track?.linkedVowName === "string" ? track.linkedVowName.trim() : "";
   return name || null;
 }

@@ -171,11 +171,16 @@ export async function executeSwearVow(message) {
  * oath scene is written for the PC who rolled the swear (`speakerActorId`) —
  * neither is the first PC's alone (issue #321 U23).
  *
+ * `cause`: what swore it — the Swear an Iron Vow that rolled (the move
+ * pipeline's recordCause) — riding each vow Item's create, so the session
+ * record's `vow.sworn` is that move's beat, not one of its own
+ * (RECORD-SHEET-CHANGE-NO-CAUSE).
+ *
  * @param {ChatMessage} message
- * @param {{ speakerActorId?: string|null }} [options]
+ * @param {{ speakerActorId?: string|null, cause?: Object }} [options]
  * @returns {Promise<{ actors: Actor[], connection: Object|null }|null>}
  */
-export async function swearSharedVowForAll(message, { speakerActorId = null } = {}) {
+export async function swearSharedVowForAll(message, { speakerActorId = null, cause = undefined } = {}) {
   const flags = message?.flags?.[MODULE_ID] ?? {};
   const meta  = flags.incitingMeta ?? null;
 
@@ -224,7 +229,7 @@ export async function swearSharedVowForAll(message, { speakerActorId = null } = 
       shared:               true,
       // vow → connection (#241) — a person only (issue #326 W70)
       linkedConnectionName: meta?.target?.name && isPersonTarget(meta.target) ? meta.target.name : null,
-    });
+    }, cause);
     if (vowItem) sworn.push(actor);
   }
   if (!sworn.length) {
