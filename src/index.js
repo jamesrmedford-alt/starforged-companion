@@ -231,6 +231,7 @@ import { registerPlansInPlaySocket, registerPlansTableViewSync, registerPlansTab
 import { STATED_SUFFER_MOVES, statedPricePreface } from "./moves/stakes.js";
 import { narrateHeldUpgrade, keepHeldResultsOf, holdForUpgradeEnabled, actsAsRoller } from "./moves/heldResult.js";
 import { relayCardAction, releaseSourceCard } from "./moves/cardActions.js";
+import { HELD_FOR, heldForOf, markHeldFor, heldStateOf, takeHeldFor } from "./moves/heldMoves.js";
 import { advanceClocksOnPayThePrice } from "./clocks/payThePriceClocks.js";
 import { grantNextMoveBonus } from "./moves/nextMoveAdd.js";
 import { registerSharedSupplyHook } from "./multiplayer/sharedSupply.js";
@@ -267,6 +268,7 @@ import {
   isBatchModeEnabled,
   acceptRoundUpgrade,
   setBatchFreeFlowRunner,
+  setBatchHeldMoveHost,
   noteMoveLockFreed,
   sheetRollJoinsRound,
   takeSheetRoll,
@@ -924,10 +926,22 @@ function recordLine(message, speakerActorId) {
  * A forced move a claimed card button posted (`deferWhileBusy`) that arrives
  * while another move holds the lock is held and run when the lock frees —
  * see deferForcedMove (issue #325 W02) — and one that arrives before a
- * session has begun is held until one does (issue #329 X14).
+ * session has begun is held until one does (issue #329 X14). Each hold is
+ * stamped on its message, so a reload re-reads it (FORCED-MOVE-HOLD-RELOAD).
  */
 export function registerChatHook() {
   const onMessage = async (message, hookOptions = {}) => {
+    // A held move this page handed back, on a page that is no longer the
+    // canonical GM's (its canonicity moved while the hold's stamp came off):
+    // held again, and handed to the canonical GM by the drain that follows.
+    // The canonical-GM gate below returned on it — and Batch Mode's step
+    // before that swallowed it — so the move was never rolled
+    // (FORCED-MOVE-HOLD-RELOAD).
+    if (isHandedBackHeldMove(message) && !isCanonicalGM()) {
+      holdForcedMove(message, HELD_FOR.LOCK);
+      return;
+    }
+
     // Chat commands (`@scene`, `!…`) — routed before the move pipeline. Every
     // command is consumed on EVERY client (so plain-narration handling below
     // never sees one) but executes only where its run-on policy says.
@@ -999,10 +1013,9 @@ export function registerChatHook() {
     }
     if (!sessionActive) {
       const held = message.flags?.[MODULE_ID]?.deferWhileBusy === true;
-      if (held) {
-        deferForcedMove(message, { untilSession: true });
-        markHeldUntilSession(message, true);
-      }
+      // Stamped `heldFor: "session"` on its message before the notice: its
+      // line says it is held, and a reload reads it back (FORCED-MOVE-HOLD-RELOAD).
+      if (held) await deferForcedMove(message, { untilSession: true });
       await postSessionGateNotice(message, { held, over: sessionOver }).catch(err =>
         console.warn(`${MODULE_ID} | the no-session notice failed:`, err?.message ?? err));
       return;
@@ -1145,7 +1158,7 @@ export function registerChatHook() {
         // A claimed card's forced move is held, not dropped: its button reads
         // taken everywhere, so a drop lost the action (issue #325 W02).
         if (message.flags?.[MODULE_ID]?.deferWhileBusy === true) {
-          deferForcedMove(message);
+          await deferForcedMove(message);
           return;
         }
         ui?.notifications?.info(
@@ -1374,10 +1387,19 @@ export function registerChatHook() {
   // A non-participant's forced move a Batch Mode round held while it resolved
   // runs through this pipeline once the round has closed (issue #340).
   setBatchFreeFlowRunner((message) => onMessage(message, { batchReleased: true }));
+  // The holds a Batch Mode round kept, rebuilt from their messages after a
+  // reload or by the GM taking over: a held sheet roll's outcome read again
+  // from the system's roll card, and a hold that cannot be read again handed
+  // back (FORCED-MOVE-HOLD-RELOAD).
+  setBatchHeldMoveHost({ readSheetRoll: sheetRollOf, notRebuilt: heldMoveNotRebuilt });
   // A held forced move runs once a campaignState write leaves the lock free
   // — the pipeline's own release, a stale lock cleared at load (issue #325
   // W02) — or once the claim it was held behind is refused.
   _heldMovePipeline = onMessage;
+  // …and the holds this page's earlier load kept are read back from their
+  // messages: a reload lost every one, its card left claimed and the move
+  // never rolled (FORCED-MOVE-HOLD-RELOAD).
+  requeueHeldForcedMoves();
   Hooks.on("updateSetting", (setting) => {
     if (setting?.key !== `${MODULE_ID}.campaignState`) return;
     // A write landed: the world saves again, so a held move it refused goes (issue #345 AA48).
@@ -1399,8 +1421,13 @@ export function registerChatHook() {
     console.warn(`${MODULE_ID} | freeing a departed GM's move lock failed:`, err?.message ?? err)));
   // When the canonical GM changes, held forced moves follow it: this GM's go
   // to the new one (handOverHeldForcedMoves), or this GM drains its own once
-  // it is the canonical GM again (issue #347 AB06).
-  onGmLoadChange(() => drainDeferredForcedMoves());
+  // it is the canonical GM again (issue #347 AB06). The GM canonical now also
+  // reads back the holds stamped on their messages — a departed or reloaded
+  // GM's, which no hand-over brings (FORCED-MOVE-HOLD-RELOAD).
+  onGmLoadChange(() => {
+    requeueHeldForcedMoves();
+    drainDeferredForcedMoves();
+  });
   // A GM who leaves mid-move takes their lock with them (issue #325 W25) —
   // and so does a GM whose page stood down: its connection dropped and came
   // back, perhaps before the server saw the old one go, and it writes nothing
@@ -1702,8 +1729,17 @@ function releaseLockOfAbsentClaimant(setting) {
 
 // Message ids, oldest first, of forced moves a claimed card button posted
 // while another move held the lock — this client's: only the canonical GM
-// runs the pipeline. Held in memory: a reload loses them (the claim stands).
+// runs the pipeline. This page's working order only: each hold is stamped on
+// its message (`heldFor` "lock" or "session" — moves/heldMoves.js), which a
+// reload, or a GM taking over, reads back (requeueHeldForcedMoves;
+// FORCED-MOVE-HOLD-RELOAD). A reload lost every one, its card left claimed.
 const _deferredForcedMoves = [];
+// The held move whose stamp is coming off before it runs (drainDeferredForcedMoves):
+// one at a time, so a second drain meanwhile does not take the next.
+let _heldMoveTaking = null;
+// The holds the drain and the hand-over read: a stamp of either is the
+// free-flow pipeline's (the driver's are its round's).
+const FREE_FLOW_HOLDS = [HELD_FOR.LOCK, HELD_FOR.SESSION];
 // Ids of held moves already handed back to the pipeline once: one that meets
 // the lock again (another move claimed it first) keeps its place at the front.
 const _drainedForcedMoves = new Set();
@@ -1751,19 +1787,43 @@ function resetHeldMoveRetry() {
  * move: its card is posted before the narration and the lock released after
  * the persist, so the buttons are live for the whole narration.
  *
+ * The hold is stamped on the message (holdForcedMove), so a reload of this
+ * page — or the GM who takes over from it — reads it back
+ * (FORCED-MOVE-HOLD-RELOAD).
+ *
  * @param {ChatMessage} message — carries `flags[MODULE_ID].deferWhileBusy`
+ * @returns {Promise<boolean>} whether the stamp landed (false: held here already, or refused)
  */
 function deferForcedMove(message, { untilSession = false, refused = false } = {}) {
-  const id = message?.id ?? null;
-  if (!id || _deferredForcedMoves.includes(id)) return;
-  if (_drainedForcedMoves.has(id)) _deferredForcedMoves.unshift(id);
-  else _deferredForcedMoves.push(id);
+  const stamped = holdForcedMove(message, untilSession ? HELD_FOR.SESSION : HELD_FOR.LOCK);
+  if (!stamped) return Promise.resolve(false);
   ui?.notifications?.info(untilSession
     ? "Starforged Companion: No session has begun — the move will be rolled once Begin a Session starts one."
     : refused
       ? "Starforged Companion: The held move could not start — the world did not save it. It stays held, and is rolled once the world saves again."
       : "Starforged Companion: A move is already being resolved — the next one will be rolled when it completes.",
   { permanent: false });
+  return stamped;
+}
+
+/**
+ * Put a forced move in this page's held queue — at the front when the drain
+ * has handed it back once — and stamp what holds it on its message
+ * (moves/heldMoves.js markHeldFor), the store a reload or the GM taking over
+ * reads back (FORCED-MOVE-HOLD-RELOAD). The drain and the hand-over wait for
+ * the stamp to land: a hand-over never outruns it, and a clear never
+ * overtakes it.
+ *
+ * @param {ChatMessage} message
+ * @param {string} kind — HELD_FOR.LOCK or HELD_FOR.SESSION
+ * @returns {Promise<boolean>|null} the stamp's write — null when it is held here already
+ */
+function holdForcedMove(message, kind) {
+  const id = message?.id ?? null;
+  if (!id || _deferredForcedMoves.includes(id)) return null;
+  if (_drainedForcedMoves.has(id)) _deferredForcedMoves.unshift(id);
+  else _deferredForcedMoves.push(id);
+  return markHeldFor(message, kind);
 }
 
 /**
@@ -1872,8 +1932,10 @@ async function postSessionGateNotice(message, { held = false, over = false } = {
  *
  * @param {ChatMessage} message — the line, or the card's forced move
  * @param {Object} opts
- * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"} opts.reason — "refused": the
- *   world did not save its start (the move lock's claim); "cannot": the move gate refused it
+ * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"|"lost"} opts.reason — "refused": the
+ *   world did not save its start (the move lock's claim); "cannot": the move gate refused it;
+ *   "lost": it was held, and a GM's page could not read the hold back after a reload
+ *   (heldMoveNotRebuilt — FORCED-MOVE-HOLD-RELOAD)
  * @param {string|null} [opts.moveId] — the move it was read as, when known
  * @param {boolean} [opts.handedBack] — the card that posted it is pressable again
  * @param {Object|null} [opts.refusal] — "cannot": the gate's refusal (contracts/gate.js refusalOf)
@@ -1887,8 +1949,11 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
   const name     = moveId ?? (forced ? f.forcedMoveId : null);
   const label    = name ? `<strong>${escapeChatHtml(moveDisplayName(name))}</strong>` : "the move";
   const cannot   = reason === "cannot" && refusal?.moveId ? refusal : null;
+  const lost     = reason === "lost";
   const why = cannot
     ? `${escapeChatHtml(refusalNote(cannot))} Nothing was rolled.${cannot.offer ? ` ${escapeChatHtml(moveDisplayName(cannot.offer))} can be made instead.` : ""}`
+    : lost
+    ? `${forced ? label : "A held move"} was waiting to be rolled, and could not be read again after a GM's page reloaded, so nothing was rolled.`
     : reason === "cancelled"
     ? `${forced ? label : `The reading of this line as ${label}`} was cancelled, so nothing was rolled.`
     : reason === "busy"
@@ -1899,7 +1964,9 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
   // A cancelled reading of a typed line offers the narration it may have
   // wanted all along (issue #354 P2-01): the notice said only "re-word".
   const offerNarrate = !forced && reason === "cancelled";
-  const next = !forced
+  const next = lost
+    ? (handedBack ? "Its button is live again — press it when you are ready." : "Make the move again when you are ready.")
+    : !forced
     ? (reason === "busy" ? "Send it again once that move's narration is posted."
       : reason === "refused" ? "Send it again."
       : offerNarrate ? "Re-word your line and send it again — or, if it was no move at all, have it narrated as it stands."
@@ -1909,7 +1976,7 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
       : handedBack
         ? "Its button is live again — press it when you are ready."
         : (reason === "busy" ? "Press its button again once that move's narration is posted." : "Make the move again when you are ready.");
-  const lineText = forced ? "" : String(message?.content ?? "").trim();
+  const lineText = forced || lost ? "" : String(message?.content ?? "").trim();
   const narrateButton = offerNarrate && lineText
     ? `<div class="sf-paced-actions"><button type="button" class="sf-paced-roll-btn" data-action="sf-narrate-no-move">Narrate it — no move</button></div>`
     : "";
@@ -1924,10 +1991,10 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
     : "";
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Not rolled</strong><p>${why} ${next}</p>${narrateButton}${rollAnywayButton}</div>`,
-    whisper: [...new Set([authorId, ...(forced ? speakerOwnerIds(message) : []), ...gmUserIds()].filter(Boolean))],
+    whisper: [...new Set([authorId, ...(forced || lost ? speakerOwnerIds(message) : []), ...gmUserIds()].filter(Boolean))],
     flags: { [MODULE_ID]: {
       moveNotRolledNotice: reason,
-      ...(forced && message?.id ? { gatedMessageId: message.id } : {}),
+      ...((forced || lost) && message?.id ? { gatedMessageId: message.id } : {}),
       ...(lineText && authorId ? { restoreLineFor: authorId, restoreLine: lineText } : {}),
       // "Narrate it — no move" (cardActions.applyNotRolledNarrate): the line's
       // speaker, and its author, who may press it.
@@ -1947,7 +2014,7 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
  * suffer card owing a resist roll) and the table is told. Never throws.
  *
  * @param {ChatMessage} message
- * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"} reason
+ * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"|"lost"} reason
  * @param {string|null} moveId
  * @param {{ speakerActorId?: string|null, refusal?: Object|null }} [opts] — "cannot": the move gate's refusal
  * @returns {Promise<void>}
@@ -2084,31 +2151,17 @@ function speakerOwnerIds(message) {
 }
 
 /**
- * Stamp a forced move held until a session begins — or clear it once it is
- * handed back to the pipeline. Its line in chat (posted as the roller) then
- * says so for the whole table, beside the claimed card's "taken" button
- * (issue #335 Y17; renderHeldUntilSessionNote). On the canonical GM, which
- * posted the relayed move; fire-and-forget.
- *
- * @param {ChatMessage} message — the held forced move
- * @param {boolean} held
- */
-function markHeldUntilSession(message, held) {
-  if (!message?.update || !!liveCardFlags(message)?.heldUntilSession === held) return;
-  message.update({ [`flags.${MODULE_ID}.heldUntilSession`]: held }).catch(err =>
-    console.warn(`${MODULE_ID} | marking a held move ${held ? "held" : "released"} failed:`, err?.message ?? err));
-}
-
-/**
  * A forced move held until a session begins shows it on its line — on every
- * client, while no session is active (a hold lost to a reload says nothing
- * once one has begun: FORCED-MOVE-HOLD-RELOAD).
+ * client, while no session is active (issue #335 Y17): its stamp,
+ * `heldFor: "session"` (holdForcedMove), which comes off when the drain takes
+ * it to roll it (FORCED-MOVE-HOLD-RELOAD — the display-only
+ * `heldUntilSession` mark it replaces).
  *
  * @param {ChatMessage} message
  * @param {HTMLElement} root
  */
 function renderHeldUntilSessionNote(message, root) {
-  if (!liveCardFlags(message)?.heldUntilSession) return;
+  if (heldForOf(message) !== HELD_FOR.SESSION) return;
   let active = true;
   try { active = sessionInPlay(game.settings.get(MODULE_ID, "campaignState")); }   // as the gate holds it (issue #362 D14)
   catch (err) { console.debug?.(`${MODULE_ID} | held-move note: session state unread:`, err?.message ?? err); }
@@ -2136,6 +2189,14 @@ let _heldMovePipeline = null;
  * free-flow pipeline's and a Batch Mode round's (claimPendingMoveLock): a
  * move held behind it waited for some later write to free the lock
  * (FREE-FLOW-DEFERRED-AFTER-REFUSED-ROUND-CLAIM).
+ *
+ * The hold's stamp comes off before the move runs (moves/heldMoves.js
+ * takeHeldFor), so a reload after that never rolls it a second time
+ * (FORCED-MOVE-HOLD-RELOAD). A stamp the world will not clear is not run —
+ * a reload would roll it again — and waits, at the front, for a write that
+ * lands, as a refused claim does (AA48). A hold whose stamp is already gone
+ * was taken by another GM's page — the one canonical while this one was not —
+ * and is not rolled again here.
  */
 function drainDeferredForcedMoves() {
   const runPipeline = _heldMovePipeline;
@@ -2145,6 +2206,8 @@ function drainDeferredForcedMoves() {
   if (!isCanonicalGM()) { handOverHeldForcedMoves(); return; }
   // A held move the world just refused waits for a write that lands (issue #345 AA48).
   if (_heldMovesWaitForLandedWrite) return;
+  // One held move at a time has its stamp taken off (below).
+  if (_heldMoveTaking) return;
   const state = game.settings.get(MODULE_ID, "campaignState");
   // A round's claim still on its way holds the lock too: the move would only
   // be held again — and drained again, at once, forever (issue #342 Z25).
@@ -2161,12 +2224,27 @@ function drainDeferredForcedMoves() {
   }
   if (!message) return;
   const id = message.id;
-  markHeldUntilSession(message, false);
+  _heldMoveTaking = id;
   // A move that stops before claiming the lock writes nothing: ask again
   // once it settles, so the queue cannot stall behind it.
-  Promise.resolve(runPipeline(message))
+  takeHeldFor(message, FREE_FLOW_HOLDS)
+    .then(taken => {
+      if (_heldMoveTaking === id) _heldMoveTaking = null;
+      if (taken === "refused") {
+        if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.unshift(id);
+        _heldMovesWaitForLandedWrite = true;
+        scheduleHeldMoveRetry();
+        return undefined;
+      }
+      if (taken === "elsewhere") {
+        console.debug(`${MODULE_ID} | a held move another GM's page has taken since — not rolled again here.`);
+        return undefined;
+      }
+      return runPipeline(message);
+    })
     .catch(err => console.warn(`${MODULE_ID} | a held forced move failed:`, err?.message ?? err))
     .finally(() => {
+      if (_heldMoveTaking === id) _heldMoveTaking = null;
       if (!_deferredForcedMoves.includes(id)) _drainedForcedMoves.delete(id);
       drainDeferredForcedMoves();
     });
@@ -2182,18 +2260,59 @@ function drainDeferredForcedMoves() {
  * canonical again — and then rolled out of the blue. Relayed to the canonical
  * GM, which holds them (holdHandedOverForcedMoves) and rolls them when the
  * lock frees, oldest first. Kept here if no GM is there to take them.
+ *
+ * The canonical GM takes only a hold its message says is held
+ * (FORCED-MOVE-HOLD-RELOAD), so each stamp lands before the hand-over goes —
+ * one this page's world refused is stamped once more, and kept here if it is
+ * refused again. A hold whose stamp is gone was taken by the GM canonical
+ * meanwhile (it read the stamps back): dropped here, never handed over to be
+ * rolled twice.
  */
 function handOverHeldForcedMoves() {
   if (!game.user?.isGM || isCanonicalGM() || !_deferredForcedMoves.length) return;
   const messageIds = _deferredForcedMoves.splice(0);
   for (const id of messageIds) _drainedForcedMoves.delete(id);
-  const keep = () => { for (const id of messageIds) if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.push(id); };
-  Promise.resolve(requestGmAction("forcedMove.hold", { messageIds }))
-    .then(res => { if (!res?.ok) keep(); })
+  const keep = (ids) => { for (const id of ids) if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.push(id); };
+  Promise.all(messageIds.map(handOverReady))
+    .then(ready => {
+      keep(messageIds.filter((_, i) => ready[i] === "kept"));
+      const stamped = messageIds.filter((_, i) => ready[i] === "held");
+      if (!stamped.length) return undefined;
+      return Promise.resolve(requestGmAction("forcedMove.hold", { messageIds: stamped }))
+        .then(res => { if (!res?.ok) keep(stamped); })
+        .catch(err => {
+          console.warn(`${MODULE_ID} | handing the held moves to the canonical GM failed — kept here:`, err?.message ?? err);
+          keep(stamped);
+        });
+    })
     .catch(err => {
-      console.warn(`${MODULE_ID} | handing the held moves to the canonical GM failed — kept here:`, err?.message ?? err);
-      keep();
+      console.warn(`${MODULE_ID} | the held moves could not be readied for the canonical GM — kept here:`, err?.message ?? err);
+      keep(messageIds);
     });
+}
+
+/**
+ * Whether a held move of this page's can be handed over
+ * (handOverHeldForcedMoves): "held" — its message says so; "gone" — its
+ * message is gone, or another GM's page took it since; "kept" — this page
+ * alone holds it (its stamp was refused, and is refused again now).
+ *
+ * @param {string} id — the held message's id
+ * @returns {Promise<"held"|"gone"|"kept">}
+ */
+async function handOverReady(id) {
+  const message = game.messages?.get?.(id) ?? null;
+  if (!message) return "gone";
+  const state = await heldStateOf(message, FREE_FLOW_HOLDS);
+  if (state === "held") return "held";
+  if (state === "elsewhere") return "gone";
+  let kind = HELD_FOR.LOCK;
+  try {
+    if (!sessionInPlay(game.settings.get(MODULE_ID, "campaignState"))) kind = HELD_FOR.SESSION;
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | held move: the session was not read — stamped as held at the lock:`, err?.message ?? err);
+  }
+  return (await markHeldFor(message, kind)) ? "held" : "kept";
 }
 
 /**
@@ -2201,7 +2320,10 @@ function handOverHeldForcedMoves() {
  * AB06): forced moves another GM held, handed over when this GM became
  * canonical. Each is held here, after any already held, and rolled when the
  * lock frees (drainDeferredForcedMoves). Only a GM may hand moves over, and
- * only a card button's held forced move (`deferWhileBusy`) is taken.
+ * only a card button's held forced move (`deferWhileBusy`) is taken — and
+ * only while its message says it is held (FORCED-MOVE-HOLD-RELOAD): a
+ * hand-over that arrives after the move was taken to run — here, read back
+ * from its stamp, or on another GM — does not roll it again.
  *
  * @param {{ messageIds?: string[] }} payload
  * @param {{ requesterIsGM?: boolean }} [ctx]
@@ -2213,16 +2335,110 @@ export function holdHandedOverForcedMoves(payload = {}, ctx = {}) {
     return { held: 0 };
   }
   const ids = Array.isArray(payload?.messageIds) ? payload.messageIds.filter(id => typeof id === "string" && id) : [];
-  let held = 0;
-  for (const id of ids) {
-    const f = game.messages?.get?.(id)?.flags?.[MODULE_ID];
-    if (f?.deferWhileBusy !== true || typeof f.forcedMoveId !== "string" || _deferredForcedMoves.includes(id)) continue;
-    _deferredForcedMoves.push(id);
-    held += 1;
-  }
+  const { held } = holdStampedForcedMoves(ids);
   if (held) console.debug(`${MODULE_ID} | ${held} held move(s) handed over by another GM — rolled when the lock frees.`);
   drainDeferredForcedMoves();
   return { held };
+}
+
+/**
+ * Take into this page's held queue, oldest first, the forced moves among
+ * `ids` whose messages say they are held at the lock or until a session
+ * (`heldFor`, FORCED-MOVE-HOLD-RELOAD) and that this page neither holds nor
+ * is running. A stamp on a message that is no card button's forced move is
+ * returned apart (`unreadable`).
+ *
+ * @param {string[]} ids
+ * @returns {{ held: number, unreadable: ChatMessage[] }}
+ */
+function holdStampedForcedMoves(ids) {
+  let held = 0;
+  const unreadable = [];
+  for (const id of ids) {
+    const message = game.messages?.get?.(id) ?? null;
+    if (!FREE_FLOW_HOLDS.includes(heldForOf(message))) continue;
+    const f = message.flags?.[MODULE_ID] ?? {};
+    if (f.deferWhileBusy !== true || typeof f.forcedMoveId !== "string") { unreadable.push(message); continue; }
+    if (_deferredForcedMoves.includes(id) || _drainedForcedMoves.has(id)) continue;
+    _deferredForcedMoves.push(id);
+    held += 1;
+  }
+  return { held, unreadable };
+}
+
+/**
+ * The canonical GM's page reads the held forced moves back from their
+ * messages (FORCED-MOVE-HOLD-RELOAD): at its load (registerChatHook) and
+ * whenever a GM's load or departure may have made it canonical
+ * (onGmLoadChange). A hold was page memory alone: a reload lost it — its card
+ * left claimed, its button reading taken, the move never rolled — and a GM
+ * taking over from a departed one never had it. In chat order, after any
+ * held here; one held or being run here is left as it is, and the drain rolls
+ * them when the lock is free and a session is in play.
+ */
+function requeueHeldForcedMoves() {
+  if (!_heldMovePipeline || !isCanonicalGM()) return;
+  const stamped = (game.messages?.contents ?? []).filter(m => FREE_FLOW_HOLDS.includes(heldForOf(m))).map(m => m.id);
+  if (!stamped.length) return;
+  const { held, unreadable } = holdStampedForcedMoves(stamped);
+  for (const message of unreadable) void heldMoveNotRebuilt(message);
+  if (held) console.log(`${MODULE_ID} | ${held} held move(s) read back from chat — rolled once the move lock is free and a session is in play.`);
+  drainDeferredForcedMoves();
+}
+
+/**
+ * A message whose stamp says it is held (`heldFor`) that a GM's page cannot
+ * read back as a held move (FORCED-MOVE-HOLD-RELOAD) — no card button's forced
+ * move, nor a sheet roll whose outcome still parses (sheetRollOf): its stamp
+ * comes off, and the table is told. A held move holds no move lock, so there
+ * is no lock to free: a card's is the card's claim, handed back with its
+ * roller and the GMs told "Not rolled" (moveNotRolled — only a GM's post may
+ * name a card); a sheet roll's result stands on the sheet, and the GMs are
+ * told its narration was lost. Never throws.
+ *
+ * @param {ChatMessage} message
+ * @returns {Promise<void>}
+ */
+async function heldMoveNotRebuilt(message) {
+  try {
+    if (!(await markHeldFor(message, null))) return;
+    const content = String(message?.content ?? "");
+    if (ironswornRollKind(content) !== "not-a-roll") {
+      const who = escapeChatHtml(message?.speaker?.alias ?? game.actors?.get?.(message?.speaker?.actor ?? "")?.name ?? "A character");
+      await ChatMessage.create({
+        content: `<div class="sf-ptp-card"><strong>A held roll's narration was lost</strong><p>${who}'s roll on the character sheet was held to be narrated with the next Batch Mode round, `
+          + "and could not be read again after a GM's page reloaded. Its result stands on the sheet; its narration was not told.</p></div>",
+        whisper: gmUserIds(),
+        flags: { [MODULE_ID]: { heldNarrationLost: true } },
+      });
+      return;
+    }
+    if (message?.author?.isGM !== true) {
+      console.warn(`${MODULE_ID} | a held mark on a player's line that is no held move was cleared.`);
+      return;
+    }
+    await moveNotRolled(message, "lost", null);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | a held move that could not be read again was not handed back:`, err?.message ?? err);
+  }
+}
+
+/**
+ * The outcome of a vow or bond progress roll made on the system's sheet, as
+ * its narration takes it, read from the system's roll card — for a Batch Mode
+ * round's held sheet roll, rebuilt after a reload (driver.js; issue #407
+ * FORCED-MOVE-HOLD-RELOAD). Null when the card is not a player character's
+ * vow or bond progress roll.
+ *
+ * @param {ChatMessage} message — the system's roll card
+ * @returns {{ resolution: Object, actorId: string }|null}
+ */
+function sheetRollOf(message) {
+  if (!rolledByPlayerCharacter(message)) return null;
+  const parsed = parseIronswornProgressRoll(String(message?.content ?? ""));
+  const moveId = parsed ? classifyProgressRoll(parsed, nativeProgressSubtypeLookup(message, "held sheet roll")) : null;
+  if (!moveId) return null;
+  return { resolution: sheetRollResolution(message, parsed, moveId), actorId: message.speaker.actor };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -4041,6 +4257,57 @@ function recordSheetProgressRoll(message) {
 }
 
 /**
+ * The resolution a sheet roll's narration takes — the move, its score, dice
+ * and outcome, what the outcome means, and the vow its fulfilment ends — built
+ * from the system's roll card: by the narration hook as the roll lands
+ * (registerNativeProgressRollHook), and again for a Batch Mode round's held
+ * sheet roll that a reload lost (sheetRollOf; FORCED-MOVE-HOLD-RELOAD), so the
+ * two always tell the same roll.
+ *
+ * @param {ChatMessage} message — the system's roll card
+ * @param {Object} parsed — parseIronswornProgressRoll's
+ * @param {"fulfill_your_vow"|"forge_a_bond"} moveId — classifyProgressRoll's
+ * @returns {Object}
+ */
+function sheetRollResolution(message, parsed, moveId) {
+  const isMatch = Array.isArray(parsed.challengeDice) && parsed.challengeDice.length >= 2
+    && parsed.challengeDice[0] === parsed.challengeDice[1];
+  const resolution = {
+    _id:             `native-${message.id}`,
+    moveId,
+    moveName:        moveId === "fulfill_your_vow" ? "Fulfill Your Vow" : "Forge a Bond",
+    outcome:         parsed.outcome,
+    outcomeLabel:    parsed.outcome === "strong_hit" ? "Strong Hit" : parsed.outcome === "weak_hit" ? "Weak Hit" : "Miss",
+    isMatch,
+    isProgressMove:  true,
+    statUsed:        null,
+    statValue:       0,
+    adds:            0,
+    progressScore:   parsed.score,
+    challengeDice:   parsed.challengeDice,
+    playerNarration: parsed.source ? `Resolving: ${parsed.source}` : "",
+  };
+  // The narrator's MOVE OUTCOME — the move, its score and outcome and what
+  // the outcome means — as a pipeline resolution carries it: a sheet-rolled
+  // Fulfill Your Vow was narrated from "Resolving: …" alone (issue #325 W20).
+  resolution.consequences = mapConsequences(moveId, parsed.outcome, isMatch);
+  resolution.loremasterContext = buildLoremasterContext({ ...resolution, rollKind: "progress" });
+  // A hit ends the vow, and this is the narration that tells it: the vow's
+  // hidden plan — resolved in code as the vow is completed (issue #362 D4) —
+  // is in play to reveal its end, by the vow's stable id, as a typed Fulfill
+  // Your Vow's is (movePipeline.js). The sheet roll's narration named no
+  // ending vow, so the plan was left out and what was really behind the vow
+  // never came out (issue #364 NATIVE-FULFIL-NO-ENDING-TRACK). With the round
+  // too, in Batch Mode.
+  if (moveId === "fulfill_your_vow" && resolution.consequences?.fulfillVow) {
+    // The sheet's speaker rolled it, as the payoff hook reads the roller.
+    const vowIds = sheetRolledVowIds(parsed.source, typeof message?.speaker?.actor === "string" ? message.speaker.actor : null);
+    if (vowIds.length) resolution.endingTrackIds = vowIds;
+  }
+  return resolution;
+}
+
+/**
  * Narrate NATIVE foundry-ironsworn vow/connection progress rolls (#236
  * follow-up). When a player rolls a vow (or connection) progress on the system
  * character sheet, the system posts only its own roll card and fires no hook,
@@ -4117,10 +4384,6 @@ function registerNativeProgressRollHook() {
         return;
       }
 
-      const moveName     = moveId === "fulfill_your_vow" ? "Fulfill Your Vow" : "Forge a Bond";
-      const outcomeLabel = parsed.outcome === "strong_hit" ? "Strong Hit"
-        : parsed.outcome === "weak_hit" ? "Weak Hit" : "Miss";
-
       import("./narration/narrator.js").then(async ({ narrateResolution }) => {
         if (keptFirst) await keptFirst;
         // A working copy: narrateResolution starts the scene and applies the
@@ -4128,41 +4391,7 @@ function registerNativeProgressRollHook() {
         const campaignState = foundry.utils.deepClone(game.settings.get(MODULE_ID, "campaignState") ?? {});
         // The roller's PC (the sheet's speaker), not this client's own.
         const speakerActorId = resolveSpeakerActorId(message, campaignState);
-        const isMatch = Array.isArray(parsed.challengeDice) && parsed.challengeDice.length >= 2
-          && parsed.challengeDice[0] === parsed.challengeDice[1];
-        const resolution = {
-          _id:             `native-${message.id}`,
-          moveId,
-          moveName,
-          outcome:         parsed.outcome,
-          outcomeLabel,
-          isMatch,
-          isProgressMove:  true,
-          statUsed:        null,
-          statValue:       0,
-          adds:            0,
-          progressScore:   parsed.score,
-          challengeDice:   parsed.challengeDice,
-          playerNarration: parsed.source ? `Resolving: ${parsed.source}` : "",
-        };
-        // The narrator's MOVE OUTCOME — the move, its score and outcome and
-        // what the outcome means — as a pipeline resolution carries it: a
-        // sheet-rolled Fulfill Your Vow was narrated from "Resolving: …"
-        // alone (issue #325 W20).
-        resolution.consequences = mapConsequences(moveId, parsed.outcome, isMatch);
-        resolution.loremasterContext = buildLoremasterContext({ ...resolution, rollKind: "progress" });
-        // A hit ends the vow, and this is the narration that tells it: the
-        // vow's hidden plan — resolved in code as the vow is completed (issue
-        // #362 D4) — is in play to reveal its end, by the vow's stable id, as
-        // a typed Fulfill Your Vow's is (movePipeline.js). The sheet roll's
-        // narration named no ending vow, so the plan was left out and what
-        // was really behind the vow never came out (issue #364
-        // NATIVE-FULFIL-NO-ENDING-TRACK). With the round too, in Batch Mode.
-        if (moveId === "fulfill_your_vow" && resolution.consequences?.fulfillVow) {
-          // The sheet's speaker rolled it, as the payoff hook reads the roller.
-          const vowIds = sheetRolledVowIds(parsed.source, typeof message?.speaker?.actor === "string" ? message.speaker.actor : null);
-          if (vowIds.length) resolution.endingTrackIds = vowIds;
-        }
+        const resolution = sheetRollResolution(message, parsed, moveId);
         // Narrate-only: the system already rolled; we do NOT re-roll or re-apply
         // mechanics, just narrate the outcome — with the round, in Batch Mode.
         if (toRound && await takeSheetRoll(message, resolution)) return null;

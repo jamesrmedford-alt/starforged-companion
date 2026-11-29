@@ -1,0 +1,27 @@
+Defect: a hold whose message no longer says it is held is taken over and rolled again: a hand-over that arrives after the move ran rolls it a second time (FORCED-MOVE-HOLD-RELOAD)
+Tests: tests/unit/heldMoveSurvivesGmReload.test.js
+Catches: a hand-over that arrives after the held move ran does not roll it again
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -2235,10 +2235,6 @@
+         scheduleHeldMoveRetry();
+         return undefined;
+       }
+-      if (taken === "elsewhere") {
+-        console.debug(`${MODULE_ID} | a held move another GM's page has taken since — not rolled again here.`);
+-        return undefined;
+-      }
+       return runPipeline(message);
+     })
+     .catch(err => console.warn(`${MODULE_ID} | a held forced move failed:`, err?.message ?? err))
+@@ -2355,7 +2351,7 @@
+   const unreadable = [];
+   for (const id of ids) {
+     const message = game.messages?.get?.(id) ?? null;
+-    if (!FREE_FLOW_HOLDS.includes(heldForOf(message))) continue;
++    if (!message) continue;
+     const f = message.flags?.[MODULE_ID] ?? {};
+     if (f.deferWhileBusy !== true || typeof f.forcedMoveId !== "string") { unreadable.push(message); continue; }
+     if (_deferredForcedMoves.includes(id) || _drainedForcedMoves.has(id)) continue;

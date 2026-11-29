@@ -123,6 +123,7 @@ import {
   markModeOffAfter,
 } from "./round.js";
 import { lineOf } from "../moves/offerLine.js";
+import { HELD_FOR, heldForOf, markHeldFor, heldStateOf, takeHeldFor } from "../moves/heldMoves.js";
 
 const MODULE_ID = "starforged-companion";
 
@@ -265,6 +266,29 @@ export function configureBatchDriver(host) {
  */
 export function setBatchFreeFlowRunner(fn) {
   _freeFlowRunner = typeof fn === "function" ? fn : null;
+}
+
+// What src/index.js lends the driver to rebuild its holds from their
+// messages (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD).
+let _heldMoveHost = { readSheetRoll: null, notRebuilt: null };
+
+/**
+ * Lend the driver what rebuilding a hold a reload lost needs from the
+ * pipeline (FORCED-MOVE-HOLD-RELOAD): `readSheetRoll(message)` — a held sheet
+ * roll's outcome read again from the system's roll card, as its narration
+ * takes it (`{ resolution, actorId }`, or null when the card no longer reads
+ * as one); `notRebuilt(message)` — a held message that cannot be read back as
+ * a hold: its stamp taken off and the table told (a card's claim handed back,
+ * "Not rolled"). Set by registerChatHook.
+ *
+ * @param {{ readSheetRoll?: (message: ChatMessage) => ({ resolution: Object, actorId: string }|null),
+ *   notRebuilt?: (message: ChatMessage) => Promise<void> }} host
+ */
+export function setBatchHeldMoveHost({ readSheetRoll = null, notRebuilt = null } = {}) {
+  _heldMoveHost = {
+    readSheetRoll: typeof readSheetRoll === "function" ? readSheetRoll : null,
+    notRebuilt:    typeof notRebuilt === "function" ? notRebuilt : null,
+  };
 }
 
 function host() {
@@ -573,9 +597,7 @@ function onBatchModeSwitched(enabled) {
 async function turnedOff() {
   await closeCollectingRound("mode-off");
   if (!_heldForRound.length) return;
-  for (const id of _heldForRound.splice(0)) {
-    if (!_heldForFreeFlow.includes(id)) _heldForFreeFlow.push(id);
-  }
+  for (const id of _heldForRound.splice(0)) holdForFreeFlow(id);
   runHeldMovesSoon();
 }
 
@@ -2099,16 +2121,68 @@ function rebuiltInterpretation(entry) {
 
 // Message ids, oldest first: a participant's card-button move (or sheet
 // roll) held for the next round, and a non-participant's held until the
-// resolving round closes.
+// resolving round closes. This page's working order only: each is stamped on
+// its message (`heldFor` "round" or "after-round" — moves/heldMoves.js),
+// which this page after a reload, or the GM who takes over, reads back
+// (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD). A reload lost every one.
 const _heldForRound = [];
 const _heldForFreeFlow = [];
+// The held ids this page is joining to a round or running as free-flow — out
+// of both lists, not yet off their stamps' hold: a rebuild meanwhile leaves them.
+const _heldInHand = new Set();
 // Round ids whose table-talk notice this client's user has had.
 const _toldTableTalk = new Set();
 // The sheet rolls the round took or holds, by their roll card's id: the
 // parsed outcome as a resolution, and its roller — for the round's entry, or
 // its own narration when no round takes it after all (takeSheetRoll — issue
-// #345 D1).
+// #345 D1). Rebuilt from the system's roll card after a reload (rebuildHeldMoves).
 const _sheetRolls = new Map();
+
+/**
+ * Hold a card's move or a sheet roll to run as free-flow once the round being
+ * resolved has closed — stamped `heldFor: "after-round"` on its message, the
+ * store a reload reads back (FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {string} id — the held message's id
+ */
+function holdForFreeFlow(id) {
+  if (!id || _heldForFreeFlow.includes(id)) return;
+  _heldForFreeFlow.push(id);
+  const message = game.messages?.get?.(id) ?? null;
+  if (message) void markHeldFor(message, HELD_FOR.AFTER_ROUND);
+}
+
+/**
+ * Whether the open round carries a message as something it will still roll
+ * or hand back — an entry's action, an offer or a card move parked beside one
+ * (the test incitingSwearTaken makes for "this very post again") — and, once
+ * the round has fixed who acts, an acting entry's action only: the card moves
+ * it took out then are held. The round is then that message's record, and
+ * its hold's stamp comes off (FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {Object|null} round
+ * @param {string} messageId
+ * @returns {boolean}
+ */
+function roundCarries(round, messageId) {
+  if (!messageId || !roundIsOpen(round)) return false;
+  const acting = Array.isArray(round.acting) ? round.acting : null;
+  return Object.values(round.entries ?? {}).some(e => {
+    if (acting && !acting.includes(e.userId)) return false;
+    const parked = Array.isArray(e.parked) ? e.parked : [];
+    return e.readAs?.messageId === messageId || e.offer?.messageId === messageId
+      || parked.some(p => p?.messageId === messageId);
+  });
+}
+
+/**
+ * The round written carries the message it took: its hold's stamp comes off —
+ * the round is its record now. After this page's earlier stamp writes for it
+ * (a clear never overtakes them); nothing is written when it bears none.
+ */
+function unstampOnceCarried(round, message) {
+  if (message?.id && roundCarries(round, message.id)) void markHeldFor(message, null);
+}
 
 /**
  * The chat pipeline's Batch Mode step (src/index.js onMessage), on every
@@ -2166,7 +2240,7 @@ async function takeForcedMove(message) {
   const round = getStoredRound();
   if (!participant) {
     if (!isResolving(round)) return false;
-    if (!_heldForFreeFlow.includes(message.id)) _heldForFreeFlow.push(message.id);
+    holdForFreeFlow(message.id);
     return true;
   }
   if (!roundIsOpen(round) || round.phase !== ROUND_PHASE.COLLECTING || !entryFor(round, participant.userId)) {
@@ -2281,6 +2355,7 @@ async function joinRound(message, userId) {
     return;
   }
   holdCardMoves(held, written);
+  unstampOnceCarried(written, message);
   if (read) startReading(userId);
 }
 
@@ -2303,9 +2378,18 @@ function holdCardMoves(held, round) {
   }
 }
 
+/**
+ * Hold a card's move or a sheet roll for the next round, its roller told —
+ * stamped `heldFor: "round"` on its message, the store a reload, or the GM
+ * who takes over, reads back (rebuildHeldMoves; FORCED-MOVE-HOLD-RELOAD).
+ *
+ * @param {ChatMessage} message
+ * @param {{ userId: string, actorName?: string }} participant
+ */
 function holdForNextRound(message, participant) {
   if (!message?.id || _heldForRound.includes(message.id)) return;
   _heldForRound.push(message.id);
+  void markHeldFor(message, HELD_FOR.ROUND);
   const owners = Array.from(game.users ?? []).filter(u => !u.isGM && u.id === participant.userId).map(u => u.id);
   const what = _sheetRolls.has(message.id) ? "roll on the character sheet is narrated with" : "move from the card joins";
   whisper([...owners, ...gmIds()], "Held for the next round",
@@ -2403,6 +2487,7 @@ async function joinSheetRoll(message, userId) {
     return;
   }
   holdCardMoves(held, written);
+  unstampOnceCarried(written, message);
   advanceRound("sheet-roll");
 }
 
@@ -2455,6 +2540,11 @@ let _heldJoinedRoundId = null;
  * round after. Taken again in the same drain, a second owed roll looped
  * forever, whispering "Held for the next round" and stopping the canonical
  * GM's page (issue #345 AA08).
+ *
+ * A hold whose stamp another GM's page has taken since — it rebuilt the hold
+ * from its message while it was canonical and joined it to a round of its
+ * own — is not joined a second time (FORCED-MOVE-HOLD-RELOAD); its stamp
+ * comes off once the round written carries it (joinRound, joinSheetRoll).
  */
 async function joinHeldMoves() {
   const round = getStoredRound();
@@ -2468,22 +2558,36 @@ async function joinHeldMoves() {
     if (at === -1) continue;
     _heldForRound.splice(at, 1);
     const message = game.messages?.get?.(id) ?? null;
-    if (!message) continue;
-    // An inciting swear sworn while it was held is not rolled again.
-    const taken = incitingSwearTaken(message);
-    if (taken) {
-      await tellSwearNotRolled(message, taken);
+    if (!message) {
+      _sheetRolls.delete(id);
       continue;
     }
-    const actorId = resolveSpeakerActorId(message, campaignStateNow());
-    const entry = Object.values(getStoredRound()?.entries ?? {}).find(e => e.actorId === actorId) ?? null;
-    if (!entry) {
-      // Its roller is not in this round (they left): free-flow, as today.
-      _heldForFreeFlow.push(id);
-      continue;
+    _heldInHand.add(id);
+    try {
+      if (await heldStateOf(message, [HELD_FOR.ROUND]) === "elsewhere") {
+        _sheetRolls.delete(id);
+        console.debug(`${MODULE_ID} | Batch Mode: a held move another GM's page has taken since — not joined again here.`);
+        continue;
+      }
+      // An inciting swear sworn while it was held is not rolled again.
+      const taken = incitingSwearTaken(message);
+      if (taken) {
+        void markHeldFor(message, null);
+        await tellSwearNotRolled(message, taken);
+        continue;
+      }
+      const actorId = resolveSpeakerActorId(message, campaignStateNow());
+      const entry = Object.values(getStoredRound()?.entries ?? {}).find(e => e.actorId === actorId) ?? null;
+      if (!entry) {
+        // Its roller is not in this round (they left): free-flow, as today.
+        holdForFreeFlow(id);
+        continue;
+      }
+      if (_sheetRolls.has(id)) await joinSheetRoll(message, entry.userId);
+      else await joinRound(message, entry.userId);
+    } finally {
+      _heldInHand.delete(id);
     }
-    if (_sheetRolls.has(id)) await joinSheetRoll(message, entry.userId);
-    else await joinRound(message, entry.userId);
   }
 }
 
@@ -2494,6 +2598,12 @@ let _runningHeld = false;
  * A non-participant's forced move a resolving round held runs now, as
  * free-flow — and a sheet roll no round took gets the narration it had
  * before Batch Mode (narrateSheetRoll).
+ *
+ * Each hold's stamp comes off before it runs (moves/heldMoves.js
+ * takeHeldFor), so a reload after that never runs it twice
+ * (FORCED-MOVE-HOLD-RELOAD): one the world will not clear is not run — it
+ * stays first, for the next pass or a reload's — and one another GM's page
+ * took since is dropped.
  */
 async function runHeldFreeFlowMoves() {
   if (_runningHeld || isResolving(getStoredRound())) return;
@@ -2502,20 +2612,97 @@ async function runHeldFreeFlowMoves() {
     while (_heldForFreeFlow.length) {
       const id = _heldForFreeFlow.shift();
       const message = game.messages?.get?.(id) ?? null;
-      if (!message) continue;
-      const sheet = _sheetRolls.get(id);
-      if (sheet) {
+      if (!message) {
         _sheetRolls.delete(id);
-        await narrateSheetRoll(sheet);
         continue;
       }
-      if (!_freeFlowRunner) continue;
-      await Promise.resolve(_freeFlowRunner(message)).catch(err =>
-        console.warn(`${MODULE_ID} | Batch Mode: a held move failed:`, err?.message ?? err));
+      _heldInHand.add(id);
+      try {
+        const taken = await takeHeldFor(message, [HELD_FOR.AFTER_ROUND]);
+        if (taken === "refused") {
+          _heldForFreeFlow.unshift(id);
+          console.warn(`${MODULE_ID} | Batch Mode: a held move's mark could not be cleared — it is not run until it is (the next round's end, or the next load).`);
+          break;
+        }
+        if (taken === "elsewhere") {
+          _sheetRolls.delete(id);
+          continue;
+        }
+        const sheet = _sheetRolls.get(id);
+        if (sheet) {
+          _sheetRolls.delete(id);
+          await narrateSheetRoll(sheet);
+          continue;
+        }
+        if (!_freeFlowRunner) continue;
+        await Promise.resolve(_freeFlowRunner(message)).catch(err =>
+          console.warn(`${MODULE_ID} | Batch Mode: a held move failed:`, err?.message ?? err));
+      } finally {
+        _heldInHand.delete(id);
+      }
     }
   } finally {
     _runningHeld = false;
   }
+}
+
+/**
+ * The holds a Batch Mode round kept that this page does not hold — stamped on
+ * their messages by this page before a reload, or by another GM's page before
+ * it left (FORCED-MOVE-HOLD-RELOAD): every one lived in the canonical GM's
+ * page memory alone, so a reload — or a GM taking over — lost it, the card
+ * left claimed and a held sheet roll's narration never told. Read back in
+ * chat order, on the canonical GM, at the top of every recovery (recoverRound)
+ * and at its load with the mode off (registerBatchModeDriver):
+ *
+ *   - one the open round carries is the round's now: its stamp comes off;
+ *   - a card's move (`heldFor` "round") waits for the next round again, and
+ *     one to run as free-flow ("after-round") runs once no round is being
+ *     resolved — with the mode off, both run as free-flow, as the mode's
+ *     switch-off runs them (turnedOff);
+ *   - a sheet roll's outcome is read again from the system's roll card (the
+ *     pipeline's reader, setBatchHeldMoveHost) — the narration it is owed;
+ *   - one that cannot be read back is handed back: its stamp comes off and the
+ *     table is told — a card's claim released, "Not rolled", or a sheet
+ *     roll's narration lost (index.js heldMoveNotRebuilt). A held move holds
+ *     no move lock.
+ *
+ * @param {{ modeOff?: boolean }} [opts]
+ */
+function rebuildHeldMoves({ modeOff = false } = {}) {
+  if (!isCanonicalGM()) return;
+  const round = getStoredRound();
+  let freeFlow = false;
+  for (const message of game.messages?.contents ?? []) {
+    const kind = heldForOf(message);
+    if (kind !== HELD_FOR.ROUND && kind !== HELD_FOR.AFTER_ROUND) continue;
+    const id = message.id;
+    if (_heldForRound.includes(id) || _heldForFreeFlow.includes(id) || _heldInHand.has(id)) continue;
+    if (roundCarries(round, id)) {
+      void markHeldFor(message, null);
+      continue;
+    }
+    const f = message.flags?.[MODULE_ID] ?? {};
+    const forced = f.bypassPacing === true || typeof f.forcedMoveId === "string";
+    if (!forced && !_sheetRolls.has(id)) {
+      let sheet = null;
+      try { sheet = _heldMoveHost.readSheetRoll?.(message) ?? null; }
+      catch (err) { console.warn(`${MODULE_ID} | Batch Mode: a held sheet roll could not be read again:`, err?.message ?? err); }
+      if (!sheet?.resolution) {
+        Promise.resolve(_heldMoveHost.notRebuilt?.(message)).catch(err =>
+          console.warn(`${MODULE_ID} | Batch Mode: a held message that could not be read again was not handed back:`, err?.message ?? err));
+        continue;
+      }
+      _sheetRolls.set(id, { resolution: sheet.resolution, actorId: sheet.actorId ?? null });
+    }
+    if (kind === HELD_FOR.ROUND && !modeOff) {
+      _heldForRound.push(id);
+    } else {
+      holdForFreeFlow(id);
+      freeFlow = true;
+    }
+  }
+  if (freeFlow) runHeldMovesSoon();
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2564,6 +2751,10 @@ const CLOSES_RESOLVING_ROUND = new Set(["ready", "resolver-left"]);
  */
 export async function recoverRound(reason = "recovery") {
   if (!isCanonicalGM()) return;
+  // The holds a reload lost, or a departed GM's page kept, read back from
+  // their messages first (FORCED-MOVE-HOLD-RELOAD): the round's close below
+  // and the next round's opening then find them held.
+  rebuildHeldMoves();
   const round = getStoredRound();
   const cs = campaignStateNow();
   if (roundIsOpen(round)) {
@@ -2780,6 +2971,11 @@ export function registerBatchModeDriver() {
   onGmStoodDown(user => onUserConnected(user, false));
   if (isCanonicalGM() && isBatchModeEnabled()) {
     recoverRound("ready").catch(err => console.warn(`${MODULE_ID} | Batch Mode: recovery on ready:`, err?.message ?? err));
+  } else if (isCanonicalGM()) {
+    // The mode is off: a hold its rounds left on a message — the page went
+    // before it ran — runs as free-flow, as the switch-off runs them
+    // (FORCED-MOVE-HOLD-RELOAD).
+    rebuildHeldMoves({ modeOff: true });
   }
 }
 

@@ -441,7 +441,8 @@ BARE-PREFIX-TWO-SITES-PHANTOM).
   `cardActions.applyWaypointOraclePick`, which posts the forced follow-up as
   the roller (`actorId`; `deferWhileBusy`, so it is held, not dropped, while
   another move holds the lock — issue #325 W02 — or before a session has
-  begun, until one does — issue #329 X14) and retires the pending
+  begun, until one does — issue #329 X14; the hold is stamped on its post, so
+  a GM's reload keeps it — issue #407 FORCED-MOVE-HOLD-RELOAD) and retires the pending
   ordinary choice card (stamped `retiredBy`; when the alternative is then
   not rolled, the card's claim is handed back and the ordinary cards come
   back live — `resultUpgrade.reopenRetiredChoiceCards`, issue #347 AB06) — or by

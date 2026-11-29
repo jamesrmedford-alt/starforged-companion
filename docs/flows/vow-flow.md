@@ -16,6 +16,10 @@ their card and post the forced move once for the pipeline — flagged
 `deferWhileBusy`, so one that meets the move lock is held on the canonical
 GM and rolled when the lock frees, never dropped with its card claimed:
 issue #325 W02 — and handed to the next canonical GM if another takes over;
+the hold is stamped on its message (`heldFor` "lock" / "session",
+`moves/heldMoves.js`), taken off before it runs, and read back by the
+canonical GM at its load and on every GM-load change, so a GM's reload no
+longer loses it (issue #407 FORCED-MOVE-HOLD-RELOAD);
 one the pipeline does not roll (its confirm closed, its start refused, a
 failure before its dice) hands its card the press back, the `sourceCard` it
 carries, and whispers its roller "Not rolled" — issue #347 AB06; since issue #338 D1 also a new vow's ⚔ Swear it (roll),
@@ -857,7 +861,12 @@ Mode is on, a participant's roll is narrated with the round instead (issue
 as above (SHEET-ROLL-KEYLESS-ROUND): the canonical GM hands its outcome to the driver
 (`sheetRollJoinsRound` / `takeSheetRoll`), which makes it the roller's entry —
 ready, `READING_KIND.SHEET_ROLL` carrying the outcome's narration input
-(`round.enterSheetRoll`), never rolled again — or holds it for the next round;
+(`round.enterSheetRoll`), never rolled again — or holds it for the next round,
+stamped on the roll card (`heldFor: "round"`): a reload, or the GM taking
+over, rebuilds the hold, its outcome read again from the roll card
+(`index.js` `sheetRollOf`, the narration hook's own `sheetRollResolution`),
+and one that no longer reads as a vow or bond roll tells the GMs its
+narration was lost (`heldMoveNotRebuilt`; issue #407 FORCED-MOVE-HOLD-RELOAD);
 the round's one narration tells it. The canonical GM applies consequences
 (`registerNativeFulfilConsequenceHook` → the move gate, of the vow the roll
 names → `shouldPayFulfilledVow` → full `payFulfilledVowNative` with `actorId`
