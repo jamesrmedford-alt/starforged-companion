@@ -1,0 +1,27 @@
+[
+  {
+    "id": "CULPRIT-A-JOB-TITLE",
+    "title": "Seen again (fixed in #404): the who-vow's plan, decided at the oath (a3), names two roles from session 1's spotlight cutaway (a2) — the raiders' quartermaster and the Spire Priest — and its reveal says \"No name for the quartermaster is on the record\" (a75). Cause: `storyPeople.js` namedByRole tests each word of a draft's name, lower-cased, against its description case-sensitively, so \"Spire\" never matches \"Hollow Spire's\"; the cutaway's \"Spire Priest\" counted as someone met, the oath offered it (\"the people the story has met if one fits (Spire Priest)\"), and at the reveal R3 found one person met and posted no note.",
+    "situation": "S1"
+  },
+  {
+    "id": "CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT",
+    "title": "A Gather Information hit on a line that would not stop until it found a name tells a name the vow's plan does not hold (a71: \"Dessa Halloran, harbor clerk\"), and the reveal four steps later never comes back to her (a75). Round 11's \"Quint\" (a75) was the same shape.",
+    "situation": "S17"
+  },
+  {
+    "id": "FIGHT-PREMISE-FORBIDS-THE-SHOT",
+    "title": "A line that returns fire before any fight is begun gets two lines that disagree: [premise] \"never a blow struck, a shot fired or a foe engaged\" and [state] \"A shot or a blow the player's own line makes is made\". The narration followed [premise] and held the shot back: \"You have your hand on the firing controls\" (a27).",
+    "situation": "S4"
+  },
+  {
+    "id": "XCARD-IMAGE-RETURNS",
+    "title": "Seen again live (fixed in #404; depth 2 held four of five): the beat after the X-Card, an oracle follow-up whose request carried the first-image warning, brought back the removed hatch cycling open with someone inside (x16 removed a37's \"a cargo hatch on the cutter's belly cycles open, and someone leans out\"; a42: \"her airlock cycling open, then shut, then open again. Someone is alive in there\").",
+    "situation": "S18"
+  },
+  {
+    "id": "FIGHT-FOE-UNNAMED",
+    "title": "A fight begun from an offered Enter the Fray takes the card's fallback name \"the enemy\" (a28–a30), though the line said \"the cutter\" and the record had named her the Ashen Wake (a26); the record files \"the enemy — You prevail: the fight is won.\"",
+    "situation": "S4"
+  }
+]
