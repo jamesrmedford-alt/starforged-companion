@@ -1,0 +1,17 @@
+Defect: a Burn Momentum or Improve Result of an Aid Your Ally made in a fight pays Secure an Advantage's outcome, so the upgraded hit sets neither character's position (UPGRADED-AID-IN-A-FIGHT-OUT-OF-IT)
+Tests: tests/unit/moveTextConsequences.test.js tests/unit/upgradeAllyGoneBenefitToNobody.test.js
+Catches: an upgrade pays the move as it was made
+Catches: control: the ally still there — the burned hit is Gain Ground's
+Catches: Burn Momentum with the ally gone: their position is nobody's
+
+diff --git a/src/moves/resolver.js b/src/moves/resolver.js
+--- a/src/moves/resolver.js
++++ b/src/moves/resolver.js
+@@ -265,7 +265,6 @@
+  * @returns {Object} consequences
+  */
+ export function upgradedConsequences(moveId, outcome, isMatch, original = null) {
+-  if (moveId === "aid_your_ally" && original?.aidAs === "gain_ground") return aidYourAllyConsequences(outcome, isMatch, true);
+   return mapConsequences(moveId, outcome, isMatch);
+ }
+ 

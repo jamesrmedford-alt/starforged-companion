@@ -16,6 +16,12 @@
  * plan that names no one is asked for once more at the oath — the drawn name
  * is gone (skeletons.js vowPlanOwed, narrator.js vowPlanOwedFor and
  * whoPlanNamingAsk).
+ *
+ * CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT (round 11's a75, long haul 12's a71):
+ * a Gather Information hit on stakes that promise a name, while the roller's
+ * one who-vow's plan is hidden, told a name the plan did not hold. Such a hit
+ * owes the plan the name it finds — TELL [named], a go-between's (the
+ * maintainer's call), written into the plan by the reply.
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
@@ -66,6 +72,16 @@ describe('what a vow\'s plan owes a beat (skeletons.js vowPlanOwed)', () => {
       .toEqual(['clue']);
   });
 
+  it('a search\'s hit on stakes that promise a name owes the plan the name it finds — not once the truth is out (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT)', () => {
+    expect(vowPlanOwed(PLAN, { moveId: 'gather_information', outcome: 'weak_hit', nameOwed: true, vowName: 'Find who raids the lanes' }))
+      .toEqual({ lines: [{ kind: 'named', text: 'Find who raids the lanes', id: 'sk-vow-r10' }], reveals: [] });
+    // No vow name given: the plan's subject's. Nothing is forced either way.
+    expect(vowPlanOwed(PLAN, { moveId: 'gather_information', nameOwed: true }).lines).toEqual([{ kind: 'named', text: VOW, id: 'sk-vow-r10' }]);
+    for (const plan of [{ ...PLAN, truthRevealed: true }, { ...PLAN, truth: '' }, { ...PLAN, truthWithheldBy: 'nar-x' }, { ...PLAN, status: 'resolved' }]) {
+      expect(vowPlanOwed(plan, { moveId: 'gather_information', nameOwed: true, vowName: VOW })).toEqual({ lines: [], reveals: [] });
+    }
+  });
+
   it('a missed fulfilment plays the next escalation step; a hit and any other move owe nothing', () => {
     expect(vowPlanOwed(PLAN, { moveId: 'fulfill_your_vow', outcome: 'miss' })).toEqual({
       lines: [{ kind: 'escalation', text: 'The raiders strike a convoy near Hollow Spire and leave a copy of the forged manifest behind.' }],
@@ -96,6 +112,19 @@ describe('the lines a narration must tell, and their floors', () => {
       + 'slip — in the fiction, never explained: "A stamped factory seal matching the one on the old manifest turns up on salvaged raider cargo."');
     expect(lines.find(o => o.kind === 'culprit').text)
       .toBe('Talia Tolari enters the story in this beat, by name — seen, heard or spoken of — with nothing said yet of what they have done.');
+  });
+
+  it('a search\'s block: the stakes, then [named] — a go-between\'s name, written into the plan by its id', () => {
+    const lines = obligationsFor({ mode: 'move', resolution: { moveId: 'gather_information', moveName: 'Gather Information', outcome: 'weak_hit',
+      stakes: { hit: 'You find a name or trail showing who sent the Cinder Wren.' }, planOwed: [{ kind: 'named', text: VOW, id: 'sk-vow-r10' }] } });
+    expect(lines.filter(o => o.list === 'TELL').map(o => o.kind)).toEqual(['outcome', 'stakes', 'named']);
+    expect(lines.find(o => o.kind === 'named').text).toBe('THE NAME THIS BEAT FINDS IS A GO-BETWEEN\'S. The stakes promise a name, and who is behind '
+      + `"${VOW}" is still hidden (its plan, id sk-vow-r10). The name found is someone acting for the one behind it — never the one behind it: `
+      + 'that name is not found before the vow is fulfilled. Write that person into the plan in this reply — "plans": [{ "id": "sk-vow-r10", '
+      + '"truth": "<its Truth, word for word, with who this person is to it added>" }]. No name is told that the plan does not hold when the reply ends.');
+    // A [named] line with no plan to write into is no line.
+    expect(obligationsFor({ mode: 'move', resolution: { moveId: 'gather_information', outcome: 'weak_hit', planOwed: [{ kind: 'named', text: VOW }] } })
+      .map(o => o.kind)).not.toContain('named');
   });
 
   it('a missed fulfilment\'s block: the recommit stays the player\'s, and the step is told', () => {
@@ -203,6 +232,51 @@ describe('on the table: the milestone shows the clue; a missed fulfilment plays 
     expect(asked).toContain(`"${A3.escalation[0]}"`);
     expect(planNow(filed.id).escalation[0]).toMatchObject({ id: 'e1', done: true, playedBy: narrationIdOf() });
   }, 60_000);
+
+  describe('a search on stakes that promise a name (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT)', () => {
+    const NAME_STAKES = { hit: 'You find a name or trail showing who sent the Cinder Wren.' };
+    const search = (outcome, stakes = NAME_STAKES) => narrate({ moveId: 'gather_information', moveName: 'Gather Information', outcome,
+      outcomeLabel: outcome === 'miss' ? 'Miss' : 'Weak Hit', playerNarration: 'I go through the cutter\'s flight log for who sent her.', stakes });
+
+    it('a hit tells [named] for the roller\'s one who-vow with a plan — the plan in play, nothing marked', async () => {
+      const filed = await filePlan();
+      await search('weak_hit');
+      const asked = narrationCallsOf(table).at(-1);
+      expect(asked.userText).toContain(`- [named] THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind "${VOW}" is still hidden (its plan, id ${filed.id}).`);
+      expect(asked.system).toContain(`(id ${filed.id})`);
+      expect(planNow(filed.id).clues.every(c => !c.revealed)).toBe(true);
+    }, 60_000);
+
+    it('the name the reply writes into the plan is kept as its go-between; a rewrite on a beat that owed no [named] marks none (GO-BETWEEN-COUNTED-AS-CULPRIT)', async () => {
+      const filed = await filePlan();
+      const withRunner = `${PLAN.truth} They work through the broker's runner, Quint.`;
+      table.replies = () => ({ prose: 'The log\'s last tasking is countersigned by the broker\'s runner, Quint.',
+        sidecar: { newTruths: [], stateChanges: [], plans: [{ id: filed.id, truth: withRunner }] } });
+      await search('weak_hit');
+      expect(planNow(filed.id)).toMatchObject({ truth: withRunner, goBetweens: ['Quint'] });
+      // Not owed [named] (no name promised): the same rewrite is a correction of the truth, and marks no one.
+      const other = await filePlan({ subject: { type: 'vow', id: 'vid-kira', name: VOW } });
+      table.replies = () => ({ prose: 'The trail runs cold at the berth.',
+        sidecar: { newTruths: [], stateChanges: [], plans: [{ id: other.id, truth: withRunner }] } });
+      await search('weak_hit', { hit: 'You find the trail the cutter left.' });
+      expect(planNow(other.id).goBetweens).toEqual([]);
+    }, 60_000);
+
+    it('none on a miss, on stakes that promise no name, or with two who-vows planned', async () => {
+      const filed = await filePlan();
+      await search('miss');
+      expect(narrationCallsOf(table).at(-1).userText).not.toContain('[named]');
+      await search('weak_hit', { hit: 'You find the trail the cutter left.' });
+      expect(narrationCallsOf(table).at(-1).userText).not.toContain('[named]');
+      // Two who-vows, each with a plan: the name is no one plan's.
+      table.actors.get('pc-kira').items.contents.push({ id: 'vow-kira-2', type: 'progress', name: 'Learn whose hand signed the tasking',
+        flags: { [MODULE_ID]: { vowId: 'vid-kira-2' } }, system: { subtype: 'vow', rank: 'dangerous', current: 0, completed: false } });
+      await filePlan({ subject: { type: 'vow', id: 'vid-kira-2', name: 'Learn whose hand signed the tasking' } });
+      await search('weak_hit');
+      expect(narrationCallsOf(table).at(-1).userText).not.toContain('[named]');
+      expect(planNow(filed.id).truth).toBe(PLAN.truth);
+    }, 60_000);
+  });
 
   it('control: another move by Kira tells no clue and marks nothing', async () => {
     const filed = await filePlan();

@@ -1,0 +1,52 @@
+Defect: an oracle follow-up costs a judge call again — [oracle] judge-class, tripped by its question's words, which the answer repeats (ORACLE-JUDGE-TRIPS-ON-QUESTION)
+Tests: tests/unit/roundAndOracleNarrationsChecked.test.js tests/unit/judgeOnlyLogs.test.js tests/unit/judgeVerdictsByLine.test.js tests/unit/oracleFollowupLength.test.js
+Catches: read by no judge — one call
+Catches: a follow-up that reads a track out is asked once more
+Catches: the judge-class kinds are the judge's
+Catches: no other class is sent to the judge
+Catches: the oracle follow-up request states one sentence count
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -548,7 +548,7 @@
+   // follow-ups at depth 2 — and of 18 live follow-ups judged, its two flags
+   // were both wrong. Told, read by no judge; its judge sentence is kept.
+   oracle: Object.freeze({
+-    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"), check: "logged",
++    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"), check: "judge",
+     text: ({ oracle, part }) => {
+       const { answer, asked } = oracle;
+       if (part === "not") {
+diff --git a/src/moves/contracts/checks.js b/src/moves/contracts/checks.js
+--- a/src/moves/contracts/checks.js
++++ b/src/moves/contracts/checks.js
+@@ -198,7 +198,7 @@
+   // set, but its NOT SO line tripped on the question's words on nearly every
+   // yes/no follow-up, and of the 18 live follow-ups judged its two flags were
+   // both wrong — a call a follow-up for a verdict that acts on nothing.
+-  judge: Object.freeze(new Set(["cost", "fight", "foe", "premise", "unsaid"])),
++  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "unsaid"])),
+   audit: Object.freeze(new Set(["cost", "fight", "offer", "premise", "price", "state"])),
+ });
+ 
+@@ -758,6 +758,7 @@
+   fight:   () => FIGHT_WORDS,
+   foe:     () => FOE_DOWN_WORDS,
+   cost:    (o) => Object.entries(METER_WORDS).filter(([m]) => new RegExp(m === "supply" ? "supply|resources" : m === "health" ? "health|harm" : m === "spirit" ? "spirit|stress" : m, "i").test(o.text)).flatMap(([, w]) => w),
++  oracle:  (o, { question = "" } = {}) => (o.list === "NOT SO" ? contentWords(question) : null),
+   unsaid:  () => SPEECH_WORDS,
+ });
+ 
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -4646,7 +4646,7 @@
+   // is told and read by no judge (issue #407): its question, the tripwire's
+   // only reading, is no part of the check's context.
+   const oracleObligations = [...oracleObligationsFor({ kind, question, rolledLine, here: arrivalHere, person }), ...sceneObligationsOf(extras.sceneLedger, campaignState)];
+-  const checking = { apiKey, judge: obligationJudgeOn(), ctx: { line: question ?? '' },
++  const checking = { apiKey, judge: obligationJudgeOn(), ctx: { question: sanitizePlayerText(question ?? ''), line: question ?? '' },
+     stopped: () => xCard.stopped(),
+     onVerdict: (v) => logObligationVerdict('oracle', v, campaignState, narrationId) };
+   // A local `ask`, so the playthrough harness files the call as this

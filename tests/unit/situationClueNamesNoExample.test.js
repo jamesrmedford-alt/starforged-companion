@@ -25,6 +25,15 @@
  * name is the narrator's, measured at depth 2. What the request gives it —
  * no example name to borrow, and where a name comes from — is this file's.
  *
+ * The name a75 told was none the vow's plan held, and the reveal never came
+ * back to him (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT; long haul 12's a71 told
+ * "Dessa Halloran" the same way). The maintainer's call: a go-between only.
+ * The request now owes the plan the name a search on such stakes finds — TELL
+ * [named]: someone acting for the one behind the vow, never their own name
+ * before the fulfilment, written into the plan by the reply (S17.request
+ * .named; at depth 2, S17.facts.filed). Played with a75's reply given such a
+ * "plans" entry, the plan's truth holds the go-between, its shown clues kept.
+ *
  * The control plays the same beat once the story has met a Quint (round 11's
  * detection drafted him from a75's reply): the request then names him among
  * the people met, so S17.request.borrowed reads a request that can hold the
@@ -75,7 +84,8 @@ afterEach(() => sit.unstage());
 
 /**
  * The table as round 11 had it at a75 — and, for the control, a Quint the
- * story has met. Returns the mystery's plan, whose id a75's reveal names.
+ * story has met. Returns the mystery's plan, whose id a75's reveal names (and,
+ * on it, `vowPlan`: the who-vow's).
  */
 async function stage({ quintMet = false } = {}) {
   await sit.stage({
@@ -112,13 +122,13 @@ async function stage({ quintMet = false } = {}) {
   await table.client(GM).run(() => ChatMessage.create({ content: '<p>People met</p>', flags: { [MODULE_ID]: { draftEntityCard: true, drafts: DRAFTS } } }));
   if (quintMet) await table.client(GM).run(() => ChatMessage.create({ content: '<p>People met</p>', flags: { [MODULE_ID]: { draftEntityCard: true, drafts: [QUINT] } } }));
   await sit.quiet();
-  return mystery;
+  return Object.assign(mystery, { vowPlan });
 }
 
-/** a75's line, with its recorded reading, its dice — 2 + wits 3 = 5 against 3 and 8, a weak hit — and its reply. */
-async function playA75(mystery) {
+/** a75's line, with its recorded reading, its dice — 2 + wits 3 = 5 against 3 and 8, a weak hit — and its reply (or `reply`). */
+async function playA75(mystery, { reply = A75 } = {}) {
   await sit.line('clue', lineOf(CLUE.step), { reading: keptReply(RUN, CLUE.step, 'readLine'), dice: actionDice(2, [3, 8]),
-    reply: A75.replace(KEPT_MYSTERY, mystery.id) });
+    reply: reply.replace(KEPT_MYSTERY, mystery.id) });
   expect(sit.views().request.clue, 'the line rolled Gather Information, a weak hit, as a75 did')
     .toContain('[MOVE: Gather Information +wits] [ROLL: Action: 2 + 3 = 5 vs Challenge: 3, 8] [OUTCOME: Weak Hit]');
 }
@@ -156,5 +166,26 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(evaluate(borrowed, views, S.values).ok, 'S17.request.borrowed fails on a request that names a Quint').toBe(false);
     // …on THE SCENE's people met, where the story's own names are: the check reads them.
     expect(evaluate({ ...borrowed, in: 'THE SCENE' }, views, S.values).ok, 'it fails on THE SCENE\'s line').toBe(false);
+  }, 60_000);
+
+  it('the name the clue finds is a go-between\'s, written into the vow\'s plan: its truth holds him, its shown clues kept (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT)', async () => {
+    const mystery = await stage();
+    const { vowPlan } = mystery;
+    // a75's reply, its fact block writing Quint into the plan as [named] asks: the Truth word for word, who he is to it added.
+    const truth = `${VOW_PLAN.truth} Foreman tasks the cutters through the broker's runner, Quint, who sent the Cinder Wren out.`;
+    const sidecar = sidecarOf(A75);
+    const reply = A75.replace(/```json[\s\S]*?```/, `\`\`\`json\n${JSON.stringify({ ...sidecar, plans: [{ id: vowPlan.id, truth }] }, null, 2)}\n\`\`\``);
+    await playA75(mystery, { reply });
+    // The request owed the plan the name: [named], under TELL, by the plan's id.
+    const tell = sectionOf(sit.views().request.clue, 'TELL');
+    expect(tell).toContain(`- [named] THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind "${S.values.vow}" is still hidden (its plan, id ${vowPlan.id}).`);
+    expect(tell).toContain('never the one behind it: that name is not found before the vow is fulfilled.');
+    expect(tell).toContain(`"plans": [{ "id": "${vowPlan.id}", "truth": "<its Truth, word for word, with who this person is to it added>" }]`);
+    // The reply's entry is applied: the plan's truth holds him, and the two clues shown before keep their marks.
+    const { getSkeleton } = await table.client(GM).import('../../src/world/secrets.js');
+    const plan = await table.client(GM).run(() => getSkeleton(vowPlan.id));
+    expect(plan.truth).toBe(truth);
+    expect(plan.truthRevealed, 'the truth is still hidden').toBe(false);
+    expect(plan.clues.map(c => [c.id, c.revealed])).toEqual([['c1', true], ['c2', true], ['c3', false], ['c4', false]]);
   }, 60_000);
 });

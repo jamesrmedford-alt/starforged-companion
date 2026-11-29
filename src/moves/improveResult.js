@@ -40,7 +40,7 @@
  * exclusive on one card (issue #300 F02 — see burnMomentum.js).
  */
 
-import { mapConsequences, OUTCOME_RANK, buildLoremasterContext, upgradedOracleSeeds, matchLine } from "./resolver.js";
+import { upgradedConsequences, OUTCOME_RANK, buildLoremasterContext, upgradedOracleSeeds, matchLine } from "./resolver.js";
 import { getCurrentSiteKind }          from "../entities/location.js";
 import { getActor }                     from "../character/actorBridge.js";
 import { onChatMessageRender }           from "../system/chatHooks.js";
@@ -360,7 +360,8 @@ async function handleImproveClick(message, { narrate, applyEffects }) {
     return { applied: false, reason: "no-improvement" };
   }
 
-  const newConsequences = mapConsequences(improve.moveId, improve.improveTo, improve.isMatch);
+  // As the move was made — an Aid Your Ally in a fight is Gain Ground's (issue #407).
+  const newConsequences = upgradedConsequences(improve.moveId, improve.improveTo, improve.isMatch, improve.originalConsequences);
 
   // Claimed before any effect (issue #311 P06): the consumed stamp followed
   // the benefit and the cost, its refusal only warned, so a fresh render of the

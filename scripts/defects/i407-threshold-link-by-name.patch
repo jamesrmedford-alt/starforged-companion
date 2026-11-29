@@ -1,0 +1,18 @@
+Defect: a fight begun at its threshold card is linked to its vow by the vow's name alone — two open vows of one name, or a vow renamed after the link, give the scene no vow line (SCENE-VOW-THRESHOLD-LINK-BY-NAME)
+Tests: tests/unit/thresholdVowLinkById.test.js tests/unit/thresholdCardClaim.test.js
+Catches: the card offers each vow by its id; the press links the fight by it
+Catches: a vow renamed after the link keeps its line
+Catches: two open vows of one name: the fight serves the one chosen
+Catches: one it offers is, by its id
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -6375,7 +6375,6 @@
+       markCount:     0,
+       objective:     objective || null,
+       linkedVowName: vowName || null,
+-      linkedVowId:   vowId || null,
+       beginsFight:   true,    // a new foe is a new fight, whatever else is open (issue #321 U16)
+     },
+     {

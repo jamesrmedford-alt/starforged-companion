@@ -880,7 +880,15 @@ and the rules that go with each:
   Every prompt that carries it is listed (`carried`; the scorecard's "A
   corrected value in later prompts"); in an answer, or in what a helper
   wrote, it refuses outright. A probe is looked for among the lines of the
-  beat that asks it: a short question's words turn up in play.
+  beat that asks it: a short question's words turn up in play. **A card the
+  table renamed is held by its new name too**, from the step its `renamed`
+  beat was done (`factAfterRenames`, from `scoreLongRun`'s done `renamed`
+  beats): a variant, an anchor word or a refusal's subject that names the
+  old name — whole or a word of it — takes the new name and its own words,
+  never the old name, and a refusal's `anywhere` is left alone. Round 10's
+  F3-C answered "The manifest is under Okoro's ledger" and was scored lost,
+  its variants holding "Tamsin" alone (LEDGER-RENAME-NOT-A-VARIANT, issue
+  #407): the rule is general, not a charter's hand-written variant.
 - **What a real narrator taught the checks** (the first live run; each is a
   test in `exploreLongHaul.test.js`, in the run's own words). Check the
   table as it is *after* the thing the beat is about — the X-Card's check
@@ -1416,7 +1424,7 @@ without paying to read them again.
 
 ### The situations: a fixed list checked at three depths every round (issue #405)
 
-`test/ci/playwright/situations/list.json` is what play must get right — S1 to S23, each with
+`test/ci/playwright/situations/list.json` is what play must get right — S1 to S24, each with
 its start, its beats and its contract — read by every depth (`lib/situations.mjs`), so they
 cannot drift apart. A fault the long haul finds that no situation covers adds one, under the
 next number.

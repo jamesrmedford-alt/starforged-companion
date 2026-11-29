@@ -542,6 +542,10 @@ export function nameStatedSufferTarget(actor, interpretation) {
  * alone: one interpreter call more. A move that rolls no stat (a progress
  * move, a move with no roll) has none to read.
  *
+ * An Enter the Fray whose card named no foe takes its foe, and the fight's
+ * rank, from the same reading (readFrayFoe), as a forced travel move reads
+ * its destination (travel.js readForcedTravelDestination).
+ *
  * @param {Object} interpretation — a forced interpretation; `statUsed` (and
  *   `rationale`, with the reading's) and `stakes` updated in place
  * @param {{ interpret?: ((narration: string, moveId: string) => Promise<Object>)|null }} deps
@@ -561,12 +565,32 @@ export async function enrichForcedMoveStat(interpretation, { interpret = null } 
     return null;
   }
   if (reading?.stakes && typeof reading.stakes === "object") interpretation.stakes = reading.stakes;
+  readFrayFoe(interpretation, reading);
   if (stats.length < 2 || !stats.includes(reading?.statUsed)) return null;
   interpretation.statUsed = reading.statUsed;
   // A forced Heal's situation is read with its stat (issue #330 D4).
   if (moveId === "heal" && reading?.healSituation) interpretation.healSituation = reading.healSituation;
   if (reading.rationale) interpretation.rationale = [interpretation.rationale, reading.rationale].filter(Boolean).join(" ");
   return reading.statUsed;
+}
+
+/**
+ * A forced Enter the Fray's foe and the fight's rank, from its line's reading
+ * — the reading's target, which the line and the scene name (issue #407,
+ * FIGHT-FOE-UNNAMED). Long haul 12's a27 was read as a Clash with no fight
+ * open, so its card offered Enter the Fray with no reading of its own; the
+ * Roll read the line again ("target": "Ashen Wake") and kept only its stat
+ * and stakes, and the fight was begun as the card's fallback, "the enemy".
+ * A foe the card named — the move's target, or its id — stands.
+ *
+ * @param {Object} interpretation — the forced interpretation, updated in place
+ * @param {{ moveTarget?: string|null, combatRank?: string|null }|null} reading
+ */
+function readFrayFoe(interpretation, reading) {
+  if (interpretation?.moveId !== "enter_the_fray") return;
+  const foe = typeof reading?.moveTarget === "string" ? reading.moveTarget.replace(/\s+/g, " ").trim() : "";
+  if (foe && !interpretation.moveTarget && !interpretation.moveTargetId) interpretation.moveTarget = foe;
+  if (typeof reading?.combatRank === "string" && reading.combatRank && !interpretation.combatRank) interpretation.combatRank = reading.combatRank;
 }
 
 /**

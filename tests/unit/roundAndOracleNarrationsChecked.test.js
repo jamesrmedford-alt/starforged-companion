@@ -6,8 +6,10 @@
  * against their obligations block before they post, as the move's and the
  * paced line's are (moves/contracts/checks.js narrateKeepingObligations). A
  * round told with an outcome's name is asked once more ([apparatus],
- * certain); an oracle's NO told as a yes trips the judge, which says so, and
- * the answer is asked once more ([oracle]).
+ * certain). An oracle's answer is told ([oracle]) and read by no judge since
+ * issue #407 (ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the
+ * question's own words on nearly every yes/no follow-up, for a verdict that
+ * acted on nothing.
  *
  * Each call's kind, as the scripted playthroughs' strict replay files it
  * (test/ci/playwright/lib/claude.mjs callerKind — the two named module frames
@@ -66,23 +68,62 @@ beforeEach(() => {
 });
 
 describe("the oracle follow-up's narration is checked", () => {
-  // Issue #399, D7: [oracle] passed the measure in the pre-post judge — round
-  // 3's a46 and round 8's a53 are among its real breaches (D6) — so the
-  // judge's verdict asks again.
-  it('a NO told as a yes: the judge says so, and it is logged — the narration posts as written (issue #402, change 5)', async () => {
-    answer(
-      'A thin voice answers — someone is left alive aboard the wreck.' + SIDECAR,
-      '{"violations":[{"tag":"oracle","quote":"someone is left alive aboard"}]}',
-    );
+  // Issue #407 (ORACLE-JUDGE-TRIPS-ON-QUESTION): [oracle] passed the labelled
+  // set (issue #399 D7), but live it tripped on the question's own words on
+  // nearly every yes/no follow-up — 15 of 15 at depth 2 — and of the 18 live
+  // follow-ups judged, its two flags were both wrong. No verdict acted (issue
+  // #402, change 5): each was a call for a log line. Retired from the judge.
+  it('a NO told as a yes, in the question\'s own words: told to the narrator, read by no judge — one call, and the narration posts as written', async () => {
+    answer('A thin voice answers — someone is left alive aboard the wreck.' + SIDECAR);
     const text = await narrateOracleFollowup({
       kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Is anyone left alive aboard the wreck?',
       rolledLine: 'd100 = 97 → NO', campaignState: game.settings.get(MODULE_ID, 'campaignState'),
     });
-    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup', 'obligationJudge']);
-    // The judge reads the line as the breach, with the question it answers.
-    expect(userOf(apiPost.mock.calls[1])).toContain('[oracle] BREACH: The narration says, shows or implies the opposite of the oracle\'s answer to "Is anyone left alive aboard the wreck?": the oracle answered NO.');
+    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup']);
+    // The narrator is still told the answer and its opposite, with the question.
+    expect(userOf(apiPost.mock.calls[0])).toContain('- [oracle] The answer is NO: to "Is anyone left alive aboard the wreck?", the oracle says no.');
+    expect(userOf(apiPost.mock.calls[0])).toContain('- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.');
     expect(text).toBe('A thin voice answers — someone is left alive aboard the wreck.');
-    expect(kinds).toEqual(['callNarratorAPI>narrateOracleFollowup', 'judgeNarration>narrateOracleFollowup']);
+    expect(kinds).toEqual(['callNarratorAPI>narrateOracleFollowup']);
+  });
+
+  // Issue #407 (ORACLE-FOLLOWUP-THIRD-PERSON): the follow-up's request had no
+  // [person] line, and all five live replies to situation S8's named her
+  // outside speech ("Mira Kestrel, customs clerk, watches it from the dock window").
+  it('told in the second person, a draft that names the roller\'s character outside speech is asked once more ([person])', async () => {
+    game.actors._set('pc-mira', makeTestActor({ id: 'pc-mira', name: 'Mira Kestrel', hasPlayerOwner: true }));
+    answer('Mira Kestrel watches the running light stutter on along the hull.' + SIDECAR,
+      'You watch the running light stutter on along the hull.' + SIDECAR);
+    const text = await narrateOracleFollowup({
+      kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Is anyone left alive aboard the wreck?',
+      rolledLine: 'd100 = 3 → YES', campaignState: game.settings.get(MODULE_ID, 'campaignState'), speakerActorId: 'pc-mira',
+    });
+    expect(userOf(apiPost.mock.calls[0])).toContain('- [person] The player\'s character is "you", for the whole narration: never "Mira Kestrel" or "Mira" outside quoted speech');
+    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup', 'narrator:narrateOracleFollowup:reask']);
+    expect(userOf(apiPost.mock.calls[1])).toContain('## YOUR DRAFT — NOT POSTED');
+    expect(userOf(apiPost.mock.calls[1])).toContain('Mira Kestrel watches the running light');
+    expect(text).toBe('You watch the running light stutter on along the hull.');
+  });
+
+  it('control: no [person] line for a roller with no character of their own, nor in the third person', async () => {
+    answer('Mira Kestrel watches the running light stutter on along the hull.' + SIDECAR);
+    await narrateOracleFollowup({
+      kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Is anyone left alive aboard the wreck?',
+      rolledLine: 'd100 = 3 → YES', campaignState: game.settings.get(MODULE_ID, 'campaignState'),
+    });
+    expect(userOf(apiPost.mock.calls[0])).not.toContain('[person]');
+    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup']);
+
+    vi.clearAllMocks();
+    game.actors._set('pc-mira', makeTestActor({ id: 'pc-mira', name: 'Mira Kestrel', hasPlayerOwner: true }));
+    game.settings._store.set(`${MODULE_ID}.narrationPerspective`, 'third_person');
+    answer('Mira Kestrel watches the running light stutter on along the hull.' + SIDECAR);
+    await narrateOracleFollowup({
+      kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Is anyone left alive aboard the wreck?',
+      rolledLine: 'd100 = 3 → YES', campaignState: game.settings.get(MODULE_ID, 'campaignState'), speakerActorId: 'pc-mira',
+    });
+    expect(userOf(apiPost.mock.calls[0])).not.toContain('[person]');
+    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup']);
   });
 });
 
@@ -124,16 +165,15 @@ describe('a set-piece and an oracle follow-up are held to the table\'s words', (
 
   it('a follow-up that reads a track out is asked once more', async () => {
     answer('The voice laughs. "Still counting your boxes? Two of ten." Then the channel dies.' + SIDECAR,
-      'The voice laughs once, and the channel dies.' + SIDECAR, '{"violations":[]}');
+      'The voice laughs once, and the channel dies.' + SIDECAR);
     const text = await narrateOracleFollowup({
       kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Does the voice answer?',
       rolledLine: 'd100 = 12 → YES', campaignState: game.settings.get(MODULE_ID, 'campaignState'),
     });
-    // A certain check: asked again, before any judge call. The draft that
-    // posts is then judged — its [oracle] line trips on "voice" — once (issue
-    // #399's audit N10: neither draft of a re-asked narration was judged).
-    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup', 'narrator:narrateOracleFollowup:reask', 'obligationJudge']);
-    expect(kinds.at(-1)).toBe('judgeNarration>narrateOracleFollowup');
+    // A certain check: asked again. The draft that posts says the question's
+    // "voice", and no judge reads it — [oracle] trips nothing since issue #407.
+    expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup', 'narrator:narrateOracleFollowup:reask']);
+    expect(kinds).toEqual(['callNarratorAPI>narrateOracleFollowup', 'callNarratorAPI>narrateOracleFollowup']);
     expect(text).toBe('The voice laughs once, and the channel dies.');
   });
 });

@@ -127,20 +127,30 @@ export async function stashPositionOnThresholdCard(resolutionId, position) {
 /**
  * Build the threshold decision card HTML. Pure — no Foundry calls.
  *
- * @param {{ label?: string, suggestedRank?: string, vowNames?: string[],
+ * Each vow the fight may serve is offered by its id across copies (the
+ * option's value) with its name (`data-vow-name`, and the option's text):
+ * Begin the fight links the fight to the vow by its id, as an expedition's
+ * and a scene challenge's link is (known-issues
+ * SCENE-VOW-THRESHOLD-LINK-BY-NAME — a link by name alone lost its vow when
+ * two open vows shared the name, or the vow was renamed after the link).
+ *
+ * @param {{ label?: string, suggestedRank?: string, vows?: Array<{ id: string, name: string }>,
  *           position?: ('in_control'|'bad_spot'|null) }} opts
+ *   vows — the roller's open vows (each its `vowId`, else its Item id);
  *   position — Enter the Fray's own outcome position, applied to the track at
  *   creation; shown here so the player sees it before committing.
  * @returns {string}
  */
-export function buildCombatThresholdHtml({ label, suggestedRank, vowNames = [], position = null } = {}) {
+export function buildCombatThresholdHtml({ label, suggestedRank, vows = [], position = null } = {}) {
   const foe  = esc(label || "the enemy");
   const rank = normalizeCombatRank(suggestedRank);
   const rankOpts = COMBAT_RANKS
     .map(r => `<option value="${r}"${r === rank ? " selected" : ""}>${r}</option>`)
     .join("");
   const vowOpts = ['<option value="">(not tied to a vow)</option>']
-    .concat((vowNames ?? []).filter(Boolean).map(n => `<option value="${esc(n)}">${esc(n)}</option>`))
+    .concat((Array.isArray(vows) ? vows : [])
+      .filter(v => typeof v?.id === "string" && v.id && typeof v?.name === "string" && v.name.trim())
+      .map(v => `<option value="${esc(v.id)}" data-vow-name="${esc(v.name.trim())}">${esc(v.name.trim())}</option>`))
     .join("");
   const positionLine = thresholdPositionLine(position);
   // The card follows the Enter the Fray roll that posted it, and says so

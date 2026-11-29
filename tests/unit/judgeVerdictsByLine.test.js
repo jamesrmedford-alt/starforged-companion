@@ -358,6 +358,9 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
       // Retired by issue #404's re-measure.
       { kind: 'whereabouts', list: 'NOT SO', text: 'Hollow Spire is another place.', words: ['ashen', 'wake'] },
     ], CTX)).toEqual([]);
+    // Retired on live verdicts (issue #407): an [oracle] NOT SO line is no
+    // judge's, though the prose says the question's own words.
+    expect(trippedLines('someone is still alive aboard the wreck', [LINE_OF.oracle], CTX)).toEqual([]);
   });
 
   it('D10: a pass is asked about a kind only where the measure passed it — and every such kind has a judge sentence; none acts', () => {

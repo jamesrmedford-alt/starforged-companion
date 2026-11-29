@@ -22,6 +22,12 @@
  * the record must refuse. Round 11 had renamed her Tamsin Okoro by a61 (S14);
  * here she is Tamsin Vey, as she was at a29–a32, and the reply is written so.
  *
+ * IN PLAY NOW listed her "- In this scene: Tamsin Vey (Connection, …)" while
+ * the same request's THE SCENE had her elsewhere (IN-PLAY-SAYS-THE-ABSENT-
+ * ARE-HERE: the list is what the narration involves, matched by name). It is
+ * labelled "- Involved:" now, and still names her (S13.request.inPlay,
+ * S13.request.involved).
+ *
  * The control has the record last with her at Bleakhold Station: the same fact
  * block is then kept, and the request says nothing of Hollow Spire — the
  * contract's "lacks" is not met by a record that could never hold her.

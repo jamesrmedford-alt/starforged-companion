@@ -303,7 +303,7 @@ async function readTracks(actorId) {
   const openFights = open.filter(t => t.type === "combat");
   const base = (t) => ({ id: t.id ?? null, label: clean(t.label) || null, rank: clean(t.rank) || null, ticks: ticksOf(t.ticks) });
   const fights = openFights.map(t => ({
-    ...base(t), position: positionFor(t, actorId), objective: clean(t.objective) || null, linkedVowName: clean(t.linkedVowName) || null,
+    ...base(t), position: positionFor(t, actorId), objective: clean(t.objective) || null,
   }));
   // The roller's position as getActiveCombatPosition reads it: their own
   // across the open fights when it is one, else the sole fight's.

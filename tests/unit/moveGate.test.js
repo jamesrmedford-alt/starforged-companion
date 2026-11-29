@@ -383,7 +383,8 @@ describe("the gate's own rules", () => {
     const v = await check("strike", mira());
     expect(JSON.parse(JSON.stringify(refusalOf(v)))).toEqual({
       moveId: "strike", code: "open-fight", hard: true, why: "no fight is under way",
-      premise: { claim: "a fight under way", never: "a blow struck, a shot fired or a foe engaged in a fight" }, offer: "enter_the_fray" });
+      premise: { claim: "a fight under way", never: "blows landing, a foe hit, damaged or hurt",
+        made: "A shot or a blow the player's own line makes is made, as the line says, its effect left open." }, offer: "enter_the_fray" });
     expect(refusalOf({ ok: true })).toBeNull();
   });
 });

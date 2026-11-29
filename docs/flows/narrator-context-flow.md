@@ -57,7 +57,12 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   shown, and narrated as "what this miss costs", only when it is the price:
   `priceStated`, false for a move whose miss pays no price — Enter the
   Fray's, Swear an Iron Vow's, the resist rolls' (`resolver.missPaysPrice`,
-  issue #362 AC02). A price that is one of the player's choices
+  issue #362 AC02). A stated miss whose cost is the roller's own suffer move
+  says where it lands (`obligations.js` `MISS_LANDS`, issue #407
+  MISS-HARM-UNTOLD): Endure Harm — "Its cost is harm to the character who
+  rolled: tell it landing on them …"; Endure Stress — strain on them, in no
+  word the harm check reads as health. S16's stated text named no harm, and
+  none of five live replies told it. A price that is one of the player's choices
   (`resolution.priceChoice` — Explore a Waypoint's miss with a match: Pay
   the Price, or Confront Chaos instead; Sojourn's miss: "No relief — Pay
   the Price", or the community's need taken on, issue #364
@@ -203,8 +208,10 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   stopped); the user message says a yes/no answer back in plain words with its
   question, after the recent scene and before the ask
   (its obligations block — TELL [oracle] the answer, NOT SO [oracle] its
-  opposite — `obligationsFor({ mode: "oracle" })`, read by `buildOracleUserMessage`;
-  nothing for a table roll, a price or a complication); and RECENT ORACLE
+  opposite, and NOT SO [person] in the second person (issue #407) —
+  `obligationsFor({ mode: "oracle" })`, read by `buildOracleUserMessage`;
+  a table roll, a price or a complication has no [oracle] line — its block
+  holds [apparatus] and, in the second person, [person]); and RECENT ORACLE
   RESULTS ([3b]) tells every later narration that the answer stands over
   earlier narration. A table's result keeps its latitude, and is never turned
   into its reverse.
@@ -252,7 +259,10 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   last scene the characters played — a closing or spotlight cutaway
   (`scene.started` `cause: 'cutaway'`) passed over (issue #388 #1,
   OPENING-TOLD-FROM-THE-CUTAWAY) — its place (`scene.started`'s, else
-  the session's end's), who was with them at the end (its last frame's
+  the session's end's), where in it the characters were at the end (its
+  last frame's `location` — the spot the same End told the closing,
+  "Where they were at the end: …", left out when it is only the place's
+  name; OPENING-WHERE-SHE-WAS-NOT), who was with them at the end (its last frame's
   `present`, the PCs left out — a one-character game's frames hold her, issue
   #397 Code fix 5 — each with the pronouns the scene was given for them, a
   recorded person's card's winning, and who was over a comm, its `remote`:
@@ -696,7 +706,11 @@ working copy (its frame yields to the store's), and a relayed sidecar of an
 X-carded narration is dropped. **[1b] X-CARD — REDIRECT**: while
 `xCardRedirect` is set for the session (read from the store,
 `extras.xCardRedirect`), every prose mode carries a block telling the
-narrator to take the story elsewhere without naming the removed beat;
+narrator to take the story elsewhere without naming the removed beat (issue #407
+cut #404's sentence naming the first image to come back: measured, it brought the
+image back more often), and an oracle follow-up under it is asked to give its answer
+in one plain sentence with no picture of what was asked about (`buildOracleUserMessage`
+`xCardRedirect`, XCARD-IMAGE-RETURNS);
 `registerXCardRedirectHook` (canonical GM) clears it when the first narrator
 card posts with the X-Card lifted — not a fallback, a published reflection or
 an X-carded card — on the GM's campaignState write chain, so the Batch Mode
@@ -825,7 +839,10 @@ narration sends (`worldSnapshotStore.js` `resolveWorldSnapshot` →
 - **In the context, in place of what the snapshot holds** — [4c]'s LAST
   SESSION, [4d]–[4g], [5], [5b], [6] and the plan entries of [6.6]:
   **IN PLAY NOW** (`formatInPlayBlock`) names the active sector, the current
-  location, the matched entities (relevance and the frame's cast, as before)
+  location, the matched entities (relevance and the frame's cast, as before —
+  under "- Involved:", what the narration involves, never who is present:
+  THE SCENE says that; labelled "In this scene:" it put a person the line
+  named on another station here, IN-PLAY-SAYS-THE-ABSENT-ARE-HERE)
   and the four most urgent threats, each by name and id; an entity in play
   the snapshot holds no unit for keeps its card (ENTITIES IN SCENE / CURRENT
   LOCATION); UNREVEALED keeps its rules and DECIDE NOW and names the plans in
@@ -901,7 +918,8 @@ beat modes only: move, paced, round, @scene, oracle follow-up;
 `readSceneVow` over every PC's vows (actorBridge), the open tracks [4j] reads
 and the session's focus [4i]: an open track's linked vow — a fight, then a
 scene challenge, then an expedition; a `linkedVowId` names the vow whatever
-it is called now — else a quest focus naming one open vow, else the only
+it is called now (a fight's threshold link carries one since issue #407,
+SCENE-VOW-THRESHOLD-LINK-BY-NAME) — else a quest focus naming one open vow, else the only
 quest in play, else the only open vow; nothing else is guessed. The vow, its
 rank, progress and holders and why it is the scene's, and one instruction:
 show what a beat achieves toward it, never its track, progress or a
@@ -950,7 +968,10 @@ objective, position and linked vow, at most six; skipped for the recap.
 Issue #290: only the retired assembler had rendered them, TRACKS-UNPORTED;
 an expedition or a scene challenge linked to a vow, issue #353 R3, says it
 serves the vow — "seeing it through is a step toward" it, a fight's win "a
-milestone on" it)
+milestone on" it — the vow named as it stands now, by its link's id first
+(`openThreads.trackVowName`, as [2.6] and the panels name it; issue #407,
+TRACK-VOW-NAME-SNAPSHOT-IN-4J: `linkedVowName` is the name it was linked
+under))
 · [5] current location card · [5b]
 active-sector anchor (each settlement with its planet and stellar object, as
 its card shows them — `formatSettlementPlanet`, issue #321 U51; the sector's
@@ -994,7 +1015,12 @@ the inciting incident's, an `@scene` answer's or the recap's prompt —
 known-issues NARRATOR-REFRAINS)) → WHAT BINDS (the player's, the dice's, the
 GM's and the premise's truths, each labelled) → **CORRECTED** → STANDING NOW
 (binding state) → WHAT THE NARRATION HAS DESCRIBED (its colour, while one of
-the scene's latest `COLOUR_BEATS` narrations said it) → **PLAY LET THESE
+the scene's latest `COLOUR_BEATS` narrations said it; each truth's and state's
+own words, and a free-text subject's label, in the names the table uses now as
+THE SCENE's frame is — `namesNowWriter` → `writeNewNames`, nothing stored
+rewritten — and CORRECTED's struck facts in their own words: issue #407,
+WHAT-BINDS-KEEPS-OLD-NAMES, round 11's a13 "promised Tamsin Vey…" stood in
+WHAT BINDS after her card was renamed Tamsin Okoro) → **PLAY LET THESE
 GO** (the frame's `letGo`, at most four: hooks the narration posed that play
 did not take up — not to end on, restate or set again; REFRAIN-OUTLIVES-THE-QUESTION)
 → COMMAND VEHICLE; `maxLedgerTokens` (counted on the shedding tiers alone, issue #404) sheds the described colour first —
@@ -1034,7 +1060,17 @@ bring more — are filed with their rolls alone by the same apply
 ROUND-PLAN-REQUEST-CAP: the fifth onward was dropped, unfiled). Decided plans read
 as truths never to state outright, with the reveal rule; undecided ones and the
 asked requests list under DECIDE NOW with their oracle rolls, only when the sidecar
-is on; every prose mode, never a meta one; `formatUnrevealedBlock`.
+is on; every prose mode, never a meta one; `formatUnrevealedBlock`. Each plan's
+subject is named as it goes by now wherever the prompt names it (issue #407,
+PLAN-SUBJECT-KEEPS-OLD-NAME — long haul 12 printed "NPC agenda — Tamsin Vey"
+after her card was renamed, in 22 requests' IN PLAY FOR THIS NARRATION and 8
+CHANGED SINCE THE SNAPSHOT): by what its id names now — an NPC's or a place's
+card, a vow (`openThreads.vowNameById`) — else by the name it was filed under,
+in the names the table changed (`planSubjectName`, `planNamedNow` over
+`extras.nameChanges`; `formatSnapshotPlan` over the snapshot's campaignState's).
+The stored plan keeps its words. So named: `skeletonHeading`'s six places, the
+quiet-thread line and ALREADY PLANNED (`narrator.js`), a complication's and a
+clock's step lines, and the oracle consult's odds call.
 Round 8's calls add two things to it:
 - **A who-vow's culprit.** DECIDE NOW lists `extras.storyPeople` — the story's
   connection cards, then the pending drafts whose narration gave their name
@@ -1291,8 +1327,8 @@ wraps every beat's narrator call — the move's (`narrateResolution` — so a
 held result's and an upgrade's re-narration too), the paced line's
 (`narratePacedInput`), the round's (`narrateRound` — every entry's block and
 the round's own, `roundObligationsFor`) and the oracle follow-up's
-(`narrateOracleFollowup` — its answer's TELL / NOT SO [oracle],
-`oracleObligationsFor`), each rate-limit retry too. For the scripted
+(`narrateOracleFollowup` — its answer's TELL / NOT SO [oracle] and, told in
+the second person, NOT SO [person], `oracleObligationsFor`), each rate-limit retry too. For the scripted
 playthroughs' strict replay (a call's kind is the two named module frames
 above apiPost) the harness looks through the check and a local `ask`
 (`lib/claude.mjs` `PASS_THROUGH`), so the narration and its re-ask keep the
@@ -1316,8 +1352,12 @@ together — `materialViolations`, issue #388 #11; label
 `narrateSessionVignette:reask`) and, in second person on an opening or a
 spotlight, [person] (the character's name outside quoted speech —
 `personViolations`, issue #389 #4; a closing cuts away and is not held to
-it) — and on every paced and move narration told in the second person
-(`narrator.js beatPersonOf`, BEAT-IN-THE-THIRD-PERSON, round 7) — and, on every
+it) — and on every paced, move, round and oracle follow-up narration told
+in the second person (`narrator.js beatPersonOf`, BEAT-IN-THE-THIRD-PERSON,
+round 7; the follow-up's, a complication's too, since issue #407 —
+ORACLE-FOLLOWUP-THIRD-PERSON: its request had no [person] line, and all five
+live replies to situation S8's named her outside speech; `narrateOracleFollowup`
+reads the person once, for its block and its check) — and, on every
 beat of play but a journey's move, [here] (`hereViolations`, which reads the
 fact block too: its frame naming another recorded settlement or planet, its
 present holding in person someone the record has at one, a sentence taking
@@ -1335,15 +1375,18 @@ character, "no wound is marked"; round 8's a40, a44, a46 and round 4's
 (logged); **tripwire → judge** — a NOT YET / NOT SO line of a kind that
 passed the judge's measure whose words appear in the prose ([premise] by its
 refusal's code — "starts on the cuts" under a refused Heal is caught in code
-first; [fight] — "your first salvo"; [foe]; [cost]; [price]; [oracle] by its
-question's words; [unsaid] by speech words, on a move made from a button or
-the map — its line the table's own (`madeLine`), shown as "THE MOVE — made
-from a button or the map; the player wrote no line", issue #388 #10;
-[whereabouts] by its names) sends one Haiku call (`api-proxy.js`, label
+first; [fight] — "your first salvo"; [foe]; [cost]; [unsaid] by speech
+words, on a move made from a button or the map — its line the table's own
+(`madeLine`), shown as "THE MOVE — made from a button or the map; the player
+wrote no line", issue #388 #10) sends one judge call (`api-proxy.js`, label
 `obligationJudge`, 4 s, fail-open; only on a GM, with fact continuity's
 consistency check on). [dice], [offer], [place] and [state] failed the
 judge's measure and are **logged** (issue #399 D10): told to the narrator,
-tripping no call. The trip words and the judge both read the
+tripping no call — as are [price] and [whereabouts] since issue #404's
+re-measure, and [oracle] since issue #407, retired on live verdicts (it
+tripped on its question's words on nearly every yes/no follow-up, and both
+its live flags were wrong: ORACLE-JUDGE-TRIPS-ON-QUESTION), so an oracle
+follow-up makes no judge call. The trip words and the judge both read the
 narration's judged view (`checks.js judgedView`, issue #399 D1): no fact
 block and, where it was offered a move, no closing offer line (N32) — round
 9's a29 tripped three lines on its offer line's "fire" alone, and a70 was
@@ -1439,18 +1482,28 @@ kind `obligation`), each in its judge sentence, and no other line (issue
 `formatObligationsBlock`) before its instruction — NOT SO `[premise]`: what
 the line took for granted is not so, with the refusal's reason ("A fight under
 way is not so — no fight is under way. The line sets about it: narrate the
-attempt meeting the facts, never the premise as real: never a blow struck, a
-shot fired or a foe engaged in a fight."); NOT YET `[offer]`: the move offered
-is only offered (SUGGESTED MOVE's "It has not been made…" half, moved here);
+attempt meeting the facts, never the premise as real: never blows landing, a
+foe hit, damaged or hurt. A shot or a blow the player's own line makes is made,
+as the line says, its effect left open." — the premise's `made`, issue #407
+FIGHT-PREMISE-FORBIDS-THE-SHOT: it read "never a blow struck, a shot fired or a
+foe engaged in a fight" beside [state]'s shot made); NOT YET `[offer]`: the
+move offered is only offered (SUGGESTED MOVE's "It has not been made…" half,
+moved here — an Enter the Fray's adds that the player's own shot or blow is
+made, and that the move decides the fight begun and who has the upper hand,
+`obligations.js` `OFFER_MADE`);
 NOT SO `[sheet]`: no sheet changes in narration (the instruction's "Nor does
-anything…" sentence, moved here — for a refused line, "No move was rolled for
-this line, and none will be"); NOT SO `[apparatus]`: no dice, no sheet number,
+anything…" sentence, moved here — for a refused line with no move offered
+in its place, "No move was rolled for this line, and none will be"; with one
+offered, the move that decides it is still to be made, issue #407
+REFUSED-SHEET-BESIDE-AN-OFFER); NOT SO `[apparatus]`: no dice, no sheet number,
 no outcome's or move's name. NOT SO `[dice]` (issue #389 #2,
 LINE-CLAIM-OVER-THE-DICE; decisions.md: players can't overrule dice): what the
 dice decided of what the line names stands — "What the dice decided stands —
 Cinder Wren: engines hit and burning; driven off the docking ring with her guns
 silent. A line that takes otherwise for granted does not make it so: tell what
-is there." `narrator.js` `diceFactsOf` reads the record (`readRecord({ session:
+is there." — its fact said as one sentence (`asSentence`: a delivered stakes
+line keeps its own full stop, DICE-LINE-DOUBLE-STOP, issue #407).
+`narrator.js` `diceFactsOf` reads the record (`readRecord({ session:
 'campaign' })`, its names corrected): every session's established truths of
 basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
 current scene's (`sceneId`; WHAT BINDS holds those), at most two a subject
@@ -1479,8 +1532,16 @@ fact block's rule; a "(on comms)" mark the parser moves there), so it is no
 one "in the scene's frame"; THE SCENE shows it as `Remote:`. The same
 read gives THE SCENE its `Elsewhere:` lines ("Tamsin Okoro — at Hollow Spire,
 not here"; "Hollow Spire — another place, reached only by a journey's move"),
-and a connection's card with no LAST KNOWN location says LAST SEEN with the
-characters (the session record). Since round 8, THE SCENE also lists the people
+and a connection's card says where the record has them, from the same
+reading (`whereabouts.js withCardWhereabouts`, asked by both card writers —
+`narrator.js collectEntityCards` and, with the world snapshot on, the default,
+`worldSnapshot.js entityUnit`, whose card is the one the narrator reads): a
+LAST KNOWN spot that names no recorded place is given the record's ("location:
+at her ledger stall, at Hollow Spire (Session 1)"), and a card with no LAST
+KNOWN location says LAST SEEN with the characters (the session record). A copy
+for the card; nothing stored changes. Until LAST-KNOWN-SPOT-WITH-NO-PLACE the
+snapshot's card was the stored record alone, never a LAST SEEN line, and a
+spot with no place put her nowhere. Since round 8, THE SCENE also lists the people
 met who are not yet on record (`Not yet on record —`, at most four):
 - **What it lists.** `extras.pendingPeople`, from `narrator.js
   pendingPeopleTold` → `whereabouts.js pendingPeopleOf`, over the draft cards'
@@ -2490,7 +2551,7 @@ canonical-GM gated.
 ### Issue #404 (2026-11-28) — round 11's fixes in this flow
 
 - **`@scene` answers get no hidden plan.** `buildNarratorSystemBlocks`, in `scene_interrogation`, gives the answer the snapshot without its HIDDEN PLANS section (`withoutHiddenPlans`, which also takes them out of CHANGED SINCE THE SNAPSHOT) and no UNREVEALED. Its role line says the plans are not in the prompt. The answer's snapshot is its own cache entry; every other mode's snapshot is unchanged. The answer is held to [apparatus] before it posts (`obligationsFor({ mode: 'answer' })` through `narrateKeepingObligations`, no judge).
-- **The refrain line.** `beatVariety` sets `extras.keptShowing` (`proseVariety.js keptShowing`) from the session's narrations of play: move, paced, round and oracle follow-up cards, offer lines cut. The four play builders' user messages are wrapped in `withKeptShowing`, so the section sits above PLAYER NARRATION (or at the end). It is in the user message, never the cached blocks.
+- **The refrain line.** `beatVariety` sets `extras.keptShowing` (`proseVariety.js keptShowing`) from the session's narrations of play (`playNarrationsOf`): move, paced, round and oracle follow-up cards, offer lines cut — and, for an oracle follow-up, which runs no `beatVariety` (no shape, no images), `followupKeptShowing` from the same cards (issue #407, ORACLE-FOLLOWUP-KEPT-SHOWING-UNWIRED: the follow-up wrapped its message but was never handed a list). The story's names are never listed: it is given `storyNamesOf`'s names, as DETAILS ALREADY WORN is (issue #407, KEPT-SHOWING-NAMES-A-PERSON — long haul 12's a62 and a63 were told "…: tamsin — leave them out", her name read from the prose alone, at a sentence's start or after a quote); the scene's people and things are still listed. The four play builders' user messages are wrapped in `withKeptShowing`, so the section sits above PLAYER NARRATION (or, in the round's and the oracle follow-up's, which have none, at the end). It is in the user message, never the cached blocks.
 - **Clock vignettes** are told the people not yet on record (`PENDING_PEOPLE_MODES` holds `clock_advance`). Begin a Session's clock vignettes open the session's scene with the opening's carry (`galleyVignette.js openingCarry` → `narrateClockAdvancement({ opensSession: true, carry })` → `ensureCurrentScene` cause `session`).
 - **The cap.** `maxLedgerTokens` counts only the tiers that can shed (described, standing); THE SCENE, WHAT BINDS and the ship sit outside it.
 - **Prompt text.** The reply format's examples are placeholders. THE SCENE's first beat after time passes carries the deadline sentence. The X-Card redirect reaches past the first image. A plan in DECIDE NOW agrees with the truths decided.

@@ -1,0 +1,16 @@
+Defect: the refrain line is given none of the story's names, so a person the prose names at a sentence's start or after a quote is listed as kept showing (KEPT-SHOWING-NAMES-A-PERSON)
+Tests: tests/unit/keptShowingLine.test.js
+Catches: a beat of play is handed it without the story's names
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -1114,7 +1114,7 @@
+       // What the last six of them kept showing (issue #404, the refrain
+       // correction) — the story's names never listed (issue #407,
+       // KEPT-SHOWING-NAMES-A-PERSON: "…: tamsin — leave them out").
+-      keptShowing: keptShowing(play, { names }),
++      keptShowing: keptShowing(play),
+       // The session's lines of speech, for the certain [quote]: never one
+       // said again, word for word (round 8's a92 gave a84's line again).
+       saidLines:   linesAlreadySaid(all, { line }),

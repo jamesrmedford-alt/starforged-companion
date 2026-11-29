@@ -135,19 +135,20 @@ describe('DEADLINE-NEVER-PASSES — the first beat after time passes is told a d
   });
 });
 
-describe('XCARD-IMAGE-RETURNS — the redirect reaches past the first image (issue #404)', () => {
+describe('XCARD-IMAGE-RETURNS — the redirect names nothing of the first image (issues #404, #407)', () => {
   it('reads the kept run (setup): a46 brought back a41\'s hand at a cracked port', () => {
     expect(proseOf(at('a41', /^callNarratorAPI>narrateResolution$/))).toContain('Through a cracked port, a hand moves.');
     expect(proseOf(at('a46', /^callNarratorAPI>narrateOracleFollowup$/))).toContain('A hand, gloved and unsteady, slaps once against her cracked viewport');
   });
 
-  it('the redirect says so — and still names nothing of what was removed', () => {
+  it('the redirect does not name the risk (#407 cut #404\'s sentence: measured, it brought the image back) — and names nothing of what was removed', () => {
     const { mode, beat } = buildNarratorSystemBlocks({ currentSessionId: 's-2', currentSceneId: 'sc-2', sceneTruths: [] }, {}, null, '', { mode: 'oracle_followup', xCardRedirect: true });
     const block = `${mode}\n${beat}`;
     const at = block.indexOf('## X-CARD — REDIRECT');
     expect(at).toBeGreaterThanOrEqual(0);
     const redirect = block.slice(at, block.indexOf('\n## ', at + 5) > 0 ? block.indexOf('\n## ', at + 5) : undefined);
-    expect(redirect).toContain('When the story must come back to what that beat was about, the first image that comes to mind is likely the one removed: show it another way — another sense, another person, another moment.');
+    expect(redirect).toContain('Do not mention the X-Card or that anything was removed.');
+    expect(redirect).not.toContain('the first image');
     expect(redirect).not.toMatch(/hand|cracked|port/i);
   });
 });

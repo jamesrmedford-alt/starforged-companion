@@ -498,8 +498,9 @@ track, its progress or a milestone (the move card's ⚑ Mark Progress on Vow is
 the player's). The vow is chosen by a bounded ladder (`selectSceneVow`):
 1. an open track's linked vow — a fight first, then a scene challenge, then
    an expedition, the newest of a kind; a link by `linkedVowId` names that
-   vow whatever it is called now and nothing once it is closed; a fight's
-   threshold link (a name) names the one open vow of that name;
+   vow whatever it is called now and nothing once it is closed — a fight's
+   threshold link carries it since issue #407 (SCENE-VOW-THRESHOLD-LINK-BY-NAME);
+   one made before, a name alone, names the one open vow of that name;
 2. the session's quest focus (`campaignState.sessionFocus.quest`), when it
    names one open vow, exactly or as whole words;
 3. the only vow in play — the one quest (below), else, with no quest, the one
@@ -548,9 +549,13 @@ quest, though `isBackground` labels it "Background vow" for the narrator.
   presser's screen and sends nothing. The canonical GM checks the vow is open as the sheets stand
   (`resolveVowChoice`; refused `no-vow`, said first on the presser's screen,
   since a relayed refusal reaches no player) and stores **`linkedVowId`** (the
-  vow's id across copies — canonical) and **`linkedVowName`** (the name [4j]
-  reads; a won fight's payoff reads the id first, issue #362 AC46). A fight's
-  link stays its threshold card's (a name) and is not changed on its row.
+  vow's id across copies — canonical) and **`linkedVowName`** (the name it
+  was linked under — a fallback: [4j] names the vow by the id first, as the
+  panels and [2.6] do, issue #407 TRACK-VOW-NAME-SNAPSHOT-IN-4J; a won fight's
+  payoff reads the id first, issue #362 AC46). A fight's
+  link stays its threshold card's — by the vow's id and name since issue #407
+  (SCENE-VOW-THRESHOLD-LINK-BY-NAME; a name alone before) — and is not changed
+  on its row.
 - **The Session panel's "What's open"** (`ui/sessionPanel.js`): the open vows
   (one per vow, with rank, boxes, countdown clock and holders), the open
   tracks with the vow each serves (`trackVowName`, by id first) and a scene
@@ -626,6 +631,29 @@ Since round 8, the name is someone the story has met where one fits
   `revealedBy` / `playedBy`, which the X-Card takes back). The three are
   floors, logged when the prose shows none of it (`checks.js FLOOR_CHECKS`),
   never re-asked. On the canonical GM.
+- **A search that promises a name finds a go-between's, held by the plan**
+  (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT; the maintainer's call of
+  2026-11-29, a go-between only). Round 11's a75 and long haul 12's a71 —
+  Gather Information hits on stakes that promised a name, while the who-vow's
+  plan was hidden — told "Quint" and "Dessa Halloran", names neither plan
+  held, and the reveal never came back to them. A Gather Information hit on
+  such stakes (`stakes.js stakesPromiseAName`: "name" in the stated hit)
+  owes the roller's one open who-vow with a plan (`vowAsksWho`; with two,
+  nothing is owed) a TELL line, [named] (`vowPlanOwedFor`'s `nameOwed` →
+  `skeletons.vowPlanOwed` → `obligations.js`, check class "logged"): the name
+  found is someone acting for the one behind the vow, never that one's own
+  before the vow is fulfilled, and the reply writes that person into the plan
+  — `"plans": [{ id, truth }]`, its Truth word for word with who the person is
+  to it added, applied by `secrets.js applyPlanSideData` as any `plans` entry
+  is (clues and steps keep their marks). The plan is in play for the beat; no
+  clue is forced and nothing checks the reply yet: S17's depth 2 measures it
+  (`S17.facts.filed`). The names that rewrite adds are kept on the plan as
+  its `goBetweens` (`narrator.js namedPlanOf` → ctx.named → `secrets.js
+  applyPlanSideData`, `skeletons.namesAddedToTruth`; only on a beat owed
+  [named]), and the readers of who is behind the vow — the stranger line
+  (`strangersOfWhoPlans`) and R3 (`noteRevealFaults`) — read the Truth with
+  them left out (`skeletons.goBetweensLeftOut`; GO-BETWEEN-COUNTED-AS-CULPRIT,
+  issue #407: mark and skip).
 - A decided plan whose truth names someone not yet met is told "Not yet in play:
   X …" (`skeletons.strangerNamedIn`, `extras.strangers`). A pending draft is met
   only by its whole name (`exact`, `storyPeople`'s `drafts`); a recorded person by

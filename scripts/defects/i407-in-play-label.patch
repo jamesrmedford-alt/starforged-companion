@@ -1,0 +1,17 @@
+Defect: IN PLAY NOW labels what a narration involves "- In this scene:", so a person the line names on another station is listed as here while the same request's THE SCENE has her elsewhere (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE; long haul 12, 29 requests)
+Tests: tests/unit/worldSnapshotRequest.test.js tests/unit/situationConnectionElsewhere.test.js
+Catches: every recorded entity's card and every active plan are in the snapshot
+Catches: played through the pipeline, its contract holds: the request says she is at Hollow Spire
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -3022,7 +3022,7 @@
+   // on another station among them. Labelled "In this scene:", it put her here
+   // while THE SCENE, the one part that says who is present, had her elsewhere
+   // (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE: long haul 12, 29 requests).
+-  if (entities.length) lines.push(`- Involved: ${entities.join('; ')}`);
++  if (entities.length) lines.push(`- In this scene: ${entities.join('; ')}`);   // DEFECT: what the narration involves, labelled as who is here
+   const threats = (Array.isArray(inPlay?.threats) ? inPlay.threats : []).filter(named)
+     .map(t => `${t.name.trim()} (${[t.severity, id(t)].filter(Boolean).join(', ')})`);
+   if (threats.length) lines.push(`- Threats in motion: ${threats.join('; ')}`);

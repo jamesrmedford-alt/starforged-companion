@@ -1,0 +1,26 @@
+Defect: issue #407 GO-BETWEEN-COUNTED-AS-CULPRIT — the readers of whom a who-vow's truth names as the one behind it count the plan's go-betweens: a met go-between a [named] beat wrote in stops a stranger culprit's "Not yet in play" line, and the reveal's R3 counts him as a second culprit
+Tests: tests/unit/whoVowCulpritFromTheStory.test.js
+Catches: the stranger is still shown first beside a marked go-between
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index 0bbc9358..3e0c49a3 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -5113,7 +5113,7 @@ function noteRevealFaults(plans, endingTrackIds, story, campaignState) {
+       if (typeof r.truth !== 'string' || !r.truth.trim() || r.truthRevealed) continue;
+       // Its go-betweens, which a [named] beat wrote in, are not the one behind
+       // it (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT).
+-      const read = goBetweensLeftOut(story, r.goBetweens);
++      const read = goBetweensLeftOut(story, []);
+       const fault = revealFault(peopleNamedIn(r.truth, { ...read, notNames: [...read.notNames, String(r.subject.name ?? '')] }));
+       if (!fault) continue;
+       found.push({ id: r.id, fault });
+@@ -5148,7 +5148,7 @@ function strangersOfWhoPlans(plans, story) {
+       // A go-between a [named] beat wrote in, soon met, is not who the truth
+       // is about: the culprit can still be a stranger (issue #407,
+       // GO-BETWEEN-COUNTED-AS-CULPRIT).
+-      const stranger = strangerNamedIn(r.truth, goBetweensLeftOut(story, r.goBetweens));
++      const stranger = strangerNamedIn(r.truth, goBetweensLeftOut(story, []));
+       if (stranger) out[r.id] = stranger;
+     }
+   } catch (err) {

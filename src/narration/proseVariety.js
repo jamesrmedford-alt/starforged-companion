@@ -261,13 +261,22 @@ const KEPT_SHOWING_MAX = 8;
  * three runs each), 0.79 to 0.63 — arm 3 left it at 0.79. [] until there are
  * six. Pure.
  *
+ * "Proper names excepted" is the story's names (`names`, as DETAILS ALREADY
+ * WORN is given them — narrator.js storyNamesOf) and the names the prose
+ * writes mid-sentence (wornDetails' own reading): a name read only from the
+ * prose was missed where it came at a sentence's start or after a closing
+ * quote, and long haul 12's a62 and a63 were told "…: tamsin — leave them out
+ * of this beat unless they act" (issue #407, KEPT-SHOWING-NAMES-A-PERSON).
+ * The scene's people and things stay listable: `keep` is empty by design.
+ *
  * @param {string[]} narrations — the session's narrations of play, oldest first
+ * @param {{ names?: string[] }} [opts] — the story's names, never listed
  * @returns {string[]}
  */
-export function keptShowing(narrations) {
+export function keptShowing(narrations, { names = [] } = {}) {
   const texts = (Array.isArray(narrations) ? narrations : []).filter(t => typeof t === 'string' && t.trim()).slice(-KEPT_SHOWING_WINDOW);
   if (texts.length < KEPT_SHOWING_WINDOW) return [];
-  return wornDetails(texts, { names: [], keep: [], cards: KEPT_SHOWING_WINDOW, min: KEPT_SHOWING_IN, limit: KEPT_SHOWING_MAX });
+  return wornDetails(texts, { names: Array.isArray(names) ? names : [], keep: [], cards: KEPT_SHOWING_WINDOW, min: KEPT_SHOWING_IN, limit: KEPT_SHOWING_MAX });
 }
 
 /**

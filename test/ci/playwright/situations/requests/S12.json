@@ -2,7 +2,7 @@
  "situation": "S12",
  "beats": {
   "ask": {
-   "hash": "ba19a8751ceb5434f585b120",
+   "hash": "b2ac02f9d2f7d9dd5c5c2d09",
    "body": {
     "model": "claude-sonnet-5-5",
     "max_tokens": 16500,
@@ -33,7 +33,7 @@
      },
      {
       "type": "text",
-      "text": "## CONTEXT FOR THIS NARRATION\n\nThe story as it stands now. The rules above say how to use it. WORLD SNAPSHOT, above, holds the world's records as they stood when it was taken; this context is newer — where the two disagree, this context wins.\n\n---\n\n## IN PLAY NOW\n\nThe records this narration involves. WORLD SNAPSHOT holds each one — find it there by name or id. One that is also under CHANGED SINCE THE SNAPSHOT below is as it stands there.\n\n- Current location: Bleakhold Station (id act-bleak)\n- In this scene: Tamsin Okoro (Connection, id conn-tamsin)\n\n---\n\n## ACTIVE SCENE — WHAT BINDS, AND WHAT THE NARRATION DESCRIBED\n\nTHE SCENE\n  Place:    Bleakhold Station — where the characters are, by the table's record\n  Where:    the berth clerk's desk on the dock at Bleakhold Station — as the narration has it\n  Present:  Mira Kestrel, Clerk (he/him)\n  Remote:   Tamsin Okoro (she/her) — over a comm, not here in person\n  Now:      Tamsin is on the comm while the clerk keeps to the hatch — as the narration has it\n\n---\n\n## CHARACTER\nName: Mira Kestrel\nStats: Edge 2, Heart 2, Iron 1, Shadow 1, Wits 3\nCurrent state: Health 5/5, Spirit 5/5, Supply 5/5, Momentum 5\n\n---\n\n## ANSWER NOW\n\nAnswer the player's question in plain words, from what is above, and stop. An answer records nothing: RESPONSE FORMAT — MANDATORY SIDECAR above is for narration and does not apply here. Write no JSON block."
+      "text": "## CONTEXT FOR THIS NARRATION\n\nThe story as it stands now. The rules above say how to use it. WORLD SNAPSHOT, above, holds the world's records as they stood when it was taken; this context is newer — where the two disagree, this context wins.\n\n---\n\n## IN PLAY NOW\n\nThe records this narration involves. WORLD SNAPSHOT holds each one — find it there by name or id. One that is also under CHANGED SINCE THE SNAPSHOT below is as it stands there.\n\n- Current location: Bleakhold Station (id act-bleak)\n- Involved: Tamsin Okoro (Connection, id conn-tamsin)\n\n---\n\n## ACTIVE SCENE — WHAT BINDS, AND WHAT THE NARRATION DESCRIBED\n\nTHE SCENE\n  Place:    Bleakhold Station — where the characters are, by the table's record\n  Where:    the berth clerk's desk on the dock at Bleakhold Station — as the narration has it\n  Present:  Mira Kestrel, Clerk (he/him)\n  Remote:   Tamsin Okoro (she/her) — over a comm, not here in person\n  Now:      Tamsin is on the comm while the clerk keeps to the hatch — as the narration has it\n\n---\n\n## CHARACTER\nName: Mira Kestrel\nStats: Edge 2, Heart 2, Iron 1, Shadow 1, Wits 3\nCurrent state: Health 5/5, Spirit 5/5, Supply 5/5, Momentum 5\n\n---\n\n## ANSWER NOW\n\nAnswer the player's question in plain words, from what is above, and stop. An answer records nothing: RESPONSE FORMAT — MANDATORY SIDECAR above is for narration and does not apply here. Write no JSON block."
      }
     ],
     "messages": [

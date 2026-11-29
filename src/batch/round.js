@@ -920,15 +920,20 @@ export function markRolled(round, { userId, rolled }) {
 
 /**
  * An acting entry is recorded — a rolled move once persistResolution has run,
- * or a narrative entry, which has nothing to roll.
+ * or a narrative entry, which has nothing to roll. A recovery that cannot
+ * tell whether the move's record ran (driver.js rollEntry: rolled on a page
+ * that is gone, its card showing no record) marks it `recordUnknown`: the
+ * round then owes its card no Burn / Improve stamp (upgradeStampOwed).
  *
  * @param {Object} round
- * @param {{ userId: string, recordedAt: string, narrationInput?: Object }} args
+ * @param {{ userId: string, recordedAt: string, narrationInput?: Object, recordUnknown?: boolean }} args
  * @returns {Object}
  */
-export function markRecorded(round, { userId, recordedAt, narrationInput = undefined }) {
+export function markRecorded(round, { userId, recordedAt, narrationInput = undefined, recordUnknown = false }) {
   const entry = requireActing(round, userId);
   const rolled = { ...(entry.rolled ?? {}), recordedAt, ...(narrationInput !== undefined ? { narrationInput } : {}) };
+  if (recordUnknown === true) rolled.recordUnknown = true;
+  else delete rolled.recordUnknown;
   return withEntry(round, userId, { status: ENTRY_STATUS.RECORDED, rolled });
 }
 
@@ -978,25 +983,35 @@ export function upgradeClosedByRound(round, cardFlags) {
 }
 
 /**
- * Whether the round recorded `cardId`'s original outcome while the world
- * refused the card's stamp opening its `kind` upgrade (`<kind>.originalApplied`
- * — issue #344 A02): an acting entry, recorded with the stamp owed
- * (`rolled.stampOwed`, driver.js rollEntry), its upgrade undecided, in a round
- * still rolling or deciding upgrades. The round's record stands in for the
- * stamp until it lands — never once the entry is decided or the round is
+ * Whether the round recorded `cardId`'s original outcome while the card's
+ * stamp opening its `kind` upgrade (`<kind>.originalApplied`) is still not on
+ * it — the world refused it (issue #344 A02). Derived from the round's record
+ * and the card alone, so a fresh page, or the GM taking the round over, reads
+ * it as the page that rolled it did: an acting entry recorded with this card
+ * whose record the round knows ran (not `rolled.recordUnknown` — a recovery's
+ * mark when nothing showed the record ran, driver.js rollEntry), its upgrade
+ * undecided, in a round still rolling or deciding upgrades, and a card that
+ * offers `kind` without the stamp. The owed stamp used to be a copy on the
+ * entry (`rolled.stampOwed`) and on the rolling page: a recovery on a fresh
+ * page re-marked the entry without it, and the round closed a legal Burn
+ * (ROUND-RECEIPTS-PAGE-ONLY). The round's record stands in for the stamp
+ * until it lands — never once the entry is decided or the round is
  * narrating, so it opens nothing the round has closed.
  *
  * @param {Object|null} round
  * @param {string|null} cardId
  * @param {"burn"|"improve"} kind
+ * @param {Object|null} cardFlags — the card's module flags
  * @returns {boolean}
  */
-export function upgradeStampOwed(round, cardId, kind) {
+export function upgradeStampOwed(round, cardId, kind, cardFlags) {
   if (!cardId || (round?.phase !== ROUND_PHASE.ROLLING && round?.phase !== ROUND_PHASE.UPGRADING)) return false;
+  const state = (kind === "burn" || kind === "improve") ? cardFlags?.[kind] : null;
+  if (!state || state.originalApplied === true) return false;
   return (Array.isArray(round.acting) ? round.acting : []).some(id => {
     const e = round.entries?.[id];
     return e?.status === ENTRY_STATUS.RECORDED && e.rolled?.cardId === cardId && !e.upgrade?.decided
-      && Array.isArray(e.rolled.stampOwed) && e.rolled.stampOwed.includes(kind);
+      && e.rolled.recordUnknown !== true;
   });
 }
 

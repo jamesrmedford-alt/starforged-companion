@@ -12,7 +12,9 @@
  * (isCanonicalGM — single emitter):
  *
  *   - Settings: `batchMode.enabled` (world), `batchMode.round` (world — the
- *     open round, src/batch/round.js), `batchMode.draft` (client — the unsent
+ *     open round, src/batch/round.js), `batchMode.upgradeReceipts` (world —
+ *     a committed upgrade the round and its card both refused to save, until
+ *     the round decides it), `batchMode.draft` (client — the unsent
  *     draft, which never leaves its browser). Their onChange tells this
  *     client's listeners (the toolbar, the Round window).
  *   - queueRoundWrite: every round write is a pure transition applied to the
@@ -64,7 +66,7 @@ import {
 } from "../moves/movePipeline.js";
 import { resultUpgradeBlocker, resultUpgradeRunningHere } from "../moves/burnMomentum.js";
 import { consequenceChosen, laterMoveFollows, openRecordedUpgrades, closeRoundCard } from "../moves/resultUpgrade.js";
-import { keepHeldResultsOf, keepEveryHeldResult } from "../moves/heldResult.js";
+import { keepHeldResultsOf, keepEveryHeldResult, recordedCard } from "../moves/heldResult.js";
 import { listProgressTracks } from "../ui/progressTracks.js";
 import { readMoveSituation } from "../moves/situation.js";
 import { checkMove, refusalOf } from "../moves/contracts/gate.js";
@@ -130,6 +132,9 @@ const MODULE_ID = "starforged-companion";
 export const BATCH_ENABLED_SETTING = "batchMode.enabled";
 export const BATCH_ROUND_SETTING   = "batchMode.round";
 export const BATCH_DRAFT_SETTING   = "batchMode.draft";
+// The receipts of upgrades the round did not save whose result card refused
+// them too (keepUpgradeReceipt): world, GM-only, never shown.
+const BATCH_RECEIPTS_SETTING = "batchMode.upgradeReceipts";
 
 /** What a typed line's author is told, once per round, while the mode is on. */
 export const TABLE_TALK_NOTICE =
@@ -194,6 +199,16 @@ export function registerBatchModeSettings() {
     type:    Object,
     default: null,
     onChange: (value) => notify(_roundListeners, storedRound(value), "round"),
+  });
+  // { [roundId]: { [userId]: receipt } } — one round's at most (the latest
+  // written), one receipt per entry, cleared once the round decides it
+  // (forgetSettledReceipts — ROUND-RECEIPTS-PAGE-ONLY).
+  game.settings.register(MODULE_ID, BATCH_RECEIPTS_SETTING, {
+    name:    "Batch Mode unsaved upgrades",
+    scope:   "world",
+    config:  false,
+    type:    Object,
+    default: {},
   });
   game.settings.register(MODULE_ID, BATCH_DRAFT_SETTING, {
     name:    "Batch Mode draft",
@@ -1215,8 +1230,16 @@ async function rollEntry(round, entry) {
         { batchIncompleteNotice: true });
     }
     const rolledInfo = here ? rolledInfoFrom(here) : null;
+    // Whether its record ran: this page recorded it, or its card shows it —
+    // its Burn / Improve stamp, or the GMs' Retry card a refused stamp
+    // posted once the record was done (heldResult.js recordedCard). Else the
+    // round marks the record unknown, and owes its card no stamp
+    // (round.js upgradeStampOwed): a page that died before the record must
+    // not open a Burn on an original never applied (issue #300 F02).
+    const recordKnown = (!!here && _recordedHere.has(userId)) || (!!card && recordedCard(card));
     await queueRoundWrite(r => markRecorded(rolledInfo ? markRolled(r, { userId, rolled: rolledInfo }) : r, {
       userId, recordedAt: nowIso(), narrationInput: rolledInfo?.narrationInput ?? entry.rolled?.narrationInput ?? { kind: "narrative" },
+      recordUnknown: !recordKnown,
     }));
     return;
   }
@@ -1326,47 +1349,44 @@ async function rollEntry(round, entry) {
   // (issue #342 Z18).
   await queueRoundWrite(r => markRolled(r, { userId, rolled: rolledInfo })).catch(err =>
     console.warn(`${MODULE_ID} | Batch Mode: ${entry.actorName}'s roll was not saved on the round — recording the move all the same:`, err?.message ?? err));
-  const { unopened = [] } = (await recordMove(rolled, campaignState)) ?? {};
+  await recordMove(rolled, campaignState);
   // Its card's Burn / Improve the world would not open, its original recorded:
-  // the round keeps the stamp it owes, and offers the upgrade all the same
-  // (upgradeStampOwed — issue #344 A02). Kept on the roll here too, for a
-  // recovery that re-marks it (rolledInfoFrom).
-  if (unopened.length) rolled.stampOwed = unopened;
+  // the round owes the stamp from its record and the card alone, and offers
+  // the upgrade all the same (round.js upgradeStampOwed — issue #344 A02). A
+  // copy of the owed kinds on the entry and this page was lost to a recovery
+  // on a fresh page (ROUND-RECEIPTS-PAGE-ONLY).
   _recordedHere.add(userId);
-  const recordedInfo = unopened.length ? { ...rolledInfo, stampOwed: [...unopened] } : rolledInfo;
-  await queueRoundWrite(r => markRecorded(markRolled(r, { userId, rolled: recordedInfo }), { userId, recordedAt: nowIso() }));
+  await queueRoundWrite(r => markRecorded(markRolled(r, { userId, rolled: rolledInfo }), { userId, recordedAt: nowIso() }));
 }
 
 /**
  * What the round keeps of a rolled move (markRolled): its card, outcome and
  * narration input. (The match rides the narration input: a copy beside it was
- * read by nothing — issue #342 Z37.) And, once recorded, the card's upgrades
- * whose opening the world refused (`stampOwed` — issue #344 A02).
+ * read by nothing — issue #342 Z37.)
  */
-function rolledInfoFrom({ resolution, relevance, moveResultMessage, stampOwed = null }) {
+function rolledInfoFrom({ resolution, relevance, moveResultMessage }) {
   return {
     resolutionId: resolution?._id ?? null, cardId: moveResultMessage?.id ?? null,
     moveId: resolution?.moveId ?? null, outcome: resolution?.outcome ?? null,
     narrationInput: narrationInputFrom(resolution, relevance),
-    ...(Array.isArray(stampOwed) && stampOwed.length ? { stampOwed: [...stampOwed] } : {}),
   };
 }
 
 /**
- * Open, before the upgrade step, the result cards whose stamp the world
- * refused when the round recorded them (rollEntry, `stampOwed` — issue #344
- * A02): their Burn / Improve buttons go live. Refused again, the round offers
- * the upgrade from its own record, and the handler opens the card when it is
- * pressed (resultUpgrade.js openOwedUpgrade). Never throws.
+ * Open, before the upgrade step, the result cards the round recorded whose
+ * stamp the world refused (round.js upgradeStampOwed — issue #344 A02): their
+ * Burn / Improve buttons go live. Refused again, the round offers the upgrade
+ * from its own record, and the handler opens the card when it is pressed
+ * (resultUpgrade.js openOwedUpgrade). Never throws.
  *
  * @param {Object} round — every acting entry settled
  */
 async function openOwedStamps(round) {
   for (const userId of round?.acting ?? []) {
-    const rolled = round.entries?.[userId]?.rolled;
-    const owed = (Array.isArray(rolled?.stampOwed) ? rolled.stampOwed : []).filter(kind => upgradeStampOwed(round, rolled.cardId, kind));
-    const card = owed.length ? (game.messages?.get?.(rolled.cardId) ?? null) : null;
-    if (card) await openRecordedUpgrades(card, owed);
+    const cardId = round.entries?.[userId]?.rolled?.cardId ?? null;
+    const card = cardId ? (game.messages?.get?.(cardId) ?? null) : null;
+    const owed = ["burn", "improve"].filter(kind => upgradeStampOwed(round, cardId, kind, card?.flags?.[MODULE_ID]));
+    if (card && owed.length) await openRecordedUpgrades(card, owed);
   }
 }
 
@@ -1492,7 +1512,7 @@ function upgradeOpen(card, kind, round = null) {
   const f = card?.flags?.[MODULE_ID];
   const state = f?.[kind];
   if (!(kind === "burn" ? state?.canBurn : state?.canImprove) || state.consumed) return false;
-  const recorded = state.originalApplied === true || upgradeStampOwed(round, card.id, kind);
+  const recorded = state.originalApplied === true || upgradeStampOwed(round, card.id, kind, f);
   if (resultUpgradeBlocker({ ...state, originalApplied: recorded }, f[kind === "burn" ? "improve" : "burn"])) return false;
   if (laterMoveFollows(card)) return false;
   return !consequenceChosen(state.resolutionId ?? f.resolutionId ?? null);
@@ -1699,9 +1719,9 @@ export async function acceptRoundUpgrade(upgradeOf, resolution, kind) {
 }
 
 /**
- * Upgrades the round did not save, by result card id: the in-memory copy of
- * the card's receipt, for a card whose own write was refused as well. A
- * reload loses it; the card's copy outlives one.
+ * Upgrades the round did not save, by result card id: this page's copy of
+ * the receipt, for when every write of it is refused. A reload loses it; the
+ * card's copy, or the world setting's, outlives one.
  */
 const _upgradeReceipts = new Map();
 
@@ -1709,9 +1729,13 @@ const _upgradeReceipts = new Map();
  * A committed Burn / Improve whose round write was refused (issue #344 A01):
  * its decision and upgraded narration input are kept on the entry's result
  * card (`roundUpgradeReceipt` — the narration input is narrationInputFrom's,
- * without hidden rolls) and on this page, and the GMs are told. The round
- * decides the entry from it (applyUpgradeReceipts) — never Keep on the result
- * the upgrade replaced. Never throws.
+ * without hidden rolls) and on this page, and the GMs are told. A card that
+ * refuses it too has it kept on the world setting `batchMode.upgradeReceipts`
+ * by round (keepReceiptOnWorld): a reload of this page, or the GM taking the
+ * round over, read the result as kept though the GMs were told the burn
+ * stands (ROUND-RECEIPTS-PAGE-ONLY). The round decides the entry from it
+ * (applyUpgradeReceipts) — never Keep on the result the upgrade replaced.
+ * Never throws.
  *
  * @param {Object} round — the stored round the upgrade was for
  * @param {string} userId — the roller's user
@@ -1724,8 +1748,12 @@ async function keepUpgradeReceipt(round, userId, decision, narrationInput) {
   if (!cardId) return;
   const receipt = { roundId: round.id, userId, decision, narrationInput, at: nowIso() };
   _upgradeReceipts.set(cardId, receipt);
-  await Promise.resolve(game.messages?.get?.(cardId)?.update?.({ [`flags.${MODULE_ID}.roundUpgradeReceipt`]: receipt }))
-    .catch(err => console.warn(`${MODULE_ID} | Batch Mode: the upgrade's receipt could not be kept on its card:`, err?.message ?? err));
+  const onCard = await Promise.resolve(game.messages?.get?.(cardId)?.update?.({ [`flags.${MODULE_ID}.roundUpgradeReceipt`]: receipt }))
+    .then(() => true, err => {
+      console.warn(`${MODULE_ID} | Batch Mode: the upgrade's receipt could not be kept on its card:`, err?.message ?? err);
+      return false;
+    });
+  if (!onCard) await keepReceiptOnWorld(receipt);
   const what = decision === "improve" ? "Improve Result" : "Burn Momentum";
   await tellGms(`Batch Mode — ${what} not saved on the round`,
     `${escapeHtml(entry.actorName ?? "A character")}'s ${what} was applied, but the world did not save it on the round. `
@@ -1733,10 +1761,81 @@ async function keepUpgradeReceipt(round, userId, decision, narrationInput) {
     { batchUpgradeUnsavedNotice: true });
 }
 
+// The receipts' world writes, one at a time on this client: each is computed
+// from the latest stored value, so a keep and a clear never drop each other.
+let _receiptWrites = Promise.resolve();
+
+/** The receipts the world setting keeps, as stored (`{ [roundId]: { [userId]: receipt } }`). */
+function storedReceipts() {
+  try {
+    const value = game.settings.get(MODULE_ID, BATCH_RECEIPTS_SETTING);
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  } catch {
+    return {};
+  }
+}
+
+/**
+ * Write the receipts setting from `change(latest)` — a copy, or the latest
+ * itself for nothing to write. Canonical GM (a world write; single emitter),
+ * never from a page whose connection dropped. Never throws.
+ *
+ * @param {(latest: Object) => Object} change
+ * @returns {Promise<void>}
+ */
+function writeReceipts(change) {
+  const run = _receiptWrites.then(async () => {
+    if (!isCanonicalGM() || pageIsStale()) return;
+    const latest = storedReceipts();
+    const next = change(latest);
+    if (next === latest) return;
+    await game.settings.set(MODULE_ID, BATCH_RECEIPTS_SETTING, next);
+  }).catch(err => console.warn(`${MODULE_ID} | Batch Mode: the unsaved upgrades could not be kept on the world:`, err?.message ?? err));
+  _receiptWrites = run;
+  return run;
+}
+
+/**
+ * Keep a receipt its card refused on the world setting, under its round —
+ * dropping any other round's (ROUND-RECEIPTS-PAGE-ONLY).
+ *
+ * @param {{ roundId: string, userId: string }} receipt
+ */
+function keepReceiptOnWorld(receipt) {
+  return writeReceipts(latest => ({ [receipt.roundId]: { ...(latest[receipt.roundId] ?? {}), [receipt.userId]: receipt } }));
+}
+
+/**
+ * Clear the world's receipts the round no longer needs: another round's, a
+ * round no longer resolving, and an entry the round has decided — on every
+ * round write the canonical GM hears (onRoundWritten), and after the round
+ * decides entries from them (applyUpgradeReceipts). Writes nothing when none
+ * is due.
+ */
+function forgetSettledReceipts() {
+  if (!isCanonicalGM()) return Promise.resolve();
+  const stale = (latest, round) => Object.keys(latest).some(roundId => roundId !== round?.id || !isResolving(round)
+    || Object.keys(latest[roundId] ?? {}).some(userId => !round.entries?.[userId] || !!round.entries[userId].upgrade?.decided));
+  if (!stale(storedReceipts(), getStoredRound())) return Promise.resolve();
+  return writeReceipts(latest => {
+    const round = getStoredRound();
+    if (!stale(latest, round)) return latest;
+    const kept = Object.fromEntries(Object.entries(latest[round?.id] ?? {})
+      .filter(([userId]) => isResolving(round) && round.entries?.[userId] && !round.entries[userId].upgrade?.decided));
+    return Object.keys(kept).length ? { [round.id]: kept } : {};
+  });
+}
+
+/** The world setting's receipt of a round entry's upgrade, or null. */
+function storedReceiptOf(roundId, userId) {
+  return storedReceipts()[roundId]?.[userId] ?? null;
+}
+
 /**
  * The receipt of an entry's upgrade the round did not save — this page's
- * copy, else its result card's — or null. Only for an undecided entry of
- * this round whose card the upgrade consumed.
+ * copy, else its result card's, else the world setting's (a card that refused
+ * it) — or null. Only for an undecided entry of this round whose card the
+ * upgrade consumed.
  *
  * @param {Object} round
  * @param {string} userId
@@ -1748,7 +1847,7 @@ function upgradeReceiptOf(round, userId) {
   if (!cardId || !entry.upgrade || entry.upgrade.decided) return null;
   const f = game.messages?.get?.(cardId)?.flags?.[MODULE_ID];
   if (!f || !(f.burn?.consumed || f.improve?.consumed)) return null;
-  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? null;
+  const receipt = _upgradeReceipts.get(cardId) ?? f.roundUpgradeReceipt ?? storedReceiptOf(round.id, userId);
   if (!receipt || receipt.roundId !== round.id || receipt.userId !== userId) return null;
   if (!["burn", "improve"].includes(receipt.decision) || !receipt.narrationInput) return null;
   return receipt;
@@ -1779,6 +1878,7 @@ async function applyUpgradeReceipts() {
     return false;
   }
   for (const userId of owed) _upgradeReceipts.delete(round.entries[userId]?.rolled?.cardId);
+  await forgetSettledReceipts();
   return true;
 }
 
@@ -2890,7 +2990,11 @@ function onBatchSettingWrite(setting) {
  * turns the mode off when it finishes opens nothing.
  */
 function onRoundWritten() {
-  if (!isCanonicalGM() || !isBatchModeEnabled()) return;
+  if (!isCanonicalGM()) return;
+  // A receipt the round has decided, or a round gone, is cleared
+  // (ROUND-RECEIPTS-PAGE-ONLY).
+  forgetSettledReceipts();
+  if (!isBatchModeEnabled()) return;
   const round = getStoredRound();
   if (!round || roundIsOpen(round) || round.modeOffAfter) return;
   openRoundIfDue("round-closed").catch(err =>

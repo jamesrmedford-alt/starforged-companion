@@ -684,6 +684,25 @@ describe('enrichForcedMoveStat', () => {
     }
   });
 
+  it('an Enter the Fray its card named no foe takes the reading\'s foe and rank; a foe the card named stands (issue #407, FIGHT-FOE-UNNAMED)', async () => {
+    // Long haul 12's a28: the Roll on a27's offer read the line again — "target": "Ashen Wake" — and the fight was begun as "the enemy".
+    const interpret = vi.fn(async () => ({ moveId: 'enter_the_fray', statUsed: 'edge', moveTarget: 'Ashen  Wake ', combatRank: 'formidable' }));
+    const unnamed = forced('enter_the_fray', 'heart', { moveTarget: null, moveTargetId: null });
+    expect(await enrichForcedMoveStat(unnamed, { interpret })).toBe('edge');
+    expect(unnamed).toMatchObject({ statUsed: 'edge', moveTarget: 'Ashen Wake', combatRank: 'formidable' });
+    const named = forced('enter_the_fray', 'heart', { moveTarget: 'the raider', combatRank: 'dangerous' });
+    await enrichForcedMoveStat(named, { interpret });
+    expect(named).toMatchObject({ moveTarget: 'the raider', combatRank: 'dangerous' });
+    const byId = forced('enter_the_fray', 'heart', { moveTarget: null, moveTargetId: 'track-cutter' });
+    await enrichForcedMoveStat(byId, { interpret });
+    expect(byId.moveTarget).toBeNull();
+    // Another move's target is its card's: a forced Face Danger takes none from its reading.
+    const other = forced('face_danger', 'edge', { moveTarget: null });
+    await enrichForcedMoveStat(other, { interpret: vi.fn(async () => ({ statUsed: 'wits', moveTarget: 'the sentries', combatRank: 'extreme' })) });
+    expect(other).toMatchObject({ statUsed: 'wits', moveTarget: null });
+    expect(other.combatRank).toBeUndefined();
+  });
+
   it('a stat the move does not list keeps the listed one', async () => {
     const interp = forced('compel', 'heart');
     expect(await enrichForcedMoveStat(interp, { interpret: reads('wits') })).toBeNull();

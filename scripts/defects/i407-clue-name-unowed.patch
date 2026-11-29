@@ -1,0 +1,18 @@
+Defect: a Gather Information hit on stakes that promise a name, while the roller's who-vow's plan is hidden, owes the plan nothing — the narration invents a name the plan does not hold, and the reveal never comes back to them (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT; round 11's a75 "Quint", long haul 12's a71 "Dessa Halloran")
+Tests: tests/unit/plansPlayedToward.test.js tests/unit/situationClueNamesNoExample.test.js
+Catches: a hit tells [named] for the roller's one who-vow with a plan
+Catches: played through the pipeline, its contract holds: the request lends no example name
+Catches: the name the clue finds is a go-between's, written into the vow's plan
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -7812,7 +7812,7 @@
+     // hidden: round 11's a75 told "the broker's runner, Quint" and long haul
+     // 12's a71 "Dessa Halloran, harbor clerk" — names neither plan held, which
+     // the reveal never came back to.
+-    const nameOwed = moveId === 'gather_information' && hit && stakesPromiseAName(resolution?.stakes ?? null);
++    const nameOwed = false && stakesPromiseAName(resolution?.stakes ?? null);   // DEFECT: a search that promises a name owes the plan nothing
+     if ((moveId !== 'reach_a_milestone' && !missed && !served && !nameOwed) || !skeletonsEnabled() || !isCanonicalGM()) return none;
+     const target = moveTarget ?? resolution?.moveTarget ?? null;
+     const plans = listSkeletons().filter(r => r?.kind === 'vow' && r.status === 'active');

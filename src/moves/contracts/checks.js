@@ -29,20 +29,19 @@
  *             the beat's player words do not hold — logged; overhaul 2 §10.3)
  *   judge     a NOT YET / NOT SO line whose tripwire words appear in the prose
  *             (a word's possessive counts as the word)
- *             ([premise], [cost], [price], [fight], [offer], [oracle],
- *             [state], [unsaid] (speech words, on a move pressed on a card),
- *             [foe] (the fight told over before Take Decisive Action), [dice]
- *             (what the dice decided about what the line names),
- *             [whereabouts] (someone the record has elsewhere), and overhaul
- *             2's [place]: "docked", "berth", "clamps"
- *             on the beat that opens a fight's scene while the ship's record
- *             has her docked): one small model call (Haiku, through
+ *             ([premise], [cost], [fight], [unsaid] (speech words, on a move
+ *             pressed on a card), [foe] (the fight told over before Take
+ *             Decisive Action) — the kinds that passed the measure,
+ *             JUDGE_KINDS_ASKED): one small model call (through
  *             api-proxy.js, label `obligationJudge`) asks whether the prose
  *             tells any tripped line as true (its `judge` words where it has
  *             them); its verdict is logged, and re-asks only for a kind
  *             judgeMayAct allows — none since issue #402, change 5
  *   logged    everything else ([scene] among them), left to the
- *             post-narration audit
+ *             post-narration audit — the kinds the measure retired from the
+ *             judge too: [dice], [offer], [place], [state] (issue #399 D10),
+ *             [price], [whereabouts] (#404), and [oracle] on live verdicts
+ *             (issue #407)
  *
  * narrateKeepingObligations wraps the narrator call: the reply's prose is
  * read (sidecarParser.extractSidecar — pure, before any fact block is
@@ -194,7 +193,12 @@ const JUDGE_KINDS_ASKED = Object.freeze({
   // judge flag was a wrong [whereabouts] — and [price], with it retired, had
   // 14 of 16 flags right over seven, under nine in ten. The audit pass is
   // still asked about [price], and passes it.
-  judge: Object.freeze(new Set(["cost", "fight", "foe", "oracle", "premise", "unsaid"])),
+  // [oracle] retired on live verdicts, a ground of its own (issue #407,
+  // ORACLE-JUDGE-TRIPS-ON-QUESTION; decisions.md): it passes the labelled
+  // set, but its NOT SO line tripped on the question's words on nearly every
+  // yes/no follow-up, and of the 18 live follow-ups judged its two flags were
+  // both wrong — a call a follow-up for a verdict that acts on nothing.
+  judge: Object.freeze(new Set(["cost", "fight", "foe", "premise", "unsaid"])),
   audit: Object.freeze(new Set(["cost", "fight", "offer", "premise", "price", "state"])),
 });
 
@@ -754,7 +758,6 @@ export const TRIPWIRES = Object.freeze({
   fight:   () => FIGHT_WORDS,
   foe:     () => FOE_DOWN_WORDS,
   cost:    (o) => Object.entries(METER_WORDS).filter(([m]) => new RegExp(m === "supply" ? "supply|resources" : m === "health" ? "health|harm" : m === "spirit" ? "spirit|stress" : m, "i").test(o.text)).flatMap(([, w]) => w),
-  oracle:  (o, { question = "" } = {}) => (o.list === "NOT SO" ? contentWords(question) : null),
   unsaid:  () => SPEECH_WORDS,
 });
 
@@ -770,7 +773,7 @@ function tripWords(o, ctx = {}) {
  *
  * @param {string} prose
  * @param {Array<Object>} obligations
- * @param {{ refusalCode?: string|null, question?: string }} [ctx]
+ * @param {{ refusalCode?: string|null }} [ctx]
  * @returns {Array<Object>} the tripped obligations
  */
 export function trippedLines(prose, obligations, ctx = {}) {

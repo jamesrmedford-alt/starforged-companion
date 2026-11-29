@@ -17,7 +17,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readRecord } from '../../src/record/read.js';
 import {
   summarySource, summaryState, lastSessionStory, earlierSessionStories, sessionSummaryText,
-  summariesOwed, sessionIdOfNumber, recordedSessionNumber, _resetSummaryViewForTests,
+  summariesOwed, sessionIdOfNumber, recordedSessionNumber, _resetSummaryViewForTests, SESSION_SUMMARY_SYSTEM_PROMPT,
 } from '../../src/record/summaryView.js';
 
 const S1 = 'sess-1';
@@ -110,6 +110,30 @@ describe('the summary\'s source is the session read with its corrections', () =>
   it('a session with nothing to tell is empty; a session from before the record has no source', () => {
     expect(summarySource(readRecord({ session: S1 }, source([page(S1, [begun(S1, 1)])])).sessions[0]).empty).toBe(true);
     expect(summarySource(readRecord({ session: S1 }, source([page(S1, null, { story: 'Old.' })])).sessions[0]).empty).toBe(true);
+  });
+});
+
+describe('the characters\' own ship is named before the session\'s beats (issue #407, SUMMARY-PUTS-THE-REPAIR-ON-THE-CUTTER)', () => {
+  const scene = (s, sceneId, ship) => ev('scene.started', { s, d: { sceneId, reason: 'turn_place', cause: 'place', what: 'the berth', ...(ship ? { ship } : {}) } });
+  const HEADING = '## THE CHARACTERS\' SHIP — their own: its hull, its systems and the work done on them are theirs, never another ship\'s';
+
+  it('each scene\'s ship line, once, its "SHIP POSITION:" taken off — and the scribe is told whose it is', () => {
+    const events = [
+      scene(S1, 'sc-1', 'SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)'),
+      line(S1, 'I see to the hull and the systems the cutter\'s fire damaged.'),
+      scene(S1, 'sc-2', 'SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)'),
+      scene(S1, 'sc-3', 'SHIP POSITION: Kobayashi IV in orbit of Hollow Spire'),
+      move(S1, 'r1', 'repair', 'weak_hit'),
+    ];
+    const src = summarySource(readRecord({ session: S1 }, source([page(S1, events)])).sessions[0]);
+    expect(src.text.startsWith(`${HEADING}\n\n- Kobayashi IV docked at Bleakhold Station (Cinder Expanse)\n- Kobayashi IV in orbit of Hollow Spire\n\n## THE SESSION (oldest first)`)).toBe(true);
+    expect(SESSION_SUMMARY_SYSTEM_PROMPT).toContain('THE CHARACTERS\' SHIP is theirs: its hull and its systems, and the work done on them, are never another ship\'s.');
+  });
+
+  it('a session whose scenes name no ship has no such section', () => {
+    const src = summarySource(readRecord({ session: S1 }, source([page(S1, [scene(S1, 'sc-1', null), line(S1, 'I wait.')])])).sessions[0]);
+    expect(src.text).not.toContain('THE CHARACTERS\' SHIP');
+    expect(src.text.startsWith('## THE SESSION (oldest first)')).toBe(true);
   });
 });
 

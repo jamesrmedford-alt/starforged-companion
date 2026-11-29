@@ -158,6 +158,22 @@ describe('NOT SO [dice]: the line does not make otherwise so', () => {
     expect(obligationsFor({ mode: 'paced', line: A77_LINE }).map(o => o.kind)).not.toContain('dice');
   });
 
+  // Issue #407 (DICE-LINE-DOUBLE-STOP): a move's delivered stakes line ends in
+  // its own full stop, and the line said a second — long haul 12's a62: "…a
+  // cost or a complication comes with it.. A line that takes otherwise for
+  // granted…" (23 of the run's 29 [dice] lines).
+  it('a fact that ends in its own full stop is told with that one; an oracle\'s answer, with none, is given one', () => {
+    const A62 = { subject: 'Find who is raiding the Cinder Expanse lanes',
+      fact: 'You learn where the raiders were last seen and who might know more — though not cleanly: a cost or a complication comes with it.' };
+    const told = (f) => obligationsFor({ mode: 'paced', line: 'I go after the raiders', dice: [f] }).find(o => o.kind === 'dice').text;
+    expect(told(A62)).toBe(`What the dice decided stands — ${A62.subject}: ${A62.fact} A line that takes otherwise for granted does not make it so: tell what is there.`);
+    expect(told(A62)).not.toContain('..');
+    expect(told({ subject: 'Is anyone left alive aboard the Cinder Wren?', fact: 'the oracle answered YES' })).toBe('What the dice decided stands — '
+      + 'Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.');
+    // A fact that closes on a quote keeps its stop inside the quote.
+    expect(told({ subject: 'Tamsin Okoro', fact: 'Tamsin says "I will check it."' })).toContain(': Tamsin says "I will check it." A line that takes');
+  });
+
   it('no judge is asked about it: a77\'s narration, naming her by her name or its possessive, trips no [dice] line (D10)', () => {
     const lines = obligationsFor({ mode: 'move', resolution: { moveId: 'gather_information', outcome: 'strong_hit' }, line: A77_LINE, dice: FACTS });
     expect(trippedLines(A77_TOLD, lines).map(o => o.kind)).not.toContain('dice');

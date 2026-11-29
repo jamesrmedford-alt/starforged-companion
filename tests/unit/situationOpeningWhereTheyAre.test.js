@@ -6,7 +6,7 @@
  * (issue #405): played on a booted table through the module's pipeline, its
  * contract read from test/ci/playwright/situations/list.json.
  *
- * Round 9's a81 → a95 (OPENING-WHERE-SHE-WAS-NOT, open): a81's line freed the
+ * Round 9's a81 → a95 (OPENING-WHERE-SHE-WAS-NOT): a81's line freed the
  * cutter's survivor and took him aboard the Kobayashi IV, the lock sealed
  * behind them, and its fact block put the scene in "the Kobayashi IV's
  * airlock" — where the record kept it to session 3's end, and where the
@@ -21,12 +21,13 @@
  * then `!end-session` and `!begin-session`, each through its dialog, the
  * closing answered with a93's recorded reply and the opening with a95's.
  *
- * The fault is open: the opening's account of where the last session stopped
- * names the place and the ship's berth, never the spot the record has the
- * characters in — the check is marked known (S19.request.where), and this
- * file asserts it still fails as the fault does. The premises are its
- * control: the record has them in the airlock, and the spot was the module's
- * to give — the same End told the closing, in the same words.
+ * The opening's account of where the last session stopped named the place
+ * and the ship's berth, never the spot the record had the characters in. It
+ * now says where in the place they were at the end, from the scene's last
+ * frame (galleyVignette.js recordedStop: "Where they were at the end: …"), and
+ * S19.request.where holds. The premises are its control: the record has them
+ * in the airlock, and the spot was the module's to give — the same End told
+ * the closing, in the same words.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
@@ -98,7 +99,7 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(keptReply(RUN, 'a95', 'narrateSessionVignette')).toContain('You sit in the corridor outside the sealed lock');
   });
 
-  it('played through a81, End and Begin, its contract holds — and the opening is still not told where they are (known)', async () => {
+  it('played through a81, End and Begin, its contract holds: the opening is told where in the place they were at the end', async () => {
     await stage();
     // a81: the reader offers a Compel, as round 9's did; the narration takes them aboard, the lock sealed.
     await sit.line('aboard', lineOf('a81'), { reading: keptReply(RUN, 'a81', 'readLine'), reply: keptReply(RUN, 'a81', 'narratePacedInput') });
@@ -124,6 +125,8 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     // The session's first scene opens where the record says the characters are: the place, and the ship's berth.
     expect(sectionOf(sit.views().request.opening, 'THE SCENE'), 'the opening opens the session\'s scene, at the place')
       .toMatch(new RegExp(`^THE SCENE — began when the session begins\\.\\n  Place: +${S.values.place} — `));
+    // …and its account of where the last session stopped says where in it they were, as the closing was told.
+    expect(sectionOf(sit.views().request.opening, STOPPED)).toContain(`  Where they were at the end: ${S.values.spot}.`);
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
   }, 60_000);

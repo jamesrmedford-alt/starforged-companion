@@ -1,0 +1,19 @@
+Defect: issue #407 XCARD-IMAGE-RETURNS — the X-Card's redirect keeps issue #404's sentence that the first image to come to mind is likely the one removed (measured on S18's kept request: with it the removed image came back 6 times in 15, without it 2)
+Tests: tests/unit/narrationSeamsRound11.test.js tests/unit/situationXCardBeatAfter.test.js
+Catches: the redirect does not name the risk; S18's contract holds (S18.request.noFirstImage)
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index fab3dd85..f3145611 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -1957,7 +1957,9 @@ const XCARD_REDIRECT_BLOCK =
+   // image came back 6 times in 15, without it 2. Naming the risk primed the image;
+   // it is cut. An oracle follow-up under the redirect is asked for the answer
+   // without a picture instead (narrator.js buildOracleUserMessage, XCARD-IMAGE-RETURNS).
+-  `Do not mention the X-Card or that anything was removed.`;
++  `When the story must come back to what that beat was about, the first image that ` +
++  `comes to mind is likely the one removed: show it another way — another sense, ` +
++  `another person, another moment. Do not mention the X-Card or that anything was removed.`;
+ 
+ const TONE_DESCRIPTIONS = {
+   // Dry, not ornate (issue #354 P2-27): "It notices the irony" read as licence

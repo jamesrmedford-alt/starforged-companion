@@ -134,13 +134,12 @@ describe('every narrator call, not only the opening (callNarratorAPI)', () => {
   });
 
   it('control: a change the system prompt already tells, with the short form the user message uses, is not told again', async () => {
-    // The scene's truths, in the system prompt, cut the old name short too.
-    const truth = {
-      id: 'tr-wake', subject: { kind: 'text', text: 'the boarding party' }, fact: 'came aboard from the Wake',
-      sessionId: 'sess-3', sessionNum: 3, sceneId: 'sc-1', moveId: null, source: 'narrator_sidecar', asserter: 'narrator',
-      createdAt: 1, retracted: false, retractedBy: null, retractedAt: null, correctedTo: null, migratedTo: null,
-    };
-    const state = { ...STATE, nameChanges: [ASHEN], sceneTruths: [truth] };
+    // A clock's label, in the system prompt, cuts the old name short too: a
+    // store no view rewrites (decisions.md, "A correction of a name"). The
+    // scene's truths did, until they were written in the names the table uses
+    // now (issue #407, WHAT-BINDS-KEEPS-OLD-NAMES).
+    const clock = { _id: 'clk-wake', name: 'The Wake\'s boarding party', type: 'tension', segments: 4, filled: 1, active: true };
+    const state = { ...STATE, nameChanges: [ASHEN], clocks: [clock] };
     game.settings._store.set(KEY, clone(state));
     await narratePacedInput('I lay the manifest stamp beside the Wake\'s registry.', clone(state), { speakerActorId: 'a-actor' });
     const [body] = narrations();

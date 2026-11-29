@@ -1,0 +1,18 @@
+Defect: a stated miss whose cost takes the character's health is told only "deliver the miss as stated", with no word that the cost lands on them (MISS-HARM-UNTOLD)
+Tests: tests/unit/missHarmToldOnTheCharacter.test.js tests/unit/situationMissCostsHealth.test.js
+Catches: Endure Harm: the line says the cost lands on the character who rolled
+Catches: Endure Stress: strain on them
+Catches: its contract holds: the sheet loses the health
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -387,7 +387,7 @@
+       else if (outcome === "weak_hit" && hit && noCost) deliver = "This is a weak hit: deliver the hit as stated. The move outcome names no cost or complication, and none is added.";
+       else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: deliver the hit as stated, ${WEAK_HIT_COST_CLAUSE}.`;
+       else if (outcome === "miss" && miss && priceChoiceOpen(priceChoice)) deliver = `This is ${priceAlternative(priceChoice).miss}: the stated miss is the price it offers, not a price paid — the [price] line says where it stands.`;
+-      else if (outcome === "miss" && miss) deliver = `This is a miss: deliver the miss as stated — it is what this miss costs.${missLands(resolution?.stakes)}`;
++      else if (outcome === "miss" && miss) deliver = `This is a miss: deliver the miss as stated — it is what this miss costs.`;
+       else if (outcome === "miss") deliver = "This is a miss: the hit did not come. Its cost is the move outcome's, not a stated one.";
+       // Only where they did (issue #404, STAKES-NEVER-SHOWN: stakes.js stakesSeenByRoller).
+       const before = resolution?.stakes?.seen === false ? "Set before the roll" : "The player saw these before rolling";

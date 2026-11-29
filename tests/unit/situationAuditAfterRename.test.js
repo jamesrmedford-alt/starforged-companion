@@ -24,29 +24,31 @@
  * writes the scene's frame (rounds 9 to 11), so the audit is given the frame
  * as stored after what writes none: an @scene answer, which records nothing.
  *
- * Both halves of the audit's fault are marked known (WHAT-BINDS-KEEPS-OLD-
- * NAMES): S23.audit.binds — WHAT BINDS keeps a13's words, "promised Tamsin
- * Vey…" — and S23.audit.identityOld — the stored frame still names her
- * Tamsin Vey, so the audit lists "Tamsin Vey — she/her" beside her card's
- * "Tamsin Okoro — she/her". Three controls. With no rename no check holds:
- * the audit knows her only as Tamsin Vey, so each `lacks` sees her name where
- * it is, and neither `holds` is met before the rename. With a13 unplayed, no
- * fact names her in its words, and WHAT BINDS names her by her new name
- * alone — S23.audit.binds can hold. And with each of the five live replies
- * depth 2 kept for this same line (situations/runs/
- * situations-live-20261128-180703, S14@next), whose fact blocks re-frame the
- * scene with "Tamsin Okoro (she/her)", the audit merges the narration's own
- * frame (narrator.js auditCampaignState): its identities name her once, by
- * her new name — S23.audit.identityOld can hold — and WHAT BINDS still keeps
- * the old name: the binds' half is no artefact of the stand-in. Last, depth
- * 3's read of the view (lib/situationsLive.mjs liveViews) on round 11's
+ * Both halves of the audit's fault held once WHAT-BINDS-KEEPS-OLD-NAMES was
+ * mended (issue #407): S23.audit.binds — WHAT BINDS kept a13's words,
+ * "promised Tamsin Vey…" — and S23.audit.identityOld — the stored frame still
+ * names her Tamsin Vey, and the audit listed "Tamsin Vey — she/her" beside
+ * her card's "Tamsin Okoro — she/her". The audit is now handed each truth's
+ * and state's words, and the frame's people, in the names the table uses now
+ * (narratorPrompt.js buildLedgerBlock, consistencyCheck.js
+ * buildRecordedIdentitiesBlock); nothing stored is rewritten. Three controls.
+ * With no rename no check holds: the audit knows her only as Tamsin Vey, so
+ * each `lacks` sees her name where it is, and neither `holds` is met before
+ * the rename. With a13 unplayed, no fact names her in its words, and WHAT
+ * BINDS names her by her new name alone — S23.audit.binds holds there too.
+ * And with each of the five live replies depth 2 kept for this same line
+ * (situations/runs/situations-live-20261128-180703, S14@next), whose fact
+ * blocks re-frame the scene with "Tamsin Okoro (she/her)", the audit merges
+ * the narration's own frame (narrator.js auditCampaignState): its identities
+ * name her once, by her new name, and WHAT BINDS names her by it too. Last,
+ * depth 3's read of the view (lib/situationsLive.mjs liveViews) on round 11's
  * recording, as a scenario's would be read: a61, after x19's rename, in a
  * scene that filed no fact naming her, holds every check — not shown live.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { situation, checksAt, evaluate, showsKnown } from '../../test/ci/playwright/lib/situations.mjs';
+import { situation, checksAt, evaluate } from '../../test/ci/playwright/lib/situations.mjs';
 import { liveViews, liveResult } from '../../test/ci/playwright/lib/situationsLive.mjs';
 import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests, GM, MODULE_ID } from '../helpers/situationTable.js';
 import { seedSessionRecord, recordedEvent } from '../helpers/sessionRecordSeed.js';
@@ -132,7 +134,7 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     for (const r of liveReplies) expect(r).toMatch(new RegExp(`"present": \\[[^\\]]*"${S.values.new} \\(${S.values.pronouns}\\)"`));
   });
 
-  it('played through the pipeline, its contract holds: the audit after the rename is given her facts and pronouns by her new name (and the old name as recorded: known)', async () => {
+  it('played through the pipeline, its contract holds: the audit after the rename is given her facts and pronouns by her new name, never the old name as recorded', async () => {
     await play();
     const views = sit.views();
     // Staged as the situation needs: a13's fact names her in its words, and the frame names her Tamsin Vey when the card is renamed.
@@ -143,6 +145,11 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(views.audit.next).toContain('\n\nAudit the narration above against the scene ledger.');
     expectContract(S, views, { depth: 1 });
     expectKeptRequests(S, sit);
+    // a13's words as the audit is shown them, and as the record keeps them.
+    expect(views.audit.next).toContain(`Mira Kestrel — promised ${S.values.new} she would be back before the next tide of cargo (the player)`);
+    expect(views.record.next).toContain(`truth [player] Mira Kestrel — ${PROMISE}`);
+    // One person, by her new name: the card's line and none for the frame's old one.
+    expect(views.audit.next.match(new RegExp(`^- ${S.values.new} — ${S.values.pronouns}$`, 'gm'))).toHaveLength(1);
   }, 60_000);
 
   it('control: with her card never renamed, no check of the contract holds — the audit knows her only as Tamsin Vey', async () => {
@@ -163,16 +170,14 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     }
   }, 60_000);
 
-  it('control: with a live reply, whose fact block re-frames the scene by her new name, the audit lists her once by it — and what binds still keeps the old name', async () => {
+  it('control: with a live reply, whose fact block re-frames the scene by her new name, the audit lists her once by it — and what binds names her by it too', async () => {
     for (const [n, reply] of liveReplies.entries()) {
       await play({ reply });
       const views = sit.views();
-      for (const id of ['S23.audit.new', 'S23.audit.identity', 'S23.audit.identityOld']) {
+      for (const id of ['S23.audit.new', 'S23.audit.identity', 'S23.audit.identityOld', 'S23.audit.binds']) {
         const r = evaluate(check(id), views, S.values);
         expect(r.ok, `${id}, live reply #${n + 1}: ${r.detail}`).toBe(true);
       }
-      const binds = evaluate(check('S23.audit.binds'), views, S.values);
-      expect(showsKnown(check('S23.audit.binds'), binds, S.values), `S23.audit.binds, live reply #${n + 1}: ${binds.detail}`).toBe(true);
     }
   }, 120_000);
 

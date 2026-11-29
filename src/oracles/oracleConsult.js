@@ -23,6 +23,7 @@
 import { apiPost } from "../api-proxy.js";
 import { listSkeletons, skeletonsEnabled } from "../world/secrets.js";
 import { nameMentioned, sameQuestion } from "../world/skeletons.js";
+import { planSubjectName } from "../narration/narratorPrompt.js";
 import { isCanonicalGM } from "../multiplayer/gmGate.js";
 import { hasActiveGM, GM_RELAY_SOCKET } from "../multiplayer/gmRelay.js";
 
@@ -54,9 +55,19 @@ export function planForQuestion(question) {
   // A truth the X-Card withheld sets no odds: the answer would tell it (issue
   // #364 XCARD-REVEAL-REREVEAL-NO-LORE).
   const decided = listSkeletons().filter(r => r.truth && !r.truthWithheldBy);
+  let nameChanges = null;
+  try { nameChanges = globalThis.game?.settings?.get?.(MODULE_ID, "campaignState")?.nameChanges ?? null; } catch { nameChanges = null; }
+  // Under the name it goes by now, too (planSubjectName: its vow or card by
+  // id, else the table's renames — issue #407, found fixing
+  // PLAN-SUBJECT-KEEPS-OLD-NAME: a question in the new name found no plan).
+  const namesOf = (r) => {
+    let now = "";
+    try { now = planSubjectName(r.subject, { nameChanges }); } catch { now = ""; }
+    return [now, r.subject.name, ...(r.aliases ?? [])].filter(Boolean);
+  };
   return decided.find(r => r.kind === "mystery" && r.question && sameQuestion(r.question, question))
     // Under any name the subject goes by (its aliases — issue #354 P2-30).
-    ?? decided.find(r => [r.subject.name, ...(r.aliases ?? [])].some(n => nameMentioned(n, question)))
+    ?? decided.find(r => namesOf(r).some(n => nameMentioned(n, question)))
     ?? null;
 }
 
@@ -78,7 +89,10 @@ export async function oddsFromPlan(question, { apiKey = null } = {}) {
   }
   if (!key) return null;
   try {
-    const subject = plan.kind === "mystery" && plan.question ? `the answer to "${plan.question}"` : plan.subject.name;
+    // The subject by the name it goes by now (narratorPrompt.js planSubjectName — PLAN-SUBJECT-KEEPS-OLD-NAME).
+    let nameChanges = null;
+    try { nameChanges = globalThis.game?.settings?.get?.(MODULE_ID, "campaignState")?.nameChanges ?? null; } catch { nameChanges = null; }
+    const subject = plan.kind === "mystery" && plan.question ? `the answer to "${plan.question}"` : planSubjectName(plan.subject, { nameChanges });
     const data = await apiPost(ANTHROPIC_URL, {
       "Content-Type":      "application/json",
       "x-api-key":         key,

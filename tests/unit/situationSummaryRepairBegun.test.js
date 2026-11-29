@@ -31,6 +31,13 @@
  * The control reads the same line as Face Danger, a hit whose effect waits on
  * no spend: the summary's source tells it with neither the work begun nor
  * points to spend, so the contract's checks can fail on this table.
+ *
+ * Issue #407 (SUMMARY-PUTS-THE-REPAIR-ON-THE-CUTTER): all five live summaries
+ * of depth 2 put the work on the raider's cutter, folding the player's "the
+ * systems the cutter's fire damaged" into "the cutter's fire-damaged hull",
+ * and three read the Kobayashi IV as a place. Nothing in the request said the
+ * Kobayashi IV was hers: it now names the characters' own ship, as the
+ * session's scenes began with it.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
@@ -140,6 +147,8 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     const call = summaryCall();
     expect(call, 'End a Session made the summary').toBeTruthy();
     expect(call.model, 'the summary is the continuity scribe\'s, not the narrator\'s').not.toBe('claude-sonnet-5-5');
+    // The Kobayashi IV is the characters' own ship, said before the session's beats (issue #407).
+    expect(sit.views().request.summary).toMatch(/^## THE CHARACTERS' SHIP — their own: [^\n]*\n\n- Kobayashi IV docked at Bleakhold Station \(Cinder Expanse\)$/m);
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
   }, 60_000);

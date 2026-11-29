@@ -1,0 +1,17 @@
+Defect: the audit takes the names the table changed from the move's pre-dialog snapshot, not the store — a card renamed while the move waited is audited by its old name in WHAT BINDS (WHAT-BINDS-KEEPS-OLD-NAMES)
+Tests: tests/unit/whatBindsInTheNamesNow.test.js
+Catches: the card renamed while it waited: the audit's WHAT BINDS writes the new name
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -1244,8 +1244,7 @@
+     if (Object.prototype.hasOwnProperty.call(campaignState, key)) ledgers[key] = campaignState[key];
+   }
+   mergeSceneLedgers(ledgers, latest);
+-  return { ...campaignState, ...ledgers, sessionRetractions: latest.sessionRetractions ?? null,
+-    nameChanges: Array.isArray(latest.nameChanges) ? latest.nameChanges : (campaignState.nameChanges ?? []) };
++  return { ...campaignState, ...ledgers, sessionRetractions: latest.sessionRetractions ?? null };
+ }
+ 
+ /**

@@ -65,7 +65,7 @@ const call = (fn, s, r, fallback = null) => {
  * @param {{ stage?: "offer"|"read"|"roll", override?: boolean }} [opts]
  * @returns {{ ok: true, moveId: string|null, instead: string|null, note: string|null }
  *   | { ok: false, moveId: string, code: string, hard: boolean, why: string,
- *       premise: { claim: string, never: string|null }|null, offer: string|null }}
+ *       premise: { claim: string, never: string|null, made?: string }|null, offer: string|null }}
  */
 export function checkMove(moveId, situation, reading = {}, { stage = "read", override = false, _rerouted = false } = {}) {
   const pass = { ok: true, moveId: moveId ?? null, instead: null, insteadWhy: null, note: null };
@@ -130,7 +130,8 @@ export function refusalOf(verdict) {
   if (!verdict || verdict.ok !== false) return null;
   return {
     moveId: verdict.moveId, code: verdict.code, hard: verdict.hard === true, why: verdict.why,
-    premise: verdict.premise ? { claim: String(verdict.premise.claim ?? ""), never: verdict.premise.never ?? null } : null,
+    premise: verdict.premise ? { claim: String(verdict.premise.claim ?? ""), never: verdict.premise.never ?? null,
+      ...(verdict.premise.made ? { made: String(verdict.premise.made) } : {}) } : null,
     offer: verdict.offer ?? null,
   };
 }

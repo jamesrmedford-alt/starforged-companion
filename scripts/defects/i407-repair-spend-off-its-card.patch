@@ -1,0 +1,16 @@
+Defect: a Repair's spend is recorded as a choice on no card, so the record never ties it to the Repair and still says its points are to spend (REPAIR-SPENT-TOLD-UNSPENT)
+Tests: tests/unit/situationRepairUnspent.test.js
+Catches: its contract holds: nothing is mended on record until the points are spent
+
+diff --git a/src/multiplayer/gmRelay.js b/src/multiplayer/gmRelay.js
+--- a/src/multiplayer/gmRelay.js
++++ b/src/multiplayer/gmRelay.js
+@@ -557,7 +557,7 @@
+  */
+ function recordChoice(kind, payload, ctx, result, picked = null) {
+   if (result === false || result?.applied === false || result?.posted === false || result?.ok === false) return;
+-  const messageId = [payload.messageId, payload.sourceMessageId].find(id => typeof id === 'string' && id) ?? null;
++  const messageId = typeof payload.messageId === 'string' && payload.messageId ? payload.messageId : null;
+   let res = null;
+   try { res = (messageId && globalThis.game?.messages?.get?.(messageId)?.flags?.[MODULE_ID]?.resolutionId) || null; } catch { res = null; }
+   const typed = [payload.objective, payload.text].find(t => typeof t === 'string' && t.trim());

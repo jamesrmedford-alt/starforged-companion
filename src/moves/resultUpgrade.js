@@ -137,7 +137,7 @@ export async function openRecordedUpgrades(message, kinds) {
  * @returns {Promise<boolean>} whether the card is open now
  */
 export async function openOwedUpgrade(message, kind) {
-  if (!upgradeStampOwed(storedRound(), message?.id ?? null, kind)) return false;
+  if (!upgradeStampOwed(storedRound(), message?.id ?? null, kind, message?.flags?.[MODULE_ID])) return false;
   return (await openRecordedUpgrades(message, [kind])).ok;
 }
 

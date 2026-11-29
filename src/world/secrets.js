@@ -34,7 +34,7 @@ import {
   normaliseSkeleton, normalisePlans, normaliseOpenQuestions, normalisePlanRequests, normaliseReveals,
   normaliseCountdown, applyPlanToSkeleton, applyRevealToSkeleton, sameQuestion, sameSubjectName, nameMentioned,
   normaliseNewThreats, withAlias, BEING_KINDS, planInPlay, isPlanRequestLabel, selectRelevantSkeletons,
-  MAX_RELEVANT_SKELETONS, SKELETON_KIND_LABELS, PLAN_REQUESTS_PER_NARRATION, proseTellsTruth,
+  MAX_RELEVANT_SKELETONS, SKELETON_KIND_LABELS, PLAN_REQUESTS_PER_NARRATION, proseTellsTruth, namesAddedToTruth,
 } from "./skeletons.js";
 import { GM_RELAY_SOCKET, hasActiveGM } from "../multiplayer/gmRelay.js";
 
@@ -931,10 +931,12 @@ export function withoutUntoldTruths(sidecar, prose) {
  *           endingSubjectIds?: string[], relayed?: boolean }} ctx — `relayed`: the side-data crossed the
  *   relay from another client (narrator.js applyRelayedNarratorSidecar, which has already dropped its
  *   `reveals` and the `plans` it may not write — issue #362 D2): its `countdown` names no plan by id
- *   (applyCountdown, issue #364 RELAYED-COUNTDOWN-ABOUT-BY-ID)
+ *   (applyCountdown, issue #364 RELAYED-COUNTDOWN-ABOUT-BY-ID). `named`: the plan this beat owed
+ *   [named] — `{ planId, story }`, story the people met (storyPeople) — whose rewritten truth's added
+ *   names are kept on it as go-betweens (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT)
  * @returns {Promise<{ filed: number, decided: number, questions: number, revealed: number }>}
  */
-export async function applyPlanSideData(sidecar, { campaignState, narrationId = null, moveId = null, planRequests = [], endingSubjectIds = [], relayed = false } = {}) {
+export async function applyPlanSideData(sidecar, { campaignState, narrationId = null, moveId = null, planRequests = [], endingSubjectIds = [], relayed = false, named: namedBeat = null } = {}) {
   const out = { filed: 0, decided: 0, questions: 0, revealed: 0 };
   if (!skeletonsEnabled() || !isCanonicalGM()) return out;
   const ending = new Set(Array.isArray(endingSubjectIds) ? endingSubjectIds : []);
@@ -1032,7 +1034,18 @@ export async function applyPlanSideData(sidecar, { campaignState, narrationId = 
         }
         continue;
       }
-      const decided = await updateSkeleton(plan.id, r => applyPlanToSkeleton(r, plan), { narrationId });
+      // The truth a [named] beat rewrote keeps the names it added as the
+      // plan's go-betweens: someone acting for the one behind the vow, whom
+      // the readers of who that one is leave out (issue #407,
+      // GO-BETWEEN-COUNTED-AS-CULPRIT — mark and skip).
+      const namedHere = namedBeat?.planId === plan.id && existing.kind === "vow" && !!existing.truth.trim() && !!plan.truth;
+      const decided = await updateSkeleton(plan.id, r => {
+        const next = applyPlanToSkeleton(r, plan);
+        if (!namedHere || next.truth === r.truth) return next;
+        const added = namesAddedToTruth(r.truth, next.truth, { people: namedBeat.story?.people ?? [], exact: namedBeat.story?.drafts ?? [],
+          notNames: [...(namedBeat.story?.notNames ?? []), String(r.subject?.name ?? "")] });
+        return added.length ? { ...next, goBetweens: [...(r.goBetweens ?? []), ...added] } : next;
+      }, { narrationId });
       if (decided) {
         out.decided += 1;
         reportSnapshotEvent("plan_decided");

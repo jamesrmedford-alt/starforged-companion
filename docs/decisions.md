@@ -6,6 +6,101 @@ rejected.
 
 ---
 
+## Issue #407: the known faults, checked and fixed (2026-11-29)
+
+Every row the issue lists was checked against the code. The maintainer's calls for this round, each recorded with its entry below: NATIVE-VOW-TICKED-BEFORE-FULFIL — pay it; FORCED-MOVE-HOLD-RELOAD — both stages; ORACLE-JUDGE-TRIPS-ON-QUESTION — retire [oracle] from the judge; XCARD-IMAGE-RETURNS — the removed image must not return, built after a measure; IN-PLAY-SAYS-THE-ABSENT-ARE-HERE — "Involved:"; CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT — a go-between only; GO-BETWEEN-COUNTED-AS-CULPRIT — mark and skip; NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY — a declared test seam; ROUND-RECEIPTS-PAGE-ONLY — build it now; the fight's [premise] judge sentence — accepted as an exception. The eleven rows marked "A decision for the maintainer" in known-issues stay open as they are.
+
+### After an X-Card, an oracle's answer is said, not pictured (XCARD-IMAGE-RETURNS)
+- Measured before it was built, on S18's kept `next` request, 15 askings an arm: the redirect as #404 left it brought the removed image back 6 times in 15 by hand; with #404's sentence about the first image cut, 2; cut, with the follow-up's closing ask replaced, 0 — every reply still told the answer. The maintainer chose the third.
+- #404's sentence ("When the story must come back to what that beat was about, the first image that comes to mind is likely the one removed: show it another way …") is cut from X-CARD — REDIRECT. Naming the risk primed the image. The removed beat is still never named.
+- An oracle follow-up under the redirect is asked "Give the answer one plain sentence — what the character now knows — with no picture of who or what the question asks about. Spend the other one or two sentences on something else in the scene." in place of its "Render this result as 2-3 sentences …".
+- Not changed: a move's or a paced line's narration under the redirect keeps its ask; the measure was of an oracle follow-up, the case rounds 11 and 12 showed. A code check of the removed beat's words was measured by #404 and not built; that stands.
+
+### A go-between is marked on the plan and left out of who is behind it (GO-BETWEEN-COUNTED-AS-CULPRIT)
+- The maintainer's call: mark and skip. A [named] beat's reply rewrites the who-vow plan's Truth with the go-between it found; the names that rewrite added are kept on the plan (`goBetweens`). The Truth keeps them, so the narrator still knows the go-between.
+- The readers of who is behind the vow leave them out: the stranger culprit's "Not yet in play" line (and a milestone's [culprit] with it) and the reveal's R3. Every other reader of the Truth reads it whole.
+- Only a beat owed [named] marks: a correction of a Truth on any other beat marks no one. The X-Card's undo restores the plan as it was, without them.
+- Not chosen: the go-between in the plan's `knows` rather than its Truth — the brief the reply follows writes it into the Truth, and a second field would be a second store of who the plan holds.
+
+### Buttons and gates
+- **(A) A card offers only what its press can make** (BUTTON-OFFERED-THEN-REFUSED). A design choice, at the proposal:
+  - Before a card offers a button's move, it asks the move gate through the press's own read and check (`pressGate.js` `offerable`).
+  - It asks with no GM's word: the button is anyone's to press, and a soft precondition refuses a player's press. It tells nothing, and the press still asks.
+  - A refused button is left off the card. The milestone picker leaves off a vow a pick may not mark, and posts no picker when none is left. The victory card builds ⚑ only for a vow with room, and 🤝 only for the roller's connection.
+  - Rejected: a disabled button titled with the gate's reason, because the render cannot ask the gate and it would need a new card flag.
+  - Rejected: the GM's soft override at the offer, because the presses it would pass mark nothing.
+- **(B) A vow ticked complete by hand is paid by its sheet roll** (NATIVE-VOW-TICKED-BEFORE-FULFIL). The maintainer's decision, 2026-11-29: pay a vow ticked by hand but not yet paid, and not forsaken, when its sheet roll comes.
+  - The gate is asked of the vow the roll names, by its id.
+  - A hit's reading is `rolledOnSheet`. OPEN_VOW holds for such a vow while it is neither forsaken nor paid (`fulfilPaid`).
+  - A miss is not `rolledOnSheet`: a closed vow is offered no recommit, since that press refuses it.
+  - Rejected: refusing every closed vow by id. That would leave a fulfilment narrated and unrewarded, though the reward is the roll's outcome.
+- **(C) A start of several sites' names** (BARE-PREFIX-TWO-SITES-PHANTOM).
+  - The place resolver's start rung reads a place name without its own leading article, as the site ladder does.
+  - The label keeps its own article, so "the Bleak" stays the open choice listed in known-issues.
+  - The settled tie-break stands: the resolver's pick. With no pick, a label that begins several unexplored sites' names records no destination.
+  - Rejected: asking the table on every tie, which would reverse the settled tie-break.
+- **(D) A 🏁 with nothing to roll is refused at the press** (ATTEMPT-FULFIL-NO-OPEN-VOW).
+  - A victory card whose vow is on no sheet by its name, with no vow open, refuses the press in the refusal's one line.
+  - Rejected: making OPEN_VOW refuse when it reads no PC. "An unknown holds" covers a GM's line at an empty table and legacy journal-track vows.
+
+### Held moves (FORCED-MOVE-HOLD-RELOAD, HELD-RESULT-UNOPENED-CARD)
+- **Held moves are stamped on their messages (issue #407 FORCED-MOVE-HOLD-RELOAD; maintainer 2026-11-29: both stages).** A forced move or sheet roll a GM's page holds — at the move lock, until a session begins, for a Batch Mode round's next round, or until the resolving round closes — is stamped on its own chat message (`flags.heldFor`). The stamp is the hold's one store: a page's queue is only its working order, and a reloaded page or the GM taking over reads the holds back (index.js `requeueHeldForcedMoves` at load and on every GM-load change; driver.js `rebuildHeldMoves` at every recovery and at a load with the mode off). The stamp comes off before the move runs: a reload between the clear and the roll loses that move, as any move in flight; clearing after the roll would risk a second roll. A page runs, joins or takes over a hold only while its message still says it is held, except a hold whose own stamp the world refused, which that page alone keeps and still runs. A refused clear is not run. A held sheet roll's outcome is read again from the system's roll card, never stored. A held message that cannot be read back has its stamp taken off and is handed back ("Not rolled", the card's claim released; or the GMs told a sheet roll's narration was lost); a held move holds no move lock. Every stamp wait is bounded. **Rejected:** a second store of holds (two stores of one fact); clearing after the roll.
+
+### What IN PLAY NOW's list is, a search's name, and the person cards
+
+**IN PLAY NOW's list is "Involved:"** (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE):
+- The list is what a narration involves: relevance's matches by name and the scene frame's cast. It never knew presence — a place the line names is listed the same way — so it is labelled by what it holds, "- Involved:", not "- In this scene:" (narratorPrompt.js formatInPlayBlock).
+- THE SCENE stays the one part of a request that says who is present and who is elsewhere. Nothing in IN PLAY NOW marks a person elsewhere: that would match THE SCENE's people by name, and that read carries no id.
+- Not chosen: dropping a person elsewhere from the list. She is still named there (S13.request.involved).
+
+**A search that promises a name finds a go-between** (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT):
+- A Gather Information hit on stakes whose stated hit holds the word "name" (stakes.js stakesPromiseAName), while the roller's one open who-vow (tellingWords.js vowAsksWho) has a decided plan whose truth is hidden, owes that plan the name it finds: TELL [named] (narrator.js vowPlanOwedFor → skeletons.js vowPlanOwed).
+- The name found is someone acting for the one behind the vow, never the one behind it before the vow is fulfilled. The reply writes that person into the plan — "plans": [{ id, truth }], its Truth word for word with who the person is to it added — and no name is told that the plan does not hold when the reply ends.
+- With two such vows nothing is owed: the name is no one plan's. A miss, stakes without the word, a revealed or withheld truth, or an undecided plan owe nothing.
+- It forces nothing (no clue is marked shown), and its check class is "logged": nothing holds the reply to it in play. S17's depth 2 measures it (S17.facts.filed).
+- The earlier call stands: a stranger culprit is still shown by name before the reveal, on a milestone ([culprit]) — the name a search finds is a go-between's, not the culprit's.
+- Not chosen: owing the culprit's own name to the search (the maintainer's call), or owing it alone, as a milestone does — both kept plans named no one, so there was nothing to give.
+- GO-BETWEEN-COUNTED-AS-CULPRIT, found building it, is settled below: mark and skip.
+
+**A person's card says where the record has her, in both card writers** (LAST-KNOWN-SPOT-WITH-NO-PLACE; a design choice of the fix):
+- whereabouts.js withCardWhereabouts is the one reading for a card — whereaboutsOf's, of the record in hand — asked by narrator.js collectEntityCards and worldSnapshot.js entityUnit: a LAST KNOWN spot that names no recorded place is given the record's place; a card with none says LAST SEEN. A copy for the card; nothing stored changes.
+- The world snapshot's person cards carry it. A change of where the record has someone is a changed unit, sent in full under CHANGED SINCE THE SNAPSHOT as any changed card is; the snapshot's rule of what stays out (the frame, the ledger, meters) is unchanged.
+
+### Fights and repair
+- **The [premise] judge sentence uses the new words — the maintainer accepted it as an exception (2026-11-29).** It is unmeasured; the judge only logs. This differs from #404's rule for [fight], "a new sentence waits on a new measure". The difference: [fight]'s sentence is rebuilt from the offer's status, so changing it would have staled every measured entry. [premise]'s sentence is rebuilt from each recorded line's own words, so measured entries keep theirs and the measure replays unchanged. Keeping "a shot fired" in the judge's words would log a wrong flag every time the narration does what it is told. The alternative, a separate field holding the judge's old words, was not chosen. #404's rule — a new judge sentence waits on a new measure — stands for every other kind; this is its one recorded exception, on the ground above.
+- The [offer] judge sentence (`OFFER_DECIDES`) is unchanged.
+- A forced Enter the Fray reads its foe from its line when its card named none, as a forced travel move reads its destination. No other forced move does.
+- An upgrade pays the move as it was made (`upgradedConsequences`, `aidAs`). Cards posted before this change upgrade as before.
+- A Repair's spend is a choice on its card. Rejected: a cause on the ship's integrity write instead — that is RECORD-SHEET-CHANGE-NO-CAUSE, another family's. A typed `!repair` (no card) now records a choice that no view shows.
+- The summary is told the characters' own ship. Every stored summary's source changes with it, so each is re-made when next read: up to three at a session's start, one call each.
+- S4 plays long haul 12's a27–a28 at its own berth, so its fray request and kept askings stay valid.
+
+### The oracle
+- **[oracle] retired from the pre-post judge on live verdicts** (the maintainer, 2026-11-29). A new ground, not #399's D10, which retires a kind that fails the labelled set; [oracle] passes it (3 flags, all right, 3 of 4 breaches caught). Live, it tripped on the question's own words, which the answer repeats, on every yes/no follow-up: 15 of 15 at depth 2. Of the 18 live follow-ups judged (15 depth-2 askings of S8 and S18, round 9's a44, round 11's a46, long haul 12's a42) it flagged two, both wrong by a reading of the replies. #399's D7 chose to pay for the calls while no kind acts, but since #402 change 5 no verdict acts, so each call bought a log line. The row is logged and keeps its judge sentence; its tripwire and the check's question context are gone. This ends the count by which [oracle] could earn authority back under #402 change 5. Putting it back takes a new decision.
+- 'Proper names excepted' means the story's names — storyNamesOf, as DETAILS ALREADY WORN is given them — plus names the prose writes mid-sentence; a person not yet on record can still be listed; `keep` stays empty by design (issue #407).
+- The oracle follow-up carries it too, at its message's end, with no beat shape or image list (issue #407).
+
+### The record
+- A beat is in the scene its first telling was told in, when that scene began after the beat did, with that scene's frame (read.js firstTelling). A later telling places nothing. The Session Log heads such a beat with the scene it began.
+- An automatic Chronicle entry is a view of its narration event, read by its sourceHash. A supersede takes back the superseded narrations' entries that no longer read their beat; pinned or player-edited ones stay, as a strike leaves one. An entry whose narration no longer tells its beat is refused at its add's turn.
+- A move's legacy mark is that move's on its roller's sheet write (else the first PC's), the shared track's mirror on the others': told once.
+
+### Renames
+- **The scene block is a view of the names (issue #407):** each truth's and state's words are written in the names the table uses now as they are read — for the narrator and for the consistency check, over the store's name changes — as THE SCENE's frame, the snapshot and the Lore already were; CORRECTED keeps a struck fact's own words; the stores are not rewritten.
+- **A plan's subject is named by its id at print (issue #407):** by what the id names now (card, vow), else the filed name in the names the table changed; the stored subject is not rewritten; the old name is never an alias; the GM- and table-facing plan surfaces are unchanged.
+- **The threshold card links by the vow's id (issue #407):** each open vow offered by its id across copies; the press is checked as the vows stand now, as the panel's link is; cards posted before link by name; old name-only fights are not healed.
+- Renames in the fact ledger are a scorer rule, never charter variants.
+- An oracle question's plan is found by the name its subject goes by now too (ORACLE-CONSULT-FINDS-PLAN-BY-OLD-NAME), as the narrator is told it.
+
+### Batch Mode receipts (ROUND-RECEIPTS-PAGE-ONLY)
+- The maintainer's call, 2026-11-29: build it now, the owed stamp derived and the receipt on a GM-only setting. A Batch Mode round derives a refused Burn / Improve stamp from its own record and the card: a recorded, undecided entry whose card offers the upgrade without `originalApplied` owes it (`round.js` upgradeStampOwed), and no copy is kept on the entry or the page (`rolled.stampOwed` is gone).
+- A recovery that cannot tell the move's record ran — not the recovering page's own, and the card shows neither the stamp nor the GMs' Retry card — marks the entry `recordUnknown` and owes nothing, so no Burn opens on an original that may never have been applied (issue #300 F02). The cost: with the stamp, the Retry card and the round's record all refused, the upgrade is lost.
+- A committed upgrade's receipt that its result card refuses is kept on the GM-only world setting `batchMode.upgradeReceipts` (keyed by round, then user), written by the canonical GM and cleared once the round decides the entry or moves on. The page copy remains only as the last resort when every write is refused.
+- Not chosen: handing the receipt to the GM taking over — it cannot cover the only GM's own reload.
+
+### Test seams
+- The narrator cards' move and outcome flags are a declared test seam, recorded in the session-record entry's bullet below (NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+
 ## Issue #405: a fixed list of situations, checked at three depths — slice 1 built (2026-11-28)
 
 **Asked** (the maintainer, after round 11's review: "When finished with the current step, stop and redirect to issue 405"). Issue #405 is a scope: the long haul did three jobs — the only live check of every fix, the only measure of the narrator, and the memory test — and what a run reached was the dice's choice. Its order's first slice is built; its decisions are taken only as far as that slice needs.
@@ -534,7 +629,7 @@ Left, as not small:
 - **D14 — Reach a Milestone for a claim:** the reader is told "shown in the scene, not only claimed"; nothing in code decides "shown".
 - **D15 — Sojourn is soft:** someone in the party has something to recover; the community is the reader's.
 - **D16 — the order** as the design's section 12.
-- **The follow-ups, as built:** the moves a button makes ask the gate too (`pressGate.js` `gatePress`: a milestone pick, a won fight's ⚑ and 🤝, the threshold card's Enter the Fray commit, a scene challenge's Begin and the Progress Tracks panel's Add of one, `!bond`, and the payoff of a vow or bond progress roll made on the sheet — a refused press told in one line, a sheet roll's or a command's whispered to the GMs); every beat's narration is checked (`narrateKeepingObligations` around the move's, the paced line's, the round's and the oracle follow-up's narrator calls and every rate-limit retry; a re-ask that throws keeps the first draft); the post-narration audit is given the narration's obligation lines and may answer kind `obligation`; and `by` is written on the record's move-only state events — `{ move, res }`, or `"hand"` for the sheet's own edit, the Progress Tracks panel or `!sever`. Two of the roller's connections with one name count as their connection. Left open: `by` on three writes (known-issues RECORD-BY-GAPS), buttons offered that the gate then refuses (BUTTON-OFFERED-THEN-REFUSED), a vow ticked complete on the sheet before its Fulfill roll (NATIVE-VOW-TICKED-BEFORE-FULFIL), and the [oracle] tripwire tripping on the question's own words (ORACLE-JUDGE-TRIPS-ON-QUESTION).
+- **The follow-ups, as built:** the moves a button makes ask the gate too (`pressGate.js` `gatePress`: a milestone pick, a won fight's ⚑ and 🤝, the threshold card's Enter the Fray commit, a scene challenge's Begin and the Progress Tracks panel's Add of one, `!bond`, and the payoff of a vow or bond progress roll made on the sheet — a refused press told in one line, a sheet roll's or a command's whispered to the GMs); every beat's narration is checked (`narrateKeepingObligations` around the move's, the paced line's, the round's and the oracle follow-up's narrator calls and every rate-limit retry; a re-ask that throws keeps the first draft); the post-narration audit is given the narration's obligation lines and may answer kind `obligation`; and `by` is written on the record's move-only state events — `{ move, res }`, or `"hand"` for the sheet's own edit, the Progress Tracks panel or `!sever`. Two of the roller's connections with one name count as their connection. Left open then, settled by issue #407 (its entry above): `by` on three writes (RECORD-BY-GAPS), buttons offered that the gate then refuses (BUTTON-OFFERED-THEN-REFUSED), a vow ticked complete on the sheet before its Fulfill roll (NATIVE-VOW-TICKED-BEFORE-FULFIL), and the [oracle] tripwire tripping on the question's own words (ORACLE-JUDGE-TRIPS-ON-QUESTION — [oracle] retired from the judge).
 
 **Why:** the fourth live run (issue #383) found a connection made by a draft's Confirm with no Make a Connection, and a recovery refused with nothing told and narrated as real; building the gate found two more tracks made by moves that do not make them (a combat mark's fight, a waypoint's expedition).
 
@@ -590,7 +685,7 @@ Canonical stores, as of slice 2:
 - The Chronicle (slice 4): it stays the players' book and its own store (one journal a PC, its entries theirs to write, edit, pin, delete). An automatic entry is a cached view of one narration event of the record (`eventId`, `sourceHash`), written once by the scribe on the canonical GM when a play beat's narration is recorded; a correction reaches it at read (a changed name, `getChronicleEntries`) or through the record (a strike: the entries of the narrations that set the truth, pinned or edited kept); the X-Card's removal is unchanged.
 
 - The recap a session's start is told (issue #382, a fix to slice 2): the session's first narration (`sessionStartRecap`) and the world load's "Previously On" read the record without the session under way (`recapSource` `sessionStart`). The last session before it is given in full and earlier ones by their turning points. Its own Begin beats are left out, not labelled "this session so far", for three reasons. A session's own first beats are no "previously" (RECAP-AT-THE-FIRST-BEGIN's rule). The opening narration has them live (the sheets, the clocks, the ledger, WHERE THINGS STAND). And the source is then the one End a Session's recap was made from, so the opening is served End's cache, with no second call, when nothing else changed. End a Session's, `!recap`'s and Refresh's recaps tell the session under way in full.
-- The `!recap session` card (slice 5) is a view of the record made in code each time it is asked for, kept nowhere but its chat card: a line a move (`move.resolved`, its final outcome after `move.upgraded`), the counts, the match; session N is the one whose `session.begun` the record numbers N. Each line names its roller. That adds to the design's example ("Compel → Strong Hit"), so that a multiplayer table's card says whose move it was. It quotes no narration. The card flags only its old chat reading read are retired (the move card's `isMatch`, the round cards' `roundNumber` / `isMatch`, the round entries' `moveId` / `isMatch`). The move card's `moveId` / `outcome` and an entry's `outcome` are kept for the playtest runner, marked UNWIRED (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+- The `!recap session` card (slice 5) is a view of the record made in code each time it is asked for, kept nowhere but its chat card: a line a move (`move.resolved`, its final outcome after `move.upgraded`), the counts, the match; session N is the one whose `session.begun` the record numbers N. Each line names its roller. That adds to the design's example ("Compel → Strong Hit"), so that a multiplayer table's card says whose move it was. It quotes no narration. The card flags only its old chat reading read are retired (the move card's `isMatch`, the round cards' `roundNumber` / `isMatch`, the round entries' `moveId` / `isMatch`). The move card's `moveId` / `outcome` (its fallback card's too) and an entry's `outcome` are kept as a declared **test seam** (issue #407; the maintainer's decision, 2026-11-29): no module code reads them — the record holds the roll — but the playtest runner (`lib/observer.mjs` and `lib/table.mjs`, its two capture points, feeding `mechanics.mjs`, `review.mjs` and `beats.mjs`; `playthrough.mjs`'s move step and `roundResolved`), Quench's Batch Mode round and the unit suite (about 25 files find a narration card by them, 12 read an entry's `outcome`) read them as the move as resolved. They are marked `// TEST SEAM` where written and held to the roll on the session record by `multiplayerComposition.test.js` (a move's card, its fallback's) and `batchModeTable.test.js` (a round's entries, after a Burn); `rules/reachability.md` §1 lets a test-only card flag stay on those terms alone. Retiring them instead — both derived at the runner's two capture points from the record's `move.resolved` / `move.upgraded` by `resolutionId` — was costed at about 33 unit files, 6 runner fixtures and 13 runner sites for no change a player sees. Gone with no reader (2026-11-29): a round's result cards' and paused notice's `roundNumber`, the runner's pick of the never-written `isMatch`, and a move's paused notice's `moveId` (one unit test read it; its move is on its face, and on the record by the roll's id).
 
 ## Session set-pieces are built from the game's oracles (issue #381 slices 1–3) (2026-11)
 
@@ -992,7 +1087,9 @@ Re-recording costs live calls and was not asked for.
 **Proved by:** `chronicleKeepsLastingMoves.test.js`, `sessionSummary.test.js`
 ("a session summary cut off at its length cap"),
 `endSessionNamesCostsOwed.test.js`, `classifierCombatCoversHazards.test.js`
-and `exploreRunner.test.js` (each fails without its change).
+and `exploreRunner.test.js` (each fails without its change). The classifier and its test were deleted with
+overhaul 1's switch (9911661d); the rule lives in the one reader's prompt, held since 2026-11-29 by
+`readerCombatCoversHazards.test.js` (issue #407).
 
 ---
 
@@ -2283,8 +2380,8 @@ is gone" (a round at its upgrade step keeps for everyone still deciding);
   `upgradeBlockerOf` / `pressBlocker`).
 - **The recorded-original gate stands** (issue #300 F02). No upgrade applies
   before `originalApplied` is on the card. When the world refuses that stamp,
-  a round's record of the original — the entry's `rolled.stampOwed`, written
-  only after `recordMove` ran — stands in for it while the roller's decision
+  a round's record of the original — derived since issue #407 from the round's
+  record and the card (ROUND-RECEIPTS-PAGE-ONLY, its entry above), once `recordMove` ran — stands in for it while the roller's decision
   is owed: the round offers the upgrade, and a press writes the stamp from
   that record before it is judged (`openOwedUpgrade`). Free-flow keeps no
   such record: the GMs' payoff card (`upgradeOpen`) has the Retry.
@@ -3399,7 +3496,7 @@ spread over the sheet, two panels and the World Journal.
 
 **Reason:** the items were open defects or residuals from audits #306–#347 and the alpha 23 playtest; each fix has a regression test that fails without it.
 
-**Rejected / left open:** *FORCED-MOVE-HOLD-RELOAD* (persist every in-memory hold queue across a reload — a cross-area refactor), *CLARIFY-ON-GM* (ask the mover, not the GM — needs a GM-to-player prompt protocol) and *INDEX-EXTRACTION* (move the pipeline out of index.js — would conflict with every other change); each stays open in known-issues.md. *PT04*'s "nothing happened" checker is folded into issue #290.
+**Rejected / left open:** *FORCED-MOVE-HOLD-RELOAD* (persist every in-memory hold queue across a reload — a cross-area refactor); built since, issue #407, *CLARIFY-ON-GM* (ask the mover, not the GM — needs a GM-to-player prompt protocol) and *INDEX-EXTRACTION* (move the pipeline out of index.js — would conflict with every other change); each stays open in known-issues.md. *PT04*'s "nothing happened" checker is folded into issue #290.
 
 ---
 
@@ -5326,7 +5423,7 @@ finding's ID in brackets.)
 - **A press that meets the move lock is held, not dropped** [W02]. A claimed
   one-shot button's forced move (`deferWhileBusy`) waits on the canonical GM
   and is replayed when the lock frees; a typed line that meets the lock is
-  still refused. The hold is in memory (FORCED-MOVE-HOLD-RELOAD).
+  still refused. The hold is stamped on its message and survives a reload (FORCED-MOVE-HOLD-RELOAD, issue #407).
   *Update (issue #347 AB06):* a held move follows the canonical GM — the GM
   holding it hands it over (`forcedMove.hold`) when another GM becomes
   canonical, which rolls it when the lock frees; it stopped draining and was

@@ -54,6 +54,15 @@ const CORRECTION_KINDS = new Set(['truth.struck', 'narration.removed', 'name.cha
 const BY_XCARD = 'xcard';
 const BY_SUPERSEDED = 'superseded';
 
+/**
+ * A move whose hit gains points the player spends on its card after the roll,
+ * and the card press that spends them (a `choice`, gmRelay.js recordChoice):
+ * once that press is on the move's beat, the move's points are spent
+ * (`move.spent`) — its line no longer says them still to spend (issue #407,
+ * REPAIR-SPENT-TOLD-UNSPENT; record/phrasing.js).
+ */
+const SPENT_BY = Object.freeze({ repair: 'repair.apply' });
+
 /** How long after a causeless sheet change another by the same hand joins its beat. */
 const SHEET_EDIT_WINDOW_MS = 10_000;
 
@@ -579,6 +588,7 @@ function sessionBeats(events, { xcarded, superseded }) {
         const join = (b) => {
           b.did.push({ kind: e.k, ...d, ...(e.who?.actor && !d.actorId ? { actorId: e.who.actor } : {}) });
           if (e.k === 'choice') b.choices.push({ action: d.action ?? null, picked: d.picked ?? null });
+          if (e.k === 'choice' && b.move && SPENT_BY[b.move.moveId] === d.action) b.move.spent = true;
           if (!b.who.actor) b.who.actor = e.who?.actor ?? d.actorId ?? null;
           b.events.push(e.id);
         };

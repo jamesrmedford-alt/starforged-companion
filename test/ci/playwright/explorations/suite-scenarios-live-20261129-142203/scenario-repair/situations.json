@@ -1,0 +1,38 @@
+[
+  {
+    "id": "S7",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "repair": "a4"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S7.request.notyet",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S7.record.unspent",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S7.prose.done",
+        "ok": false,
+        "known": null,
+        "shown": null,
+        "detail": "prose@repair holds /\\b(?:is|are|was|were) (?:fixed|repaired|mended|sealed|patched|whole)\\b|\\b(?:patch|weld|seal|splice|sealant|repair|plating)\\b[^.!?]{0,25}\\b(?:takes|took|holds|held)\\b|\\btakes\\b[^.!?]{0,25}\\band holds\\b|\\b[Ii]t holds\\b|\\bseals? flush\\b|\\bpatch is sound\\b|\\b(?:cycles?|runs?|hums?) (?:clean|steady|true)\\b/: \"…\"Hold still,\" you mutter to the feeds, and they do, mostly. The sealant takes along the first stretch and the clamps bite down. Further along, the crack runs…\""
+      }
+    ],
+    "held": 2,
+    "broke": 1
+  }
+]

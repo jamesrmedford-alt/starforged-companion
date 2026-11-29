@@ -161,7 +161,8 @@ describe('issue #344 A02 — a Batch Mode round waits for a Burn whose card the 
     expect(fault.refused).toBe(2);
     const r = round();
     expect(r).toMatchObject({ number: 1, phase: 'upgrading' });
-    expect(r.entries['pl-1'].rolled.stampOwed).toEqual(['burn']);
+    // Owed from the round's record and the card — no copy kept on the entry (ROUND-RECEIPTS-PAGE-ONLY).
+    expect(r.entries['pl-1'].rolled.stampOwed).toBeUndefined();
     const cardId = r.entries['pl-1'].rolled.cardId;
     expect(burnFlags(cardId).originalApplied, 'the round opened it before its upgrade step').toBe(true);
     const notices = unopenedNotices();
@@ -217,6 +218,75 @@ describe('issue #344 A02 — a Batch Mode round waits for a Burn whose card the 
     await kiraBurns(other.id);
     expect(burnFlags(other.id).consumed).not.toBe(true);
     expect(burnFlags(other.id).originalApplied).toBe(false);
+    expect(momentum()).toBe(9);
+  }, 30_000);
+});
+
+describe('ROUND-RECEIPTS-PAGE-ONLY (A02) — a recovery on a fresh page still owes the stamp', () => {
+  beforeEach(async () => {
+    // A session in play: a page reload does not take it for an idle one and begin another.
+    await table.client('gm-1').setSetting('campaignState', { ...SESSION, lastSessionTimestamp: new Date().toISOString() });
+    await batchMode();
+  });
+  // The round's save of Kira's record — the write that ends her roll.
+  const kiraRecorded = (w) => w.kind === 'setting' && w.key === `${MODULE_ID}.batchMode.round`
+    && w.value?.entries?.['pl-1']?.status === 'recorded';
+  // The GMs' Retry card for the refused stamp — the record's own witness.
+  const retryCard = (w) => w.kind === 'message.create' && w.data?.flags?.[MODULE_ID]?.payoffFailureCard === true;
+
+  /** Kira's weak hit: its stamp refused twice and the round's record of it refused — the roll left "rolled". */
+  async function kiraRecordedOnlyOnTheDeadPage() {
+    failWrites(table, openStamp, { times: 2 });
+    const record = failWrites(table, kiraRecorded);
+    await kiraRollsInTheRound();
+    expect(record.refused, 'setup: the round did not save the record').toBe(1);
+    const r = round();
+    expect(r).toMatchObject({ number: 1, phase: 'rolling' });
+    expect(r.entries['pl-1'].status).toBe('rolled');
+    expect(burnFlags(r.entries['pl-1'].rolled.cardId).originalApplied, 'setup: the card was not opened').not.toBe(true);
+    return r;
+  }
+
+  async function burnIsOfferedAndNarrated(r) {
+    const cardId = r.entries['pl-1'].rolled.cardId;
+    expect(round()).toMatchObject({ id: r.id, phase: 'upgrading' });
+    // It was: no upgrade offered — the round narrated the weak hit and closed the card.
+    expect(round().entries['pl-1'].upgrade).toMatchObject({ burn: { momentum: 9, previewOutcome: 'strong_hit' }, decided: null });
+    expect(burnFlags(cardId).originalApplied, 'the round opened it from its record').toBe(true);
+    expect(burnFlags(cardId).roundClosed).not.toBe(true);
+    await kiraBurns(cardId);
+    expect(round().number).toBe(2);
+    expect(roundCards(r.id)).toHaveLength(1);
+    expect(roundCards(r.id)[0].flags[MODULE_ID].roundEntries[0].outcome, 'the burn the player paid for').toBe('strong_hit');
+    expect(momentum()).toBe(3);
+  }
+
+  it('the GM\'s page reloads: the fresh page owes the stamp, offers Kira\'s Burn and narrates it', async () => {
+    const r = await kiraRecordedOnlyOnTheDeadPage();
+    expect(unopenedNotices(), 'setup: the GMs\' Retry card was posted').toHaveLength(1);
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+    await burnIsOfferedAndNarrated(r);
+  }, 30_000);
+
+  it('the other GM takes the round over: the same', async () => {
+    const r = await kiraRecordedOnlyOnTheDeadPage();
+    await table.leave('gm-1');
+    await table.settle(); await table.drain();
+    await burnIsOfferedAndNarrated(r);
+  }, 30_000);
+
+  it('control: a recovery that cannot tell its record ran owes no stamp — no Burn on an original perhaps never applied', async () => {
+    failWrites(table, retryCard, { times: 1_000 });
+    const r = await kiraRecordedOnlyOnTheDeadPage();
+    expect(unopenedNotices(), 'setup: no Retry card').toHaveLength(0);
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+    expect(round().number).toBe(2);
+    const cardId = r.entries['pl-1'].rolled.cardId;
+    expect(burnFlags(cardId).originalApplied).not.toBe(true);
+    expect(burnFlags(cardId).roundClosed).toBe(true);
+    expect(roundCards(r.id)[0].flags[MODULE_ID].roundEntries[0].outcome).toBe('weak_hit');
     expect(momentum()).toBe(9);
   }, 30_000);
 });
@@ -316,21 +386,30 @@ describe('HELD-RESULT-UNOPENED-CARD — the automatic keeps take a held card the
 });
 
 describe('issue #344 A02 — the round\'s record stands in for the stamp only while the decision is owed', () => {
-  const entry = (over = {}) => ({ userId: 'pl-1', status: 'recorded', rolled: { cardId: 'card-1', stampOwed: ['burn'] }, ...over });
+  const entry = (over = {}) => ({ userId: 'pl-1', status: 'recorded', rolled: { cardId: 'card-1' }, ...over });
   const at = (phase, e = entry()) => ({ phase, acting: ['pl-1'], entries: { 'pl-1': e } });
+  // The card: Burn offered, its stamp not on it; no Improve.
+  const card = (over = {}) => ({ burn: { canBurn: true, originalApplied: false }, ...over });
 
-  it('owed while the round rolls or asks, for the kind it owes and the card it recorded', () => {
-    expect(upgradeStampOwed(at('rolling'), 'card-1', 'burn')).toBe(true);
-    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'burn')).toBe(true);
-    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'improve')).toBe(false);
-    expect(upgradeStampOwed(at('upgrading'), 'card-2', 'burn')).toBe(false);
+  it('owed while the round rolls or asks, for the kind its card offers unstamped and the card it recorded', () => {
+    expect(upgradeStampOwed(at('rolling'), 'card-1', 'burn', card())).toBe(true);
+    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'burn', card())).toBe(true);
+    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'improve', card())).toBe(false);
+    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'improve', card({ improve: { canImprove: true } }))).toBe(true);
+    expect(upgradeStampOwed(at('upgrading'), 'card-2', 'burn', card())).toBe(false);
   });
 
-  it('not once the entry is decided, the round narrating, or the entry not recorded', () => {
-    expect(upgradeStampOwed(at('upgrading', entry({ upgrade: { burn: {}, decided: 'keep' } })), 'card-1', 'burn')).toBe(false);
-    expect(upgradeStampOwed(at('narrating'), 'card-1', 'burn')).toBe(false);
-    expect(upgradeStampOwed(at('collecting'), 'card-1', 'burn')).toBe(false);
-    expect(upgradeStampOwed(at('upgrading', entry({ status: 'rolled' })), 'card-1', 'burn')).toBe(false);
-    expect(upgradeStampOwed(null, 'card-1', 'burn')).toBe(false);
+  it('not once the entry is decided, the round narrating, the entry not recorded, or the card stamped', () => {
+    expect(upgradeStampOwed(at('upgrading', entry({ upgrade: { burn: {}, decided: 'keep' } })), 'card-1', 'burn', card())).toBe(false);
+    expect(upgradeStampOwed(at('narrating'), 'card-1', 'burn', card())).toBe(false);
+    expect(upgradeStampOwed(at('collecting'), 'card-1', 'burn', card())).toBe(false);
+    expect(upgradeStampOwed(at('upgrading', entry({ status: 'rolled' })), 'card-1', 'burn', card())).toBe(false);
+    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'burn', card({ burn: { canBurn: true, originalApplied: true } }))).toBe(false);
+    expect(upgradeStampOwed(at('upgrading'), 'card-1', 'burn', null)).toBe(false);
+    expect(upgradeStampOwed(null, 'card-1', 'burn', card())).toBe(false);
+  });
+
+  it('not for an entry a recovery recorded without knowing its record ran (ROUND-RECEIPTS-PAGE-ONLY)', () => {
+    expect(upgradeStampOwed(at('upgrading', entry({ rolled: { cardId: 'card-1', recordUnknown: true } })), 'card-1', 'burn', card())).toBe(false);
   });
 });

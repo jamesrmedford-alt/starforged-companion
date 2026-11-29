@@ -1,3 +1,4 @@
+/* global structuredClone, makeTestActor */
 /**
  * STARFORGED COMPANION
  * tests/unit/narratorProgressTracks.test.js
@@ -93,6 +94,29 @@ describe('open progress tracks reach the narrator (TRACKS-UNPORTED)', () => {
       '- Fight: Corsair boarding party — dangerous, 2/10 progress; objective: hold the airlock; ' +
       'position: in a bad spot; serves the vow "Avenge my sister" — winning it is a milestone on that vow',
     );
+  });
+
+  it('the vow a track serves is named as it stands now, by its link\'s id — a vow renamed on the sheet since it was linked (TRACK-VOW-NAME-SNAPSHOT-IN-4J)', async () => {
+    // Kira's vow, renamed since the fight and the expedition were linked to it.
+    game.actors._set('pc-kira', makeTestActor({ id: 'pc-kira', name: 'Kira', items: { contents: [{
+      id: 'item-ilse', type: 'progress', name: 'Avenge my sister Ilse', flags: { 'starforged-companion': { vowId: 'v-ilse' } },
+      system: { subtype: 'vow', rank: 2, progress: 0, completed: false },
+    }] } }));
+    try {
+      await addProgressTrack({ label: 'Corsair boarding party', type: 'combat', rank: 'dangerous', linkedVowId: 'v-ilse', linkedVowName: 'Avenge my sister' });
+      await addProgressTrack({ label: 'Into the Shroud', type: 'expedition', rank: 'formidable', linkedVowId: 'v-ilse', linkedVowName: 'Avenge my sister' });
+      // A link with no id keeps the name it was linked under.
+      await addProgressTrack({ label: 'Dockside brawl', type: 'combat', rank: 'troublesome', linkedVowName: 'Hold the line' });
+
+      const prompt = await promptFor('paced_narrative');
+
+      expect(prompt).toContain('- Fight: Corsair boarding party — dangerous, 0/10 progress; serves the vow "Avenge my sister Ilse" — winning it is a milestone on that vow');
+      expect(prompt).toContain('- Expedition: Into the Shroud — formidable, 0/10 progress; serves the vow "Avenge my sister Ilse" — seeing it through is a step toward that vow');
+      expect(prompt).toContain('- Fight: Dockside brawl — troublesome, 0/10 progress; serves the vow "Hold the line"');
+      expect(prompt).not.toContain('"Avenge my sister"');
+    } finally {
+      game.actors._reset();
+    }
   });
 
   it('lists expeditions and scene challenges; leaves out finished tracks and journal vows', async () => {

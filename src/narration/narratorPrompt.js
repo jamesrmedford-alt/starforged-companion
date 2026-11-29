@@ -19,6 +19,7 @@ import { lengthPhrase, sentenceRule, KEPT_SHOWING_WINDOW } from './proseVariety.
 import { obligationsFor, formatObligationsBlock } from '../moves/contracts/obligations.js';
 import { connectionStanding } from '../moves/situation.js';
 import { vowAsksWho } from '../world/tellingWords.js';
+import { vowNameById, trackVowName, tableVows } from '../session/openThreads.js';
 import { pronounsIn } from '../factContinuity/pronouns.js';
 
 /**
@@ -460,8 +461,9 @@ function clipWords(text, max) {
  *   (null: the scene's cards are unstamped — all its colour stands)
  * @param {number|null} [options.sceneBeats] — how many narrations the scene has had
  * @param {string} [options.playerLine] — the beat's player words (a let-go hook it takes up stands)
- * @param {Array|null} [options.nameChanges] — the names the table changed, from the store: written new
- *   in the frame's words as THE SCENE renders them (sceneForReading)
+ * @param {Array|null} [options.nameChanges] — the names the table changed, from the store (else
+ *   campaignState's): written new in the frame's words as THE SCENE renders them (sceneForReading),
+ *   and in each truth's and state's own words and a free-text subject's label — never in CORRECTED's
  * @returns {{ header: string, scene: string, place: string, binds: string, corrections: string,
  *   standing: string, described: string, letGo: string, shipPosition: string, combined: string,
  *   tokenEstimates: Object }}
@@ -479,6 +481,16 @@ export function buildLedgerBlock(campaignState, options = {}) {
   const nameLookup        = normaliseNameLookup(options?.entityNamesById);
   const window            = options?.colourWindow instanceof Set ? options.colourWindow : null;
   const playerLine        = typeof options?.playerLine === 'string' ? options.playerLine : '';
+  // Each truth's and state's own words in the names the table uses now, as
+  // they are read — as THE SCENE's frame is (sceneForReading): a subject on
+  // record was written by its card's new name, and the words beside it as they
+  // were filed, so round 11's a13 "promised Tamsin Vey she would be back…"
+  // stood in WHAT BINDS — "Never contradict it" — and in the audit's copy
+  // beside "Tamsin Okoro — holds the cargo manifest…" (known-issues
+  // WHAT-BINDS-KEEPS-OLD-NAMES). Nothing stored is rewritten. A struck fact
+  // keeps its own words (CORRECTED below): written in the new name, the
+  // struck truth reads as the one that stands (STRUCK-NAME-REWRITTEN-AS-THE-NEW-NAME).
+  const namesNow          = namesNowWriter(options?.nameChanges, campaignState);
 
   // ── Scene frame (Cluster A4) ─────────────────────────────────────────────
   // The narrator-maintained snapshot of the active scene. The recorded
@@ -502,13 +514,13 @@ export function buildLedgerBlock(campaignState, options = {}) {
   for (const t of truths) {
     if (!t || t.retracted) continue;
     if (!isSubjectInScope(t.subject, matchedIds)) continue;
-    const label = formatSubjectLabel(t.subject, nameLookup);
+    const label = namesNow(formatSubjectLabel(t.subject, nameLookup));
     const fact  = String(t.fact ?? '').trim();
     if (!fact) continue;
     if (binds(t)) {
-      bindLines.push(`  ${label} — ${fact} (${BASIS_LABELS[entryBasis(t)]})`);
+      bindLines.push(`  ${label} — ${namesNow(fact)} (${BASIS_LABELS[entryBasis(t)]})`);
     } else if (inColourWindow(t, window) && !touchesLetGo(fact, playerLine, letGoList)) {
-      describedEntries.push({ line: `  ${label} — ${fact}`, truth: true, keep: false,
+      describedEntries.push({ line: `  ${label} — ${namesNow(fact)}`, truth: true, keep: false,
         updatedAt: Number(t.createdAt) || 0, order: describedEntries.length });
     }
   }
@@ -534,7 +546,7 @@ export function buildLedgerBlock(campaignState, options = {}) {
     // A text subject as the narrator last wrote it — its key is lowercased
     // (TEXT-SUBJECT-LOWERCASE); an entry from before the label was kept has none.
     const written = subjectForKey.kind === 'text' ? textSubjectAsWritten(entries, key) : '';
-    const label = written || formatSubjectLabel(subjectForKey, nameLookup);
+    const label = namesNow(written || formatSubjectLabel(subjectForKey, nameLookup));
     for (const e of entries) {
       const attr  = String(e?.attribute ?? '').trim();
       const value = e?.value;
@@ -543,10 +555,11 @@ export function buildLedgerBlock(campaignState, options = {}) {
         keep:      STATE_KEPT_LONGEST.has(attr.toLowerCase()),
         updatedAt: Number(e?.updatedAt) || 0,
       };
+      const shown = typeof value === 'string' ? namesNow(value) : value;
       if (binds(e)) {
-        standingEntries.push({ ...row, line: `  ${label} — ${attr}: ${value} (${BASIS_LABELS[entryBasis(e)]})`, order: standingEntries.length });
+        standingEntries.push({ ...row, line: `  ${label} — ${attr}: ${shown} (${BASIS_LABELS[entryBasis(e)]})`, order: standingEntries.length });
       } else if (inColourWindow(e, window) && !touchesLetGo(String(value), playerLine, letGoList)) {
-        describedEntries.push({ ...row, line: `  ${label} — ${attr}: ${value}`, truth: false, order: describedEntries.length });
+        describedEntries.push({ ...row, line: `  ${label} — ${attr}: ${shown}`, truth: false, order: describedEntries.length });
       }
     }
   }
@@ -768,13 +781,8 @@ export function sceneForReading(campaignState, { sceneBeats = null, sceneFrameEn
   const ship = commandVehicleLines(campaignState).position.replace(/^SHIP POSITION:\s*/, '');
   const frame = sceneFrameEnabled !== false && campaignState?.sceneFrame && typeof campaignState.sceneFrame === 'object'
     ? campaignState.sceneFrame : null;
-  const changes = Array.isArray(nameChanges) ? nameChanges
-    : Array.isArray(campaignState?.nameChanges) ? campaignState.nameChanges : [];
-  const others = changes.length ? actorNames() : [];
-  const fresh = (text) => {
-    const t = typeof text === 'string' ? text.trim() : '';
-    return t && changes.length ? writeNewNames(t, changes, { otherNames: others }) : t;
-  };
+  const namesNow = namesNowWriter(nameChanges, campaignState);
+  const fresh = (text) => namesNow(typeof text === 'string' ? text.trim() : '');
   const question = typeof frame?.question === 'string' ? frame.question.trim() : '';
   // Each person with their pronouns (issue #402, change 2): a recorded
   // person's card's, else the first set the scene was given for them.
@@ -1416,7 +1424,9 @@ export function formatEntityCard(entity, entityType) {
     lines.push('', 'LAST KNOWN (from earlier scenes — what this scene says of them now wins):', ...lastKnown);
   }
   // Where the session record last had them with the characters (issue #393
-  // D5), when no LAST KNOWN location of their own outranks it.
+  // D5), when no LAST KNOWN location of their own outranks it — given by both
+  // card writers (whereabouts.js withCardWhereabouts), which also give a LAST
+  // KNOWN spot that names no place the record's (LAST-KNOWN-SPOT-WITH-NO-PLACE).
   const seenAt = entity.lastSeen && typeof entity.lastSeen === 'object' ? entity.lastSeen : null;
   if (seenAt) {
     const where = seenAt.place?.name ? `at ${seenAt.place.name}` : 'with the characters, between places';
@@ -1941,14 +1951,13 @@ const XCARD_REDIRECT_BLOCK =
   `or bring back anything it introduced, even indirectly. Take the scene in a clearly ` +
   `different direction — a cut to another moment, a shift of focus, or a new ` +
   `development — and carry on from what remains of the story. ` +
-  // Issue #404 (XCARD-IMAGE-RETURNS): round 11's a41, "Through a cracked port, a
-  // hand moves", was removed, and a46 — the dice asking whether anyone aboard
-  // was alive — told "A hand, gloved and unsteady, slaps once against her cracked
-  // viewport". The removed beat is never named here (decisions.md); the same
-  // story asks the same image of the same model.
-  `When the story must come back to what that beat was about, the first image that ` +
-  `comes to mind is likely the one removed: show it another way — another sense, ` +
-  `another person, another moment. Do not mention the X-Card or that anything was removed.`;
+  // Issue #404 added a sentence here telling the narration that "the first image
+  // that comes to mind is likely the one removed: show it another way". Issue
+  // #407 measured it on S18's kept request (15 askings each): with it the removed
+  // image came back 6 times in 15, without it 2. Naming the risk primed the image;
+  // it is cut. An oracle follow-up under the redirect is asked for the answer
+  // without a picture instead (narrator.js buildOracleUserMessage, XCARD-IMAGE-RETURNS).
+  `Do not mention the X-Card or that anything was removed.`;
 
 const TONE_DESCRIPTIONS = {
   // Dry, not ornate (issue #354 P2-27): "It notices the irony" read as licence
@@ -2153,7 +2162,7 @@ export function buildSharedStorySections(campaignState, narratorSettings = {}, e
       formatLedgerSection(withSceneLedger(campaignState, extras.sceneLedger), narratorSettings, extras),
       // The hidden plans, under the main narrator's rule: never state one
       // outright. It writes nothing back, so no sidecar lines (issue #353).
-      formatUnrevealedBlock(extras.unrevealed, { sidecar: false }),
+      formatUnrevealedBlock(extras.unrevealed, { sidecar: false, nameChanges: extras.nameChanges ?? campaignState?.nameChanges ?? null }),
     ]),
   };
 }
@@ -2858,6 +2867,8 @@ export function buildNarratorSystemBlocks(
       coveredIds: snapshot ? (inPlay?.coveredPlanIds ?? []) : [],
       // The vows this beat's move fulfils (narrator.js buildNarratorExtras).
       endingSubjectIds: Array.isArray(extras?.endingTrackIds) ? extras.endingTrackIds : [],
+      // Each plan's subject by the name it goes by now (PLAN-SUBJECT-KEEPS-OLD-NAME).
+      nameChanges: extras?.nameChanges ?? campaignState?.nameChanges ?? null,
     });
     if (unrevealedBlock) parts.push(unrevealedBlock);
   }
@@ -2998,9 +3009,11 @@ export function splitNarratorSystemPrompt(systemPrompt) {
 /**
  * [5s] IN PLAY NOW (issue #357) — with a world snapshot, the records this
  * narration involves, by name and id: the active sector, the current
- * location, the entities relevance and the scene frame's cast matched, and
- * the threats in motion. The snapshot (or CHANGED SINCE THE SNAPSHOT) holds
- * each one's content; this says where to look. '' when it names nothing.
+ * location, the entities relevance and the scene frame's cast matched
+ * ("Involved:" — what the narration involves, not who is present: THE SCENE
+ * says that), and the threats in motion. The snapshot (or CHANGED SINCE THE
+ * SNAPSHOT) holds each one's content; this says where to look. '' when it
+ * names nothing.
  *
  * @param {{ activeSector?: { id: string, name: string }|null, currentLocation?: { id: string, name: string }|null,
  *   entities?: Array<{ id: string, name: string, type: string }>,
@@ -3015,7 +3028,12 @@ function formatInPlayBlock(inPlay) {
   if (named(inPlay?.currentLocation)) lines.push(`- Current location: ${inPlay.currentLocation.name.trim()}${id(inPlay.currentLocation) ? ` (${id(inPlay.currentLocation)})` : ''}`);
   const entities = (Array.isArray(inPlay?.entities) ? inPlay.entities : []).filter(named)
     .map(e => `${e.name.trim()} (${[ENTITY_TYPE_LABELS[e.type] ?? 'Entity', id(e)].filter(Boolean).join(', ')})`);
-  if (entities.length) lines.push(`- In this scene: ${entities.join('; ')}`);
+  // What this narration involves, never who is here: the list is every record
+  // relevance matched by name, and the frame's cast — a person the line names
+  // on another station among them. Labelled "In this scene:", it put her here
+  // while THE SCENE, the one part that says who is present, had her elsewhere
+  // (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE: long haul 12, 29 requests).
+  if (entities.length) lines.push(`- Involved: ${entities.join('; ')}`);
   const threats = (Array.isArray(inPlay?.threats) ? inPlay.threats : []).filter(named)
     .map(t => `${t.name.trim()} (${[t.severity, id(t)].filter(Boolean).join(', ')})`);
   if (threats.length) lines.push(`- Threats in motion: ${threats.join('; ')}`);
@@ -3057,15 +3075,70 @@ const SKELETON_KIND_NAMES = Object.freeze({
   expedition: 'Expedition', discovery: 'Discovery', vow: 'Vow',
 });
 
-/** A plan's heading: "Threat — the escort", "Mystery — "Which name…?" (about the escort)". */
+/**
+ * A plan's subject by the name it goes by now (known-issues
+ * PLAN-SUBJECT-KEEPS-OLD-NAME). A plan keeps its own copy of its subject's
+ * name, the one it was made under, and a rename does not reach it: after the
+ * GM renamed Tamsin Vey's card Tamsin Okoro, the suite's a7 and long haul 12
+ * still printed "NPC agenda — Tamsin Vey" (IN PLAY FOR THIS NARRATION in 22
+ * requests, HIDDEN PLANS under CHANGED SINCE THE SNAPSHOT in 8). A subject
+ * linked by id is named by what the id names now — an NPC's or a place's
+ * card (its record's name, as the scene block names a recorded subject), a
+ * vow (its name on the sheet, `openThreads.vowNameById`); any other — a name
+ * the fiction gave, a threat page, a track, a scene's mystery — by the name
+ * it was filed under, with the names the table changed written new
+ * (`nameChanges`, nameChanges.js writeNewNames). The stored plan is not
+ * changed. Never throws.
+ *
+ * @param {{ type?: string, id?: string|null, name?: string }|null} subject — a plan's (skeletons.js normaliseSubject)
+ * @param {{ nameChanges?: Array|null }} [opts]
+ * @returns {string}
+ */
+export function planSubjectName(subject, { nameChanges = null } = {}) {
+  const stored = typeof subject?.name === 'string' ? subject.name.trim() : '';
+  const id = typeof subject?.id === 'string' ? subject.id.trim() : '';
+  if (id) {
+    try {
+      const now = subject.type === 'entity' ? entityNameById(id)
+        : subject.type === 'vow' ? vowNameById(id) : '';
+      if (now) return now;
+    } catch (err) {
+      console.debug?.('starforged-companion | a plan\'s subject could not be named by its id:', err?.message ?? err);
+    }
+  }
+  return inTheNamesNow(stored, nameChanges);
+}
+
+/**
+ * A plan as the narrator is told it: its subject by the name it goes by now
+ * (planSubjectName), and its other names less that one. The record itself
+ * when nothing changes; never the stored plan.
+ */
+function planNamedNow(r, nameChanges) {
+  if (!r?.subject) return r;
+  const name = planSubjectName(r.subject, { nameChanges });
+  if (!name || name === r.subject.name) return r;
+  const aliases = (Array.isArray(r.aliases) ? r.aliases : []).filter(a => String(a ?? '').trim().toLowerCase() !== name.toLowerCase());
+  return { ...r, subject: { ...r.subject, name }, aliases };
+}
+
+/**
+ * A plan's heading: "Threat — the escort", "Mystery — "Which name…?" (about
+ * the escort)" — its subject by the name it goes by now (planSubjectName),
+ * the six places a plan is named in a prompt (a written-out plan, the world
+ * snapshot's, IN PLAY FOR THIS NARRATION, THIS BEAT ENDS A VOW, DECIDE NOW's
+ * two lines).
+ */
 function skeletonHeading(r) {
   const kind = SKELETON_KIND_NAMES[r?.kind] ?? 'Plan';
+  const name = planSubjectName(r?.subject);
   if (r?.kind === 'mystery' && r.question) {
-    const about = r.subject?.name && r.subject.name !== 'the scene' ? ` (about ${r.subject.name})` : '';
+    const about = name && name !== 'the scene' ? ` (about ${name})` : '';
     return `${kind} — "${r.question}"${about}`;
   }
-  const also = Array.isArray(r?.aliases) && r.aliases.length ? ` (also called: ${r.aliases.join(', ')})` : '';
-  return `${kind} — ${r?.subject?.name ?? ''}${also}`;
+  const others = (Array.isArray(r?.aliases) ? r.aliases : []).filter(a => String(a ?? '').trim().toLowerCase() !== name.toLowerCase());
+  const also = others.length ? ` (also called: ${others.join(', ')})` : '';
+  return `${kind} — ${name}${also}`;
 }
 
 /** What a plan's fields are called for the narrator — an expedition's read as its journey (issue #353 Phase 3). */
@@ -3153,13 +3226,16 @@ function vowEndingLines(decided, endingSubjectIds) {
  * An active plan as the world snapshot holds it (issue #357): a decided one
  * as UNREVEALED shows it; one not yet decided by its heading and the oracle
  * rolls it waits on (DECIDE NOW lists it, in the context, when it is in
- * play). '' for anything that is no plan.
+ * play) — its subject by the name it goes by now (planSubjectName). '' for
+ * anything that is no plan.
  *
- * @param {Object} r — a plan record (skeletons.js normaliseSkeleton)
+ * @param {Object} plan — a plan record (skeletons.js normaliseSkeleton)
+ * @param {{ nameChanges?: Array|null }} [opts] — the names the table changed (campaignState's)
  * @returns {string}
  */
-export function formatSnapshotPlan(r) {
-  if (!r || typeof r !== 'object' || !r.subject || !r.id) return '';
+export function formatSnapshotPlan(plan, { nameChanges = null } = {}) {
+  if (!plan || typeof plan !== 'object' || !plan.subject || !plan.id) return '';
+  const r = planNamedNow(plan, nameChanges);
   if (typeof r.truth === 'string' && r.truth.trim()) return formatSkeletonEntry(r);
   const seeds = Array.isArray(r.oracleSeeds) && r.oracleSeeds.length ? `\nOracle rolls: ${r.oracleSeeds.join('; ')}` : '';
   return `### ${skeletonHeading(r)} (id ${r.id})\nNot yet decided — what is true of it is decided when it is next in play.${seeds}`;
@@ -3204,11 +3280,14 @@ function strangerLine(name) {
  *   `coveredIds`: the decided plans the world snapshot holds (issue #357) — each is named by its
  *   heading and id, not printed again; a decided plan not among them is printed as before;
  *   `endingSubjectIds`: the vows the beat's move fulfils (its `endingTrackIds`) — a vow plan about one
- *   is told now (THIS BEAT ENDS A VOW, vowEndingLines)
+ *   is told now (THIS BEAT ENDS A VOW, vowEndingLines);
+ *   `nameChanges`: the names the table changed — each plan's subject is named as it goes by now
+ *   (planSubjectName: by its id where it has one, else in the names the table uses now)
  * @returns {string} '' when there is nothing to show
  */
-export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSubjects = [], sidecar = true, maxTokens = UNREVEALED_MAX_TOKENS, coveredIds = [], endingSubjectIds = [], people = [], strangers = {}, quiet = null } = {}) {
-  const list = (Array.isArray(skeletons) ? skeletons : []).filter(r => r && typeof r === 'object' && r.subject);
+export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSubjects = [], sidecar = true, maxTokens = UNREVEALED_MAX_TOKENS, coveredIds = [], endingSubjectIds = [], people = [], strangers = {}, quiet = null, nameChanges = null } = {}) {
+  const list = (Array.isArray(skeletons) ? skeletons : []).filter(r => r && typeof r === 'object' && r.subject)
+    .map(r => planNamedNow(r, nameChanges));
   const covered = new Set(Array.isArray(coveredIds) ? coveredIds : []);
   const everyDecided = list.filter(r => typeof r.truth === 'string' && r.truth.trim());
   const named   = everyDecided.filter(r => covered.has(r.id));
@@ -3621,9 +3700,17 @@ const PROGRESS_TRACK_LABELS = {
  * listOpenProgressTracks) are listed each by name; without them, the fight's
  * last-set position (issue #322 V03 — position is per character).
  *
+ * The vow a track serves is named as it stands now, by its link's id first
+ * (openThreads.trackVowName), as [2.6] and the Progress Tracks and Session
+ * panels name it: `linkedVowName` is the name the vow had when it was linked,
+ * so a vow renamed since kept its old name here while the world snapshot in
+ * the same request had the new one (known-issues TRACK-VOW-NAME-SNAPSHOT-IN-4J).
+ * A link with no id — a fight linked at its threshold card before the card
+ * carried the vow's id — keeps its name.
+ *
  * @param {Array<{ type: string, label: string, rank?: string, ticks?: number, objective?: string|null,
  *   combatState?: string|null, characterPositions?: Array<{ name: string, position: string }>,
- *   linkedVowName?: string|null }>} tracks
+ *   linkedVowId?: string|null, linkedVowName?: string|null }>} tracks
  * @returns {string}
  */
 function formatProgressTracksBlock(tracks) {
@@ -3631,6 +3718,7 @@ function formatProgressTracksBlock(tracks) {
     .filter(t => PROGRESS_TRACK_LABELS[t?.type] && typeof t?.label === 'string' && t.label.trim() && !t.completed)
     .slice(0, 6);
   if (!list.length) return '';
+  const vows = list.some(t => typeof t.linkedVowId === 'string' && t.linkedVowId) ? tableVows() : [];
   const lines = list.map(t => {
     const boxes = Math.max(0, Math.min(10, Math.floor((Number(t.ticks) || 0) / 4)));
     const bits  = [[t.rank, `${boxes}/10 progress`].filter(Boolean).join(', ')];
@@ -3640,11 +3728,12 @@ function formatProgressTracksBlock(tracks) {
       .filter(e => typeof e?.name === 'string' && e.name.trim() && positionText[e.position]);
     if (own.length) bits.push(`positions: ${own.map(e => `${e.name.trim()} ${positionText[e.position]}`).join(', ')}`);
     else if (positionText[t.combatState]) bits.push(`position: ${positionText[t.combatState]}`);
-    if (typeof t.linkedVowName === 'string' && t.linkedVowName.trim()) {
+    const vowName = String(trackVowName(t, vows) ?? '').trim();
+    if (vowName) {
       // An expedition or a scene challenge can serve a vow too (issue #353 R3).
       bits.push(t.type === 'combat'
-        ? `serves the vow "${t.linkedVowName.trim()}" — winning it is a milestone on that vow`
-        : `serves the vow "${t.linkedVowName.trim()}" — seeing it through is a step toward that vow`);
+        ? `serves the vow "${vowName}" — winning it is a milestone on that vow`
+        : `serves the vow "${vowName}" — seeing it through is a step toward that vow`);
     }
     return `- ${PROGRESS_TRACK_LABELS[t.type]}: ${t.label.trim()} — ${bits.join('; ')}`;
   });
@@ -4381,6 +4470,26 @@ function inTheNamesNow(text, nameChanges) {
   const changes = Array.isArray(nameChanges) ? nameChanges : [];
   if (!text || !changes.length) return text;
   return writeNewNames(text, changes, { otherNames: actorNames() });
+}
+
+/**
+ * What writes a scene's texts in the names the table uses now — the changes
+ * given (the narrator's extras: the store's), else campaignState's — read
+ * once for the texts of one block: each text with every changed name written
+ * as its new one (nameChanges.js writeNewNames; the stored text is not
+ * changed), and as it is with no change. Read by THE SCENE's frame
+ * (sceneForReading) and by the truths and state lines (buildLedgerBlock).
+ *
+ * @param {Array|null|undefined} nameChanges
+ * @param {Object|null} campaignState
+ * @returns {(text: string) => string}
+ */
+function namesNowWriter(nameChanges, campaignState) {
+  const changes = Array.isArray(nameChanges) ? nameChanges
+    : Array.isArray(campaignState?.nameChanges) ? campaignState.nameChanges : [];
+  if (!changes.length) return (text) => text;
+  const otherNames = actorNames();
+  return (text) => (typeof text === 'string' && text ? writeNewNames(text, changes, { otherNames }) : text);
 }
 
 /**

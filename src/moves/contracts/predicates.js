@@ -19,7 +19,9 @@
  *                               line and (slice 6) to the reader
  *   premise(situation, reading) → what a line that sets about the move takes
  *                               for granted that is not so, and what the
- *                               narration must never show of it
+ *                               narration must never show of it (`never`) —
+ *                               and, where the line's own act stands all the
+ *                               same, what of it is told as made (`made`)
  *   hard                      → nothing for the move to act on: refused, no
  *                               override. Soft: the sheet says the move would
  *                               change nothing — a typed line is narrated and
@@ -201,7 +203,14 @@ export const OPEN_FIGHT = pre({
       ? `the fight is offered, not begun — ${nameOf(s)} has not pressed ⚔ Begin the fight on its card`
       : "no fight is under way";
   },
-  premise: () => ({ claim: "a fight under way", never: "a blow struck, a shot fired or a foe engaged in a fight" }),
+  // What is never so is a fight already under way; the line's own shot or blow
+  // is made (`made`), as [state] and [fight] tell it (issue #404,
+  // PLAYERS-SHOTS-UNDONE). It read "never a blow struck, a shot fired or a foe
+  // engaged in a fight", beside [state]'s "A shot or a blow the player's own
+  // line makes is made", and long haul 12's a27 held the player's return fire
+  // back (issue #407, FIGHT-PREMISE-FORBIDS-THE-SHOT).
+  premise: () => ({ claim: "a fight under way", never: "blows landing, a foe hit, damaged or hurt",
+    made: "A shot or a blow the player's own line makes is made, as the line says, its effect left open." }),
   offer: (s, r) => (r?.targetId || (s?.tracks?.fightsOffered ?? []).length ? null : "enter_the_fray"),
 });
 

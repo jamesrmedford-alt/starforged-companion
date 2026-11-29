@@ -3206,8 +3206,13 @@ async function applyOutcomeEffects({
       // fight, so no card was posted and no second fight begun).
       const existing = selectCombatTrack(await listProgressTracks(), moveTarget, { soleFallback: false });
       if (!existing || existing.completed) {
-        const vowNames = (readVows(speakerActor) ?? [])
-          .filter(v => v && !v.completed).map(v => v.name).filter(Boolean);
+        // The vows the fight may serve, each by its id across copies (its
+        // `vowId`, else its Item id) and its name: the card's press links the
+        // fight to the one chosen by its id (SCENE-VOW-THRESHOLD-LINK-BY-NAME).
+        const vows = (readVows(speakerActor) ?? [])
+          .filter(v => v && !v.completed && v.name)
+          .map(v => ({ id: v.vowId ?? v.id ?? null, name: v.name }))
+          .filter(v => v.id);
         // Posted after the Enter the Fray's roll card, which it follows
         // (known-issues FIGHT-COMMIT-CARD-AFTER-THE-ROLL): above the roll, it
         // read as a choice the roll had already made, and the long haul's
@@ -3216,7 +3221,7 @@ async function applyOutcomeEffects({
         out.afterMoveCard.push(() => postCombatThresholdCard({
           label:         moveTarget ?? "the enemy",
           suggestedRank: interpretation?.combatRank,
-          vowNames,
+          vows,
           position:      next.combatPosition ?? null,
           actorId:       speakerActor?.id ?? null,
           resolutionId:  resolution._id ?? null,
@@ -3331,12 +3336,18 @@ async function applyOutcomeEffects({
     }
   }
 
-  // Aid Your Ally in a fight: the ally's own position (issue #325 W17).
+  // Aid Your Ally in a fight: the ally's own position (issue #325 W17). An
+  // ally gone since the move takes none, and the card says so in the words
+  // its +1 and momentum use (issue #407, ALLY-COMBAT-POSITION-GONE-NO-LINE). An
+  // upgrade holds to the fight its card named: over, there is none.
   const allyPosition = next.allyCombatPosition ?? null;
-  if (allyPosition && allyPosition !== (orig.allyCombatPosition ?? null) && isPlayerCharacterActor(allyActor)) {
+  const allyMoved = !!allyPosition && allyPosition !== (orig.allyCombatPosition ?? null);
+  if (allyMoved && allyGone) {
+    notApplied.push(`${allyPosition === "in_control" ? "in control" : "in a bad spot"} for the character ${rollerActor?.name ?? "the roller"} aided — ${payoffReasonWords("no-pc", { final: true })}`);
+  } else if (allyMoved && isPlayerCharacterActor(allyActor)) {
     try {
-      const fight = out.moveFight ?? selectCombatTrack(await listProgressTracks(), moveTarget,
-        { trackId: interpretation?.moveTargetId ?? null });
+      const fight = out.moveFight ?? (upgrade ? null : selectCombatTrack(await listProgressTracks(), moveTarget,
+        { trackId: interpretation?.moveTargetId ?? null }));
       if (fight) {
         await applyCombatPositionToTrack(fight.id, allyPosition, allyActor);
         applied.push(`${allyActor.name} ${allyPosition === "in_control" ? "in control" : "in a bad spot"}`);
@@ -6601,10 +6612,10 @@ async function postExpeditionFinishCard({ track, legacyTicks }) {
 
 // ── Combat threshold (#241): offer Enter the Fray vs. a way out ──────────────
 
-async function postCombatThresholdCard({ label, suggestedRank, vowNames, position = null, actorId = null, resolutionId = null }) {
+async function postCombatThresholdCard({ label, suggestedRank, vows = [], position = null, actorId = null, resolutionId = null }) {
   try {
     const card = await ChatMessage.create({
-      content: buildCombatThresholdHtml({ label, suggestedRank, vowNames, position }),
+      content: buildCombatThresholdHtml({ label, suggestedRank, vows, position }),
       // position/actorId: Enter the Fray's own outcome position (in control on
       // a strong hit, bad spot on a miss) rides here — the combat track doesn't
       // exist yet when the consequence fires, so createCombatTrackFromThreshold
@@ -6628,10 +6639,11 @@ async function postCombatThresholdCard({ label, suggestedRank, vowNames, positio
 }
 
 // GM-side: create (or resume) the combat track from a threshold choice, carrying
-// the chosen rank, objective, the vow it serves, and Enter the Fray's carried
+// the chosen rank, objective, the vow it serves — by its id across copies and
+// its name (SCENE-VOW-THRESHOLD-LINK-BY-NAME) — and Enter the Fray's carried
 // opening position. Reuses applyCombatProgress so a double-click resumes the
 // same fight instead of duplicating it. Exported so Quench can drive it.
-export async function createCombatTrackFromThreshold({ label, rank, vowName, objective, position = null, actorId = null }) {
+export async function createCombatTrackFromThreshold({ label, rank, vowName, vowId = null, objective, position = null, actorId = null }) {
   const result = await applyCombatProgress(
     {
       moveTarget:    label ?? "the enemy",
@@ -6639,6 +6651,7 @@ export async function createCombatTrackFromThreshold({ label, rank, vowName, obj
       markCount:     0,
       objective:     objective || null,
       linkedVowName: vowName || null,
+      linkedVowId:   vowId || null,
       beginsFight:   true,    // a new foe is a new fight, whatever else is open (issue #321 U16)
     },
     {
@@ -6693,10 +6706,18 @@ function registerCombatThresholdHook() {
     for (const { btn, choice } of wired) {
       btn.addEventListener("click", async (event) => {
         event.preventDefault(); event.stopPropagation();
+        // The vow chosen: by its id on a card that offers each vow by it
+        // (its option names it, `data-vow-name`), else by the name a card
+        // posted before offers (SCENE-VOW-THRESHOLD-LINK-BY-NAME).
+        const vowSelect = root.querySelector('.sf-threshold-vow');
+        const vowValue  = vowSelect?.value || "";
+        const vowOption = vowValue ? [...(vowSelect?.querySelectorAll('option') ?? [])].find(o => o.value === vowValue) ?? null : null;
+        const vowNamed  = vowOption?.dataset?.vowName ?? null;
         const input = {
           rank:      root.querySelector('.sf-threshold-rank')?.value
                      || root.querySelector('.sf-combat-threshold')?.dataset?.suggestedRank,
-          vowName:   root.querySelector('.sf-threshold-vow')?.value || "",
+          vowId:     vowNamed ? vowValue : "",
+          vowName:   vowNamed || vowValue,
           objective: root.querySelector('.sf-threshold-objective')?.value || "",
         };
         for (const b of buttons) b.disabled = true;
@@ -7471,10 +7492,10 @@ export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = fal
   }
 }
 
-/** payFulfilledVowNative's payoff, once its claim is held. */
 /** A fulfilment's deepen is the fulfilment's (the session record's `by`, D12) — its Retry's too. */
 const FULFIL_DEEPEN_BY = Object.freeze({ move: "fulfill_your_vow", res: null });
 
+/** payFulfilledVowNative's payoff, once its claim is held. */
 async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res = null }) {
   // The paid flag is the durable claim: nothing is paid until it has landed
   // on a copy (issue #309 N05). A refusal used to be swallowed and the steps

@@ -21,9 +21,11 @@
  * table's updateActor hooks carrying it; then a line of play that still calls
  * her "Vey".
  *
- * S14.request.binds is marked known (WHAT-BINDS-KEEPS-OLD-NAMES): WHAT BINDS
- * writes a fact's subject by the card's new name, and the fact's own words as
- * they were filed — a13's "promised Tamsin Vey…" stays in what binds. The
+ * S14.request.binds held once WHAT-BINDS-KEEPS-OLD-NAMES was mended (issue
+ * #407): WHAT BINDS wrote a fact's subject by the card's new name, and the
+ * fact's own words as they were filed — a13's "promised Tamsin Vey…" stood in
+ * what binds. Each truth's and state's words are now written in the names the
+ * table uses now as they are read; the stored words are not changed. The
  * control plays the same beats with no rename: then no check of the contract
  * holds, so none is met by a request that could never fail it.
  */
@@ -104,12 +106,20 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
       + `The old name cut short is the old name too: for "${S.values.oldShort}" write "${S.values.newShort}".`);
   });
 
-  it('played through the pipeline, its contract holds: the next request names her as she is now and says the name changed (what binds keeps the old name: known)', async () => {
+  it('played through the pipeline, its contract holds: the next request names her as she is now, says the name changed, and what binds names her by it too', async () => {
     await play();
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
-    // What binds holds her facts — her card's under its new name: the known check has her lines to read.
-    expect(sectionOf(sit.views().request.next, 'WHAT BINDS')).toContain(`  ${S.values.new} — ${MANIFEST}`);
+    // What binds holds her facts — her card's under its new name, and a13's
+    // words, which name her, in the name the table uses now.
+    const binds = sectionOf(sit.views().request.next, 'WHAT BINDS');
+    expect(binds).toContain(`  ${S.values.new} — ${MANIFEST}`);
+    expect(binds).toContain(`  Mira Kestrel — promised ${S.values.new} she would be back before the next tide of cargo (the player)`);
+    // …and what the narration described of her stall: a state's own words too.
+    expect(sit.views().request.next).toContain(`at ${S.values.new}'s counter`);
+    expect(sit.views().request.next).not.toContain(`at ${S.values.old}'s counter`);
+    // Written so as it is read: the record keeps a13's words as they were filed.
+    expect(sit.views().record.next).toContain(`Mira Kestrel — promised ${S.values.old} she would be back before the next tide of cargo`);
   }, 60_000);
 
   it('control: with her card never renamed, no check of the contract holds — the request knows her only as Tamsin Vey', async () => {

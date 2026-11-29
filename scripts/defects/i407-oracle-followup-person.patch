@@ -1,0 +1,17 @@
+Defect: the oracle follow-up is given no [person] line, in its message or its check — a draft that calls the character by name posts (ORACLE-FOLLOWUP-THIRD-PERSON)
+Tests: tests/unit/setPieceToldAsYou.test.js tests/unit/roundAndOracleNarrationsChecked.test.js tests/unit/situationOracleAcrossABreak.test.js
+Catches: none of a mode that is no beat of play
+Catches: a draft that names the roller's character outside speech is asked once more
+Catches: its contract holds
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -1227,7 +1227,6 @@
+     // character is "you", as a beat of play's is (issue #407,
+     // ORACLE-FOLLOWUP-THIRD-PERSON — all five live replies to situation S8's
+     // request named her outside speech, "Mira Kestrel's console crackles").
+-    out.push(...you());
+   } else if (mode === "set-piece") {
+     const words = Array.isArray(material?.words) ? material.words.filter(w => typeof w === "string" && w) : [];
+     if (words.length) {

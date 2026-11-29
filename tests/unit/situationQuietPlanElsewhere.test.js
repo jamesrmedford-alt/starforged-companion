@@ -14,6 +14,10 @@
  * there — and a32 put her at the next berth. Played here: her agenda filed
  * and quiet for three scenes, the record last having her at Hollow Spire, the
  * characters at Bleakhold Station; a29's line, its recorded reading and reply.
+ * Her card says where she is too (S11.request.cardPlace): depth 2's second
+ * asking set "Tamsin Vey's stall" at Bleakhold while her card, the snapshot's,
+ * said only "location: at her ledger stall (Session 1)" — it is given Hollow
+ * Spire now (LAST-KNOWN-SPOT-WITH-NO-PLACE).
  * The control puts her at Bleakhold Station: the same plan is then brought
  * back — the contract's "lacks" is not met by a request that could never ask.
  */

@@ -194,7 +194,6 @@ const UNRECORDED = {
   'factContinuity.command':    'truth.set / truth.struck / name.changed at the ledger save',
   'oracle.narrate':            'its narration card (narration)',
   'oracle.forgetResult':       'an X-Card\'s take-back of an oracle result',
-  'repair.apply':              'sheet.changed',
   'payThePrice.advanceClocks': 'clock.advanced',
   'payThePrice.suffer':        'sheet.changed',
   'forcedMove.hold':           'a handover of held forced moves between GMs — no play',

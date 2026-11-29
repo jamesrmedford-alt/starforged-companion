@@ -1,0 +1,16 @@
+Defect: [4j] OPEN PROGRESS TRACKS names the vow a track serves by the name it was linked under — a vow renamed on the sheet since keeps its old name there (TRACK-VOW-NAME-SNAPSHOT-IN-4J)
+Tests: tests/unit/narratorProgressTracks.test.js
+Catches: the vow a track serves is named as it stands now, by its link's id
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -3720,7 +3720,7 @@
+       .filter(e => typeof e?.name === 'string' && e.name.trim() && positionText[e.position]);
+     if (own.length) bits.push(`positions: ${own.map(e => `${e.name.trim()} ${positionText[e.position]}`).join(', ')}`);
+     else if (positionText[t.combatState]) bits.push(`position: ${positionText[t.combatState]}`);
+-    const vowName = String(trackVowName(t, vows) ?? '').trim();
++    const vowName = String(t.linkedVowName ?? '').trim();
+     if (vowName) {
+       // An expedition or a scene challenge can serve a vow too (issue #353 R3).
+       bits.push(t.type === 'combat'

@@ -15,7 +15,10 @@
  * whether anyone was left alive aboard (a46: likely, 54, YES); its request
  * carried X-CARD — REDIRECT, and its narration told "A hand, gloved and
  * unsteady, slaps once against her cracked viewport". Issue #404 made the
- * redirect say that the first image to come back is likely the removed one.
+ * redirect say that the first image to come back is likely the removed one;
+ * issue #407 measured that sentence on S18's kept request, found it brought
+ * the image back more often, cut it, and asks an oracle follow-up under the
+ * redirect to say its answer in one plain sentence, with no picture.
  * Played here: the fight won from its card's ⚔ (a39), a41's line with its
  * recorded reading, dice and reply; `!x` from Pat's client and `!x clear`
  * from the GM's; a42's `@scene` with its reply; a46's `!oracle` with its
