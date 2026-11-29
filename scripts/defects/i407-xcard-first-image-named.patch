@@ -1,6 +1,6 @@
 Defect: issue #407 XCARD-IMAGE-RETURNS — the X-Card's redirect keeps issue #404's sentence that the first image to come to mind is likely the one removed (measured on S18's kept request: with it the removed image came back 6 times in 15, without it 2)
 Tests: tests/unit/narrationSeamsRound11.test.js tests/unit/situationXCardBeatAfter.test.js
-Catches: the redirect does not name the risk; S18's contract holds (S18.request.noFirstImage)
+Catches: the redirect does not name the risk
 
 diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
 index fab3dd85..f3145611 100644
