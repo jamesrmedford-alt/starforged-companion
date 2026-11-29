@@ -311,7 +311,12 @@ export function OPEN_VOW({ own = false } = {}) {
         // read, it was deleted before the roll (issue #306 R06, #321 U02 —
         // the track-gone guard this replaces). The party unread: unknown.
         const vow = own ? (s.roller.vows ?? []).find(v => v.itemId === r.targetId || v.vowId === r.targetId) : anyVowById(s, r.targetId);
-        if (vow) return !vow.completed;
+        // The vow a hit rolled on the system's sheet names (`rolledOnSheet`,
+        // index.js registerNativeFulfilConsequenceHook): ticked complete by
+        // hand before the roll, it is still that roll's to pay — unless it was
+        // forsaken, or its fulfilment is paid already (the maintainer,
+        // 2026-11-29; issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
+        if (vow) return !vow.completed || (r.rolledOnSheet === true && !vow.forsaken && !vow.paid);
         return own || Array.isArray(s?.party) ? false : null;
       }
       return open.length > 0;

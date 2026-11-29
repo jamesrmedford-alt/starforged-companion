@@ -183,7 +183,9 @@ const MECHANICAL = /\b(bot|drone|droid|robot|automaton|android|mech|construct|pr
  * companions, vehicles, vows and connections — every list as read, null when
  * it could not be (unknown is never nothing). Vows and connections keep the
  * closed and the severed ones, with their ids: a reason names a vow "already
- * fulfilled", and a move names its target by id. `own`: the roller — the
+ * fulfilled", and a move names its target by id; a vow's `paid` is its
+ * fulfilment's payoff claimed (readVows), what tells a vow ticked complete by
+ * hand from one fulfilled (OPEN_VOW's sheet roll). `own`: the roller — the
  * others at the table are read for their meters, impacts and vows alone.
  *
  * @param {Actor} actor — a player character
@@ -211,7 +213,7 @@ function readRoller(actor, { campaignState, people, own }) {
   try {
     roller.vows = readVows(actor).map(v => ({
       vowId: v.vowId ?? null, itemId: v.id ?? null, name: clean(v.name), rank: clean(v.rank), ticks: ticksOf(v.ticks),
-      completed: v.completed === true, forsaken: v.forsaken === true, shared: v.shared === true,
+      completed: v.completed === true, forsaken: v.forsaken === true, paid: v.paid === true, shared: v.shared === true,
       linkedConnectionName: clean(v.linkedConnectionName) || null,
     }));
   } catch (err) { unread("vows", err); }

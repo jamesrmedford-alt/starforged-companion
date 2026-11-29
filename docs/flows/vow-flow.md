@@ -730,11 +730,21 @@ presses still ask: the sheet may change between. An upgrade's raise of the
 card's milestone count finds no ⚑ on a card that never offered one, and
 raises nothing (`upgradeFightVowMilestone`). A vow's progress
 roll made **on the sheet** asks the gate before its payoff
-(`index.js registerNativeFulfilConsequenceHook` → `payNativeProgressRoll`):
-with no open vow, nothing is paid, and the GMs are whispered "No payoff" and
-why (it was a debug line; the roll on the sheet stands). The sheet's own
-ticks and the Progress Tracks panel are the table's hand and are never asked
-(D7).
+(`index.js registerNativeFulfilConsequenceHook` → `payNativeProgressRoll`),
+of the vow it rolled — the roller's own vow of the roll's exact name, by its
+Item id (`sheetRolledVowReading`, `resolveVowItemCopies`' `ownOnly`), which
+the payoff then pays by that id. A refusal pays nothing, and the GMs are
+whispered "No payoff" and why (it was a debug line; the roll on the sheet
+stands). A hit's reading is `rolledOnSheet`: a vow ticked complete by hand
+before its roll, neither forsaken nor paid (readVows' `paid`, the
+`fulfilPaid` claim), is still that roll's to pay — the maintainer's decision
+(issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL); asked of no vow, it paid
+nothing when no other vow was open, and paid a forsaken vow when one was. A
+second roll of it is told it "is fulfilled"; a forsaken one "was forsaken".
+A miss is not `rolledOnSheet`, so a vow ticked by hand is offered no
+recommit, whose press refuses a closed vow (`performVowRecommit`). The
+sheet's own ticks and the Progress Tracks panel are the table's hand and are
+never asked (D7).
 
 **Pipeline path** (typed, victory-card button, suggestion button, or a
 "Which vow?" pick):
@@ -823,7 +833,9 @@ progress roll, never burned or improved, so no upgrade retires the offer. A miss
 rolled on the sheet gets the same offer, for the roller's vow Item of the
 roll's name (`registerNativeFulfilConsequenceHook` → `offerSheetMissRecommit`,
 issue #331 X62 — the hook acted on hits only, so the player recommitted by
-hand on every copy).
+hand on every copy) — an open vow's: the move gate, asked of the vow the roll
+names, refuses one already closed (ticked by hand, forsaken, fulfilled), whose
+recommit's press would refuse it (issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
 
 **Native-sheet path**: the vendor progress-roll card is narrated where a Claude
 key lives (`registerNativeProgressRollHook` → `nativeRollNarratesHere`, the
@@ -844,9 +856,11 @@ as above (SHEET-ROLL-KEYLESS-ROUND): the canonical GM hands its outcome to the d
 ready, `READING_KIND.SHEET_ROLL` carrying the outcome's narration input
 (`round.enterSheetRoll`), never rolled again — or holds it for the next round;
 the round's one narration tells it. The canonical GM applies consequences
-(`registerNativeFulfilConsequenceHook` → `shouldPayFulfilledVow` → full
-`payFulfilledVowNative` with `actorId` = the roll card's speaker, which here
-also pays quests legacy — from the roller's vow's rank). Both hooks act only
+(`registerNativeFulfilConsequenceHook` → the move gate, of the vow the roll
+names → `shouldPayFulfilledVow` → full `payFulfilledVowNative` with `actorId`
+= the roll card's speaker and `itemId` = that vow's Item, which here also
+pays quests legacy — from the roller's vow's rank; a vow ticked complete by
+hand before its roll is paid, once — issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL). Both hooks act only
 on a player character's roll (`rolledByPlayerCharacter`; a debug line
 otherwise): an NPC or connection card carries the full sheet (FOLDER-002),
 and a GM's roll of an NPC's own vow there paid the crew's sole open vow

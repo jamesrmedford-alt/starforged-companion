@@ -7354,15 +7354,50 @@ function registerNativeFulfilConsequenceHook() {
       // Its payoff is the move's: the gate is asked first (overhaul 4, design
       // §6.2) — a vow already closed, a bond already forged, someone who is
       // no connection of the roller's pays nothing, and the GMs are told why
-      // (it was a debug line; the roll on the sheet stands).
+      // (it was a debug line; the roll on the sheet stands). A Fulfill Your
+      // Vow is asked of the vow it rolled, by its id (sheetRolledVowReading).
+      const rolled = sheetRolledVowReading(moveId, parsed, actorId);
       void import("./moves/contracts/pressGate.js")
-        .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null }, sheetRoll: true, label: "native progress roll" }))
-        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId); })
+        .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null, ...rolled },
+          sheetRoll: true, label: "native progress roll" }))
+        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId, { itemId: rolled.targetId ?? null }); })
         .catch(err => console.warn(`${MODULE_ID} | native progress roll: its payoff failed:`, err?.message ?? err));
     } catch (err) {
       console.warn(`${MODULE_ID} | native-fulfil hook failed:`, err?.message ?? err);
     }
   });
+}
+
+/**
+ * The vow a Fulfill Your Vow rolled on the system's sheet is asked of the move
+ * gate by (registerNativeFulfilConsequenceHook): the roller's own vow of the
+ * roll's exact name — the roll card names its Item as the sheet does
+ * (resolveVowItemCopies' `ownOnly`, as sheetRolledVowIds) — by its Item id.
+ * Asked of no vow, the gate let the payoff through whenever any vow was open,
+ * so a forsaken vow rolled beside an open one was paid, and refused it when
+ * none was, so a vow ticked complete by hand before its roll paid nothing. A
+ * roll whose outcome pays is `rolledOnSheet`: a vow ticked by hand, neither
+ * forsaken nor paid, is still that roll's to pay (the maintainer, 2026-11-29;
+ * issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL). A miss is not — its recommit
+ * offer's press refuses a closed vow (performVowRecommit), so none is offered.
+ * Empty for another move, or a vow of that name the roller does not hold (the
+ * gate is asked by the name alone, as before).
+ *
+ * @param {string} moveId
+ * @param {Object} parsed — parseIronswornProgressRoll's
+ * @param {string|null} actorId — the PC who rolled
+ * @returns {{ targetId?: string, rolledOnSheet?: true }}
+ */
+function sheetRolledVowReading(moveId, parsed, actorId) {
+  if (moveId !== "fulfill_your_vow" || !actorId) return {};
+  try {
+    const item = resolveVowItemCopies(parsed?.source, { actorId, ownOnly: true }).primary?.item ?? null;
+    if (typeof item?.id !== "string" || !item.id) return {};
+    return { targetId: item.id, ...(shouldPayFulfilledVow({ moveId, outcome: parsed.outcome }) ? { rolledOnSheet: true } : {}) };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | native-fulfil: the vow "${parsed?.source ?? "?"}" could not be read — the gate is asked by its name:`, err?.message ?? err);
+    return {};
+  }
 }
 
 /**
@@ -7373,11 +7408,12 @@ function registerNativeFulfilConsequenceHook() {
  * @param {string} moveId — "fulfill_your_vow" | "forge_a_bond" | another progress move
  * @param {Object} parsed — parseIronswornProgressRoll's
  * @param {string|null} actorId — the PC who rolled
+ * @param {{ itemId?: string|null }} [opts] — the vow Item the gate was asked of (sheetRolledVowReading)
  */
-function payNativeProgressRoll(moveId, parsed, actorId) {
+function payNativeProgressRoll(moveId, parsed, actorId, { itemId = null } = {}) {
   if (shouldPayFulfilledVow({ moveId, outcome: parsed.outcome })) {
-    // Their copy gets the reward.
-    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId }).catch(err =>
+    // Their copy gets the reward — the vow the gate was asked of, by its id.
+    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId, itemId }).catch(err =>
       console.warn(`${MODULE_ID} | native-fulfil consequence failed:`, err?.message ?? err));
   } else if (shouldForgeBond({ moveId, outcome: parsed.outcome })) {
     // BOND-NATIVE-FORGE fix — a Forge a Bond rolled on the vendor sheet

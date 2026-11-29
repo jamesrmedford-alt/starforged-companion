@@ -612,7 +612,7 @@ function readGrantedRewards(actor) {
  * convention explicit.
  *
  * @param {Actor} actor
- * @returns {Array<{ id, name, rank, progress, ticks, completed, forsaken, isBackground, shared, clock, vowId, linkedConnectionName }>}
+ * @returns {Array<{ id, name, rank, progress, ticks, completed, forsaken, paid, isBackground, shared, clock, vowId, linkedConnectionName }>}
  */
 export function readVows(actor) {
   const items = actor?.items?.contents ?? actor?.items ?? [];
@@ -644,6 +644,12 @@ export function readVows(actor) {
       // stamps on every copy) — a card refusing a closed vow words by it
       // (issue #345 AA51).
       forsaken:     v.flags?.[MODULE_ID]?.forsaken === true,
+      // Its fulfilment paid — the payoff's claim (index.js
+      // payFulfilledVowNative stamps `fulfilPaid` on every copy). A vow ticked
+      // complete by hand on the sheet is closed and not yet paid: its own
+      // sheet roll still pays it (moves/contracts/predicates.js OPEN_VOW,
+      // issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
+      paid:         v.flags?.[MODULE_ID]?.fulfilPaid === true,
       isBackground: i === bgIdx,
       // The shared inciting vow (its copies on every PC): the campaign's first
       // quest. "Is a quest in play?" (session/openThreads.js questVows, issue
