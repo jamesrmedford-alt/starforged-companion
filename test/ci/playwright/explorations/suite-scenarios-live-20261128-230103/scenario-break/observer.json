@@ -1,0 +1,2956 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "5 of 5 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 5,
+      "done": 5,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "xDhSLcSSSIyiflFb",
+          "timestamp": 1795908395108
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "mBuHIBAmKVtVj49P",
+          "timestamp": 1795908417370
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": "sc-46408cbb",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": "sc-46408cbb",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-46408cbb",
+          "frame": {
+            "location": "the briefing room aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira plans the search alone in the briefing room, playing both sides of the table.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-46408cbb",
+            "updatedAt": 1795908430171,
+            "narrationId": "nar-417d15ce6fce44c4"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-46408cbb",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 2553
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "liPJi03VtAxCRJ2C",
+          "timestamp": 1795908422841,
+          "lifecycle": true
+        },
+        {
+          "id": "r8cueOz80dxO0kcE",
+          "timestamp": 1795908430175,
+          "narration": {
+            "narrationId": "nar-417d15ce6fce44c4"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": "sc-46408cbb",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": "sc-46408cbb",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-46408cbb",
+          "frame": {
+            "location": "the customs hatch at Hollow Spire",
+            "present": [
+              "Mira Kestrel",
+              "customs clerk"
+            ],
+            "situation": "Mira questions the customs clerk at the hatch about the drifting cutter, and he wants to know who is asking and who pays.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "question": "did anyone come off the drifting cutter",
+            "sceneId": "sc-46408cbb",
+            "updatedAt": 1795908449610,
+            "narrationId": "nar-6d30ff2971454b97",
+            "previous": {
+              "location": "the briefing room aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira plans the search alone in the briefing room, playing both sides of the table.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-46408cbb",
+              "updatedAt": 1795908430171,
+              "narrationId": "nar-417d15ce6fce44c4"
+            },
+            "questionBeats": 0
+          },
+          "truths": [
+            {
+              "id": "tr-fb42d866",
+              "subject": "customs clerk",
+              "fact": "stands at the hatch checking arrivals; says nobody came off the drifting cutter",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6d30ff2971454b97",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-6d30ff2971454b97"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-46408cbb",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 4561
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "bQNjrVX8eNUZwvjZ",
+          "timestamp": 1795908444636
+        },
+        {
+          "id": "7Yxvw025eqy1pOnL",
+          "timestamp": 1795908449611,
+          "narration": {
+            "narrationId": "nar-6d30ff2971454b97",
+            "playerText": "I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        },
+        {
+          "id": "zxvmVVtqg8t8xaI3",
+          "timestamp": 1795908454197,
+          "drafts": [
+            {
+              "name": "Customs Clerk",
+              "type": "connection",
+              "status": "pending",
+              "index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": "sc-46408cbb",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": "sc-46408cbb",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-46408cbb",
+          "frame": {
+            "location": "the customs hatch at Hollow Spire",
+            "present": [
+              "Mira Kestrel",
+              "customs clerk"
+            ],
+            "situation": "The clerk admits the log only says nobody came off the cutter, while a light blinks from the drifting hull and shows someone is alive aboard.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "customs clerk",
+                "pronouns": "he/him"
+              }
+            ],
+            "question": "did anyone come off the drifting cutter",
+            "sceneId": "sc-46408cbb",
+            "updatedAt": 1795908470629,
+            "narrationId": "nar-8ca2d63431b64308",
+            "previous": {
+              "location": "the customs hatch at Hollow Spire",
+              "present": [
+                "Mira Kestrel",
+                "customs clerk"
+              ],
+              "situation": "Mira questions the customs clerk at the hatch about the drifting cutter, and he wants to know who is asking and who pays.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "question": "did anyone come off the drifting cutter",
+              "sceneId": "sc-46408cbb",
+              "updatedAt": 1795908449610,
+              "narrationId": "nar-6d30ff2971454b97",
+              "questionBeats": 0,
+              "previous": {
+                "location": "the briefing room aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira plans the search alone in the briefing room, playing both sides of the table.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-46408cbb",
+                "updatedAt": 1795908430171,
+                "narrationId": "nar-417d15ce6fce44c4"
+              }
+            },
+            "questionBeats": 1
+          },
+          "truths": [
+            {
+              "id": "tr-fb42d866",
+              "subject": "customs clerk",
+              "fact": "stands at the hatch checking arrivals; says nobody came off the drifting cutter",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6d30ff2971454b97",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-6d30ff2971454b97"
+              ]
+            },
+            {
+              "id": "tr-3673fedd",
+              "subject": "cutter",
+              "fact": "someone is still alive aboard the drifting cutter; a weak light blinks steadily from it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8ca2d63431b64308"
+              ]
+            },
+            {
+              "id": "tr-c0a07d24",
+              "subject": "customs clerk",
+              "fact": "knows more about the cutter than he admits; turned a second slate face-down when asked",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8ca2d63431b64308"
+              ]
+            },
+            {
+              "id": "tr-ccd188cf",
+              "subject": "Is anyone left alive aboard the cutter?",
+              "fact": "the oracle answered YES",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-46408cbb",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 7570
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "o0ncLKYvMhaEKqku",
+          "timestamp": 1795908464393
+        },
+        {
+          "id": "rv6K1ncDv3yLajHp",
+          "timestamp": 1795908465041,
+          "oracle": {
+            "answer": "YES",
+            "question": "Is anyone left alive aboard the cutter?"
+          }
+        },
+        {
+          "id": "kME9sfPmdsK0eOEf",
+          "timestamp": 1795908470631,
+          "narration": {
+            "narrationId": "nar-8ca2d63431b64308",
+            "oracleNarrationCard": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": "sc-46408cbb",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": "sc-46408cbb",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-46408cbb",
+          "frame": {
+            "location": "the customs hatch at Hollow Spire",
+            "present": [
+              "Mira Kestrel",
+              "customs clerk"
+            ],
+            "situation": "The clerk admits the log only says nobody came off the cutter, while a light blinks from the drifting hull and shows someone is alive aboard.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "customs clerk",
+                "pronouns": "he/him"
+              }
+            ],
+            "question": "did anyone come off the drifting cutter",
+            "sceneId": "sc-46408cbb",
+            "updatedAt": 1795908470629,
+            "narrationId": "nar-8ca2d63431b64308",
+            "previous": {
+              "location": "the customs hatch at Hollow Spire",
+              "present": [
+                "Mira Kestrel",
+                "customs clerk"
+              ],
+              "situation": "Mira questions the customs clerk at the hatch about the drifting cutter, and he wants to know who is asking and who pays.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "question": "did anyone come off the drifting cutter",
+              "sceneId": "sc-46408cbb",
+              "updatedAt": 1795908449610,
+              "narrationId": "nar-6d30ff2971454b97",
+              "questionBeats": 0,
+              "previous": {
+                "location": "the briefing room aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira plans the search alone in the briefing room, playing both sides of the table.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-46408cbb",
+                "updatedAt": 1795908430171,
+                "narrationId": "nar-417d15ce6fce44c4"
+              }
+            },
+            "questionBeats": 1
+          },
+          "truths": [
+            {
+              "id": "tr-fb42d866",
+              "subject": "customs clerk",
+              "fact": "stands at the hatch checking arrivals; says nobody came off the drifting cutter",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6d30ff2971454b97",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-6d30ff2971454b97"
+              ]
+            },
+            {
+              "id": "tr-3673fedd",
+              "subject": "cutter",
+              "fact": "someone is still alive aboard the drifting cutter; a weak light blinks steadily from it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8ca2d63431b64308"
+              ]
+            },
+            {
+              "id": "tr-c0a07d24",
+              "subject": "customs clerk",
+              "fact": "knows more about the cutter than he admits; turned a second slate face-down when asked",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8ca2d63431b64308"
+              ]
+            },
+            {
+              "id": "tr-ccd188cf",
+              "subject": "Is anyone left alive aboard the cutter?",
+              "fact": "the oracle answered YES",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8ca2d63431b64308",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-46408cbb",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 7570
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "fcLbj4K3CPQaCmLA",
+          "timestamp": 1795908486942
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "after-session-1",
+      "session": {
+        "active": false,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Is anyone left alive aboard the cutter?: the oracle answered YES",
+            "fact": "the oracle answered YES",
+            "narrationId": "nar-8ca2d63431b64308"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "g0AnbDfCRO3Bvqwf",
+              "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "chronicle": [],
+          "recap": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. You then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said. You hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet. As play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "recapCache": {
+            "text": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter.\n\nYou then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said.\n\nYou hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet.\n\nAs play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+            "cites": [
+              [
+                [
+                  "s1-2",
+                  "now-3"
+                ],
+                [
+                  "s1-2"
+                ]
+              ],
+              [
+                [
+                  "s1-3",
+                  "s1-4"
+                ],
+                [
+                  "s1-2",
+                  "s1-3",
+                  "s1-4"
+                ]
+              ],
+              [
+                [
+                  "now-2"
+                ]
+              ],
+              [
+                [
+                  "now-1",
+                  "now-3"
+                ]
+              ]
+            ],
+            "madeAt": "2026-11-28T23:28:23.379Z"
+          }
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 10930
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "g0AnbDfCRO3Bvqwf",
+            "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "chronicle": [],
+        "recap": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. You then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said. You hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet. As play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "recapCache": {
+          "text": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter.\n\nYou then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said.\n\nYou hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet.\n\nAs play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+          "cites": [
+            [
+              [
+                "s1-2",
+                "now-3"
+              ],
+              [
+                "s1-2"
+              ]
+            ],
+            [
+              [
+                "s1-3",
+                "s1-4"
+              ],
+              [
+                "s1-2",
+                "s1-3",
+                "s1-4"
+              ]
+            ],
+            [
+              [
+                "now-2"
+              ]
+            ],
+            [
+              [
+                "now-1",
+                "now-3"
+              ]
+            ]
+          ],
+          "madeAt": "2026-11-28T23:28:23.379Z"
+        }
+      },
+      "cards": [
+        {
+          "id": "cnug51O3X7UNTa62",
+          "timestamp": 1795908492214,
+          "lifecycle": true
+        },
+        {
+          "id": "4xiWrjCHeoc2RxKK",
+          "timestamp": 1795908500397,
+          "narration": {
+            "narrationId": "nar-8f686b88738d4323"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a7",
+      "phase": "after-session-1",
+      "session": {
+        "active": false,
+        "number": 1,
+        "id": "g0AnbDfCRO3Bvqwf",
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 1,
+          "id": "g0AnbDfCRO3Bvqwf",
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Is anyone left alive aboard the cutter?: the oracle answered YES",
+            "fact": "the oracle answered YES",
+            "narrationId": "nar-8ca2d63431b64308"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "g0AnbDfCRO3Bvqwf",
+              "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "chronicle": [],
+          "recap": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. You then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said. You hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet. As play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "recapCache": {
+            "text": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter.\n\nYou then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said.\n\nYou hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet.\n\nAs play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+            "cites": [
+              [
+                [
+                  "s1-2",
+                  "now-3"
+                ],
+                [
+                  "s1-2"
+                ]
+              ],
+              [
+                [
+                  "s1-3",
+                  "s1-4"
+                ],
+                [
+                  "s1-2",
+                  "s1-3",
+                  "s1-4"
+                ]
+              ],
+              [
+                [
+                  "now-2"
+                ]
+              ],
+              [
+                [
+                  "now-1",
+                  "now-3"
+                ]
+              ]
+            ],
+            "madeAt": "2026-11-28T23:28:23.379Z"
+          }
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 10930
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "g0AnbDfCRO3Bvqwf",
+            "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "chronicle": [],
+        "recap": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. You then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said. You hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet. As play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "recapCache": {
+          "text": "The record so far is one session long, and it opens at Hollow Spire. You stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter.\n\nYou then asked the oracle whether anyone was left alive aboard the cutter, and the answer was yes. The record gives no word on who is aboard, and none on what the clerk said.\n\nYou hold one vow: to find the lost colony ship Verity's Hope, an epic undertaking, and no progress is marked on it yet.\n\nAs play stopped you were at Hollow Spire, with health, spirit and supply all full and your momentum still modest.",
+          "cites": [
+            [
+              [
+                "s1-2",
+                "now-3"
+              ],
+              [
+                "s1-2"
+              ]
+            ],
+            [
+              [
+                "s1-3",
+                "s1-4"
+              ],
+              [
+                "s1-2",
+                "s1-3",
+                "s1-4"
+              ]
+            ],
+            [
+              [
+                "now-2"
+              ]
+            ],
+            [
+              [
+                "now-1",
+                "now-3"
+              ]
+            ]
+          ],
+          "madeAt": "2026-11-28T23:28:23.379Z"
+        }
+      },
+      "cards": [
+        {
+          "id": "AVVbja2jOTaTTckC",
+          "timestamp": 1795908514162
+        }
+      ]
+    },
+    {
+      "step": "a8",
+      "phase": "session-2",
+      "session": {
+        "active": true,
+        "number": 2,
+        "id": "poZ8JhKI71CJFPgY",
+        "pendingMove": false,
+        "sceneId": "sc-846c98f2",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 2,
+          "id": "poZ8JhKI71CJFPgY",
+          "pendingMove": false,
+          "sceneId": "sc-846c98f2",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-846c98f2",
+          "frame": {
+            "location": "the dock-side hatch at Hollow Spire",
+            "present": [
+              "Mira Kestrel",
+              "customs clerk"
+            ],
+            "situation": "Mira stands at the customs counter by the hatch, idly looking after it while the clerk's answer hangs.",
+            "pronouns": [
+              {
+                "name": "customs clerk",
+                "pronouns": "he/him"
+              },
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-846c98f2",
+            "updatedAt": 1795908531586,
+            "narrationId": "nar-c07ccbc774e84c6b",
+            "previous": {
+              "location": "",
+              "present": [
+                "customs clerk"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "customs clerk",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-846c98f2",
+              "updatedAt": 1795908527343
+            }
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-846c98f2",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Is anyone left alive aboard the cutter?: the oracle answered YES",
+            "fact": "the oracle answered YES",
+            "narrationId": "nar-8ca2d63431b64308"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "g0AnbDfCRO3Bvqwf",
+              "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "chronicle": [],
+          "recap": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter. You asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that. You hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet. As play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            },
+            {
+              "name": "Session 2 — 2026-11-28",
+              "text": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3.",
+              "own": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3."
+            }
+          ],
+          "recapCache": {
+            "text": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter.\n\nYou asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that.\n\nYou hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet.\n\nAs play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+            "cites": [
+              [
+                [
+                  "s1-2",
+                  "now-3"
+                ],
+                [
+                  "s1-2"
+                ]
+              ],
+              [
+                [
+                  "s1-3",
+                  "s1-4"
+                ],
+                [
+                  "s1-4"
+                ]
+              ],
+              [
+                [
+                  "now-2"
+                ],
+                [
+                  "now-2"
+                ]
+              ],
+              [
+                [
+                  "now-1",
+                  "now-3"
+                ]
+              ]
+            ],
+            "madeAt": "2026-11-28T23:28:41.991Z"
+          }
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 10930
+          },
+          {
+            "name": "Session 2 — 2026-11-28",
+            "sessionId": "poZ8JhKI71CJFPgY",
+            "chars": 5910
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "g0AnbDfCRO3Bvqwf",
+            "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "chronicle": [],
+        "recap": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter. You asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that. You hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet. As play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          },
+          {
+            "name": "Session 2 — 2026-11-28",
+            "text": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3.",
+            "own": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3."
+          }
+        ],
+        "recapCache": {
+          "text": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter.\n\nYou asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that.\n\nYou hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet.\n\nAs play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+          "cites": [
+            [
+              [
+                "s1-2",
+                "now-3"
+              ],
+              [
+                "s1-2"
+              ]
+            ],
+            [
+              [
+                "s1-3",
+                "s1-4"
+              ],
+              [
+                "s1-4"
+              ]
+            ],
+            [
+              [
+                "now-2"
+              ],
+              [
+                "now-2"
+              ]
+            ],
+            [
+              [
+                "now-1",
+                "now-3"
+              ]
+            ]
+          ],
+          "madeAt": "2026-11-28T23:28:41.991Z"
+        }
+      },
+      "cards": [
+        {
+          "id": "kI0L6WukBzRiQvLW",
+          "timestamp": 1795908519309,
+          "lifecycle": true
+        },
+        {
+          "id": "Iz9pnous2ACuDu39",
+          "timestamp": 1795908519617
+        },
+        {
+          "id": "qEKqt7WQyg9B247y",
+          "timestamp": 1795908526156,
+          "narration": {
+            "narrationId": "nar-cc4b0ec78ab2455e"
+          }
+        },
+        {
+          "id": "XuZoKGfBk9J7Z78i",
+          "timestamp": 1795908531587,
+          "narration": {
+            "narrationId": "nar-c07ccbc774e84c6b"
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-2",
+      "session": {
+        "active": true,
+        "number": 2,
+        "id": "poZ8JhKI71CJFPgY",
+        "pendingMove": false,
+        "sceneId": "sc-846c98f2",
+        "locationId": "nYmh3e1SfixySbfg",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 2,
+          "id": "poZ8JhKI71CJFPgY",
+          "pendingMove": false,
+          "sceneId": "sc-846c98f2",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "nYmh3e1SfixySbfg",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "yhohjL5WrVr18c8f",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "Wj3MDExfo2LeYPQJ",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "R0DtQOH1uLrX1yWC",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "nYmh3e1SfixySbfg",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "0RrwZOxIO2vZAsko",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-846c98f2",
+          "frame": {
+            "location": "the dock-side hatch at Hollow Spire",
+            "present": [
+              "Mira Kestrel",
+              "customs clerk"
+            ],
+            "situation": "Mira stands at the customs counter by the hatch, idly looking after it while the clerk's answer hangs.",
+            "pronouns": [
+              {
+                "name": "customs clerk",
+                "pronouns": "he/him"
+              },
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-846c98f2",
+            "updatedAt": 1795908531586,
+            "narrationId": "nar-c07ccbc774e84c6b",
+            "previous": {
+              "location": "",
+              "present": [
+                "customs clerk"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "customs clerk",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-846c98f2",
+              "updatedAt": 1795908527343
+            }
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-846c98f2",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "Lore: Is anyone left alive aboard the cutter?: the oracle answered YES",
+            "fact": "the oracle answered YES",
+            "narrationId": "nar-8ca2d63431b64308"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "g0AnbDfCRO3Bvqwf",
+              "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            }
+          ],
+          "chronicle": [],
+          "recap": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter. You asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that. You hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet. As play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+            },
+            {
+              "name": "Session 2 — 2026-11-28",
+              "text": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3.",
+              "own": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3."
+            }
+          ],
+          "recapCache": {
+            "text": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter.\n\nYou asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that.\n\nYou hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet.\n\nAs play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+            "cites": [
+              [
+                [
+                  "s1-2",
+                  "now-3"
+                ],
+                [
+                  "s1-2"
+                ]
+              ],
+              [
+                [
+                  "s1-3",
+                  "s1-4"
+                ],
+                [
+                  "s1-4"
+                ]
+              ],
+              [
+                [
+                  "now-2"
+                ],
+                [
+                  "now-2"
+                ]
+              ],
+              [
+                [
+                  "now-1",
+                  "now-3"
+                ]
+              ]
+            ],
+            "madeAt": "2026-11-28T23:28:41.991Z"
+          }
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "g0AnbDfCRO3Bvqwf",
+            "chars": 10930
+          },
+          {
+            "name": "Session 2 — 2026-11-28",
+            "sessionId": "poZ8JhKI71CJFPgY",
+            "chars": 5910
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Ask the Oracle (50/50)",
+            "question": "Is anyone left alive aboard the cutter?",
+            "answer": "YES"
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "g0AnbDfCRO3Bvqwf",
+            "text": "Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          }
+        ],
+        "chronicle": [],
+        "recap": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter. You asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that. You hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet. As play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"” The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) “Is anyone left alive aboard the cutter?”: YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (the briefing room aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — the customs hatch at Hollow Spire. asked the oracle (Ask the Oracle (50/50)) : YES. An oracle's answer was told. Established and standing Is anyone left alive aboard the cutter? — the oracle answered YES Session summary Mira Kestrel stepped up to the customs clerk at the hatch and asked whether anyone had come off the drifting cutter. The clerk said nobody had come off anything, and he questioned who was asking and who would pay for the asking. An oracle answer established that someone is still left alive aboard the cutter. The clerk's log said nobody had come off the cutter, though he admitted the log did not say nobody was aboard. A steady light was blinking from the dock-side port beyond the clerk, and it did not look like a fault."
+          },
+          {
+            "name": "Session 2 — 2026-11-28",
+            "text": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3.",
+            "own": "Session 2 — 2026-11-28 What happened Mira Kestrel : Momentum 2 → 3."
+          }
+        ],
+        "recapCache": {
+          "text": "The record holds one session so far, and it opens at Hollow Spire. You step up to the customs clerk at the hatch and ask whether anyone came off the drifting cutter.\n\nYou asked the oracle whether anyone was left alive aboard the cutter, and the answer came back yes. That is the one thing the record establishes, and it settles no more than that.\n\nYou hold an epic vow to find the lost colony ship Verity's Hope. No progress is marked on it yet.\n\nAs play stopped, you are at Hollow Spire, your health, spirit and supply all full and your momentum holding.",
+          "cites": [
+            [
+              [
+                "s1-2",
+                "now-3"
+              ],
+              [
+                "s1-2"
+              ]
+            ],
+            [
+              [
+                "s1-3",
+                "s1-4"
+              ],
+              [
+                "s1-4"
+              ]
+            ],
+            [
+              [
+                "now-2"
+              ],
+              [
+                "now-2"
+              ]
+            ],
+            [
+              [
+                "now-1",
+                "now-3"
+              ]
+            ]
+          ],
+          "madeAt": "2026-11-28T23:28:41.991Z"
+        }
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [],
+  "messages": [
+    {
+      "id": "xDhSLcSSSIyiflFb",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908395108,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "mBuHIBAmKVtVj49P",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908417370,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "liPJi03VtAxCRJ2C",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908422841,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "r8cueOz80dxO0kcE",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908430175,
+      "text": "You sit alone in the briefing room, the long table to yourself, and plan the next three weeks of the search as if a rival were across it, moving pieces. You have taken the better chair and left the worse one empty for them. Pinned to the bulkhead is a scrawl of lanes and dead ends, and all you can say for it is that you drew it with great confidence. In the corner of the display, a stub of Hollow Spire sits in the lower margin, grim and small and already losing. You study it a while, decide it will not be your move this hour, and pour your opponent no tea.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-46408cbb",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "bQNjrVX8eNUZwvjZ",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908444636,
+      "text": "I step up to the customs clerk at the hatch. \"Did anyone come off the drifting cutter?\"",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "7Yxvw025eqy1pOnL",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908449611,
+      "text": "\"Off the cutter? Nobody's come off anything,\" the clerk says, not looking up from his slate. He stamps a docket twice, harder than it needs. The hatch seal hisses behind you, and the cold of the Spire's corridor settles on your neck. Then he glances at your sidearm, then at your face. \"Who's asking, and who pays for the asking?\"",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-46408cbb",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "zxvmVVtqg8t8xaI3",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908454197,
+      "text": "◈ New Entities Detected [⬡ Connection] Customs Clerk — The customs clerk at the hatch, who refuses to say whether anyone came off the drifting cutter and demands to know who is asking and who pays. Confirm 🤝 Make a Connection Dismiss Confirm to add to the Entities panel; Dismiss to suppress this name. A person's Confirm records them, with no connection on anyone's sheet; 🤝 Make a Connection rolls the move for that character — a connection is made only by the move.",
+      "card": [
+        "draftEntityCard",
+        "drafts",
+        "source",
+        "actorId",
+        "narrationId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "o0ncLKYvMhaEKqku",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908464393,
+      "text": "!oracle yes Is anyone left alive aboard the cutter?",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "rv6K1ncDv3yLajHp",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908465041,
+      "text": "Ask the Oracle (50/50) Is anyone left alive aboard the cutter? d100 = 32 → YES",
+      "card": [
+        "oracleCommandCard",
+        "oracleNarration",
+        "oracleMemory"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "kME9sfPmdsK0eOEf",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908470631,
+      "text": "The clerk's stamp comes down a third time, and it lands crooked. His eyes flick to the corridor behind you, and the claim he made a moment ago, that nobody has come off anything, sits oddly beside the second slate he turns face-down on the counter. \"The hatch log says nobody off the cutter,\" he says. \"The log doesn't say nobody's aboard.\" A pulse of weak light is blinking in the dock-side port beyond him, steady and deliberate, and it does not look like a fault.",
+      "card": [
+        "oracleNarrationCard",
+        "narrationKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "oracleCardId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-46408cbb",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "fcLbj4K3CPQaCmLA",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908486942,
+      "text": "!end-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "cnug51O3X7UNTa62",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908492214,
+      "text": "End a Session No focus set — no momentum bonus.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "after-session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "4xiWrjCHeoc2RxKK",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908500397,
+      "text": "In the galley on Bleakhold Station's living ring, a cook stands at the one working stove with her back against a door that someone on the other side keeps trying to open. The door sticks, as it has for weeks, and she has stopped asking why. Behind her, a vat of something grey and fermenting gives off a stink that carries down the corridor and into the vents. She stirs it with one hand and holds the door with her shoulder, and neither is going to finish soon.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "vignetteNpc",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "npc_end",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-9654bcc8",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "after-session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "AVVbja2jOTaTTckC",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908514162,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "after-session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "kI0L6WukBzRiQvLW",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908519309,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest. Spotlight vignette: Important character is put in danger or suffers a misadventure All players take +1 momentum .",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-2",
+      "fromPlayer": false
+    },
+    {
+      "id": "Iz9pnous2ACuDu39",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908519617,
+      "text": "Mira Kestrel: +1 momentum (now 3)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-2",
+      "fromPlayer": false
+    },
+    {
+      "id": "qEKqt7WQyg9B247y",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908526156,
+      "text": "The customs clerk at Hollow Spire sits alone in his booth with the day's log open, and the log is wrong in a new way. Someone has gone back through the pages and added a line to an entry from three weeks ago, in handwriting very like his own. It names a Kobayashi IV, and a woman who asked after the cutter, and a payment that was never made. He reads it twice, then reaches for the comm. The hatch behind him is already cycling, and the one who comes through has been waiting a long time for this.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "spotlight_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-ac056774",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-2",
+      "fromPlayer": false
+    },
+    {
+      "id": "XuZoKGfBk9J7Z78i",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908531587,
+      "text": "You stand at the hatch with your back to the corridor and decide that the clerk's counter is, technically, a shop front, and that nobody is minding it properly. So you mind it. You straighten the stack of dockets he left crooked, square the stamp pad, and turn the pad's lid so the hinge faces away from the draught, a small and unrequested defence of the Spire's trade. Above the counter hangs a gilt-framed painting of a waterfall, which is a strange thing to find on a station that rations its water. You give it the long, level look of a guard who has not been told what she's guarding.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-846c98f2",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-2",
+      "fromPlayer": false
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+Defect: the canonical GM's page reads no free-flow hold back from its message: a GM's reload, or a GM taking over, loses every held forced move, its card left claimed (FORCED-MOVE-HOLD-RELOAD)
+Tests: tests/unit/heldMoveSurvivesGmReload.test.js
+Catches: held until a session begins, the GM reloads, then Begin
+Catches: held at the lock, the GM reloads mid-narration
+Catches: two GMs, the holder reloads: the other GM rolls it at Begin
+Catches: two GMs, the holder reloads before Begin and is canonical again
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -2376,7 +2376,7 @@
+  * them when the lock is free and a session is in play.
+  */
+ function requeueHeldForcedMoves() {
+-  if (!_heldMovePipeline || !isCanonicalGM()) return;
++  if (!_heldMovePipeline || !isCanonicalGM() || true) return;
+   const stamped = (game.messages?.contents ?? []).filter(m => FREE_FLOW_HOLDS.includes(heldForOf(m))).map(m => m.id);
+   if (!stamped.length) return;
+   const { held, unreadable } = holdStampedForcedMoves(stamped);

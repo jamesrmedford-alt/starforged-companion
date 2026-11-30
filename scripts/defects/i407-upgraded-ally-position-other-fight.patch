@@ -1,0 +1,18 @@
+Defect: an upgraded Aid Your Ally whose fight is over by the upgrade writes the ally's position to another open fight (UPGRADED-AID-IN-A-FIGHT-OUT-OF-IT)
+Tests: tests/unit/upgradeAllyGoneBenefitToNobody.test.js
+Catches: the ally's position goes to no other fight
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -3104,8 +3104,8 @@
+     notApplied.push(`${allyPosition === "in_control" ? "in control" : "in a bad spot"} for the character ${rollerActor?.name ?? "the roller"} aided — ${payoffReasonWords("no-pc", { final: true })}`);
+   } else if (allyMoved && isPlayerCharacterActor(allyActor)) {
+     try {
+-      const fight = out.moveFight ?? (upgrade ? null : selectCombatTrack(await listProgressTracks(), moveTarget,
+-        { trackId: interpretation?.moveTargetId ?? null }));
++      const fight = out.moveFight ?? selectCombatTrack(await listProgressTracks(), moveTarget,
++        { trackId: interpretation?.moveTargetId ?? null });
+       if (fight) {
+         await applyCombatPositionToTrack(fight.id, allyPosition, allyActor);
+         applied.push(`${allyActor.name} ${allyPosition === "in_control" ? "in control" : "in a bad spot"}`);

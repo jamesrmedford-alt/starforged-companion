@@ -160,7 +160,8 @@ export function armRequest(request, arm, { locked = [], before = [] } = {}) {
     const all = wornDetails(before.map(n => n.prose), { names: [], keep: [], cards: WINDOW, min: 3, limit: 1000 });
     system = system.replace(/(### DETAILS ALREADY WORN\n\n[^\n]*\n[^\n]*\n[^\n]*\n)((?:- [^\n]*\n?)*)/,
       (_m, head) => `${head}${all.map(w => `- ${w}`).join("\n")}\n`);
-  } else if (arm === 4 && locked.length) {
+  } else if (arm === 4 && locked.length && !user.includes("## WHAT THE LAST NARRATIONS KEPT SHOWING")) {
+    // The module writes this line itself since issue #404 (narratorPrompt.js withKeptShowing): a request that holds it is left as it is.
     const line = `Shown in each of the last ${WINDOW} narrations and doing nothing new: ${locked.join(", ")} — leave them out of this beat unless they act.`;
     const at = user.indexOf("\n## PLAYER NARRATION");
     user = at >= 0 ? `${user.slice(0, at)}\n\n## WHAT THE LAST NARRATIONS KEPT SHOWING\n\n${line}\n${user.slice(at)}` : `${user}\n\n${line}`;
@@ -171,6 +172,68 @@ export function armRequest(request, arm, { locked = [], before = [] } = {}) {
     if (items.length) user = user.replace(/(NOT SO — never tell it as true:\n)/, `$1- [worn] Never write these again in this beat: ${items.join("; ")}.\n`);
   }
   return { system, user };
+}
+
+// The worn list's own head, as narratorPrompt.js formatBeatProseBlock writes it.
+const WORN_HEAD = [
+  '### DETAILS ALREADY WORN',
+  '',
+  'The recent narrations kept coming back to these. Reach for something else this beat —',
+  'another sense, another person, another thing in the place; use one again only where the',
+  'player\'s line turns on it:',
+];
+
+/**
+ * A system text with the worn list set to `items` (arm 3): the list replaced
+ * where the module wrote one, else added at the end of THIS BEAT'S PROSE.
+ * Text with neither is returned as it is. Pure.
+ *
+ * @param {string} text
+ * @param {string[]} items
+ * @returns {string}
+ */
+export function withWornList(text, items) {
+  const t = String(text ?? "");
+  if (!items?.length) return t;
+  if (t.includes(WORN_HEAD[0])) {
+    return t.replace(/(### DETAILS ALREADY WORN\n\n[^\n]*\n[^\n]*\n[^\n]*\n)((?:- [^\n]*\n?)*)/,
+      (_m, head) => `${head}${items.map(w => `- ${w}`).join("\n")}\n`);
+  }
+  const at = t.indexOf("## THIS BEAT'S PROSE");
+  if (at < 0) return t;
+  const next = t.indexOf("\n## ", at + 1);
+  const end = next < 0 ? t.length : next;
+  const section = t.slice(at, end).replace(/\s+$/, "");
+  return `${t.slice(0, at)}${section}\n\n${[...WORN_HEAD, ...items.map(w => `- ${w}`)].join("\n")}\n${t.slice(end)}`;
+}
+
+/**
+ * Part 7's step 5: an arm applied to a live run's narrations of play as the
+ * runner forwards them (lib/claude.mjs createClaudeHarness `rewrite`) — the
+ * request changed as the step-2 re-asks changed it, the details read from the
+ * run's own narrations so far. Arm 4 adds its line where five or six of the
+ * last six narrations hold a detail; arm 3 sets the worn list to every detail
+ * in three of the last six, the scene's people included, with no cap.
+ *
+ * @param {number} arm — 3 or 4
+ * @returns {(kind: string, live: object, recorded: object[]) => ({ label: string, system?: (t: string) => string, user?: (t: string) => string }|null)}
+ */
+export function armRewrite(arm) {
+  if (arm !== 3 && arm !== 4) throw new Error(`a live run tries arm 3 or 4, not ${arm}`);
+  return (kind, _live, recorded) => {
+    if (!PLAY_KINDS.test(String(kind ?? ""))) return null;
+    const narrations = narrationsOf({ exchanges: recorded ?? [] });
+    if (arm === 4) {
+      const locked = lockedIn(narrations, narrations.length);
+      if (!locked.length) return null;
+      return { label: `arm 4: ${locked.join(", ")}`, user: (t) => armRequest({ system: "", user: t }, 4, { locked }).user };
+    }
+    const before = narrations.slice(-WINDOW).map(n => n.prose);
+    if (before.length < WINDOW) return null;
+    const all = wornDetails(before, { names: [], keep: [], cards: WINDOW, min: 3, limit: 1000 });
+    if (!all.length) return null;
+    return { label: `arm 3: ${all.join(", ")}`, system: (t) => withWornList(t, all) };
+  };
 }
 
 /**

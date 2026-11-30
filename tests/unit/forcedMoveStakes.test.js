@@ -123,7 +123,7 @@ describe('issue #362 D11 — a forced move states the stakes its reading gives',
       stakes: { ...STAKES, priceStated: true } }]);
     // The miss pays what the dialog showed, not the table.
     expect(priceCards()).toHaveLength(1);
-    expect(priceCards()[0].content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(priceCards()[0].content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(kira.system.health.value).toBe(4);
   }, 30_000);
 
@@ -136,7 +136,7 @@ describe('issue #362 D11 — a forced move states the stakes its reading gives',
     expect(table.claude.calls.filter(isInterpreter)).toHaveLength(1);
     expect(control.confirmed).toEqual([{ moveId: 'face_danger', statUsed: 'shadow', stakes: { ...STAKES, priceStated: true } }]);
     expect(moveCards()[0].content).toContain('+shadow (4)');
-    expect(priceCards()[0].content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(priceCards()[0].content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
   }, 30_000);
 
   it('the reading\'s stakes follow the move\'s miss: a forced Enter the Fray shows no miss cost (issue #362 AC02)', async () => {

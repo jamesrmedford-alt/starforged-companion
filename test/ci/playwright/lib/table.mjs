@@ -317,6 +317,8 @@ function readTableOnPage(gm) {
         plans.push({
           id: e.id, kind: e.kind ?? null, subject: clean(e.subject?.name ?? ""), truth: clean(e.truth), question: clean(e.question ?? ""),
           truthRevealed: e.truthRevealed === true, status: e.status ?? null,
+          // What play has shown of it (issue #405: the situations' record view reads a plan so).
+          clues: (Array.isArray(e.clues) ? e.clues : []).map(c => ({ id: c?.id ?? null, revealed: c?.revealed === true })),
         });
       }
     }
@@ -383,8 +385,10 @@ export function readCards(gm) {
       }
       if (f.narratorCard) {
         // `suggestedMove`: the move a paced narration's "Roll …" button
-        // offers; `sceneResponse`: an @scene question's answer.
-        card.narration = pick(f, ["moveId", "outcome", "isMatch", "resolutionId", "narrationId", "upgradeOf", "burnSuperseded", "xCarded", "playerText", "pacedNarrative", "oracleNarrationCard", "sessionNumber", "suggestedMove", "sceneResponse"]);
+        // offers; `sceneResponse`: an @scene question's answer. `moveId` /
+        // `outcome` are the narrator cards' declared test seam (decisions.md,
+        // issue #407); a card's match is its roll's, on the move card.
+        card.narration = pick(f, ["moveId", "outcome", "resolutionId", "narrationId", "upgradeOf", "burnSuperseded", "xCarded", "playerText", "pacedNarrative", "oracleNarrationCard", "sessionNumber", "suggestedMove", "sceneResponse"]);
       }
       // Two cards carry `sufferCard`: one that asks the player to choose a
       // cost (or what a recovery gives), and one that says what a cost took

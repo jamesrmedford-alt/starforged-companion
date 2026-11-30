@@ -33,7 +33,7 @@ import { obligationsFor } from '../../src/moves/contracts/obligations.js';
 import { mapConsequences } from '../../src/moves/resolver.js';
 import { MOVES } from '../../src/schemas.js';
 import { moveDisplayName } from '../../src/system/i18n.js';
-import { truthNamesSomeone, strangerNamedIn, peopleNamedIn } from '../../src/world/skeletons.js';
+import { truthNamesSomeone, strangerNamedIn, peopleNamedIn, goBetweensLeftOut } from '../../src/world/skeletons.js';
 import { storyPeople } from '../../src/world/storyPeople.js';
 
 const MODULE_ID = 'starforged-companion';
@@ -167,6 +167,23 @@ describe('R3: a who-vow\'s plan handed over for its reveal names one culprit the
 
   it('the plan as the oath decided it names one culprit, met: no fault', () => {
     expect(revealFault(named(ROUND_10))).toBeNull();
+  });
+
+  it('a go-between a [named] beat wrote in is not counted as the one behind it (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT)', () => {
+    const withRunner = `${ROUND_10} He works through the broker's runner, Quint.`;
+    const story = { ...STORY, drafts: [...STORY.drafts, 'Quint'] };
+    const read = (goBetweens) => {
+      const opts = goBetweensLeftOut(story, goBetweens);
+      return revealFault(peopleNamedIn(withRunner, opts));
+    };
+    // Counted, the runner makes two people the one behind it.
+    expect(read([])).toMatchObject({ why: 'it names 2 people as the one behind it' });
+    // Marked as the plan's go-between, he is left out: the met foreman alone, no fault.
+    expect(read(['Quint'])).toBeNull();
+    // A stranger culprit stays a stranger beside a met go-between.
+    const stranger = 'The raids are orchestrated by Dalen Voss, a member of the Hollow Spire administration. He works through the broker\'s runner, Quint.';
+    expect(revealFault(peopleNamedIn(stranger, goBetweensLeftOut(story, ['Quint']))))
+      .toMatchObject({ why: 'it names someone the story has not met', named: [{ name: 'Dalen Voss', met: false }] });
   });
 
   it('round 8\'s, a stranger; round 1\'s, no one', () => {

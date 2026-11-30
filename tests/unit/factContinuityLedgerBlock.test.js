@@ -257,8 +257,10 @@ describe('buildLedgerBlock — maxTokens', () => {
     );
     const out = buildLedgerBlock(cs, { maxTokens: 50 });
     expect(out.binds).toMatch(/scene — It is raining/);
-    expect(out.standing).toBe('');
-    expect(out.tokenEstimates.standing).toBe(0);
+    // The cap is the standing and described tiers' own (issue #404,
+    // NARRATOR-FACTS-NOT-SHOWN-BACK): the standing state sheds to it.
+    expect(out.tokenEstimates.standing).toBeLessThanOrEqual(50);
+    expect(out.standing.split('\n').length - 1).toBeLessThan(30);
   });
 
   it('keeps both blocks when total tokens fit under the cap', () => {
@@ -276,7 +278,8 @@ describe('buildLedgerBlock — maxTokens', () => {
   const truths = Array.from({ length: 7 }, (_, i) => ({
     subject: 'scene', fact: `Established detail number ${i + 1} about the derelict's spine corridor`,
   }));
-  const total = (out) => Object.values(out.tokenEstimates).reduce((a, b) => a + b, 0);
+  // The cap counts the tiers that can shed (issue #404, NARRATOR-FACTS-NOT-SHOWN-BACK).
+  const total = (out) => out.tokenEstimates.standing + out.tokenEstimates.described;
 
   it('sheds other attributes before a character\'s location and condition', () => {
     const required = [

@@ -1,0 +1,17 @@
+Defect: CULPRIT-A-JOB-TITLE after long haul 12 — the detection pass no longer reads, from the narration and the player's line, whether each person it drafts was given that name: a draft carries no reading, and round 12's cutaway priest is read by the role test, as a name
+Tests: tests/unit/draftNamedByItsNarration.test.js
+Catches: the detection pass reads it from the narration and the player's line
+Catches: round 12's a2, through the detection pass
+
+diff --git a/src/entities/entityExtractor.js b/src/entities/entityExtractor.js
+--- a/src/entities/entityExtractor.js
++++ b/src/entities/entityExtractor.js
+@@ -331,7 +331,7 @@
+     );
+     notifyDetectionFailure();
+   }
+-  return withNamesRead(parseDetectionResponse(raw, campaignState), narrationText, options.playerLines);
++  return parseDetectionResponse(raw, campaignState);
+ }
+ 
+ /**

@@ -1,0 +1,16 @@
+Defect: NOT SO [dice] writes its fact and then a full stop, so a fact that ends in one is told "…comes with it.. A line" (DICE-LINE-DOUBLE-STOP)
+Tests: tests/unit/lineCannotOverruleTheDice.test.js
+Catches: a fact that ends in its own full stop is told with that one
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -709,7 +709,7 @@
+   // DICE-LINE-DOUBLE-STOP — 23 of long haul 12's 29 [dice] lines).
+   dice: Object.freeze({
+     list: "NOT SO", check: "logged",
+-    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
++    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${fact}. A line that takes otherwise for granted `
+       + "does not make it so: tell what is there.",
+   }),
+   // A second-person set-piece's character is "you" (issue #389 #4,

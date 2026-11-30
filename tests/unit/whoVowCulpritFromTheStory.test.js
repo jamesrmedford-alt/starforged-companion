@@ -142,6 +142,25 @@ describe('through a paced narration, with the world snapshot on', () => {
   });
   afterEach(() => journals.restore());
 
+  it('a go-between a [named] beat wrote in, once met, leaves the stranger to show first (issue #407, GO-BETWEEN-COUNTED-AS-CULPRIT)', async () => {
+    const { listSkeletons, updateSkeleton } = await import('../../src/world/secrets.js');
+    const plan = listSkeletons().find(r => r.kind === 'vow');
+    const ask = async () => {
+      apiPost.mockClear();
+      await narratePacedInput('I ask Tamsin who has been raiding the lanes.', game.settings.get(MODULE_ID, 'campaignState'), { speakerActorId: 'pc-mira' });
+      return apiPost.mock.calls.find(c => c[3]?.label === 'narrator:narratePacedInput')?.[2].system.map(b => b.text).join('\n');
+    };
+    // The runner is written into the truth and recorded as met (a connection's card).
+    game.actors._set('npc-quint', makeTestActor({ id: 'npc-quint', name: 'Quint', type: 'character',
+      flags: { [MODULE_ID]: { entityType: 'connection', connection: { _id: 'rec-quint', name: 'Quint', active: true } } } }));
+    const cs = game.settings.get(MODULE_ID, 'campaignState');
+    game.settings._store.set(`${MODULE_ID}.campaignState`, { ...cs, connectionIds: [...cs.connectionIds, 'npc-quint'] });
+    await updateSkeleton(plan.id, r => ({ ...r, truth: `${r.truth} He works through the broker's runner, Quint.` }), { byGm: true });
+    expect(await ask(), 'counted as the culprit, the runner makes the plan name someone met').not.toContain('Not yet in play: Dalen Voss.');
+    await updateSkeleton(plan.id, r => ({ ...r, goBetweens: ['Quint'] }), { byGm: true });
+    expect(await ask(), 'marked as its go-between, he is left out').toContain('Not yet in play: Dalen Voss. Before this truth is revealed, show Dalen Voss in the story');
+  });
+
   it('the plan the snapshot holds is named in play, with its stranger to show first', async () => {
     await narratePacedInput('I ask Tamsin who has been raiding the lanes.', game.settings.get(MODULE_ID, 'campaignState'), { speakerActorId: 'pc-mira' });
     const narration = apiPost.mock.calls.find(c => c[3]?.label === 'narrator:narratePacedInput')?.[2];

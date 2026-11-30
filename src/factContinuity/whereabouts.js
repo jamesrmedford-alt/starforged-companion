@@ -17,6 +17,10 @@
  *     than the characters', is told so: the narration's NOT SO [whereabouts]
  *     (moves/contracts/obligations.js), the scene block's Elsewhere lines
  *     (narratorPrompt.js) and the reader's situation (readerSituation.js).
+ *   - A person's card says the same (withCardWhereabouts — both card writers,
+ *     narrator.js collectEntityCards and worldSnapshot.js entityUnit): a
+ *     LAST KNOWN spot that names no place is given the record's place, and a
+ *     card with none says where the record last had them (LAST SEEN).
  *   - A person a narration drafted and the table has neither confirmed nor
  *     dismissed is tracked as a recorded person is (the maintainer's call
  *     after the eighth live round, PEOPLE-WAITING-AT-THE-ARRIVAL (c);
@@ -129,22 +133,71 @@ export function whereaboutsOf(person, { campaignState, read = null } = {}) {
     const name = clean(person?.name);
     if (!name) return null;
     const known = person?.entityId ? resolveEntityById(person.entityId)?.data?.lastKnown?.location : null;
-    const knownText = clean(known?.value);
-    if (knownText) {
-      const named = placeNamedBy(knownText, campaignState);
-      const place = named && WHERE_TYPES.has(named.type) ? named : null;
-      return { where: knownText, placeId: place?.id ?? null, placeName: place ? placeNameOf(place.id, campaignState) : null,
-        from: 'last known', session: Number.isFinite(known?.sessionNum) ? known.sessionNum : null };
-    }
-    const seen = lastSeenWith(read, name, { exact: person?.exact === true });
-    if (!seen) return null;
-    return {
-      where: seen.place?.name ? `at ${seen.place.name}` : 'with the characters, between places',
-      placeId: seen.place?.id ?? null, placeName: seen.place?.name ?? null, from: 'record', session: seen.session,
-    };
+    return whereaboutsGiven(name, known, { campaignState, read, exact: person?.exact === true });
   } catch (err) {
     console.warn(`${MODULE_ID} | whereabouts: ${person?.name ?? 'someone'}'s were not read — told nothing:`, err?.message ?? err);
     return null;
+  }
+}
+
+/** whereaboutsOf's reading, given the person's LAST KNOWN location (their record's `lastKnown.location`). May throw. */
+function whereaboutsGiven(name, known, { campaignState, read = null, exact = false } = {}) {
+  const knownText = clean(known?.value);
+  if (knownText) {
+    const named = placeNamedBy(knownText, campaignState);
+    const place = named && WHERE_TYPES.has(named.type) ? named : null;
+    // A last-known spot that names no recorded place ("at her ledger stall")
+    // is within the place the record last had them at (issue #404,
+    // CONNECTION-WITH-NO-PLACE): the spot alone placed round 11's Tamsin
+    // nowhere, no [here] line held her to Hollow Spire, and a32 put her at
+    // the next berth at Bleakhold.
+    const seen = place ? null : lastSeenWith(read, name, { exact });
+    const placeId = place?.id ?? seen?.place?.id ?? null;
+    const placeName = place ? placeNameOf(place.id, campaignState) : (seen?.place?.name ?? null);
+    return { where: !place && placeName ? `${knownText}, at ${placeName}` : knownText, placeId, placeName,
+      from: 'last known', session: Number.isFinite(known?.sessionNum) ? known.sessionNum : null };
+  }
+  const seen = lastSeenWith(read, name, { exact });
+  if (!seen) return null;
+  return {
+    where: seen.place?.name ? `at ${seen.place.name}` : 'with the characters, between places',
+    placeId: seen.place?.id ?? null, placeName: seen.place?.name ?? null, from: 'record', session: seen.session,
+  };
+}
+
+/**
+ * A person's record as their card tells it: with where the record has them
+ * (LAST-KNOWN-SPOT-WITH-NO-PLACE — S11's second live asking set "Tamsin
+ * Vey's stall" at Bleakhold, her card knowing only "at her ledger stall").
+ * Both writers of a person's card ask here — narrator.js collectEntityCards
+ * and, with the world snapshot on (the default), worldSnapshot.js
+ * entityUnit — and it is whereaboutsOf's reading, the one THE SCENE's
+ * whereabouts lines read: a LAST KNOWN location that names no recorded place
+ * is given the place the record last had them at ("at her ledger stall, at
+ * Hollow Spire"); with no LAST KNOWN location, where the record last had
+ * them with the characters (`lastSeen`, the card's LAST SEEN line). A copy
+ * for the card: nothing stored changes. The record as given when the record
+ * adds nothing, or with no campaignState to tell a recorded place by. Never
+ * throws.
+ *
+ * @param {Object|null} record — a person's record (connection.js getConnection's)
+ * @param {{ campaignState?: Object|null, read?: Object|null }} [ctx] — `read`: the campaign's record, read once by the caller
+ * @returns {Object|null}
+ */
+export function withCardWhereabouts(record, { campaignState = null, read = null } = {}) {
+  try {
+    const name = clean(record?.name);
+    if (!name || !campaignState) return record;
+    const location = record.lastKnown?.location;
+    const w = whereaboutsGiven(name, location, { campaignState, read });
+    if (!w) return record;
+    if (w.from === 'record') return { ...record, lastSeen: { place: w.placeName ? { name: w.placeName } : null, session: w.session } };
+    return w.where !== clean(location?.value)
+      ? { ...record, lastKnown: { ...record.lastKnown, location: { ...location, value: w.where } } }
+      : record;
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: ${record?.name ?? 'someone'}'s card was not given where the record has them:`, err?.message ?? err);
+    return record;
   }
 }
 
@@ -166,7 +219,8 @@ function placeNameOf(id, campaignState) {
  *
  * @param {Object} campaignState
  * @param {{ entities?: Object[]|null, messages?: Object[] }} [opts] — the roster, when the caller has read it; the chat log
- * @returns {Array<{ name: string, description: string, pronouns: string, at: number|null, cardId: string|null, exact: true }>}
+ * @returns {Array<{ name: string, description: string, pronouns: string, named: boolean|null, at: number|null, cardId: string|null, exact: true }>}
+ *   — `named`: whether the narration gave them this name, as read when they were drafted (null: not read; storyPeople reads it)
  */
 export function pendingPeopleOf(campaignState, { entities = null, messages = undefined } = {}) {
   try {
@@ -182,7 +236,7 @@ export function pendingPeopleOf(campaignState, { entities = null, messages = und
       if (!key || seen.has(key) || dismissed.has(key)) continue;
       seen.add(key);
       if ([...recorded, ...pcs].some(n => nameKey(n) === key || personNameMatch(n, row.name))) continue;
-      out.push({ name: clean(row.name), description: row.description, pronouns: row.pronouns ?? '', at: row.at, cardId: row.cardId, exact: true });
+      out.push({ name: clean(row.name), description: row.description, pronouns: row.pronouns ?? '', named: row.named ?? null, at: row.at, cardId: row.cardId, exact: true });
       if (out.length >= PENDING_PEOPLE_MAX) break;
     }
     return out;

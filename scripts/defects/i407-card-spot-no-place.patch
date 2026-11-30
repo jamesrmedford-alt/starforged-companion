@@ -1,0 +1,21 @@
+Defect: a person's card prints a LAST KNOWN spot that names no place as kept — "location: at her ledger stall (Session 1)" — with nothing of the place the record last had her at, in both card writers (LAST-KNOWN-SPOT-WITH-NO-PLACE; S11's second live asking set "Tamsin Vey's stall" at Bleakhold)
+Tests: tests/unit/peopleElsewhere.test.js tests/unit/situationQuietPlanElsewhere.test.js
+Catches: her card is given where the record has her, as a copy
+Catches: her card's LAST KNOWN spot that names no place is given the record's
+Catches: a LAST KNOWN spot that names no place is given the place the record last had her at
+Catches: played through the pipeline, its contract holds: no instruction to show a clue that needs her here
+
+diff --git a/src/factContinuity/whereabouts.js b/src/factContinuity/whereabouts.js
+--- a/src/factContinuity/whereabouts.js
++++ b/src/factContinuity/whereabouts.js
+@@ -192,9 +192,7 @@
+     const w = whereaboutsGiven(name, location, { campaignState, read });
+     if (!w) return record;
+     if (w.from === 'record') return { ...record, lastSeen: { place: w.placeName ? { name: w.placeName } : null, session: w.session } };
+-    return w.where !== clean(location?.value)
+-      ? { ...record, lastKnown: { ...record.lastKnown, location: { ...location, value: w.where } } }
+-      : record;
++    return record;   // DEFECT: a LAST KNOWN spot that names no place is printed as kept, the record's place left out
+   } catch (err) {
+     console.warn(`${MODULE_ID} | whereabouts: ${record?.name ?? 'someone'}'s card was not given where the record has them:`, err?.message ?? err);
+     return record;

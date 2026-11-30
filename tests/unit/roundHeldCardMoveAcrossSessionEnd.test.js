@@ -20,10 +20,11 @@
  * X14), so this file pins it and changes no source: End a Session, and a
  * session over by four idle hours.
  *
- * NOT pinned here: the hold lives in the canonical GM's page memory, so a
- * world load between the two sessions drops it (the card stays claimed, the
- * price retired, nothing confronted) — that is known-issues
- * FORCED-MOVE-HOLD-RELOAD, tracked and deferred, and not this row's.
+ * A world load between the two sessions keeps it too: the hold was the
+ * canonical GM's page memory alone, and the load dropped it (the card stayed
+ * claimed, the price retired, nothing confronted). It is stamped on its
+ * message now, and the load reads it back (known-issues
+ * FORCED-MOVE-HOLD-RELOAD, issue #407) — pinned below.
  *
  * On a booted table (tests/helpers/multiClient.js), as
  * roundPriceChoiceToldAsItStands: the round through the canonical GM's real
@@ -242,6 +243,24 @@ describe("issue #364 ROUND-CONFRONT-CHAOS-HELD-AT-SESSION-END — a card move he
 
     await beginTheNextSession();
     await expectMadeInTheNextRound(held);
+  }, 90_000);
+
+  it('End a Session, then a world load before the next one: the move is still held, and is its roller\'s entry in the next session\'s first round (FORCED-MOVE-HOLD-RELOAD)', async () => {
+    const held = await confrontChaosHeldMidRound();
+    expect(table.world.message(held.heldId).flags[MODULE_ID].heldFor, 'the hold is stamped on its message').toBe('round');
+
+    await table.client('gm-1').setSetting('campaignState', { ...world(), sessionActive: false, sessionEndedId: 'rpc-s1' });
+    await table.settle(); await table.drain();
+    expectStillHeld(held);
+
+    await table.reload('gm-1');               // the GM closes the world, and opens it for the next session
+    await table.settle(); await table.drain();
+    expect(chaosCards(), 'not rolled at the load').toEqual([]);
+    expect(notRolled(), 'nothing handed back').toEqual([]);
+
+    await beginTheNextSession();
+    await expectMadeInTheNextRound(held);
+    expect(heldNotices(), 'told once, not again').toHaveLength(1);
   }, 90_000);
 
   it('control: with the session still in play the next round takes it at once', async () => {

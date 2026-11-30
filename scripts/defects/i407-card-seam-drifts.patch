@@ -1,0 +1,36 @@
+Defect: the narrator cards' test seam drifts from the record — a move narration card, its fallback card and a round entry tell the outcome's label ("Weak Hit") where the roll on the session record has its outcome ("weak_hit"); only the playtest runner would have noticed (NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY)
+Tests: tests/unit/multiplayerComposition.test.js tests/unit/batchModeTable.test.js
+Catches: a move's narration card names the move and the outcome its roll has on the record
+Catches: and so does its fallback card, when the narration fails
+Catches: the round card tells each roll as the session record holds it
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -2493,7 +2493,7 @@
+     // roundResolved), Quench and the unit suite. Declared in decisions.md
+     // (issue #407) and held to the record's roll by batchModeTable.test.js
+     // ("the round card tells each roll as the session record holds it").
+-    outcome:      e.input?.kind === 'move' ? (e.input.outcome ?? null) : null,
++    outcome:      e.input?.kind === 'move' ? (e.input.outcomeLabel ?? e.input.outcome ?? null) : null,
+     resolutionId: e.input?.kind === 'move' ? (e.input.resolutionId ?? '') : '',
+   }));
+ }
+@@ -2865,7 +2865,7 @@
+         // has on the record"). Its `isMatch` had that card's "A match was
+         // rolled" line for its one reader, and is retired with it.
+         moveId:           resolution?.moveId               ?? null,
+-        outcome:          resolution?.outcome              ?? null,
++        outcome:          resolution?.outcomeLabel ?? resolution?.outcome ?? null,
+         resolutionId:     resolution?._id                  ?? '',
+         matchedEntityIds,
+         // The line the player wrote and who wrote it — read back with the
+@@ -7060,7 +7060,7 @@
+         // and the unit suite find a failed move's card as they find a told
+         // one; held to the record's roll by multiplayerComposition.test.js.
+         moveId:            resolution?.moveId               ?? null,
+-        outcome:           resolution?.outcome              ?? null,
++        outcome:           resolution?.outcomeLabel ?? resolution?.outcome ?? null,
+         resolutionId:      resolution?._id                  ?? '',
+         matchedEntityIds:  [],
+         timestamp:         new Date().toISOString(),

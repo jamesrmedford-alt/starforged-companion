@@ -330,6 +330,23 @@ describe('each check catches the defect it is for', () => {
     expect(violated(withDefect(change))).toEqual(checks);
   });
 
+  it('a scene question shares no subject with a let-go one by its framing words alone ("whether", "will")', () => {
+    // The suite's scenario-connection a11 (2026-11-28): "whether Tamsin will stand with Mira for good", set from the
+    // player's own "Stand with me for good", was taken for the let-go "whether Tamsin will trust the gift of the claim"
+    // (here a let-go question of a subject the story's later questions do not touch).
+    const framed = withDefect(({ at, from }) => {
+      from('a9', (t) => { t.scene.letGo = [{ text: 'whether Tamsin will sell the stolen manifest' }]; });
+      at('a11').table.scene.frame = { question: 'whether Tamsin will stand with Mira for good' };
+    });
+    expect(framed.violations.filter(v => v.check === 'let-go-stays').map(v => `${v.step}: ${v.detail}`)).toEqual([]);
+    // A word of the let-go question's own subject still re-sets it.
+    const again = withDefect(({ at, from }) => {
+      from('a9', (t) => { t.scene.letGo = [{ text: 'whether Tamsin will sell the stolen manifest' }]; });
+      at('a11').table.scene.frame = { question: 'whether Tamsin will sell the manifest after all' };
+    });
+    expect(violated(again)).toContain('let-go-stays');
+  });
+
   it('a step the table never settled after, or left waiting on the GM, is not held to the lock or to an answer', () => {
     const run = story();
     const mark = run.marks.find(k => k.step === 'a11');

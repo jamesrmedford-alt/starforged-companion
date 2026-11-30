@@ -63,17 +63,31 @@ function storedProgress(track) {
  * the write that saved the track has landed. Each sheet stands alone: a
  * refused write is returned, the others still made.
  *
+ * A mark a move made (`cause`, record/sheetWatch.js recordCause) is that
+ * move's on one sheet — its roller's (`creditedTo`), else the first written
+ * — and the shared track's mirror on the rest, so the session record tells
+ * it once, as the move's. Every write keeps the mirror's tag: the sheet's own
+ * hook must never take one back as a sheet edit. Tagged a mirror on every
+ * sheet, a move's mark was shown by no view of the record — the Session Log,
+ * the recap's and the summary's sources and the Chronicle each drop a mirror
+ * change (known-issues LEGACY-MARK-REACHES-NO-VIEW).
+ *
  * @param {"quests"|"bonds"|"discoveries"} track
- * @param {{ pcs?: Actor[]|null }} [opts]
+ * @param {{ pcs?: Actor[]|null, cause?: Object|null, creditedTo?: string|null }} [opts]
  * @returns {Promise<{ written: Actor[], failed: Array<{ actor: Actor, error: string }>, progress: number }>}
  */
-export async function mirrorLegacyToSheets(track, { pcs = null } = {}) {
+export async function mirrorLegacyToSheets(track, { pcs = null, cause = null, creditedTo = null } = {}) {
   const progress = storedProgress(track);
   const written = [];
   const failed  = [];
-  for (const actor of pcs ?? getPlayerActors()) {
+  const sheets = pcs ?? getPlayerActors();
+  const credited = cause ? (sheets.find(a => a?.id === creditedTo) ?? sheets[0] ?? null) : null;
+  for (const actor of sheets) {
     try {
-      await writeSheetLegacy(actor, track, progress, mirrorOptions());
+      const options = actor === credited
+        ? { [MODULE_ID]: { ...mirrorOptions()[MODULE_ID], ...(cause?.[MODULE_ID] ?? {}) } }
+        : mirrorOptions();
+      await writeSheetLegacy(actor, track, progress, options);
       written.push(actor);
     } catch (err) {
       console.warn(`${MODULE_ID} | legacy mirror: ${track} on ${actor?.name ?? actor?.id} refused:`, err?.message ?? err);

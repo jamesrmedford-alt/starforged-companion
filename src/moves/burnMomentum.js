@@ -63,7 +63,7 @@
 import {
   canBurnMomentum,
   applyMomentumBurn,
-  mapConsequences,
+  upgradedConsequences,
   buildLoremasterContext,
   upgradedOracleSeeds,
   matchLine,
@@ -715,7 +715,8 @@ async function handleBurnClick(message, { narrate, applyEffects }) {
   }
   const burnResult = applyMomentumBurn(burnable, burn.challengeDice, momentum.impactCount);
 
-  const newConsequences = mapConsequences(burn.moveId, burnResult.outcome, burnResult.isMatch);
+  // As the move was made — an Aid Your Ally in a fight is Gain Ground's (issue #407).
+  const newConsequences = upgradedConsequences(burn.moveId, burnResult.outcome, burnResult.isMatch, burn.originalConsequences);
 
   // Claimed before any effect (issue #311 P06): the consumed stamp followed
   // the writes, its refusal only warned, so a fresh render of the card offered

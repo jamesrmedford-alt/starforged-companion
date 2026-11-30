@@ -222,6 +222,9 @@ export function applyMomentumBurn(momentum, challengeDice, markedImpactCount) {
  * and score a strong hit, you are both in control. On a weak hit, your ally is
  * in control but you are in a bad spot" (`allyCombatPosition` beside the
  * roller's `combatPosition`). A miss is the move's own: Pay the Price.
+ * Every outcome says which move it was made as (`aidAs`): an upgrade of the
+ * result pays the upgraded outcome of the move as it was made
+ * (upgradedConsequences).
  *
  * @param {string} outcome
  * @param {boolean} isMatch
@@ -229,7 +232,8 @@ export function applyMomentumBurn(momentum, challengeDice, markedImpactCount) {
  * @returns {Object} consequences
  */
 export function aidYourAllyConsequences(outcome, isMatch, inFight) {
-  const base = mapConsequences(inFight ? "gain_ground" : "secure_an_advantage", outcome, isMatch);
+  const aidAs = inFight ? "gain_ground" : "secure_an_advantage";
+  const base = { ...mapConsequences(aidAs, outcome, isMatch), aidAs };
   const via  = inFight ? "Gain Ground" : "Secure an Advantage";
   if (outcome !== "strong_hit" && outcome !== "weak_hit") {
     return { ...base, otherEffect: `Aid Your Ally (as ${via}): ${base.otherEffect ?? ""}`.trim() };
@@ -243,6 +247,26 @@ export function aidYourAllyConsequences(outcome, isMatch, inFight) {
   }
   out.otherEffect = `Aid Your Ally (as ${via}) — your ally, not you, takes the benefits: ${base.otherEffect ?? ""}${positions}`;
   return out;
+}
+
+/**
+ * The consequences an upgrade of a result pays — Burn Momentum, Improve
+ * Result: the move's at the upgraded outcome, made as the recorded original
+ * was (`original`, the card's originalConsequences). An Aid Your Ally made in
+ * a fight is Gain Ground's (`aidAs`): mapped again by its id alone it was
+ * Secure an Advantage's, so the upgraded hit set neither character's position
+ * and paid the out-of-fight benefits (issue #407, UPGRADED-AID-IN-A-FIGHT-OUT-
+ * OF-IT — found with ALLY-COMBAT-POSITION-GONE-NO-LINE).
+ *
+ * @param {string} moveId
+ * @param {string} outcome — the upgraded outcome
+ * @param {boolean} isMatch
+ * @param {Object|null} [original] — the recorded original's consequences
+ * @returns {Object} consequences
+ */
+export function upgradedConsequences(moveId, outcome, isMatch, original = null) {
+  if (moveId === "aid_your_ally" && original?.aidAs === "gain_ground") return aidYourAllyConsequences(outcome, isMatch, true);
+  return mapConsequences(moveId, outcome, isMatch);
 }
 
 /**
@@ -1852,7 +1876,7 @@ export function rollChoicePrice(moveId, outcome, consequences, { stated = null }
   if (outcome !== "miss" || !choiceOffersPrice(moveId, consequences)) return null;
   const statedText = typeof stated?.price === "string" ? stated.price.trim() : "";
   if (statedText) {
-    return { roll: null, result: statedText, stated: true,
+    return { roll: null, result: statedText, stated: true, ...(stated.seen === false ? { seen: false } : {}),
       sufferRoutes: Array.isArray(stated.sufferRoutes) ? stated.sufferRoutes.slice(0, 1) : [] };
   }
   try {
@@ -1886,7 +1910,7 @@ export function withChoicePrice(prompt, price, moveName = null) {
         ...(o.priceInLabel === true ? { label: `${o.label}: ${price.result}` } : {}),
         price: { roll: price.roll ?? null, result: price.result,
           sufferRoutes: Array.isArray(price.sufferRoutes) ? price.sufferRoutes : [],
-          ...(price.stated === true ? { stated: true } : {}), ...(moveName ? { moveName } : {}) } }
+          ...(price.stated === true ? { stated: true, ...(price.seen === false ? { seen: false } : {}) } : {}), ...(moveName ? { moveName } : {}) } }
       : o)),
   };
 }

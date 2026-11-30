@@ -86,6 +86,8 @@ const narrations = () => table.claude.calls.filter(c => c.model === NARRATION_MO
 const ownVowNarrations = () => table.cards(f => f.narratorCard && f.moveId === 'fulfill_your_vow' && !f.roundId);
 const roundCards = () => table.cards(f => f.narratorCard && f.roundId);
 const heldNotices = () => table.cards(f => f.batchHeldMoveNotice);
+/** What holds a message now — its `heldFor` stamp (FORCED-MOVE-HOLD-RELOAD). */
+const heldFor = (id) => table.world.message(id)?.flags?.[MODULE_ID]?.heldFor ?? null;
 
 function nativeProgressCard({ source, value, dice, actorId = 'pc-kira' }) {
   const roll = { preRollOptions: { progress: { source, value }, actorId }, rawChallengeDiceValues: dice };
@@ -121,6 +123,24 @@ async function batchModeOn() {
   await table.client('gm-1').setSetting('batchMode.enabled', true);
   await table.settle();
   expect(round()).toMatchObject({ number: 1, phase: 'collecting' });
+}
+
+/**
+ * The session's last sighting now, in the store: the next world load resumes
+ * it rather than starting the next one (this file's seed carries none, which
+ * a load reads as four idle hours — lifecycle.js sessionNeedsMint).
+ */
+const sessionSeenNow = () => table.world.setSetting('campaignState', { ...table.world.campaignState(), lastSessionTimestamp: new Date().toISOString() });
+
+/** Round 1 resolving: Kira passes, Ren's weak hit waits for his Burn / Keep. */
+async function roundWaitingForRen() {
+  table.actors.get('pc-ren').system.momentum.value = 9;
+  await batchModeOn();
+  control.dice = [WEAK];
+  await relay('pl-1', 'batch.pass', { roundId: round().id });
+  await relay('pl-2', 'batch.submit', { roundId: round().id, text: 'I slip through the vent.', submissionId: 'r1' });
+  await relay('pl-2', 'batch.confirm', { roundId: round().id, submissionId: 'r1', choices: {} });
+  expect(round(), 'setup: round 1 waits on Ren').toMatchObject({ number: 1, phase: 'upgrading' });
 }
 
 beforeAll(async () => {
@@ -237,6 +257,64 @@ describe('issue #345 D1 — a sheet roll while Batch Mode is on is narrated with
     expect(ownVowNarrations()).toHaveLength(0);
   }, 60_000);
 
+  it('held for the next round, it outlives the GM\'s reload: narrated with the next round, once (FORCED-MOVE-HOLD-RELOAD)', async () => {
+    await roundWaitingForRen();
+    const cardId = await rollsVowOnTheSheet();
+    expect(heldFor(cardId), 'the hold is stamped on the roll card').toBe('round');
+
+    sessionSeenNow();
+    await table.reload('gm-1');               // Gina's page goes; her fresh one resumes the round
+    await table.settle(); await table.drain();
+    await relay('pl-2', 'batch.keep', { roundId: round().id });
+    expect(round()).toMatchObject({ number: 2, phase: 'collecting' });
+    expect(round().entries['pl-1']).toMatchObject({
+      status: 'ready', readAs: { messageId: cardId },
+      reading: { kind: 'sheet-roll', narrationInput: { moveId: 'fulfill_your_vow', outcome: 'miss' } },
+    });
+    expect(heldFor(cardId), 'the round is its record now').toBeNull();
+
+    await relay('pl-2', 'batch.pass', { roundId: round().id });
+    expect(narrations().at(-1).userText).toContain('### 1. Kira — Fulfill Your Vow: miss');
+    expect(ownVowNarrations()).toHaveLength(0);
+    expect(table.cards(f => f.moveResolution && f.actorId === 'pc-kira'), 'nothing rolled from the roll card').toHaveLength(0);
+  }, 60_000);
+
+  it('held, then the world left with Batch Mode off before it was narrated: the GM\'s next load narrates it on its own (FORCED-MOVE-HOLD-RELOAD)', async () => {
+    await roundWaitingForRen();
+    const cardId = await rollsVowOnTheSheet();
+    expect(heldFor(cardId)).toBe('round');
+    // The round finished and the mode went off as the page went: no pass ran after.
+    table.world.setSetting('batchMode.round', { ...round(), phase: 'closed', closeReason: 'resolved' });
+    table.world.setSetting('batchMode.enabled', false);
+    sessionSeenNow();
+
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+    expect(ownVowNarrations(), 'its own narration, as before Batch Mode').toHaveLength(1);
+    expect(heldFor(cardId)).toBeNull();
+  }, 60_000);
+
+  it('held, the vow it rolled renamed since, then the GM reloads: the GMs are told its narration was lost, and nothing waits (FORCED-MOVE-HOLD-RELOAD)', async () => {
+    await roundWaitingForRen();
+    const cardId = await rollsVowOnTheSheet();
+    expect(heldFor(cardId)).toBe('round');
+    // The roll card names the vow by its old name: it no longer reads as a vow's roll.
+    table.actors.get('pc-kira').items.contents[0].name = 'Find Chen at last';
+    sessionSeenNow();
+
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+    const lost = table.cards(f => f.heldNarrationLost);
+    expect(lost, 'the GMs are told').toHaveLength(1);
+    expect(lost[0].whisper).toEqual(['gm-1']);
+    expect(heldFor(cardId), 'its stamp came off').toBeNull();
+
+    await relay('pl-2', 'batch.keep', { roundId: round().id });
+    expect(round()).toMatchObject({ number: 2, phase: 'collecting' });
+    expect(round().entries['pl-1']).toMatchObject({ status: 'waiting' });
+    expect(ownVowNarrations()).toHaveLength(0);
+  }, 60_000);
+
   it('held for the next round when Batch Mode is turned off before it opens, it gets its own narration, as before', async () => {
     table.actors.get('pc-ren').system.momentum.value = 9;
     await batchModeOn();
@@ -288,6 +366,21 @@ describe('issue #345 D1 — a sheet roll the GM canonical now never took', () =>
     table = await simulateTable({ users: [USERS.GM, USERS.GM2, USERS.P1, USERS.P2] });
   }, 30_000);
   beforeEach(async () => { await table.setClaudeKey('gm-2', 'sk-ant-gus'); });
+
+  it('held for the next round on Gina\'s page, then Gina leaves mid-round: Gus reads the hold back and narrates it with his next round (FORCED-MOVE-HOLD-RELOAD)', async () => {
+    await roundWaitingForRen();
+    const cardId = await rollsVowOnTheSheet();                               // held on Gina's game
+    expect(heldFor(cardId)).toBe('round');
+
+    await table.leave('gm-1');
+    await table.settle(); await table.drain();
+    await relay('pl-2', 'batch.keep', { roundId: round().id });
+    expect(round()).toMatchObject({ number: 2, phase: 'collecting' });
+    expect(round().entries['pl-1']).toMatchObject({ status: 'ready', readAs: { messageId: cardId }, reading: { kind: 'sheet-roll' } });
+    await relay('pl-2', 'batch.pass', { roundId: round().id });
+    expect(narrations().at(-1)?.userText ?? '').toContain('### 1. Kira — Fulfill Your Vow: miss');
+    expect(ownVowNarrations()).toHaveLength(0);
+  }, 60_000);
 
   it('handed back by a round Gus discards once Gina (whose game took it) has left, it is a sheet roll in the next round — never read and rolled as a card\'s move', async () => {
     await batchModeOn();

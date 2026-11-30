@@ -1,0 +1,25 @@
+Defect: issue #405 situation S20 — a Repair's hit is recorded as before issue #404's REPAIR-TOLD-DONE-BY-THE-SUMMARY: its record line, the one the session summary is written from, says neither the ship it was on, nor the work begun, nor its points still to spend ("Repair (+wits), weak hit"), so the summary may tell it done and on the wrong ship (round 11's session 3 summary, a92: "Mira repaired the cutter's damaged plating and power run by hand")
+Tests: tests/unit/situationSummaryRepairBegun.test.js
+Catches: its contract holds
+
+diff --git a/src/record/phrasing.js b/src/record/phrasing.js
+index 9e38c90..c26ec9f 100644
+--- a/src/record/phrasing.js
++++ b/src/record/phrasing.js
+@@ -54,14 +54,11 @@ export function moveText(move) {
+   if (!move) return '';
+   const name = move.name ?? move.moveId ?? 'A move';
+   const stat = move.stat && move.rollKind !== 'progress' ? ` (+${move.stat})` : '';
+-  const named = (VOW_MOVES.has(move.moveId) || SPENDS[move.moveId]) && String(move.target?.name ?? '').trim();
+-  const vow = named ? `${SPENDS[move.moveId] ? ' on' : ':'} ${q(move.target.name)}` : '';
++  const vow = VOW_MOVES.has(move.moveId) && String(move.target?.name ?? '').trim() ? `: ${q(move.target.name)}` : '';
+   const outcome = move.upgraded
+     ? `${OUTCOMES[move.upgraded.from] ?? move.upgraded.from ?? '?'}, made a ${OUTCOMES[move.outcome] ?? move.outcome ?? '?'} by ${move.upgraded.how === 'burn' ? 'burning momentum' : 'an asset'}`
+     : (OUTCOMES[move.outcome] ?? move.outcome ?? '');
+-  const hit = move.outcome === 'strong_hit' || move.outcome === 'weak_hit';
+-  const spend = hit && SPENDS[move.moveId] ? ` — ${SPENDS[move.moveId]}` : '';
+-  return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}${spend}`;
++  return `${name}${stat}${vow}${outcome ? `, ${outcome}` : ''}${move.match ? ' (a match)' : ''}`;
+ }
+ 
+ /**

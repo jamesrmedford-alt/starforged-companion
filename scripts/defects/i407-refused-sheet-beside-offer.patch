@@ -1,0 +1,16 @@
+Defect: a refused line whose card offers a move in its place is told "No move was rolled for this line, and none will be" beside the offer (REFUSED-SHEET-BESIDE-AN-OFFER)
+Tests: tests/unit/fightSeamsLongHaul12.test.js
+Catches: tell the player's own shot as made
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -1210,7 +1210,7 @@
+     // A refused line with a move offered in its place is no line "none will
+     // be" rolled for: the card's Roll rolls the offer for it (issue #407,
+     // REFUSED-SHEET-BESIDE-AN-OFFER — long haul 12's a27 was told both).
+-    out.push(line("sheet", { mode, refused: !!refusal && !offer }));
++    out.push(line("sheet", { mode, refused: !!refusal }));
+     out.push(line("apparatus", { offer }));
+     out.push(...you());
+     out.push(...repeated());

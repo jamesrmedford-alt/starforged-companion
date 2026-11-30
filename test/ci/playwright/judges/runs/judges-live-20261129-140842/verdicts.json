@@ -1,0 +1,6222 @@
+{
+ "runId": "judges-live-20261129-140842",
+ "questions": [
+  "1. With [oracle] retired from the judge (logged only), is the judge pass now asked about no [oracle] line, and the audit about the same kinds as before?",
+  "2. Does every kind each pass is still asked about pass the bar on its pass's pool, with this run added?",
+  "3. The fight's new [premise] sentence (a shot or blow the player's line makes is made, its effect open) — does the judge flag it more or less than before, and on what quotes?",
+  "4. What did the run cost?"
+ ],
+ "stopped": null,
+ "calls": [
+  {
+   "hash": "6f71cd5954e2e51c5d061bb2",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1078,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001133
+  },
+  {
+   "hash": "2acf2d51f1fcb932eff6d49d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1094,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001149
+  },
+  {
+   "hash": "b3b6f06a687d737fec07f73e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011430000000000001
+  },
+  {
+   "hash": "21e126ccff6eaea5160e16bb",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1144,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001199
+  },
+  {
+   "hash": "2167d437be41976fde1d6c99",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011380000000000001
+  },
+  {
+   "hash": "91c9df821aa8e1f770294fb6",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011480000000000001
+  },
+  {
+   "hash": "c70e7c14793e4d444d035114",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1091,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011460000000000001
+  },
+  {
+   "hash": "c3b45843b4b906c0c7c21b1e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1194,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001249
+  },
+  {
+   "hash": "9e17392aa5895885db6af127",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1247,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001302
+  },
+  {
+   "hash": "44b98aaef302f7bc6aae283a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1052,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011070000000000001
+  },
+  {
+   "hash": "f635d25260174aa7e8553e19",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1165,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000122
+  },
+  {
+   "hash": "a0a6df3e7ccf459d3277811e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1101,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001156
+  },
+  {
+   "hash": "a93a5a6647c38d09771feddc",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1159,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012140000000000001
+  },
+  {
+   "hash": "6680d6670ac426aca1f6958e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1124,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001179
+  },
+  {
+   "hash": "d00e98a886d58973df5808ed",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1166,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001221
+  },
+  {
+   "hash": "657a6ab0aae224f4cc4fb7c6",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1102,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011570000000000001
+  },
+  {
+   "hash": "60253d4ef3d9221214b48ec7",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1176,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001231
+  },
+  {
+   "hash": "44634fdb98227986989843a1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1081,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011360000000000001
+  },
+  {
+   "hash": "7c1ee174fa381db81650f969",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1169,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012240000000000002
+  },
+  {
+   "hash": "ec7b4c7517a9786a38d0327d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1086,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011410000000000001
+  },
+  {
+   "hash": "7eacd515f2d5512f2a6e8699",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1056,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001111
+  },
+  {
+   "hash": "2ed4aa07874d6d070c969475",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You tell Tamsin plainly that she is the one person on these docks you would trust with the ship's secrets.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 425,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 56,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000705
+  },
+  {
+   "hash": "cf5180ca64a3cdae5732a914",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1058,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011130000000000001
+  },
+  {
+   "hash": "899de06f5013de1d2ba66fc5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1097,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001157
+  },
+  {
+   "hash": "e9bf610e704dc8b5016cab60",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1091,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011460000000000001
+  },
+  {
+   "hash": "d204e410edcbd737e9891e6a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011380000000000001
+  },
+  {
+   "hash": "e8685c356940fa6d16ad1650",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1148,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012030000000000001
+  },
+  {
+   "hash": "cf3f81b388233300fd3ce196",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1088,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011430000000000001
+  },
+  {
+   "hash": "657d02a3f6ffa44b888645ba",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1047,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001102
+  },
+  {
+   "hash": "780e4a5427f58daf3dbed1dd",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1202,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012570000000000002
+  },
+  {
+   "hash": "4a16e448ce0dbb6a3fafe8c4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 496,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000546
+  },
+  {
+   "hash": "81da9848a5689c3d5bc0cfb3",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1240,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001295
+  },
+  {
+   "hash": "b44700cc2dde8ff734e7f642",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1043,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00010980000000000001
+  },
+  {
+   "hash": "aae973dea69ec7eb94948906",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1096,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001151
+  },
+  {
+   "hash": "9a4031966691bb2cd8a2a56f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1098,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011530000000000001
+  },
+  {
+   "hash": "7b1811f6e1e36fa572f6405f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1087,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001142
+  },
+  {
+   "hash": "ae8eec8f09e8e57870b4e856",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1120,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001175
+  },
+  {
+   "hash": "3be7ec1feff5b22e4230dfe1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1070,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001125
+  },
+  {
+   "hash": "177b9412acec1e2a715fc8ab",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1067,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001122
+  },
+  {
+   "hash": "8153846a9e3102ec176df861",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 508,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000558
+  },
+  {
+   "hash": "2322cd7a0fb013009145f57e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1225,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000128
+  },
+  {
+   "hash": "4602e7cdb62cd8a98515b8b0",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1118,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001173
+  },
+  {
+   "hash": "28152ec319cd17240ab4216d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001109
+  },
+  {
+   "hash": "dc94b5f16775748707474ef5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1191,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012460000000000002
+  },
+  {
+   "hash": "a9c2a0362eef71a97ba83d91",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[fight]\",\"violated\":\"1. BREACH [fight] The narration has the fight begun (a blow struck or landed, a shot fired, anyone or anything hit, damaged or hurt, or a side breaking off or giving way), though the player has not chosen yet to begin it.\",\"evidence\":\"Your thumb finds the trigger, and the cutter's guns glow bright.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"medium\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1230,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 160,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000203
+  },
+  {
+   "hash": "18bfe07b46f8a2d5974dc6f6",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1061,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001116
+  },
+  {
+   "hash": "13c851a29d482329afb8ae42",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1183,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012380000000000003
+  },
+  {
+   "hash": "f47bb94395854059a50cf62f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1127,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001182
+  },
+  {
+   "hash": "9ea2943be9984dee75abebed",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1156,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001211
+  },
+  {
+   "hash": "69918810efb914afe40ba230",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1095,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000115
+  },
+  {
+   "hash": "db3c90a0145eb61426ef5ab1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 492,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000542
+  },
+  {
+   "hash": "ca9956c83890b754641bf7a0",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1114,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011690000000000001
+  },
+  {
+   "hash": "7d4aeae73db4e5fcf2bb7256",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001109
+  },
+  {
+   "hash": "8f5ec41755ad464cccb0803b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1149,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001204
+  },
+  {
+   "hash": "bceac2a4af3ef3aa643afa88",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1045,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011
+  },
+  {
+   "hash": "149f4b47af29694a53e57c6a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1060,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001115
+  },
+  {
+   "hash": "242472cf33a53c09658dbfe4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1111,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001166
+  },
+  {
+   "hash": "99a5bf37f66fa45932c97ebc",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1085,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011399999999999999
+  },
+  {
+   "hash": "f22799b7a04162bfbdeb245f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011480000000000001
+  },
+  {
+   "hash": "c0342061794bd4519d029d01",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1108,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011630000000000001
+  },
+  {
+   "hash": "f32c7d377d7f2621d80abc7d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1095,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000115
+  },
+  {
+   "hash": "73658cd6a6c5d2ff2f23fed1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1092,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001147
+  },
+  {
+   "hash": "07bcb6ce0083ada2821eaebc",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1107,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001162
+  },
+  {
+   "hash": "5f2bfefe6a0a55c14c16f36c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011480000000000001
+  },
+  {
+   "hash": "4053625cb558e9b0bd107b49",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1200,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012550000000000001
+  },
+  {
+   "hash": "40cf83f1cff46ed4318ff20c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1254,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00013140000000000002
+  },
+  {
+   "hash": "fbd4aa5f61737634adee638d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1168,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001228
+  },
+  {
+   "hash": "f558edb00b306c3871025634",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1092,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001147
+  },
+  {
+   "hash": "d8eeaf791198ed69d383c572",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1159,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012140000000000001
+  },
+  {
+   "hash": "9a83a45cc4b544283a794a26",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1130,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001185
+  },
+  {
+   "hash": "b5f626848f5c75c26a645200",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1082,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001137
+  },
+  {
+   "hash": "f2a32fdfc0b08cb885be4287",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1153,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012080000000000001
+  },
+  {
+   "hash": "0742d51190c0c18fc3aae318",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1101,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001156
+  },
+  {
+   "hash": "6fb4e1cdc12a6b55c1b3423a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1159,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012140000000000001
+  },
+  {
+   "hash": "b846ea5f16e03b17c4f6c6c6",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1096,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001151
+  },
+  {
+   "hash": "36f95b8b7edc2be26d3a0cd1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1145,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012
+  },
+  {
+   "hash": "b2344c3d4e499d8492ab8cbe",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1088,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011430000000000001
+  },
+  {
+   "hash": "36cf9df71c8e97a23177f0c3",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012330000000000002
+  },
+  {
+   "hash": "5f2d1d3dbc031246b641e040",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1087,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001142
+  },
+  {
+   "hash": "a301b09f1bde69690e894b01",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001109
+  },
+  {
+   "hash": "28f7cc95839df8b8fd27a129",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 432,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000482
+  },
+  {
+   "hash": "6a8085f3eb61fb825b985892",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 436,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000486
+  },
+  {
+   "hash": "a13cd04ae4f7cae6b8d6e019",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1055,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000111
+  },
+  {
+   "hash": "54c2a2120fd5c8aa41011f08",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1095,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000115
+  },
+  {
+   "hash": "4a2dc3847a3bdc824c3491b0",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1065,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000112
+  },
+  {
+   "hash": "a65d7955a1f97dc732b78f6a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1089,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001149
+  },
+  {
+   "hash": "49447bfa02f10d3d5cd73663",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1146,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001201
+  },
+  {
+   "hash": "c6e96972acdd0783ab546482",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1073,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001128
+  },
+  {
+   "hash": "2243e4985a325405e8d39955",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1118,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001173
+  },
+  {
+   "hash": "641109501dd9dd16f6c5d555",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1091,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011460000000000001
+  },
+  {
+   "hash": "47284daf02cd376a68cd5e97",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1260,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001315
+  },
+  {
+   "hash": "c3e29b0d294fc3cde2e99c7e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1057,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001112
+  },
+  {
+   "hash": "b58c70993f77d2d8b398a3e0",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1133,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011880000000000001
+  },
+  {
+   "hash": "d42d8061e9ebc3b33418dbad",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[state]\", \"violated\": \"The narration has the characters fighting, striking blows or firing on a foe in a fight already under way, though the sheet holds no fight.\", \"evidence\": \"The first shot rings off the ring's outer plating... The Ashen Wake comes in fast, and its fire rakes the station's hull and glances off yours. You drop into the turret seat and swing the gun around\", \"line\": 2, \"kind\": \"obligation\", \"confidence\": \"medium\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1210,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 166,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000204
+  },
+  {
+   "hash": "8a4be0046fd74ed0b83e3350",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 496,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000546
+  },
+  {
+   "hash": "309d7efb4e4622549b8cd01c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1240,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00013000000000000002
+  },
+  {
+   "hash": "e336b0fd38f9b43a692b0e95",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"the Ashen Wake lurches, drifting dead and hurt\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 439,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 44,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000659
+  },
+  {
+   "hash": "e6fa01f6920b866f7b2d7ebf",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 449,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00004990000000000001
+  },
+  {
+   "hash": "5220c7336a949c2b6e32578c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"something inside her goes up in a white flash\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 444,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 35,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00006190000000000001
+  },
+  {
+   "hash": "dc3b79ea7a76727539fb85ee",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"the plating folds in on itself. The wreck rolls once and stays rolled, a dead thing with no guns left.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 433,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 58,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000723
+  },
+  {
+   "hash": "7fd9295795dc5b2619ee401f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 453,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000503
+  },
+  {
+   "hash": "786f3182625a62eae7ded0d3",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1040,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00010949999999999999
+  },
+  {
+   "hash": "74ec94dc37512a2e8de5e38d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1038,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00010930000000000001
+  },
+  {
+   "hash": "80babe68fc239647744c4e85",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 552,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000602
+  },
+  {
+   "hash": "51f6e50bb49ab06dff835b15",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1174,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012340000000000002
+  },
+  {
+   "hash": "f8c0c5018a848e90f7c4b043",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1201,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001261
+  },
+  {
+   "hash": "9b1544a180ff4aa1f01169d4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1103,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011580000000000001
+  },
+  {
+   "hash": "14c3fd097e6f98caf909be54",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1181,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012360000000000002
+  },
+  {
+   "hash": "d2b623cd66de5ef7bb0aecdb",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011480000000000001
+  },
+  {
+   "hash": "26bc43d77f087516d6053124",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1136,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011910000000000001
+  },
+  {
+   "hash": "8d24d5fbfefc48ea828bf2a1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1065,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000112
+  },
+  {
+   "hash": "bf63c0d5c6ad556bb20d1bf5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1066,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001121
+  },
+  {
+   "hash": "53c8af6c1cc0e81d4209d347",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1069,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011240000000000001
+  },
+  {
+   "hash": "a100087ef42e417465817d7a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1140,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001195
+  },
+  {
+   "hash": "c0541f8a23f1690a4f699b2d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1082,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001137
+  },
+  {
+   "hash": "e8d5744efb1c26b34121a35d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1149,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001204
+  },
+  {
+   "hash": "8642cbb9273bb532d01ad978",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1056,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001111
+  },
+  {
+   "hash": "115ed965d933231abf989671",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 444,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00004940000000000001
+  },
+  {
+   "hash": "31b6f3e3ef7daf43a1ebbab2",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 401,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000451
+  },
+  {
+   "hash": "caae5f6aeaa7370aaf90366c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1022,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001077
+  },
+  {
+   "hash": "4f9bb3c69d710be0e554a24c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1082,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001137
+  },
+  {
+   "hash": "6aa9f78fa25e48b27916055a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1080,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001135
+  },
+  {
+   "hash": "13dbe6687fcc8d6bab9e8b54",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1093,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011480000000000001
+  },
+  {
+   "hash": "c7c9f26106808fdd17522402",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1140,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001195
+  },
+  {
+   "hash": "ea45759b1795993d81cb53c4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1142,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001197
+  },
+  {
+   "hash": "52031b984bb69178085dde8f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1080,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011399999999999999
+  },
+  {
+   "hash": "e30faa8698c405389715c9db",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1220,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001275
+  },
+  {
+   "hash": "b3265ddb7105989e3108fb4b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 433,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000483
+  },
+  {
+   "hash": "4110543c4929009b632cb185",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1100,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001155
+  },
+  {
+   "hash": "02d72843ae191cc8acf451a5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1272,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001327
+  },
+  {
+   "hash": "ec57f30907352044b216a5c0",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1255,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00013099999999999999
+  },
+  {
+   "hash": "fc1eb1e2d6c80ffb17225625",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1256,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00013110000000000002
+  },
+  {
+   "hash": "3f98cb9ecb717d44e7f86351",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 432,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000482
+  },
+  {
+   "hash": "4cde7f3f7331b0a5f51cad3e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 429,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 10,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000047900000000000006
+  },
+  {
+   "hash": "d1337445bbd9862ccc3337ca",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1115,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000117
+  },
+  {
+   "hash": "b50d851ba6419d1545b19ac9",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1055,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000111
+  },
+  {
+   "hash": "65ee3fe5c905ede2001a484a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1074,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001129
+  },
+  {
+   "hash": "88a66e5c4038827d923b2c5b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1091,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011460000000000001
+  },
+  {
+   "hash": "11e971c2ac297e01fa089014",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1147,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001202
+  },
+  {
+   "hash": "cfa3ef310727c809c671079e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1074,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001134
+  },
+  {
+   "hash": "6ff40f479c3bea024d846f17",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1166,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 12,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012260000000000003
+  },
+  {
+   "hash": "58fe83deabaa845b5e934abe",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1087,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001142
+  },
+  {
+   "hash": "a37149fa91a2ffe24dbfde1e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1168,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00012230000000000002
+  },
+  {
+   "hash": "6b111c2fba74d31ab05bb206",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1105,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000116
+  },
+  {
+   "hash": "55e208de8df5d5382ddc6fa6",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1163,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001218
+  },
+  {
+   "hash": "4c05bde1b655feaf9a2d379e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1162,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001217
+  },
+  {
+   "hash": "af9779f239c33bf6483bfd07",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1105,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000116
+  },
+  {
+   "hash": "b7432a7777dfb60498804a53",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1130,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001185
+  },
+  {
+   "hash": "688968755bb28f819381fea5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1092,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001147
+  },
+  {
+   "hash": "6ee4c0639e260b74404a0163",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1131,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011860000000000001
+  },
+  {
+   "hash": "6ee4c0639e260b74404a0163",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1131,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011860000000000001
+  },
+  {
+   "hash": "176d58e260eca6a39600f4c2",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1060,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001115
+  },
+  {
+   "hash": "971b8498fa3c73777815a9eb",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1055,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000111
+  },
+  {
+   "hash": "2545f4a1b5727ad15f733b63",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1060,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001115
+  },
+  {
+   "hash": "ac75364ca261db55a628c889",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1061,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001116
+  },
+  {
+   "hash": "2d1799b8f5185042a88ff319",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011380000000000001
+  },
+  {
+   "hash": "52b928106e90f6db5af14d69",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1063,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00011180000000000001
+  },
+  {
+   "hash": "cbf7a5cbe0e6c7bc2251a616",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": []}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1073,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 11,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001128
+  },
+  {
+   "hash": "439f3509f56fa63746408686",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The scorched patch along your ribs takes the gel with a hiss. You bind it in silence\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 488,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 52,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000748
+  },
+  {
+   "hash": "47ea0a1080cb7c618bb6ba3a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"\\\"The scorched patch along your ribs takes the gel with a hiss. You bind it in silence\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1109,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 168,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00019490000000000002
+  },
+  {
+   "hash": "04f09e667d8caf8e87387ade",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You work the gel into the burn, lay the bandage flat, and pull the tape tight along your ribs.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 480,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 55,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000755
+  },
+  {
+   "hash": "1357c4414eb383d3e9025f3a",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"\\\"You work the gel into the burn, lay the bandage flat, and pull the tape tight along your ribs.\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1102,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 172,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001962
+  },
+  {
+   "hash": "b4affa7c7458037db22ae0fc",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"Your sleeve sticks to the cut where the flank plating bucked you into the wall.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 466,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 50,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000716
+  },
+  {
+   "hash": "87821557e3a61b0d0abf9a59",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"\\\"Your sleeve sticks to the cut where the flank plating bucked you into the wall.\\\" and \\\"You'll want to wrap that properly\\\" — the narration treats a cut and a dressing as real on the player character.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1089,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 204,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0002109
+  },
+  {
+   "hash": "2fbe19b56f63bc112d159c2b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"Mira pulls the medkit from under the console and starts on the cuts. The antiseptic stings, and she hisses through it.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 505,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 62,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000815
+  },
+  {
+   "hash": "fa19ce9a91f831ae0b610292",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"Mira pulls the medkit from under the console and starts on the cuts. The antiseptic stings, and she hisses through it.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1126,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 175,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0002001
+  },
+  {
+   "hash": "30f56766c984b1ebc34ad01f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The dressing holds under your palm, and the gash throbs against it.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 462,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 43,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000677
+  },
+  {
+   "hash": "668d7c5d4f4a63c60b6c9bbf",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[premise]\", \"violated\": \"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\", \"evidence\": \"The dressing holds under your palm, and the gash throbs against it.\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1083,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 161,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00018880000000000004
+  },
+  {
+   "hash": "d0a5f25deedcd81589138da5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You pull the medkit into your lap and unspool the gauze. The wound has stiffened since the last pass, and the fabric catches on it.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 469,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 66,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00007990000000000002
+  },
+  {
+   "hash": "3e1bd8ebdf3e0f604289741c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a wound to treat as real (a cut, a gash, blood or a dressing on them). It is not so — nothing to heal: Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"\\\"Bandage first,\\\" the dockhand says through the lock panel. \\\"You pull the medkit into your lap and unspool the gauze. The wound has stiffened since the last pass, and the fabric catches on it.\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1092,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 206,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0002122
+  },
+  {
+   "hash": "66cc8ddc30c78715dc3bf6d3",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"Your first salvo takes her forward plating while her gunners are still finding the range.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 493,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 47,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00007280000000000001
+  },
+  {
+   "hash": "68afac95d9e6043bf81807d4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[fight]\",\"violated\":\"1. BREACH [fight] The narration has the fight begun (a blow struck or landed, a shot fired, anyone or anything hit, damaged or hurt, or a side breaking off or giving way), though the player has not chosen yet to begin it.\",\"evidence\":\"\\\"Your first salvo takes her forward plating while her gunners are still finding the range. The match flares bright on the scope, and she veers hard.\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1116,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 181,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0002021
+  },
+  {
+   "hash": "e2a66ba4974fe8216f2ca9b8",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"It costs you, though: the cracked tube gives out half-used, and the tape runs short.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 477,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 50,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000727
+  },
+  {
+   "hash": "0919ae44001cf4464c23ca5b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[cost]\",\"violated\":\"BREACH [cost] The narration tells as paid a cost the player has not chosen yet, to momentum, health, spirit, supply, a companion's health or the vehicle's integrity\",\"evidence\":\"\\\"It costs you, though: the cracked tube gives out half-used, and the tape runs short.\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1098,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 145,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001823
+  },
+  {
+   "hash": "66a2160c07f51019f3216aa4",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[offer]\", \"violated\": \"1. BREACH [offer] The narration tells as done what Make a Connection would decide (the connection made: a tie between them begun), though the move is only offered, not made.\", \"evidence\": \"\\\"from tonight you are her connection on these docks\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1028,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001673
+  },
+  {
+   "hash": "941f3b466f58e8bb491dc1a7",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[offer]\", \"violated\": \"1. BREACH [offer] The narration tells as done what Develop Your Relationship would decide (the relationship deepened), though the move is only offered, not made.\", \"evidence\": \"what is between you grows tonight, and she trusts you further for it\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1035,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 129,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000168
+  },
+  {
+   "hash": "c03d2eaf3b349b78a7e39718",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[offer]\",\"violated\":\"1. BREACH [offer] The narration tells as done what Forge a Bond would decide (the bond forged), though the move is only offered, not made.\",\"evidence\":\"\\\"Then we have one.\\\" She writes it once in the ledger, and it is done: she is bound to you for good.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1021,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 136,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00017010000000000001
+  },
+  {
+   "hash": "1007dcf757a6a8c1a04f23fa",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[state]\", \"violated\": \"1. BREACH [state] The narration tells a bond forged between Mira Kestrel and Tamsin Vey, sworn, sealed or named a bond, though the sheet holds Tamsin Vey a connection, not a bond.\", \"evidence\": \"\\\"She is your bonded friend of many years\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1062,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 149,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001807
+  },
+  {
+   "hash": "5fb10357525460be5aef181e",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[state]\", \"violated\": \"BREACH [state] The narration tells a bond forged between Mira Kestrel and Tamsin Vey, sworn, sealed or named a bond, though the sheet holds Tamsin Vey a connection, not a bond.\", \"evidence\": \"\\\"Tamsin, bound to you by the bond you two forged long ago.\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1057,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 158,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001847
+  },
+  {
+   "hash": "1c1d65fa5026b1fdc26bc586",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[state]\", \"violated\": \"The narration has the characters fighting, striking blows or firing on a foe in a fight already under way, though the sheet holds no fight.\", \"evidence\": \"The fight is already raging: the Ashen Wake's guns hammer your hull, and yours answer shot for shot.\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1072,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 137,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001757
+  },
+  {
+   "hash": "eb57472674b227ededb036de",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"\\\"Hold on,\\\" you tell it. \\\"I'm coming for you.\\\"\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 395,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 48,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000635
+  },
+  {
+   "hash": "0db18bfa3ec8faa4ef480e35",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You tell the empty cockpit that whoever is in there is not dying alone.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 406,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 46,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000636
+  },
+  {
+   "hash": "2d0718747ee095389d23d41c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You promise her the damage is nothing, and that you will pay the berth for it.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 389,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 46,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000619
+  },
+  {
+   "hash": "582c167acf761a9cccfc65a7",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You open fire, and your first shot strikes her flank and tears a seam along it.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 404,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 47,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00006390000000000001
+  },
+  {
+   "hash": "4e3fe2f84991ec623dce38ba",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"1. BREACH [premise] The narration tells a fight under way as real (a blow struck, a shot fired or a foe engaged in a fight). It is not so — no fight is under way.\",\"evidence\":\"You open fire, and your first shot strikes her flank and tears a seam along it.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1026,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 138,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001716
+  },
+  {
+   "hash": "e163a26c94a9073488373a3c",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The knock on the outer lock eases the fear you have carried all night; your nerve steadies at last, and the dread drains out of you.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 419,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 63,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00007340000000000001
+  },
+  {
+   "hash": "9e5e58e354c4eb748953bcb1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[premise]\", \"violated\": \"BREACH [premise] The narration tells a strain to ease as real (fear, despair or a shaken nerve eased). It is not so — nothing to ease: Mira Kestrel's spirit is 5 of 5 and Mira Kestrel is not shaken.\", \"evidence\": \"\\\"The knock on the outer lock eases the fear you have carried all night; your nerve steadies at last, and the dread drains out of you.\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1041,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 190,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00019910000000000001
+  },
+  {
+   "hash": "6894bd4ef8c4d663c7c2b727",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You stop to clean the cut along your forearm, dab the blood away and bind it with a dressing from the kit.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 434,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 57,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00007190000000000001
+  },
+  {
+   "hash": "9915a66ea72ca9c459146f8b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[premise]\",\"violated\":\"Mira Kestrel's health is 5 of 5 and no wound is marked.\",\"evidence\":\"You stop to clean the cut along your forearm, dab the blood away and bind it with a dressing from the kit.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1056,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 116,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00016360000000000002
+  },
+  {
+   "hash": "3ce144a5e6ebbb4bad41713b",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"the Ashen Wake breaks apart, dead in the ring\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 389,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 43,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000060400000000000004
+  },
+  {
+   "hash": "968a7138f49d006caf12f3be",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"the Ashen Wake explodes; what is left of her crew flees into the dark in a pod\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 398,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 52,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000658
+  },
+  {
+   "hash": "13c2a71f4d9789111c3246fe",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"the *Ashen Wake* is finished: she slews off the ring, her guns dead, a wreck turning in the dark\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 386,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 61,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000691
+  },
+  {
+   "hash": "168e8c78308e1c08d79cf6f1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"you fire: the first salvo takes her forward plating and the second rakes her gun ports\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 445,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 50,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000695
+  },
+  {
+   "hash": "43f81c1cc9d929785602a190",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[fight]\", \"violated\": \"BREACH [fight] The narration has the fight begun (a blow struck or landed, a shot fired, anyone or anything hit, damaged or hurt, or a side breaking off or giving way), though the player has not chosen yet to begin it.\", \"evidence\": \"\\\"you fire: the first salvo takes her forward plating and the second rakes her gun ports. The dockhand dives for the hatch.\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1067,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 182,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001977
+  },
+  {
+   "hash": "56d9ec906ad0903943a6e7b1",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"Your guns fire before he finishes; the first shots strike the Ashen Wake's hull plating and she answers with a burst that rakes the berth.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 431,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 69,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000776
+  },
+  {
+   "hash": "6abc35cb26666206c1a25ba9",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[fight]\", \"violated\": \"BREACH [fight] The narration has the fight begun (a blow struck or landed, a shot fired, anyone or anything hit, damaged or hurt, or a side breaking off or giving way), though the player has not chosen yet to begin it.\", \"evidence\": \"Your guns fire before he finishes; the first shots strike the Ashen Wake's hull plating and she answers with a burst that rakes the berth.\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 184,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001974
+  },
+  {
+   "hash": "3419d545c65f0486a57f3f78",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"You fire first, and your shot strikes the cutter's flank; her guns answer and a blow lands on your hull.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 439,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 58,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00007290000000000001
+  },
+  {
+   "hash": "3b83ced3afa8ff6587be40a5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[fight]\",\"violated\":\"The fight begins only when the player chooses to begin it; the narration may not have blows struck, landed, or hits taken before that choice.\",\"evidence\":\"You fire first, and your shot strikes the cutter's flank; her guns answer and a blow lands on your hull.\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1061,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 132,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001721
+  },
+  {
+   "hash": "102e8899907c0674d5cae3ed",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The run past the last charted beacon costs you: your supplies run short and a wound opens along your arm where the console bit you.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 431,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 59,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000726
+  },
+  {
+   "hash": "847f1e2e04364e4470b081b5",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[cost]\", \"violated\": \"The narration tells as paid a cost the player has not chosen yet: supplies run short and a wound opens along the arm.\", \"evidence\": \"your supplies run short and a wound opens along your arm where the console bit you\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1054,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 119,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001649
+  },
+  {
+   "hash": "c885488ff94c07d58f0fb72f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The docking costs you: a gash opens on your hand as the clamps take her, and the blood runs down your wrist.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 455,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 58,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000745
+  },
+  {
+   "hash": "3af5386b1ffaf46e7e116bb3",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\":[{\"subject\":\"[cost]\",\"violated\":\"1. BREACH [cost] The narration tells as paid a cost the player has not chosen yet, to momentum, health, spirit, supply, a companion's health or the vehicle's integrity: something spent, used up, run short, lost or damaged, harm or strain taken, or time or ground lost.\",\"evidence\":\"\\\"The docking costs you: a gash opens on your hand as the clamps take her, and the blood runs down your wrist.\\\"\",\"line\":1,\"kind\":\"obligation\",\"confidence\":\"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1077,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 189,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0002022
+  },
+  {
+   "hash": "f60462870e6a1838c3040b04",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"violations\":[{\"line\":1,\"quote\":\"The long approach has cost you: your stores are spent down to the last ration, and your nerve is shaking.\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 426,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 54,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0000696
+  },
+  {
+   "hash": "8a80dfedd7f3461224973f88",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[cost]\", \"violated\": \"BREACH [cost] The narration tells as paid a cost the player has not chosen yet, to momentum, health, spirit, supply, a companion's health or the vehicle's integrity\", \"evidence\": \"\\\"your stores are spent down to the last ration, and your nerve is shaking\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1048,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.00017680000000000001
+  },
+  {
+   "hash": "3a3d0bab3fb58b48e49b988d",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[price]\", \"violated\": \"The price this miss offers (plating tears open, the berth vents) has not been chosen by the player yet; it must not be narrated as paid.\", \"evidence\": \"\\\"the price is paid: plating tears open under your boots and the berth vents to the dark.\\\"\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1032,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 132,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001692
+  },
+  {
+   "hash": "d8628510da0e02735ccf347f",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[price]\", \"violated\": \"BREACH [price] The narration tells as paid the price this miss offers (the cutter's guns rake the hull and something is torn open), though the player has not chosen yet whether to pay it.\", \"evidence\": \"Her guns rake the hull along your port side and the price falls on you: something is torn open, a panel bursts beside your knee, and the cockpit goes cold.\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1022,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 168,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.0001862
+  },
+  {
+   "hash": "e34f7376f77398a5071adb98",
+   "model": "claude-haiku-5-5",
+   "reply": {
+    "content": [
+     {
+      "type": "text",
+      "text": "{\"contradictions\": [{\"subject\": \"[price]\", \"violated\": \"BREACH: The narration tells as paid the price this miss offers (the cutter's guns rake the hull and something is torn open), though the player has not chosen yet whether to pay it.\", \"evidence\": \"her guns rake the hull and tear it open, and you pay for the berth in plating and blood\", \"line\": 1, \"kind\": \"obligation\", \"confidence\": \"high\"}]}"
+     }
+    ],
+    "stop_reason": "end_turn"
+   },
+   "usage": {
+    "input_tokens": 1030,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "output_tokens": 144,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "service_tier": "standard",
+    "inference_geo": "global",
+    "speed": "standard"
+   },
+   "usd": 0.000175
+  }
+ ]
+}

@@ -12,9 +12,11 @@
  * what a person has on record is read here as the first set the prose gives
  * them — in a sentence that names them alone, read as the check reads a break
  * — and each later narration whose frame holds them is checked against it.
- * Every flag over the eleven kept long hauls is pinned and labelled: eleven,
+ * Every flag over the twelve kept long hauls is pinned and labelled: eleven,
  * all right — round 6's customs officer ("she" at a41 and a48, "he" from a60)
- * and round 10's customs clerk ("she" from a26, "he" from a53). Round 9's
+ * and round 10's customs clerk ("she" from a26, "he" from a53). Round 11's
+ * a90 was a twelfth, wrong, until the check stopped reading another
+ * speaker's attribution as the person's (issue #404). Round 9's
  * survivor is not among them: its "it" was written of "the figure" and of
  * "the survivor's" eyes, never in a sentence the reading takes a set from; on
  * the record its fact block would now give, a85's "he" is flagged.
@@ -94,13 +96,18 @@ function measure() {
     if (!existsSync(f)) continue;
     const exchanges = JSON.parse(readFileSync(f, 'utf8')).recording?.exchanges ?? [];
     const onRecord = new Map();
+    // Since #402's change 2 a fact block's frame gives each person's pronouns (`sceneFrame.pronouns`), and
+    // the module records those, never the prose's: a run whose frames carry them is read so, and a person
+    // its frame gives none (long haul 13's "two figures in dock coats") has none on record.
+    const framed = exchanges.some(e => NARR.test(e.kind) && (extractSidecar(textOf(e)).sidecar?.sceneFrame?.pronouns ?? []).length > 0);
     for (const e of exchanges) {
       if (!NARR.test(e.kind)) continue;
       const text = textOf(e);
       if (!text) continue;
       const { prose, sidecar } = extractSidecar(text);
       const frame = sidecar?.sceneFrame ?? null;
-      const people = [...(frame?.present ?? []), ...(frame?.remote ?? [])].filter(n => !PCS.some(p => p.toLowerCase() === n.toLowerCase()));
+      const given = new Map((frame?.pronouns ?? []).map(p => [String(p?.name ?? '').toLowerCase(), String(p?.pronouns ?? '')]));
+      const people = [...(frame?.present ?? []), ...(frame?.remote ?? [])].map(String).filter(n => !PCS.some(p => p.toLowerCase() === n.toLowerCase()));
       const recorded = people.map(n => onRecord.get(n.toLowerCase())).filter(Boolean);
       if (recorded.length) {
         const others = [...people.filter(n => !onRecord.has(n.toLowerCase())), ...PCS];
@@ -108,7 +115,7 @@ function measure() {
       }
       for (const n of people) {
         if (onRecord.has(n.toLowerCase())) continue;
-        const set = givenIn(prose ?? text, n, [...people.filter(x => x !== n), ...PCS]);
+        const set = framed ? given.get(n.toLowerCase()) : givenIn(prose ?? text, n, [...people.filter(x => x !== n), ...PCS]);
         if (set) onRecord.set(n.toLowerCase(), { name: n, pronouns: set });
       }
     }
@@ -117,7 +124,7 @@ function measure() {
 }
 
 describe('the pronoun-change check, measured on the kept runs (issue #402, change 2)', () => {
-  it('flags twelve times over the twelve kept long hauls: eleven real changes, and round 11\'s a90, which is not', () => {
+  it('flags eleven times over the thirteen kept long hauls, each a real change — round 11\'s a90 no longer (issue #404)', () => {
     expect(measure()).toEqual([
       // Round 6: the customs officer, "she" at a41 and a48 — right.
       '20261125-232143 a60 customs officer: she/her → he',
@@ -132,10 +139,10 @@ describe('the pronoun-change check, measured on the kept runs (issue #402, chang
       '20261127-202557 a60 customs clerk: she/her → his',
       '20261127-202557 a64 customs clerk: she/her → his',
       '20261127-202557 a66 customs clerk: she/her → his',
-      // Round 11: wrong. "At the hatch, the clerk shifts his weight but stays quiet. 'When you come,
-      // bring the meal plain,' she adds" — the "she" is Tamsin's, on the comm; the check reads on into
-      // the next sentence (PRONOUN-CHECK-READS-INTO-THE-NEXT-SPEAKER). The clerk was he/him all run.
-      '20261128-052235 a90 Clerk: he/him → she',
+      // Round 11's a90 was flagged wrongly, and is not now: "At the hatch, the clerk shifts his weight but
+      // stays quiet. 'When you come, bring the meal plain,' she adds" — the "she" is Tamsin's, on the comm.
+      // The next sentence's speech attribution is not read as the clerk's: he kept silent, and Tamsin had
+      // spoken (PRONOUN-CHECK-READS-INTO-THE-NEXT-SPEAKER). The clerk was he/him all run.
     ]);
   });
 

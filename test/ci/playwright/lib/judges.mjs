@@ -139,9 +139,12 @@ const uncap = (s) => String(s ?? "").replace(/^\s*(\S)/, (m, c) => m.replace(c, 
  * [oracle] NOT SO line holds no question, and its TELL sibling does.
  */
 const INPUTS_OF = Object.freeze({
+  // A line may end on what the player's own line makes all the same (`made`,
+  // issue #407): "… never blows landing, a foe hit, damaged or hurt. A shot or
+  // a blow the player's own line makes is made, …" — `never` stops at its period.
   premise: (text) => {
-    const m = /^([\s\S]+?) is not so — ([\s\S]+?) The line sets about it: narrate the attempt meeting the facts, never the premise as real(?:: never ([\s\S]+?))?\.\s*$/.exec(text);
-    return m ? { refusal: { premise: { claim: uncap(m[1]), never: m[3] ?? null }, why: m[2] } } : null;
+    const m = /^([\s\S]+?) is not so — ([\s\S]+?) The line sets about it: narrate the attempt meeting the facts, never the premise as real(?:: never ([\s\S]+?))?\.(?: ([A-Z][^\n]*?\.))?\s*$/.exec(text);
+    return m ? { refusal: { premise: { claim: uncap(m[1]), never: m[3] ?? null, ...(m[4] ? { made: m[4] } : {}) }, why: m[2] } } : null;
   },
   offer: (text) => {
     const id = MOVE_ID_BY_NAME.get(/^(.+?) is only offered\./.exec(text)?.[1]?.toLowerCase() ?? "");
@@ -234,7 +237,7 @@ export function offeredIn(user) {
 }
 
 /** The move a narrator request tells (its MOVE OUTCOME's "[MOVE: Clash +edge]"), by id, or null. */
-function moveIdOf(user) {
+export function moveIdOf(user) {
   const name = /\[MOVE: ([^\]]+?)(?: \+\w+)?\]/.exec(String(user ?? ""))?.[1]?.toLowerCase() ?? "";
   return MOVE_ID_BY_NAME.get(name) ?? null;
 }

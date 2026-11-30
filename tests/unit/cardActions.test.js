@@ -697,7 +697,8 @@ describe('applyRecommitOffer (issue #321 U20)', () => {
   it('any user\'s press claims the offer and recommits once', async () => {
     expect(await applyRecommitOffer({ messageId: 'rc-1' }, P1_CTX)).toEqual({ applied: true });
     expect(offer.flags[MODULE_ID].recommitted).toBe(true);
-    expect(performRecommit).toHaveBeenCalledWith('exp-1');
+    // The recommit is the Finish an Expedition miss's (the session record's `by`, RECORD-BY-GAPS).
+    expect(performRecommit).toHaveBeenCalledWith('exp-1', { by: { move: 'finish_an_expedition', res: null } });
     expect(await applyRecommitOffer({ messageId: 'rc-1' }, GM_CTX)).toEqual({ applied: false, reason: 'already-recommitted' });
     expect(performRecommit).toHaveBeenCalledTimes(1);
   });

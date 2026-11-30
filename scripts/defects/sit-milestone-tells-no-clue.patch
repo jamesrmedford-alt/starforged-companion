@@ -1,0 +1,17 @@
+Defect: issue #405 situation S2 — a Reach a Milestone on a vow with a plan tells no clue, as before issue #402's change 4: it is told only "the headway as the scene has shown it", and the plan's clues stay in the Secrets journal (round 10's a72)
+Tests: tests/unit/situationMilestoneClue.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab..52c90bb 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -7797,7 +7797,7 @@ function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaig
+     const hit = resolution?.outcome === 'strong_hit' || resolution?.outcome === 'weak_hit';
+     const served = (moveId === 'take_decisive_action' || moveId === 'battle') && hit && resolution?.fightServes
+       && (resolution.fightServes.vowId || resolution.fightServes.vowName) ? resolution.fightServes : null;
+-    if ((moveId !== 'reach_a_milestone' && !missed && !served) || !skeletonsEnabled() || !isCanonicalGM()) return none;
++    if ((!missed && !served) || !skeletonsEnabled() || !isCanonicalGM()) return none;
+     const target = moveTarget ?? resolution?.moveTarget ?? null;
+     const plans = listSkeletons().filter(r => r?.kind === 'vow' && r.status === 'active');
+     const planOf = (v) => plans.find(r => (v.vowId && r.subject?.id === v.vowId) || sameSubjectName(r.subject?.name, v.name)) ?? null;

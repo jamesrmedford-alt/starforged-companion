@@ -228,8 +228,10 @@ describe('issue #357 — what the snapshot holds, and what the context says is i
     expect(snapshot.text).toContain(OTHER_TRUTH);
     expect(snapshot.text).toContain('Every other plan here is background');
 
-    // The context names what this narration involves, and prints none of it again.
-    expect(context.text).toMatch(/## IN PLAY NOW[\s\S]*- In this scene: Bleakhold \(Settlement, id [^)]+\)/);
+    // The context names what this narration involves, and prints none of it again — "Involved:", never "In this
+    // scene:", which put a person the line named on another station here (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE).
+    expect(context.text).toMatch(/## IN PLAY NOW[\s\S]*- Involved: Bleakhold \(Settlement, id [^)]+\)/);
+    expect(context.text).not.toContain('- In this scene:');
     expect(context.text).not.toContain('Vantage Station');
     expect(context.text).not.toContain('## ENTITIES IN SCENE');
     expect(context.text).toMatch(/## UNREVEALED[\s\S]*### IN PLAY FOR THIS NARRATION[\s\S]*- Threat — the escort \(id sk-/);

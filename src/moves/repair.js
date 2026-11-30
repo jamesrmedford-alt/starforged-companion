@@ -282,14 +282,15 @@ export function normaliseAllocation({ situation, outcome, extra, spends } = {}) 
  * Order matters: battered is cleared BEFORE integrity, because a battered
  * vehicle cannot gain integrity (repairIntegrity refuses).
  *
- * @param {{ situation, outcome, earned, extra, spends, actorId }} payload
+ * @param {{ situation, outcome, earned, extra, spends, actorId, sourceMessageId? }} payload
  * @param {{ requester?: User|null, requesterIsGM?: boolean }} [ctx]
+ * @returns {Promise<{ applied: boolean, reason?: "rejected"|"unpaid" }>} — nothing applied: no choice is recorded
  */
 export async function applyRepairSpends(payload = {}, ctx = {}) {
   const alloc = normaliseAllocation(payload);
   if (!alloc.ok) {
     console.warn(`${MODULE_ID} | repair: rejected relayed allocation — ${alloc.reason}`);
-    return;
+    return { applied: false, reason: "rejected" };
   }
   const { extra, spends } = alloc;
   const actions = [];
@@ -305,7 +306,7 @@ export async function applyRepairSpends(payload = {}, ctx = {}) {
     const payment = await paySupplyTrade(payload.actorId, extra, ctx);
     if (!payment.paid) {
       await postRepairCard(alloc, [payment.line, payment.retry ?? "No repairs were applied — Repair again with a trade the supply covers."]);
-      return;
+      return { applied: false, reason: "unpaid" };
     }
     actions.push(payment.line);
   }
@@ -341,6 +342,10 @@ export async function applyRepairSpends(payload = {}, ctx = {}) {
   // The roll's points are spent: its card's button says so, and is spent
   // once (issue #389 #5). Bookkeeping — a refused stamp is warned, not fatal.
   await stampRepairSpent(payload.sourceMessageId);
+  // Spent: the relay records the press as a choice on the Repair's card
+  // (gmRelay.js recordChoice), and the record tells the move's points spent
+  // (read.js, phrasing.js — issue #407, REPAIR-SPENT-TOLD-UNSPENT).
+  return { applied: true };
 }
 
 /** Mark the Repair card whose points were just spent (its "🔧 Spend repair points"). */

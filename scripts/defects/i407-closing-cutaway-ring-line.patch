@@ -1,0 +1,17 @@
+Defect: End's closing cutaway's entry in the recent-narration ring is told unmarked — only Begin's spotlight is headed as a cutaway the characters did not see (CLOSING-CUTAWAY-RING-LINE)
+Tests: tests/unit/closingCutawayRingLine.test.js
+Catches: the closing is headed as a cutaway, as the spotlight is
+Catches: controls: the opening and a beat of play
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -2990,7 +2990,7 @@
+ const CUTAWAY_LINE = 'CUTAWAY — the table saw this; the characters did not, and know nothing of it:';
+ 
+ /** The session vignettes told out of the characters' sight: Begin's spotlight, End's closing. */
+-const CUTAWAY_VIGNETTES = new Set(['spotlight_begin', 'npc_end']);
++const CUTAWAY_VIGNETTES = new Set(['spotlight_begin']);   // DEFECT: the closing's entry is unmarked
+ 
+ /** How many cards the last narration the table read is told in. */
+ const LAST_STORY_CARDS = 2;

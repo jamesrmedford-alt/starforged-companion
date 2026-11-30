@@ -1,0 +1,20 @@
+Defect: a held move is rolled though the world refused to take its stamp off: a reload after it would roll it a second time (FORCED-MOVE-HOLD-RELOAD)
+Tests: tests/unit/heldMoveSurvivesGmReload.test.js
+Catches: a hold whose stamp the world will not clear is not rolled
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -2229,12 +2229,6 @@
+   takeHeldFor(message, FREE_FLOW_HOLDS)
+     .then(taken => {
+       if (_heldMoveTaking === id) _heldMoveTaking = null;
+-      if (taken === "refused") {
+-        if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.unshift(id);
+-        _heldMovesWaitForLandedWrite = true;
+-        scheduleHeldMoveRetry();
+-        return undefined;
+-      }
+       if (taken === "elsewhere") {
+         console.debug(`${MODULE_ID} | a held move another GM's page has taken since — not rolled again here.`);
+         return undefined;

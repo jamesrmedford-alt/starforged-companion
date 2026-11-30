@@ -581,14 +581,18 @@ async function beginSessionOnce(payload, ctx = {}) {
             if (spotlight) await settledWithin(spotlight, OPENING_VIGNETTE_WAIT_MS, "spotlight vignette");
             const { narrateClockAdvancement } = await import("../narration/narrator.js");
             const { clockStillTriggered } = await import("../clocks/payThePriceClocks.js");
+            const { openingCarry } = await import("../session/galleyVignette.js");
             // A working copy — each vignette applies its sidecar on it (issue #329 X09).
             const cs = foundry.utils.deepClone(game.settings.get(MODULE_ID, "campaignState") ?? {});
+            // The first opens the session's scene, as the opening would: with
+            // the people the last session stopped with (issue #404).
+            const carry = await openingCarry(cs, { pickUp });
             for (const cd of advanced) {
               const narrationId = newNarrationId();
               // A trigger is narrated only while the clock is still full when
               // the reply comes in (TRIGGER-VIGNETTE-LATE-POST).
               const text = await narrateClockAdvancement({ clock: cd, campaignState: cs, narrationId,
-                stillTriggered: () => clockStillTriggered(cd) });
+                stillTriggered: () => clockStillTriggered(cd), opensSession: true, carry });
               if (text) {
                 // Flag family (NARR-RING-CLOCKVIG): threat-advance fiction
                 // must enter the ring/summary or it is forgotten instantly.

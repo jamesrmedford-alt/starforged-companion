@@ -1,0 +1,16 @@
+Defect: CULPRIT-A-JOB-TITLE — who the story has met ignores the narration's reading of a draft's name (`named`) and reads every draft by the role test alone: long haul 12's "Spire priest" counts as someone met, so the reveal's R3 finds its plan's one culprit met and posts no note (the same defect as culprit-name-reading-ignored.patch, held here to the reveal note)
+Tests: tests/unit/planRevealNoted.test.js
+Catches: long haul 12's plan, its cutaway's drafts read as not named by the narration, is reported
+
+diff --git a/src/world/storyPeople.js b/src/world/storyPeople.js
+--- a/src/world/storyPeople.js
++++ b/src/world/storyPeople.js
+@@ -97,7 +97,7 @@
+     // role: the oath offered it as someone met, and the reveal's R3 found its
+     // one culprit met.
+     for (const p of pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []) {
+-      const byRole = p?.named === false || (p?.named !== true && namedByRole(p?.name, p?.description));
++      const byRole = namedByRole(p?.name, p?.description);   // DEFECT: the narration's reading of the name is ignored
+       if (byRole) notNames.push(p.name);
+       else drafts.push(p?.name);
+     }

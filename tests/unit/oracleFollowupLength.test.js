@@ -49,10 +49,9 @@ describe('X28 — the oracle follow-up states one sentence count', () => {
       kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (50/50)', question: 'Is the hatch sealed?',
       rolledLine: 'd100 = 47 → Yes', campaignState: game.settings.get(MODULE_ID, 'campaignState'), speakerActorId: null,
     });
-    // The narration is the first call; the obligations judge may follow it
-    // (the question's words trip its NOT SO [oracle] line — overhaul 4).
-    expect(apiPost.mock.calls[0][3]?.label).toBe('narrator:narrateOracleFollowup');
-    expect(apiPost.mock.calls.slice(1).every(c => c[3]?.label === 'obligationJudge')).toBe(true);
+    // The narration is the one call: [oracle] is read by no judge since issue
+    // #407, though the reply repeats the question's words ("hatch", "sealed").
+    expect(apiPost.mock.calls.map(c => c[3]?.label)).toEqual(['narrator:narrateOracleFollowup']);
     const body = apiPost.mock.calls[0][2];
     const system = body.system.map(b => b.text).join('\n');
     const user   = String(body.messages[0].content);

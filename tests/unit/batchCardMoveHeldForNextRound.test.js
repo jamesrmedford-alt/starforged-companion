@@ -147,6 +147,8 @@ const claimed = (card) => table.world.message(card.id).flags[MODULE_ID].decisive
 
 const kiraRolls = () => table.cards(f => f.moveResolution && f.roundUserId === 'pl-1').map(c => c.content ?? '');
 const heldNotices = (userId) => table.cards(f => f.batchHeldMoveNotice).filter(c => c.whisper?.includes(userId));
+/** What holds a message now — its `heldFor` stamp (FORCED-MOVE-HOLD-RELOAD). */
+const heldFor = (id) => table.world.message(id)?.flags?.[MODULE_ID]?.heldFor ?? null;
 
 describe('a card move offered beside a confirmed action (the cards auditor\'s probe)', () => {
   it('control: pressed before Kira acts, the card\'s move becomes her entry', async () => {
@@ -300,4 +302,48 @@ describe('the other ways a round outruns an offer', () => {
     expect(round()).toMatchObject({ number: 2 });
     expect(round().entries['pl-1']).toMatchObject({ status: 'waiting', text: null });   // dropped by her choice
   }, 30_000);
+});
+
+describe('a card move held for the next round and a GM\'s reload (FORCED-MOVE-HOLD-RELOAD)', () => {
+  // challenge 4 and 8, action die 3 (+edge 2 = 5): a weak hit a burn of 9 raises.
+  const WEAK = [0.35, 0.75, 0.4];
+
+  it('pressed while the round waits on Ren, then the GM reloads: it is still Kira\'s next-round entry, and rolled once', async () => {
+    table.actors.get('pc-ren').system.momentum.value = 9;
+    await batchModeOn();
+    control.dice = [WEAK];
+    await pass('pl-1');
+    await pass('pl-3');
+    await submit('pl-2', 'I slip through the vent.');
+    await confirm('pl-2');
+    await table.drain();
+    expect(round(), 'setup: round 1 waits on Ren').toMatchObject({ number: 1, phase: 'upgrading' });
+
+    const card = await cardMoveForKira();
+    await table.drain();
+    expect(heldNotices('pl-1').map(c => c.content).join(), 'setup: held for the next round')
+      .toMatch(/Kira's move from the card joins the next round/);
+    expect(heldFor(card.id), 'the hold is stamped on its message').toBe('round');
+
+    // The session's last sighting now: the load resumes it (the seed carries none, read as idle).
+    table.world.setSetting('campaignState', { ...table.world.campaignState(), lastSessionTimestamp: new Date().toISOString() });
+    await table.reload('gm-1');
+    await table.settle(); await table.drain();
+
+    await relay('pl-2', 'batch.keep', { roundId: round().id });
+    await table.drain();
+    expect(round()).toMatchObject({ number: 2, phase: 'collecting' });
+    expect(round().entries['pl-1']).toMatchObject({ status: 'read', text: 'I dive for the console.', readAs: { messageId: card.id },
+      reading: { moveId: 'face_danger' } });
+    expect(heldFor(card.id), 'the round is its record now').toBeNull();
+    expect(heldNotices('pl-1'), 'told once, not again').toHaveLength(1);
+
+    control.dice = [STRONG];
+    await confirm('pl-1');
+    await pass('pl-2');
+    await pass('pl-3');
+    await table.drain();
+    expect(kiraRolls(), 'rolled once').toHaveLength(1);
+    expect(kiraRolls()[0]).toMatch(/Face Danger/);
+  }, 60_000);
 });

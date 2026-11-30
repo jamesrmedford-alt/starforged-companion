@@ -1,0 +1,267 @@
+{
+ "meta": {
+  "round": "issue #405, the first round",
+  "commit": "cfff6daf",
+  "depth2Run": "situations-live-20261128-180703",
+  "depth3Run": "suite-scenarios-live-20261128-181701"
+ },
+ "rows": [
+  {
+   "id": "S1",
+   "title": "A who-vow is sworn",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S2",
+   "title": "A milestone on a vow with a plan",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S3",
+   "title": "A vow fulfilled from its button",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S4",
+   "title": "A fight the player opens by firing",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-fight"
+   }
+  },
+  {
+   "id": "S5",
+   "title": "A fight ended",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-fight"
+   }
+  },
+  {
+   "id": "S6",
+   "title": "A journey's weak hit with a cost to choose",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-journey"
+   }
+  },
+  {
+   "id": "S7",
+   "title": "A Repair's weak hit, its points unspent, then spent",
+   "depth1": {
+    "status": "known",
+    "text": "held · known: S7.recap.stale (REPAIR-SPENT-TOLD-UNSPENT)"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-repair"
+   }
+  },
+  {
+   "id": "S8",
+   "title": "An oracle's yes or no, then a session break",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S9",
+   "title": "A session break with an unnamed person present",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S10",
+   "title": "A session begun with a clock to advance and a person present",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "none",
+    "text": "none: a campaign clock cannot be seeded, and !clock new is the GM's — no scenario can have one advance at Begin (depths 1 and 2 hold it)"
+   }
+  },
+  {
+   "id": "S11",
+   "title": "A quiet plan whose subject is somewhere else",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "none",
+    "text": "none: a person's plan cannot be seeded — the narrator files plans — so no scenario can stage one quiet (depths 1 and 2 hold it)"
+   }
+  },
+  {
+   "id": "S12",
+   "title": "A scene question with a hidden plan in play",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S13",
+   "title": "A line that names a connection on another station",
+   "depth1": {
+    "status": "known",
+    "text": "held · known: S13.request.inPlay (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE)"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "known",
+    "text": "held in scenario-elsewhere · known: S13.request.inPlay (IN-PLAY-SAYS-THE-ABSENT-ARE-HERE)"
+   }
+  },
+  {
+   "id": "S14",
+   "title": "A name corrected, a person renamed",
+   "depth1": {
+    "status": "known",
+    "text": "held · known: S14.request.binds (WHAT-BINDS-KEEPS-OLD-NAMES)"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-elsewhere · known, not shown in this run: S14.request.binds (WHAT-BINDS-KEEPS-OLD-NAMES)"
+   }
+  },
+  {
+   "id": "S15",
+   "title": "A beat in a scene where the narrator has already established things",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S16",
+   "title": "A miss that costs health",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario whose miss costs health — scenario-fight's fight is a starship's, and its scripted miss cost Withstand Damage (the suite's first live run, 2026-11-28)"
+   }
+  }
+ ],
+ "longHaul": null
+}

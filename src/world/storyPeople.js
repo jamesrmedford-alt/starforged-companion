@@ -40,6 +40,32 @@ const PERSON_TYPES = new Set(['connection']);
 const uniq = (names) => [...new Set(names.map(n => String(n ?? '').trim()).filter(Boolean))];
 
 /**
+ * Whether a drafted person's name is a role or a description, not a name
+ * (CULPRIT-A-JOB-TITLE): "Unknown Survivor", "The Man From the Berth", or a
+ * name whose every word its own description writes in lower case — "Foreman"
+ * for "A foreman on the freighter…", "Clerk" for "customs clerk at
+ * Bleakhold". Round 11 drafted five of its eight people so. It decides only a
+ * draft whose `named` was not read from its narration (nameMatch.js
+ * nameGivenIn) — a card from before it, a person offered by hand, or a name
+ * its narration wrote only at the start of a sentence: a role whose words take
+ * a place's capital ("Spire priest") or are not in its description ("Dock
+ * Watcher") reads as a name here, and a real name its description repeats
+ * must not read as a role — so the case is kept. Pure.
+ *
+ * @param {string} name
+ * @param {string} [description]
+ * @returns {boolean}
+ */
+export function namedByRole(name, description = '') {
+  const n = String(name ?? '').replace(/\s+/g, ' ').trim();
+  if (!n) return false;
+  if (/^(?:unknown|unnamed|the|a|an)\s/i.test(n)) return true;
+  const words = n.split(' ').filter(w => w.length >= 3);
+  const told = String(description ?? '');
+  return words.length > 0 && words.every(w => new RegExp(`(^|[^\\p{L}])${w.toLowerCase()}(?=$|[^\\p{L}])`, 'u').test(told));
+}
+
+/**
  * Who the story has met, and the names that are no one's. Never throws.
  *
  * @param {Object|null} campaignState
@@ -59,7 +85,23 @@ export function storyPeople(campaignState, { entities = null } = {}) {
     if (name) (PERSON_TYPES.has(e?.entityType) ? people : notNames).push(name);
   }
   let drafts = [];
-  try { drafts = (pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []).map(p => p?.name); }
+  try {
+    // A draft named by a role is no one the story has met, and no name a plan
+    // gives (issue #404, CULPRIT-A-JOB-TITLE): round 11's a2 flashback had "a
+    // foreman", the detection drafted "Foreman", and the oath's plan named him
+    // the culprit — a man named by his job at the fulfilment. Whether the
+    // narration gave a draft its name was read when it was drafted (`named`:
+    // nameMatch.js nameGivenIn); a draft with no reading is read by its words.
+    // Long haul 12's cutaway drafted "Spire priest" — "A priest of Hollow
+    // Spire's dry cisterns…" — whose words a place name keeps from reading as a
+    // role: the oath offered it as someone met, and the reveal's R3 found its
+    // one culprit met.
+    for (const p of pendingPeopleOf(campaignState ?? {}, { entities: roster }) ?? []) {
+      const byRole = p?.named === false || (p?.named !== true && namedByRole(p?.name, p?.description));
+      if (byRole) notNames.push(p.name);
+      else drafts.push(p?.name);
+    }
+  }
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the pending drafts were not read:`, err?.message ?? err); }
   try { for (const actor of getPlayerActors() ?? []) if (actor?.name) notNames.push(actor.name); }
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the player characters were not read:`, err?.message ?? err); }

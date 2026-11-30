@@ -15,7 +15,8 @@
  *
  * It reads the situation (situation.js readMoveSituation, read once by the
  * caller) and the reading — `{ moveId, target, targetId, patient, line,
- * readAsNoMove, fromWaypoint }` — and runs the move's preconditions
+ * readAsNoMove, fromWaypoint, rolledOnSheet }` (`rolledOnSheet`: a hit rolled
+ * on the system's sheet, its vow named by id — OPEN_VOW) — and runs the move's preconditions
  * (table.js MOVE_CONTRACTS, predicates.js) in order. Pure and synchronous;
  * never throws (a precondition that throws holds — an unknown is never a
  * refusal).
@@ -60,11 +61,11 @@ const call = (fn, s, r, fallback = null) => {
  * @param {string|null} moveId
  * @param {Object|null} situation — readMoveSituation's; null: nothing could be read, so nothing is refused
  * @param {{ target?: string|null, targetId?: string|null, patient?: Object|null, line?: string,
- *   readAsNoMove?: boolean, fromWaypoint?: boolean }} [reading]
+ *   readAsNoMove?: boolean, fromWaypoint?: boolean, rolledOnSheet?: boolean }} [reading]
  * @param {{ stage?: "offer"|"read"|"roll", override?: boolean }} [opts]
  * @returns {{ ok: true, moveId: string|null, instead: string|null, note: string|null }
  *   | { ok: false, moveId: string, code: string, hard: boolean, why: string,
- *       premise: { claim: string, never: string|null }|null, offer: string|null }}
+ *       premise: { claim: string, never: string|null, made?: string }|null, offer: string|null }}
  */
 export function checkMove(moveId, situation, reading = {}, { stage = "read", override = false, _rerouted = false } = {}) {
   const pass = { ok: true, moveId: moveId ?? null, instead: null, insteadWhy: null, note: null };
@@ -129,7 +130,8 @@ export function refusalOf(verdict) {
   if (!verdict || verdict.ok !== false) return null;
   return {
     moveId: verdict.moveId, code: verdict.code, hard: verdict.hard === true, why: verdict.why,
-    premise: verdict.premise ? { claim: String(verdict.premise.claim ?? ""), never: verdict.premise.never ?? null } : null,
+    premise: verdict.premise ? { claim: String(verdict.premise.claim ?? ""), never: verdict.premise.never ?? null,
+      ...(verdict.premise.made ? { made: String(verdict.premise.made) } : {}) } : null,
     offer: verdict.offer ?? null,
   };
 }

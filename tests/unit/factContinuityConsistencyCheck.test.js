@@ -10,6 +10,9 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 // vi.mock is hoisted — must precede the import of the module under test.
+// The review-card path, kept for an audit kind that earns its card back
+// (issue #404, AUDIT-FALSE-CARDS): every kind may card in these tests.
+vi.mock('../../src/moves/contracts/checks.js', async (importOriginal) => ({ ...(await importOriginal()), auditKindMayCard: () => true }));
 vi.mock('../../src/api-proxy.js', () => ({
   apiPost: vi.fn(async () => ({ content: [{ type: 'text', text: '{"contradictions":[]}' }] })),
 }));
@@ -310,7 +313,8 @@ describe('buildAuditPrompt — broadened sections', () => {
     });
     expect(prompt).toMatch(/RECORDED IDENTITIES/);
     expect(prompt).toMatch(/Kira Vex — she\/her/);
-    expect(prompt).toMatch(/misgenders one of them IS a contradiction/);
+    expect(prompt).toMatch(/gives a\s+listed person another pronoun IS a contradiction/);
+    expect(prompt).toMatch(/A pronoun is the\s+pronoun of the person it refers to/);
     expect(prompt).toMatch(/"identity"/);
   });
 });

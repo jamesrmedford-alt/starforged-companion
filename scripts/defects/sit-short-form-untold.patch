@@ -1,0 +1,18 @@
+Defect: issue #405 situation S14 — a changed name's note gives the old name whole, as before CORRECTED-NAME-SHORT-FORM's fix (66d55450): the old name cut short ("Vey", which the line still calls her) is not told as the old name, nor what to write for it (the long haul's third round, a46: "The Wake's boarding lock")
+Tests: tests/unit/situationNameCorrected.test.js
+Catches: its contract holds
+
+diff --git a/src/factContinuity/nameChanges.js b/src/factContinuity/nameChanges.js
+index bad4237..7e3d462 100644
+--- a/src/factContinuity/nameChanges.js
++++ b/src/factContinuity/nameChanges.js
+@@ -614,8 +614,7 @@ function changeLines(changes, opts = {}) {
+   const all = (Array.isArray(changes) ? changes : []).map(normaliseNameChange).filter(Boolean);
+   return due.map((c) => {
+     const how = c.kind === 'corrected' ? 'corrected by the table' : 'renamed by the table';
+-    // The old name as the call's own text cuts it short, and what to write for it.
+-    const forms = shortFormsInUse(c, sources, all, all.map(o => o.to), around);
++    const forms = [];
+     if (told && toldIn(told, c, forms)) return '';
+     const short = forms.length
+       ? ` The old name cut short is the old name too: ${forms.map(f => `for "${f.old}" write "${f.write}"`).join('; ')}.`

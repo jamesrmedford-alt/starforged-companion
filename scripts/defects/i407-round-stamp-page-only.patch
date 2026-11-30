@@ -1,0 +1,17 @@
+Defect: a recovery owes a refused Burn / Improve stamp only when this page recorded the move — the card's witness (its GMs' Retry card) is ignored, so a fresh page or a GM takeover offers no upgrade and closes the card (ROUND-RECEIPTS-PAGE-ONLY, A02)
+Tests: tests/unit/upgradeOpenStampRefused.test.js
+Catches: the GM's page reloads: the fresh page owes the stamp
+Catches: the other GM takes the round over: the same
+
+diff --git a/src/batch/driver.js b/src/batch/driver.js
+--- a/src/batch/driver.js
++++ b/src/batch/driver.js
+@@ -1236,7 +1236,7 @@
+     // round marks the record unknown, and owes its card no stamp
+     // (round.js upgradeStampOwed): a page that died before the record must
+     // not open a Burn on an original never applied (issue #300 F02).
+-    const recordKnown = (!!here && _recordedHere.has(userId)) || (!!card && recordedCard(card));
++    const recordKnown = !!here && _recordedHere.has(userId);
+     await queueRoundWrite(r => markRecorded(rolledInfo ? markRolled(r, { userId, rolled: rolledInfo }) : r, {
+       userId, recordedAt: nowIso(), narrationInput: rolledInfo?.narrationInput ?? entry.rolled?.narrationInput ?? { kind: "narrative" },
+       recordUnknown: !recordKnown,

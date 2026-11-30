@@ -55,6 +55,14 @@ consumes it and confirm the hop that makes it reachable exists.
   had looked live only because Quench tests called them. Nor is a
   same-named constant in an unrelated file a use of a setting key — resolve
   the identifier to its definition (or its import) first.
+- **A declared test seam is the one exception.** A card flag only tests read
+  stays only when it is marked `// TEST SEAM` where it is written,
+  `decisions.md` names it, and a composition test holds it to its canonical
+  store — the narrator cards' `moveId` / `outcome` and a round entry's
+  `outcome`, which the playtest runner and the unit suite read as the move
+  as resolved, against the roll on the session record
+  (`multiplayerComposition.test.js`, `batchModeTable.test.js`; issue #407).
+  Any other flag a test alone reads goes, and the test reads the store.
 
 ## 2. Teardown — a superseded path is deleted, not left inert
 

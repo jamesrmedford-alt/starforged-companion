@@ -54,7 +54,8 @@ vi.mock('../../src/moves/resolver.js', async (original) => {
 import { simulateTable, USERS, MODULE_ID } from '../helpers/multiClient.js';
 import { scriptClaude } from '../helpers/faults.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
-import { selectExpeditionSite } from '../../src/sectors/siteDiscovery.js';
+import { selectExpeditionSite, labelBeginsSeveralSites } from '../../src/sectors/siteDiscovery.js';
+import { sitesBegunBy } from '../../src/sectors/precursorSites.js';
 
 const REPLY = 'The stars wheel past.\n```json\n{"newTruths":[],"stateChanges":[]}\n```';
 const VAULT = 'The Sunken Vaults';
@@ -209,6 +210,81 @@ describe('issue #364 RESOLVER-AMBIGUOUS-PREFIX — a label that begins two unexp
   }, 30_000);
 });
 
+// Issue #407 BARE-PREFIX-TWO-SITES-PHANTOM. A bare "Sunk" began both sites'
+// names for the site ladder (which drops the article) but no place's name
+// for the place resolver (which kept it), so nothing broke the tie and a
+// third destination "Sunk" was recorded, with its own location and pin. Now
+// the resolver's start rung takes a name without its article too, so its
+// pick breaks the tie; and a label that begins several sites' names with no
+// place to say which — "the Corr", the label's own article kept, or sites
+// whose locations are not tracked — records nothing.
+describe('issue #407 BARE-PREFIX-TWO-SITES-PHANTOM — a start of two sites\' names never records a third', () => {
+  const noPins = () => scene.notes.contents.length;
+
+  for (const [first, siteId] of [['actor-vault', 'site-vault'], ['actor-spire', 'site-spire']]) {
+    it(`"Sunk", its article left off, is for the site whose location the resolver picks (${first} tracked first): no third site, location or pin`, async () => {
+      const locationIds = first === 'actor-vault' ? ['actor-vault', 'actor-spire'] : ['actor-spire', 'actor-vault'];
+      await boot({ active: first === 'actor-vault' ? [SPIRE_SITE, VAULT_SITE] : [VAULT_SITE, SPIRE_SITE], locationIds });
+
+      await undertakeExpedition('Sunk');
+
+      expect(expeditions()).toHaveLength(1);
+      expect(expeditions()[0].siteId ?? null, 'linked to the site the resolver picks').toBe(siteId);
+      expect(sites().map(d => d.id).sort(), 'no other destination is recorded').toEqual(['site-spire', 'site-vault']);
+      expect(state().locationIds, 'no new location').toEqual(locationIds);
+      expect(noPins(), 'no new pin').toBe(0);
+    }, 30_000);
+  }
+
+  it('"the expedition to Sunk" is too, its journey words taken off', async () => {
+    await boot({ active: [SPIRE_SITE, VAULT_SITE], locationIds: ['actor-vault', 'actor-spire'] });
+
+    await undertakeExpedition('the expedition to Sunk');
+
+    expect(expeditions()[0].siteId ?? null).toBe('site-vault');
+    expect(sites(), 'no other destination is recorded').toHaveLength(2);
+  }, 30_000);
+
+  it('"the Corr", with two unexplored Corridor sites the resolver reads it as neither of: linked to none, and nothing recorded', async () => {
+    const ash = siteRecord('site-corr-a', 'Corridor of Ash', 'derelict', 'actor-corr-a', 6);
+    const teeth = siteRecord('site-corr-b', 'Corridor of Teeth', 'vault', 'actor-corr-b', 8);
+    await boot({ active: [ash, teeth], locationIds: ['actor-corr-a', 'actor-corr-b'] });
+    table.addActor(locationActor('actor-corr-a', 'Corridor of Ash', 'derelict', 'sec-1'));
+    table.addActor(locationActor('actor-corr-b', 'Corridor of Teeth', 'vault', 'sec-1'));
+
+    await undertakeExpedition('the Corr');
+
+    expect(expeditions()).toHaveLength(1);
+    expect(expeditions()[0].siteId ?? null, 'for neither site').toBeNull();
+    expect(sites().map(d => d.id).sort(), 'no "Corr" is recorded').toEqual(['site-corr-a', 'site-corr-b']);
+    expect(state().locationIds).toEqual(['actor-corr-a', 'actor-corr-b']);
+    expect(noPins()).toBe(0);
+  }, 30_000);
+
+  it('two sites whose locations are not tracked: "the Sunk" is linked to none, and nothing recorded', async () => {
+    await boot({ active: [SPIRE_SITE, VAULT_SITE], locationIds: [] });
+
+    await undertakeExpedition('the Sunk');
+
+    expect(expeditions()[0].siteId ?? null).toBeNull();
+    expect(sites().map(d => d.id).sort(), 'no "Sunk" is recorded').toEqual(['site-spire', 'site-vault']);
+    expect(state().locationIds).toEqual([]);
+    expect(noPins()).toBe(0);
+  }, 30_000);
+
+  it('control: a label that begins no site\'s name is still a new destination, recorded with its location and pin', async () => {
+    await boot({ active: [SPIRE_SITE, VAULT_SITE], locationIds: ['actor-vault', 'actor-spire'] });
+
+    await undertakeExpedition('the Drowned Gate');
+
+    const recorded = sites().filter(d => !['site-spire', 'site-vault'].includes(d.id));
+    expect(recorded.map(d => d.name)).toEqual(['Drowned Gate']);
+    expect(expeditions()[0].siteId ?? null).toBe(recorded[0].id);
+    expect(state().locationIds).toHaveLength(3);
+    expect(noPins()).toBe(1);
+  }, 30_000);
+});
+
 describe('issue #364 RESOLVER-AMBIGUOUS-PREFIX — controls: the unambiguous cases are as they were', () => {
   it('a label that begins one site\'s name still links that site', async () => {
     const hulk = siteRecord('site-hulk', 'Kovash Hulk', 'derelict', 'actor-hulk', 8);
@@ -275,5 +351,28 @@ describe('issue #364 RESOLVER-AMBIGUOUS-PREFIX — the site ladder\'s tie-break'
     expect(ask(sectors([v, s]), VAULT, { placeId: 'act-s' }), 'an exact name').toBe('v');
     expect(ask(sectors([v, rec('w', 'Sunk Hollow', 'act-w')]), 'the Sunk', { placeId: 'act-v' }), 'whole words first').toBe('w');
     expect(ask(sectors([v, s]), 'the Sunk', { siteId: 's', placeId: 'act-v' }), 'a link first').toBe('s');
+  });
+
+  // Issue #407 BARE-PREFIX-TWO-SITES-PHANTOM: the start rung's own hits, and
+  // whether a label begins several — asked as the expedition's link asks.
+  it('sitesBegunBy: the start rung\'s hits — the active sector\'s first, articles aside, eligible sites only', () => {
+    const ids = (secs, label) => sitesBegunBy(secs, label, { activeSectorId: 'sec-a' }).map(h => h.site.id);
+    expect(ids(sectors([v, s]), 'Sunk')).toEqual(['v', 's']);
+    expect(ids(sectors([v, s]), 'the Sunk')).toEqual(['v', 's']);
+    expect(ids(sectors([v], [s]), 'Sunk'), 'the active sector\'s alone').toEqual(['v']);
+    expect(ids(sectors([], [v, s]), 'Sunk'), 'else any sector\'s').toEqual(['v', 's']);
+    expect(ids(sectors([v, rec('s', SPIRE, 'act-s', { discovered: true })]), 'Sunk'), 'a charted site is not eligible').toEqual(['v']);
+    expect(ids(sectors([v, s]), ''), 'no label, no hits').toEqual([]);
+  });
+
+  it('labelBeginsSeveralSites: whole, then without the journey words; one site begun, or none, is not several', () => {
+    const st = (active, other = []) => ({ sectors: sectors(active, other), activeSectorId: 'sec-a' });
+    expect(labelBeginsSeveralSites(st([v, s]), 'Sunk')).toBe(true);
+    expect(labelBeginsSeveralSites(st([v, s]), 'the Sunk')).toBe(true);
+    expect(labelBeginsSeveralSites(st([v, s]), 'the expedition to Sunk'), 'its journey words kept').toBe(false);
+    expect(labelBeginsSeveralSites(st([v, s]), 'the expedition to Sunk', { journeyWords: true })).toBe(true);
+    expect(labelBeginsSeveralSites(st([v]), 'Sunk'), 'one site begun').toBe(false);
+    expect(labelBeginsSeveralSites(st([v], [s]), 'Sunk'), 'the active sector\'s one').toBe(false);
+    expect(labelBeginsSeveralSites(st([v, s]), 'the Drowned Gate'), 'none begun').toBe(false);
   });
 });

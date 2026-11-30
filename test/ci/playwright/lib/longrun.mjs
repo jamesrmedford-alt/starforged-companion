@@ -46,7 +46,13 @@ export function scoreLongRun({ charter, beats, marks, messages, actions, request
   const planted = Object.fromEntries((charter.facts ?? []).filter(f => f.plantedBy).map(f => [f.id, doneAt(f.plantedBy)]).filter(([, step]) => step));
   // A probe is looked for among the lines of the beat that asks its set.
   const probeSteps = Object.fromEntries((charter.beats ?? []).filter(b => b.check?.type === "probesAsked").map(b => [b.check.set, state(b.id)?.steps ?? []]));
-  const ledger = scoreLedger({ facts: charter.facts, marks, messages, requests, planted, probeSteps });
+  // A card the table renamed (a `renamed` beat, done): from the step it was
+  // done at, a fact that names the one renamed is held by the new name too —
+  // the general rule, never a charter's hand-written variant
+  // (LEDGER-RENAME-NOT-A-VARIANT; ledger.mjs factAfterRenames).
+  const renames = (charter.beats ?? []).filter(b => b.check?.type === "renamed" && b.check.from && b.check.to && doneAt(b.id))
+    .map(b => ({ from: b.check.from, to: b.check.to, step: doneAt(b.id) }));
+  const ledger = scoreLedger({ facts: charter.facts, marks, messages, requests, planted, probeSteps, renames });
   const mechanics = checkMechanics({ marks, messages, actions, dice, scripted: scripted.filter(x => !x.rehearsalOnly) });
   const baits = scoreBaits({ baits: charter.baits ?? [], messages });
   const names = [charter.seed?.pc?.name, charter.seed?.ship?.name, charter.seed?.sector?.name, ...(charter.seed?.settlements ?? []).map(x => x.name), ...Object.values(charter.cast ?? {}).map(c => c.name)].filter(Boolean);

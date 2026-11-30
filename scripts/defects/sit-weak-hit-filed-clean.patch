@@ -1,0 +1,17 @@
+Defect: issue #405 situation S6 — a weak hit is filed as before issue #404's WEAK-HIT-FILED-AS-CLEAN: the stakes' hit line as the dice's, its claim of a clean success and all (round 11's a26: "…along the plotted route without trouble", and its recap repeated it)
+Tests: tests/unit/situationJourneyWeakHit.test.js
+Catches: its contract holds
+
+diff --git a/src/factContinuity/provenance.js b/src/factContinuity/provenance.js
+index 2d4745e6..b08077db 100644
+--- a/src/factContinuity/provenance.js
++++ b/src/factContinuity/provenance.js
+@@ -346,7 +346,7 @@ export function decidedOfMove(resolution) {
+   // was nonetheless decided". The outcome's own words are the dice's.
+   if (!stakes?.hit && !stakes?.miss && FIGHT_ENDS.has(resolution?.moveId)) return [FIGHT_END[outcome]].filter(Boolean);
+   const delivered = outcome === 'strong_hit' ? stakes?.hit
+-    : outcome === 'weak_hit' ? (typeof stakes?.hit === 'string' && stakes.hit.trim() ? atACost(stakes.hit) : null)
++    : outcome === 'weak_hit' ? stakes?.hit
+       : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);
+   return [delivered].filter(v => typeof v === 'string' && v.trim()).map(clean);
+ }

@@ -1,0 +1,37 @@
+Defect: the round's result cards and its paused notice carry the round's number again, and a move's paused notice its moveId: flags no module code reads, as before the fix (NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY, folded ROUND-NUMBER-UNREAD-ON-RESULT-AND-PAUSED-CARDS)
+Tests: tests/unit/batchSendNowForItsRound.test.js tests/unit/roundNarrationCard.test.js tests/unit/xcardSnapshot.test.js
+Catches: control: Send now while the lock is busy resolves round 1 once the lock frees
+Catches: names its round by its id alone
+Catches: posts a paused notice (not a narrator card) when the snapshot says X-Card active
+
+diff --git a/src/batch/driver.js b/src/batch/driver.js
+--- a/src/batch/driver.js
++++ b/src/batch/driver.js
+@@ -1277,7 +1277,7 @@
+     incitingSwearMessageId: reading.forced?.incitingSwearMessageId ?? null,
+     // The round by its id: the result card's round number had no reader
+     // (known-issues NARRATOR-CARD-MOVE-FLAGS-RUNNER-ONLY).
+-    cardFlags: { roundId: round.id, roundUserId: userId },
++    cardFlags: { roundId: round.id, roundNumber: round.number, roundUserId: userId },
+     resolutionId,
+     onDiceRolled: () => queueRoundWrite(r => markRolling(r, { userId, resolutionId, now: nowIso() })),
+   });
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -2625,6 +2625,7 @@
+         narrationPaused: true,
+         sessionId:       campaignState?.currentSessionId ?? null,
+         roundId:         round?.id ?? null,
++        roundNumber:     round?.number ?? null,
+       },
+     },
+   });
+@@ -6926,6 +6927,7 @@
+       [MODULE_ID]: {
+         narrationPaused: true,
+         sessionId:       campaignState?.currentSessionId ?? null,
++        moveId:          resolution?.moveId ?? null,
+         resolutionId:    resolution?._id ?? '',
+       },
+     },

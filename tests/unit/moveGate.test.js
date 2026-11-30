@@ -204,6 +204,19 @@ describe("vows", () => {
     expect(await check("fulfill_your_vow", pc, { targetId: "v3" })).toMatchObject({ ok: true });
   });
 
+  // Issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL — the maintainer's decision:
+  // a hit rolled on the system's sheet pays a vow ticked complete by hand
+  // before the roll, unless it was forsaken or its fulfilment is paid.
+  it("a hit rolled on the sheet (`rolledOnSheet`): a vow ticked complete by hand is that roll's to pay — not a forsaken or a paid one", async () => {
+    const paid = vowItem("v4", "Bring Chen home", { completed: true });
+    paid.flags[MODULE_ID].fulfilPaid = true;
+    const pc = mira({ items: [vowItem("v1", "Find the raiders", { completed: true }), vowItem("v2", "Avenge Kira", { completed: true, forsaken: true }), paid] });
+    expect(await check("fulfill_your_vow", pc, { targetId: "v1", rolledOnSheet: true })).toMatchObject({ ok: true });
+    expect((await check("fulfill_your_vow", pc, { targetId: "v1" })).why, "no sheet roll: closed").toBe('"Find the raiders" is fulfilled');
+    expect((await check("fulfill_your_vow", pc, { targetId: "v2", rolledOnSheet: true })).why).toBe('"Avenge Kira" was forsaken');
+    expect((await check("fulfill_your_vow", pc, { targetId: "v4", rolledOnSheet: true })).why).toBe('"Bring Chen home" is fulfilled');
+  });
+
   it("a vow picked by id and deleted before the roll is on no sheet: refused, said so (the track-gone guard it replaces)", async () => {
     const pc = mira({ items: [vowItem("v3", "Open one")] });
     const v = await check("fulfill_your_vow", pc, { targetId: "v-gone", target: "Rescue Dani" });
@@ -370,7 +383,8 @@ describe("the gate's own rules", () => {
     const v = await check("strike", mira());
     expect(JSON.parse(JSON.stringify(refusalOf(v)))).toEqual({
       moveId: "strike", code: "open-fight", hard: true, why: "no fight is under way",
-      premise: { claim: "a fight under way", never: "a blow struck, a shot fired or a foe engaged in a fight" }, offer: "enter_the_fray" });
+      premise: { claim: "a fight under way", never: "blows landing, a foe hit, damaged or hurt",
+        made: "A shot or a blow the player's own line makes is made, as the line says, its effect left open." }, offer: "enter_the_fray" });
     expect(refusalOf({ ok: true })).toBeNull();
   });
 });

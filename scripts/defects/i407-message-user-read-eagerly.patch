@@ -1,0 +1,25 @@
+Defect: who wrote a message is read from every place at once again, the deprecated ChatMessage#user among them, so each created message warns on every client (CHATMESSAGE-USER-DEPRECATED)
+Tests: tests/unit/speaker.test.js
+Catches: never reads the deprecated `user` of a message whose `author` or `_source.author` names its author
+
+diff --git a/src/multiplayer/speaker.js b/src/multiplayer/speaker.js
+--- a/src/multiplayer/speaker.js
++++ b/src/multiplayer/speaker.js
+@@ -64,9 +64,14 @@
+  * @returns {string|null}
+  */
+ export function messageAuthorId(message) {
+-  const id = (c) => (typeof c === "string" && c.length > 0 ? c : null);
+-  return id(message?.author?.id) ?? id(message?.author) ?? id(message?._source?.author)
+-    ?? id(message?.user?.id) ?? id(message?.user);
++  const candidates = [
++    message?.author?.id,
++    message?.author,
++    message?.user?.id,
++    message?.user,
++    message?._source?.author,
++  ];
++  return candidates.find(c => typeof c === "string" && c.length > 0) ?? null;
+ }
+ 
+ /**

@@ -124,10 +124,13 @@ export class ReachMilestone extends Command {
   async run(model, world) {
     const vow = this.#vow(model);
     const asked = !this.byName && M.openVows(model, vow.pc).length > 1;   // unnamed with several open: the card asks which
-    this.described = `ReachMilestone(${vow.ref} "${vow.name}" of ${vow.pc}, ${this.byName ? "named" : asked ? `picked on the card${twice(this.doubled)}` : "the one open vow"})`;
+    // A full vow is not on the picker (issue #407 BUTTON-OFFERED-THEN-REFUSED):
+    // its pick is never pressed, and nothing is marked.
+    const full = M.isFull(vow);
+    this.described = `ReachMilestone(${vow.ref} "${vow.name}" of ${vow.pc}, ${this.byName ? "named" : asked ? `picked on the card${full ? ", not offered: full" : twice(this.doubled)}` : "the one open vow"})`;
     M.reachMilestone(model, vow);
-    if (asked) model.pressed = true;
-    await world.reachMilestone(vow.ref, { pc: vow.pc, name: vow.name, byName: this.byName, doubled: this.doubled });
+    if (asked && !full) model.pressed = true;
+    await world.reachMilestone(vow.ref, { pc: vow.pc, name: vow.name, byName: this.byName, doubled: this.doubled, offered: !(asked && full) });
     await this.finish(model, world, this.byName ? "named" : asked ? "picked" : "sole", asked && this.doubled);
   }
 }

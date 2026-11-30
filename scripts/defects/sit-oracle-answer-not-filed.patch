@@ -1,0 +1,20 @@
+Defect: issue #405 situation S8 — an answered yes/no oracle question is filed as before #402 change 1a (ORACLE-YES-LEFT-BEHIND): nothing binds the answer, and the next session's opening is not given it (round 10's a43 YES, gone from a47's opening)
+Tests: tests/unit/situationOracleAcrossABreak.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index b4a26ab..0eb5cc1 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -8162,11 +8162,6 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
+     // stakes line a rolled move's outcome delivered (D1: a `result` tag binds
+     // nothing; factBasis).
+     const filedAt = { narrationId, sessionId: campaignState.currentSessionId ?? null, sceneId: campaignState.currentSceneId ?? null };
+-    const answered = oracleAnswerOf(ctx);
+-    if (answered) {
+-      fileDiceFact(campaignState, { subject: { kind: 'text', text: answered.question }, fact: `the oracle answered ${answered.answer}`,
+-        source: 'oracle_answer' }, filedAt);
+-    }
+     for (const d of Array.isArray(ctx.decidedFacts) ? ctx.decidedFacts : []) {
+       const about = typeof d?.about === 'string' ? d.about.trim() : '';
+       const subject = about ? resolveSubject(about, campaignState, entities) : { kind: 'scene', sceneId: campaignState.currentSceneId ?? null };

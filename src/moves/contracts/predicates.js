@@ -19,7 +19,9 @@
  *                               line and (slice 6) to the reader
  *   premise(situation, reading) → what a line that sets about the move takes
  *                               for granted that is not so, and what the
- *                               narration must never show of it
+ *                               narration must never show of it (`never`) —
+ *                               and, where the line's own act stands all the
+ *                               same, what of it is told as made (`made`)
  *   hard                      → nothing for the move to act on: refused, no
  *                               override. Soft: the sheet says the move would
  *                               change nothing — a typed line is narrated and
@@ -201,7 +203,14 @@ export const OPEN_FIGHT = pre({
       ? `the fight is offered, not begun — ${nameOf(s)} has not pressed ⚔ Begin the fight on its card`
       : "no fight is under way";
   },
-  premise: () => ({ claim: "a fight under way", never: "a blow struck, a shot fired or a foe engaged in a fight" }),
+  // What is never so is a fight already under way; the line's own shot or blow
+  // is made (`made`), as [state] and [fight] tell it (issue #404,
+  // PLAYERS-SHOTS-UNDONE). It read "never a blow struck, a shot fired or a foe
+  // engaged in a fight", beside [state]'s "A shot or a blow the player's own
+  // line makes is made", and long haul 12's a27 held the player's return fire
+  // back (issue #407, FIGHT-PREMISE-FORBIDS-THE-SHOT).
+  premise: () => ({ claim: "a fight under way", never: "blows landing, a foe hit, damaged or hurt",
+    made: "A shot or a blow the player's own line makes is made, as the line says, its effect left open." }),
   offer: (s, r) => (r?.targetId || (s?.tracks?.fightsOffered ?? []).length ? null : "enter_the_fray"),
 });
 
@@ -311,7 +320,12 @@ export function OPEN_VOW({ own = false } = {}) {
         // read, it was deleted before the roll (issue #306 R06, #321 U02 —
         // the track-gone guard this replaces). The party unread: unknown.
         const vow = own ? (s.roller.vows ?? []).find(v => v.itemId === r.targetId || v.vowId === r.targetId) : anyVowById(s, r.targetId);
-        if (vow) return !vow.completed;
+        // The vow a hit rolled on the system's sheet names (`rolledOnSheet`,
+        // index.js registerNativeFulfilConsequenceHook): ticked complete by
+        // hand before the roll, it is still that roll's to pay — unless it was
+        // forsaken, or its fulfilment is paid already (the maintainer,
+        // 2026-11-29; issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
+        if (vow) return !vow.completed || (r.rolledOnSheet === true && !vow.forsaken && !vow.paid);
         return own || Array.isArray(s?.party) ? false : null;
       }
       return open.length > 0;

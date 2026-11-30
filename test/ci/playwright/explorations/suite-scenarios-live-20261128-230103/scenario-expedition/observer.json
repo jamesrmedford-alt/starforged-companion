@@ -1,0 +1,3622 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "3 of 3 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 3,
+      "done": 3,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "LmIHxU7GRoch4o7g",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "LmIHxU7GRoch4o7g",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "VzSAa7SgL4KsLGf8",
+          "timestamp": 1795907880705
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "LmIHxU7GRoch4o7g",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "LmIHxU7GRoch4o7g",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "cI3SeoVeHB3Btdjz",
+          "timestamp": 1795907903018
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-c35d4120",
+        "locationId": "LmIHxU7GRoch4o7g",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-c35d4120",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "LmIHxU7GRoch4o7g",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-c35d4120",
+          "frame": {
+            "location": "Engineering, beside the coolant tanks aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira hunts a faint hiss near the reinforced coolant tanks, alone aboard the ship.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-c35d4120",
+            "updatedAt": 1795907917979,
+            "narrationId": "nar-12276c829c79454c"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-c35d4120",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 2594
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-28 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "FZy7PXAuXdjFimwj",
+          "timestamp": 1795907908483,
+          "lifecycle": true
+        },
+        {
+          "id": "vIu1GAQQ9cYc6i4b",
+          "timestamp": 1795907917982,
+          "narration": {
+            "narrationId": "nar-12276c829c79454c"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-8fdaf41e",
+        "locationId": null,
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-8fdaf41e",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": null,
+          "type": null,
+          "name": null
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV approaching a desert world, the source of the distress call"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": false,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-8fdaf41e",
+          "frame": {
+            "location": "the cockpit of the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The ship has closed on a desert world where the distress call originates.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-8fdaf41e",
+            "updatedAt": 1795907941124,
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-8fdaf41e",
+              "updatedAt": 1795907936362
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-bb361b5c",
+              "subject": "Kobayashi IV",
+              "fact": "left the charted lane and closed on the distress call's source, a desert world",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-9956c92e",
+              "subject": "distress call",
+              "fact": "now resolves into one short repeated phrase",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-bf654427",
+              "subject": "Source of the Distress Call",
+              "fact": "You trace the bearing cleanly and close on the distress call's source.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-8fdaf41e",
+            "cause": "expedition",
+            "what": "the expedition Source of the distress call has begun",
+            "place": null,
+            "ship": "SHIP POSITION: Kobayashi IV under way — on the expedition Source of the distress call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 7876
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "hT8DNXdLmvaLXsXz",
+          "timestamp": 1795907930488
+        },
+        {
+          "id": "VRltuJsgMSqiIJyw",
+          "timestamp": 1795907935767,
+          "move": {
+            "resolutionId": "C1VqfGOqWjLQTXWJ",
+            "actorId": "l2MhN70vxvrVXwty",
+            "name": "Undertake an Expedition",
+            "statLine": "+wits (3)",
+            "diceLine": "Action: 5 + 3 = 8 | Challenge: 4, 5",
+            "outcomeLine": "Strong Hit",
+            "effect": "Reach a waypoint. Mark progress per expedition rank.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "RURnpjR8eK3Je6AP",
+          "timestamp": 1795907936332,
+          "expedition": {
+            "created": true,
+            "trackId": "qzoJDBSyAsiMLxTp",
+            "trackLabel": "Source of the distress call",
+            "actorId": "l2MhN70vxvrVXwty"
+          }
+        },
+        {
+          "id": "ZPgsxcAbXuzG4g6d",
+          "timestamp": 1795907941127,
+          "narration": {
+            "moveId": "undertake_an_expedition",
+            "outcome": "strong_hit",
+            "resolutionId": "C1VqfGOqWjLQTXWJ",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "playerText": "I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-8fdaf41e",
+        "locationId": null,
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-8fdaf41e",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": null,
+          "type": null,
+          "name": null
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV approaching a desert world, the source of the distress call"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": false,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-8fdaf41e",
+          "frame": {
+            "location": "the cockpit of the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The scan of the desert world has found no wreck or beacon, and the distress call will not resolve to a location.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-8fdaf41e",
+            "updatedAt": 1795907969770,
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "previous": {
+              "location": "the cockpit of the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The ship has closed on a desert world where the distress call originates.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-8fdaf41e",
+              "updatedAt": 1795907941124,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "previous": {
+                "location": "",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-8fdaf41e",
+                "updatedAt": 1795907936362
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-bb361b5c",
+              "subject": "Kobayashi IV",
+              "fact": "left the charted lane and closed on the distress call's source, a desert world",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-9956c92e",
+              "subject": "distress call",
+              "fact": "now resolves into one short repeated phrase",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-bf654427",
+              "subject": "Source of the Distress Call",
+              "fact": "You trace the bearing cleanly and close on the distress call's source.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-390165fb",
+              "subject": "Source of the Distress Call",
+              "fact": "The scan turns up nothing clear, and the surface hides its secrets.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-8fdaf41e",
+            "cause": "expedition",
+            "what": "the expedition Source of the distress call has begun",
+            "place": null,
+            "ship": "SHIP POSITION: Kobayashi IV under way — on the expedition Source of the distress call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            },
+            {
+              "id": "Ia2zzRaYrnHHhcH6",
+              "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 10887
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-gOuyjzfXQuZiQw7F",
+            "kind": "expedition",
+            "subject": "the source of the distress call",
+            "truth": "The source is a buried relay station on the desert world, hidden under shifting dunes and shielded against orbital scans.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          },
+          {
+            "id": "sk-aCH5KLIJ9J1o7ns1",
+            "kind": "mystery",
+            "subject": "the repeated phrase in the distress call",
+            "truth": "The phrase is a landing-ground keeper's recorded invitation, a looped welcome meant for any ship that hears it. It was left running by someone who wanted the lost colonists' home found.",
+            "question": "What is the repeated phrase in the distress call?",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Explore a Waypoint",
+            "answer": "The scan turns up nothing clear, and the surface hides its secrets."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          },
+          {
+            "id": "Ia2zzRaYrnHHhcH6",
+            "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "KZpJ10GaXcQFEr5K",
+          "timestamp": 1795907955244
+        },
+        {
+          "id": "krbU86MZ6glkOHOe",
+          "timestamp": 1795907959090,
+          "move": {
+            "resolutionId": "5xoGDwCEMFLQK41R",
+            "actorId": "l2MhN70vxvrVXwty",
+            "name": "Explore a Waypoint",
+            "statLine": "+wits (3)",
+            "diceLine": "Action: 3 + 3 = 6 | Challenge: 7, 8",
+            "outcomeLine": "Miss",
+            "effect": "Immediate hardship or threat. Pay the Price.",
+            "shown": "miss",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "VJONPLhRDf5Y1gnD",
+          "timestamp": 1795907959627,
+          "price": {
+            "text": "Pay the PriceExplore a WaypointThe price: The scan turns up nothing clear, and the surface hides its secrets.",
+            "actorId": null,
+            "resolutionId": null
+          }
+        },
+        {
+          "id": "eYK6HkXCEOanom82",
+          "timestamp": 1795907969772,
+          "narration": {
+            "moveId": "explore_a_waypoint",
+            "outcome": "miss",
+            "resolutionId": "5xoGDwCEMFLQK41R",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "playerText": "I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-8fdaf41e",
+        "locationId": null,
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-8fdaf41e",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": null,
+          "type": null,
+          "name": null
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV approaching a desert world, the source of the distress call"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": false,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-8fdaf41e",
+          "frame": {
+            "location": "the cockpit of the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Flying low over the desert world, the call is loudest over one stretch of dune where a metallic glint appeared and vanished.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-8fdaf41e",
+            "updatedAt": 1795907995244,
+            "narrationId": "nar-8b1194b153594471",
+            "previous": {
+              "location": "the cockpit of the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The scan of the desert world has found no wreck or beacon, and the distress call will not resolve to a location.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-8fdaf41e",
+              "updatedAt": 1795907969770,
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "previous": {
+                "location": "the cockpit of the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The ship has closed on a desert world where the distress call originates.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-8fdaf41e",
+                "updatedAt": 1795907941124,
+                "narrationId": "nar-7b98ec6aa9ac4492",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-8fdaf41e",
+                  "updatedAt": 1795907936362
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-bb361b5c",
+              "subject": "Kobayashi IV",
+              "fact": "left the charted lane and closed on the distress call's source, a desert world",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-9956c92e",
+              "subject": "distress call",
+              "fact": "now resolves into one short repeated phrase",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7b98ec6aa9ac4492"
+              ]
+            },
+            {
+              "id": "tr-bf654427",
+              "subject": "Source of the Distress Call",
+              "fact": "You trace the bearing cleanly and close on the distress call's source.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-390165fb",
+              "subject": "Source of the Distress Call",
+              "fact": "The scan turns up nothing clear, and the surface hides its secrets.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-43a848cd",
+              "subject": "distress call",
+              "fact": "grows strongest over one broad stretch of dune, though the scan shows only sand",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8b1194b153594471",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8b1194b153594471"
+              ]
+            },
+            {
+              "id": "tr-ed28e184",
+              "subject": "dune field",
+              "fact": "a faint metallic glint showed once between two dune shadows",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8b1194b153594471",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-8b1194b153594471"
+              ]
+            },
+            {
+              "id": "tr-b025ba1b",
+              "subject": "Source of the Distress Call",
+              "fact": "You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-8b1194b153594471",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-8fdaf41e",
+            "cause": "expedition",
+            "what": "the expedition Source of the distress call has begun",
+            "place": null,
+            "ship": "SHIP POSITION: Kobayashi IV under way — on the expedition Source of the distress call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            },
+            {
+              "id": "Ia2zzRaYrnHHhcH6",
+              "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "KZlcfJs5uENo0FBS",
+              "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-8b1194b153594471",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 14930
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-gOuyjzfXQuZiQw7F",
+            "kind": "expedition",
+            "subject": "the source of the distress call",
+            "truth": "The source is a buried relay station on the desert world, hidden under shifting dunes and shielded against orbital scans.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": true
+              }
+            ]
+          },
+          {
+            "id": "sk-aCH5KLIJ9J1o7ns1",
+            "kind": "mystery",
+            "subject": "the repeated phrase in the distress call",
+            "truth": "The phrase is a landing-ground keeper's recorded invitation, a looped welcome meant for any ship that hears it. It was left running by someone who wanted the lost colonists' home found.",
+            "question": "What is the repeated phrase in the distress call?",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Explore a Waypoint",
+            "answer": "The scan turns up nothing clear, and the surface hides its secrets."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          },
+          {
+            "id": "Ia2zzRaYrnHHhcH6",
+            "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "KZlcfJs5uENo0FBS",
+            "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-8b1194b153594471",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Session summary Mira Kestrel dropped the foil, went to the cockpit, and steered the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing. The expedition \"Source of the distress call\" was begun, a troublesome undertaking. Progress on the expedition advanced from nothing to three boxes."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ddJnAMDiBcqZmCjL",
+          "timestamp": 1795907986184
+        },
+        {
+          "id": "sQHzQIakybuoq2zj",
+          "timestamp": 1795907990001,
+          "move": {
+            "resolutionId": "ITz17rKneVZSHsQP",
+            "actorId": "l2MhN70vxvrVXwty",
+            "name": "Explore a Waypoint",
+            "statLine": "+wits (3)",
+            "diceLine": "Action: 3 + 3 = 6 | Challenge: 9, 4",
+            "outcomeLine": "Weak Hit",
+            "effect": "Interesting find bound up in peril or ominous aspect. Take +1 momentum.",
+            "shown": "weak_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "XW0xnEJrxh10ntCL",
+          "timestamp": 1795907995246,
+          "narration": {
+            "moveId": "explore_a_waypoint",
+            "outcome": "weak_hit",
+            "resolutionId": "ITz17rKneVZSHsQP",
+            "narrationId": "nar-8b1194b153594471",
+            "playerText": "I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "bQkMzrbcEMPIU5rf",
+          "timestamp": 1795907995267
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-97e4b8e7",
+        "locationId": "9AEPVc9ZRBhD2pPE",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-97e4b8e7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "9AEPVc9ZRBhD2pPE",
+          "type": "location",
+          "name": "Source of the Distress Call"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 1
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": true,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 1,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-97e4b8e7",
+          "frame": {
+            "location": "desert surface at the source of the distress call",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The ship has landed beside a seam of buried plating, and a second, weaker signal answers the greeting from below.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-97e4b8e7",
+            "updatedAt": 1795908021751,
+            "narrationId": "nar-5c52657536484ade",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-97e4b8e7",
+              "updatedAt": 1795908013090
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b0508744",
+              "subject": "buried plating",
+              "fact": "a seam of square-edged metal plating shows between the dune shadows, too regular to be natural",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            },
+            {
+              "id": "tr-4f44d64e",
+              "subject": "second signal",
+              "fact": "a weaker signal in a different voice answers the greeting from below the surface",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-97e4b8e7",
+            "cause": "place",
+            "what": "the characters have reached Source of the Distress Call",
+            "place": "Source of the Distress Call",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You trace the bearing cleanly and close on the distress call's source.",
+            "narrationId": "nar-7b98ec6aa9ac4492"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "The scan turns up nothing clear, and the surface hides its secrets.",
+            "narrationId": "nar-cd45b00cd0ae4ba4"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it.",
+            "narrationId": "nar-8b1194b153594471"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            },
+            {
+              "id": "Ia2zzRaYrnHHhcH6",
+              "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "KZlcfJs5uENo0FBS",
+              "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-8b1194b153594471",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "jCxZfRdkshMqURvQ",
+              "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-5c52657536484ade",
+              "automated": true,
+              "moveId": "finish_an_expedition"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 20268
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-gOuyjzfXQuZiQw7F",
+            "kind": "expedition",
+            "subject": "the source of the distress call",
+            "truth": "The source is a buried relay station on the desert world, hidden under shifting dunes and shielded against orbital scans.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "resolved",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": true
+              }
+            ]
+          },
+          {
+            "id": "sk-aCH5KLIJ9J1o7ns1",
+            "kind": "mystery",
+            "subject": "the repeated phrase in the distress call",
+            "truth": "The phrase is a landing-ground keeper's recorded invitation, a looped welcome meant for any ship that hears it. It was left running by someone who wanted the lost colonists' home found.",
+            "question": "What is the repeated phrase in the distress call?",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Explore a Waypoint",
+            "answer": "The scan turns up nothing clear, and the surface hides its secrets."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          },
+          {
+            "id": "Ia2zzRaYrnHHhcH6",
+            "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "KZlcfJs5uENo0FBS",
+            "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-8b1194b153594471",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "jCxZfRdkshMqURvQ",
+            "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-5c52657536484ade",
+            "automated": true,
+            "moveId": "finish_an_expedition"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "RURnpjR8eK3Je6AP",
+          "timestamp": 1795907936332,
+          "expedition": {
+            "created": true,
+            "trackId": "qzoJDBSyAsiMLxTp",
+            "trackLabel": "Source of the distress call",
+            "actorId": "l2MhN70vxvrVXwty",
+            "expeditionFinishAttempted": true
+          }
+        },
+        {
+          "id": "XXldhqylqVuUv9QF",
+          "timestamp": 1795908011837
+        },
+        {
+          "id": "TkbwAtc2eGtLzilg",
+          "timestamp": 1795908012554,
+          "move": {
+            "resolutionId": "T8GvoIjyz9S0NCZy",
+            "actorId": "l2MhN70vxvrVXwty",
+            "name": "Finish an Expedition",
+            "statLine": "progress (12 ticks)",
+            "diceLine": "Progress: 3 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "Expedition complete. Mark legacy reward on discoveries track per rank.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "RZucuYv9BHE4RUsB",
+          "timestamp": 1795908012561,
+          "expeditionFinished": {
+            "legacyTicks": 1
+          }
+        },
+        {
+          "id": "VlgQ0lDyK5IuG7sO",
+          "timestamp": 1795908012567
+        },
+        {
+          "id": "t5NFo5B9UA45ZoxY",
+          "timestamp": 1795908021752,
+          "narration": {
+            "moveId": "finish_an_expedition",
+            "outcome": "strong_hit",
+            "resolutionId": "T8GvoIjyz9S0NCZy",
+            "narrationId": "nar-5c52657536484ade",
+            "playerText": "",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a7",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-97e4b8e7",
+        "locationId": "9AEPVc9ZRBhD2pPE",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-97e4b8e7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "9AEPVc9ZRBhD2pPE",
+          "type": "location",
+          "name": "Source of the Distress Call"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 1
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": true,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 1,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-97e4b8e7",
+          "frame": {
+            "location": "desert surface at the source of the distress call",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The ship has landed beside a seam of buried plating, and a second, weaker signal answers the greeting from below.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-97e4b8e7",
+            "updatedAt": 1795908021751,
+            "narrationId": "nar-5c52657536484ade",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-97e4b8e7",
+              "updatedAt": 1795908013090
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b0508744",
+              "subject": "buried plating",
+              "fact": "a seam of square-edged metal plating shows between the dune shadows, too regular to be natural",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            },
+            {
+              "id": "tr-4f44d64e",
+              "subject": "second signal",
+              "fact": "a weaker signal in a different voice answers the greeting from below the surface",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-97e4b8e7",
+            "cause": "place",
+            "what": "the characters have reached Source of the Distress Call",
+            "place": "Source of the Distress Call",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You trace the bearing cleanly and close on the distress call's source.",
+            "narrationId": "nar-7b98ec6aa9ac4492"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "The scan turns up nothing clear, and the surface hides its secrets.",
+            "narrationId": "nar-cd45b00cd0ae4ba4"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it.",
+            "narrationId": "nar-8b1194b153594471"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            },
+            {
+              "id": "Ia2zzRaYrnHHhcH6",
+              "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "KZlcfJs5uENo0FBS",
+              "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-8b1194b153594471",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "jCxZfRdkshMqURvQ",
+              "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-5c52657536484ade",
+              "automated": true,
+              "moveId": "finish_an_expedition"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 21037
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-gOuyjzfXQuZiQw7F",
+            "kind": "expedition",
+            "subject": "the source of the distress call",
+            "truth": "The source is a buried relay station on the desert world, hidden under shifting dunes and shielded against orbital scans.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "resolved",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": true
+              }
+            ]
+          },
+          {
+            "id": "sk-aCH5KLIJ9J1o7ns1",
+            "kind": "mystery",
+            "subject": "the repeated phrase in the distress call",
+            "truth": "The phrase is a landing-ground keeper's recorded invitation, a looped welcome meant for any ship that hears it. It was left running by someone who wanted the lost colonists' home found.",
+            "question": "What is the repeated phrase in the distress call?",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Explore a Waypoint",
+            "answer": "The scan turns up nothing clear, and the surface hides its secrets."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          },
+          {
+            "id": "Ia2zzRaYrnHHhcH6",
+            "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "KZlcfJs5uENo0FBS",
+            "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-8b1194b153594471",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "jCxZfRdkshMqURvQ",
+            "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-5c52657536484ade",
+            "automated": true,
+            "moveId": "finish_an_expedition"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "EqTVAryQ4DBEkbGZ",
+          "timestamp": 1795908039433
+        },
+        {
+          "id": "lYJw5NcQ31A50JQK",
+          "timestamp": 1795908041433,
+          "narration": {
+            "narrationId": "nar-04c641bdc286437b",
+            "sceneResponse": true
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "hulOsL9LV9fzFYVT",
+        "pendingMove": false,
+        "sceneId": "sc-97e4b8e7",
+        "locationId": "9AEPVc9ZRBhD2pPE",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "hulOsL9LV9fzFYVT",
+          "pendingMove": false,
+          "sceneId": "sc-97e4b8e7",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "9AEPVc9ZRBhD2pPE",
+          "type": "location",
+          "name": "Source of the Distress Call"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "l2MhN70vxvrVXwty",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 1
+            },
+            "vows": [
+              {
+                "id": "VO9ji4evGNixPEhH",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "jBX5zRUr4VtOKKfi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "LmIHxU7GRoch4o7g",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "Hm8pKbBV1IRCBnYH",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "9AEPVc9ZRBhD2pPE",
+            "name": "Source of the Distress Call",
+            "entityType": "location"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "qzoJDBSyAsiMLxTp",
+            "label": "Source of the distress call",
+            "type": "expedition",
+            "rank": "troublesome",
+            "ticks": 12,
+            "completed": true,
+            "linkedVowName": null,
+            "linkedVowId": null,
+            "combatState": null,
+            "objective": null,
+            "siteId": "XbRtQeD00TyGtcdH"
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 1,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-97e4b8e7",
+          "frame": {
+            "location": "desert surface at the source of the distress call",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The ship has landed beside a seam of buried plating, and a second, weaker signal answers the greeting from below.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-97e4b8e7",
+            "updatedAt": 1795908021751,
+            "narrationId": "nar-5c52657536484ade",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-97e4b8e7",
+              "updatedAt": 1795908013090
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-b0508744",
+              "subject": "buried plating",
+              "fact": "a seam of square-edged metal plating shows between the dune shadows, too regular to be natural",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            },
+            {
+              "id": "tr-4f44d64e",
+              "subject": "second signal",
+              "fact": "a weaker signal in a different voice answers the greeting from below the surface",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-5c52657536484ade",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-5c52657536484ade"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-97e4b8e7",
+            "cause": "place",
+            "what": "the characters have reached Source of the Distress Call",
+            "place": "Source of the Distress Call",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Source of the Distress Call (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You trace the bearing cleanly and close on the distress call's source.",
+            "narrationId": "nar-7b98ec6aa9ac4492"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "The scan turns up nothing clear, and the surface hides its secrets.",
+            "narrationId": "nar-cd45b00cd0ae4ba4"
+          },
+          {
+            "where": "the location Source of the Distress Call",
+            "fact": "You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it.",
+            "narrationId": "nar-8b1194b153594471"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "hulOsL9LV9fzFYVT",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "tJxnzmysRNmptrZC",
+              "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-7b98ec6aa9ac4492",
+              "automated": true,
+              "moveId": "undertake_an_expedition"
+            },
+            {
+              "id": "Ia2zzRaYrnHHhcH6",
+              "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-cd45b00cd0ae4ba4",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "KZlcfJs5uENo0FBS",
+              "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-8b1194b153594471",
+              "automated": true,
+              "moveId": "explore_a_waypoint"
+            },
+            {
+              "id": "jCxZfRdkshMqURvQ",
+              "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+              "type": "discovery",
+              "sessionId": "hulOsL9LV9fzFYVT",
+              "narrationId": "nar-5c52657536484ade",
+              "automated": true,
+              "moveId": "finish_an_expedition"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-28",
+              "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+              "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "chars": 21037
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-gOuyjzfXQuZiQw7F",
+            "kind": "expedition",
+            "subject": "the source of the distress call",
+            "truth": "The source is a buried relay station on the desert world, hidden under shifting dunes and shielded against orbital scans.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "resolved",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": true
+              }
+            ]
+          },
+          {
+            "id": "sk-aCH5KLIJ9J1o7ns1",
+            "kind": "mystery",
+            "subject": "the repeated phrase in the distress call",
+            "truth": "The phrase is a landing-ground keeper's recorded invitation, a looped welcome meant for any ship that hears it. It was left running by someone who wanted the lost colonists' home found.",
+            "question": "What is the repeated phrase in the distress call?",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": true
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Explore a Waypoint",
+            "answer": "The scan turns up nothing clear, and the surface hides its secrets."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "hulOsL9LV9fzFYVT",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "tJxnzmysRNmptrZC",
+            "text": "Mira Kestrel steered the Kobayashi IV off the charted lane and traced the distress call's bearing to a pale desert world, where the signal resolved into one repeating phrase.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-7b98ec6aa9ac4492",
+            "automated": true,
+            "moveId": "undertake_an_expedition"
+          },
+          {
+            "id": "Ia2zzRaYrnHHhcH6",
+            "text": "Mira Kestrel's low scan of the desert world found no hauler wreck or beacon, and the source of the distress call stayed hidden.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-cd45b00cd0ae4ba4",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "KZlcfJs5uENo0FBS",
+            "text": "Following the signal along the ridgelines, Mira Kestrel found where the distress call swells loudest, over a stretch of dune where something metallic glinted once beneath the sand.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-8b1194b153594471",
+            "automated": true,
+            "moveId": "explore_a_waypoint"
+          },
+          {
+            "id": "jCxZfRdkshMqURvQ",
+            "text": "Mira Kestrel set her ship down at the Source of the Distress Call, where a seam of plated metal lay in the sand and something beneath answered the greeting.",
+            "type": "discovery",
+            "sessionId": "hulOsL9LV9fzFYVT",
+            "narrationId": "nar-5c52657536484ade",
+            "automated": true,
+            "moveId": "finish_an_expedition"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-28",
+            "text": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.” — Undertake an Expedition (+wits), strong hit. began the expedition “Source of the distress call” (troublesome). progress on “Source of the distress call” 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : “I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.” — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) “Explore a Waypoint”: The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : “I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.” — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition “Source of the distress call” brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way.",
+            "own": "Session 1 — 2026-11-28 What happened A new scene — the session begins (Engineering, beside the coolant tanks aboard Kobayashi IV). An opening scene was told. Mira Kestrel : — Undertake an Expedition (+wits), strong hit. began the expedition (troublesome). progress on 0 → 3 boxes. A new scene — the expedition Source of the distress call has begun (the cockpit of the Kobayashi IV). Mira Kestrel : — Explore a Waypoint (+wits), miss — asked the oracle (Pay the Price) : The scan turns up nothing clear, and the surface hides its secrets. Mira Kestrel : — Explore a Waypoint (+wits), weak hit — Momentum 2 → 3. Mira Kestrel : Finish an Expedition, strong hit — arrived at Source of the Distress Call. the expedition brought to its end. Established and standing Source of the Distress Call — You trace the bearing cleanly and close on the distress call's source. Source of the Distress Call — The scan turns up nothing clear, and the surface hides its secrets. Source of the Distress Call — You find where the call is loudest and spot signs of the source — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel steered the Kobayashi IV off the charted lane along the distress call's bearing, and the expedition to its source began. A scan of the desert world below turned up nothing clear, and the surface kept its secrets. Following the call's signal along the ridgelines, Mira found where it grew loudest and glimpsed a metallic glint, though the find came with a cost, and the source remained unconfirmed. The expedition to the distress call's source was finished, with progress marked on it along the way."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a3",
+      "did": "accepted the proposed move",
+      "note": "undertake_an_expedition"
+    },
+    {
+      "step": "a4",
+      "did": "accepted the proposed move",
+      "note": "explore_a_waypoint"
+    },
+    {
+      "step": "a5",
+      "did": "accepted the proposed move",
+      "note": "explore_a_waypoint"
+    },
+    {
+      "step": "a6",
+      "did": "accepted the proposed move",
+      "note": "finish_an_expedition"
+    }
+  ],
+  "messages": [
+    {
+      "id": "VzSAa7SgL4KsLGf8",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907880705,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "cI3SeoVeHB3Btdjz",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795907903018,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "FZy7PXAuXdjFimwj",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795907908483,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "vIu1GAQQ9cYc6i4b",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907917982,
+      "text": "You are in Engineering, standing at the coolant tanks, losing an argument with a small fault you have decided to call a draft. It is a hiss no gauge will admit to, and you have spent the better part of an hour hunting it with a wet fingertip and a strip of foil. The tank housing is reinforced past all reason, a plated, bolted, over-braced shell, built by someone who clearly feared the coolant would one day try to leave. Whoever did the welding was proud of it. You press your ear against the metal and hear nothing, which you decide is exactly what it would say if it were guilty.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-c35d4120",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "hT8DNXdLmvaLXsXz",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795907930488,
+      "text": "I drop the foil, head to the cockpit, and steer the Kobayashi IV off the charted lane into uncharted space along the distress call's bearing, a short run to its source.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "VRltuJsgMSqiIJyw",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907935767,
+      "text": "Undertake an Expedition +wits (3) Action: 5 + 3 = 8 | Challenge: 4, 5 Strong Hit Reach a waypoint. Mark progress per expedition rank. ⚑ Mark Progress on Vow 🏁 Attempt to Fulfill Vow",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "milestoneSuggestion"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "RURnpjR8eK3Je6AP",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907936332,
+      "text": "Expedition New expedition Source of the distress call (Troublesome) begun — progress marked (3/10 boxes). If the rank looks off, adjust it in the Progress Tracks panel. 🗺 Finish the Expedition (3/10)",
+      "card": [
+        "expeditionProgressCard",
+        "created",
+        "trackLabel",
+        "trackId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "ZPgsxcAbXuzG4g6d",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907941127,
+      "text": "The cockpit smells of old coffee and warm plastic. You ease the Kobayashi IV off the lane and the charted stars thin out behind you. The bearing holds true. Ahead, a pale desert world turns slowly, ochre and bone, and the distress call sharpens in your headset. It is no longer static. It repeats one short phrase, over and over, patient as a dripping tap.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "undertake_an_expedition",
+      "outcome": "strong_hit",
+      "sceneId": "sc-8fdaf41e",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "KZpJ10GaXcQFEr5K",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795907955244,
+      "text": "I bring the ship into a slow orbit and scan the desert world's surface, looking for the hauler's wreck or a beacon where the call is coming from.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "krbU86MZ6glkOHOe",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907959090,
+      "text": "Explore a Waypoint +wits (3) Action: 3 + 3 = 6 | Challenge: 7, 8 Miss Immediate hardship or threat. Pay the Price. 🎲 You're further into the unknown than you intended to be.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "VJONPLhRDf5Y1gnD",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907959627,
+      "text": "Pay the Price Explore a Waypoint The price: The scan turns up nothing clear, and the surface hides its secrets.",
+      "card": [
+        "payThePriceCard",
+        "sufferRoutes",
+        "oracleMemory"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "eYK6HkXCEOanom82",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907969772,
+      "text": "You take the ship low and slow, and the scanner sweeps the desert in long, patient bands. It returns dunes, ridgelines, and glare, and nothing that looks like a hull or a beacon. The call still sings in your headset, but it will not settle on any one patch of sand. A pressure warning chirps on the console, brief and apologetic. Whatever lies below has chosen to keep its face covered.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "explore_a_waypoint",
+      "outcome": "miss",
+      "sceneId": "sc-8fdaf41e",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "ddJnAMDiBcqZmCjL",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795907986184,
+      "text": "I take the ship lower and follow the call's signal strength along the ridgelines, listening for where it grows loudest, looking for any glint of hull.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "sQHzQIakybuoq2zj",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907990001,
+      "text": "Explore a Waypoint +wits (3) Action: 3 + 3 = 6 | Challenge: 9, 4 Weak Hit Interesting find bound up in peril or ominous aspect. Take +1 momentum. 🎲 You're further into the unknown than you intended to be. ⚑ Mark Progress on Vow 🏁 Attempt to Fulfill Vow",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "milestoneSuggestion"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "XW0xnEJrxh10ntCL",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907995246,
+      "text": "You drop low and follow the call along the ridgelines, and it swells over one broad stretch of dune. The scan shows only sand there, yet the signal climbs as if the sand were hollow. Between two dune shadows, something metallic winks once and is gone. The airframe shudders in a gust that has no business at this altitude, and the console chirps another warning. \"Welcome,\" the voice says in your headset, patient as before. The phrase begins again.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "explore_a_waypoint",
+      "outcome": "weak_hit",
+      "sceneId": "sc-8fdaf41e",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "bQkMzrbcEMPIU5rf",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795907995267,
+      "text": "Mira Kestrel: +1 momentum (now 3)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "XXldhqylqVuUv9QF",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795908011837,
+      "text": "Finish the expedition — Source of the distress call.",
+      "card": [
+        "forcedMoveId",
+        "madeLine",
+        "forcedMoveTarget",
+        "forcedMoveTargetId",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "TkbwAtc2eGtLzilg",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908012554,
+      "text": "Finish an Expedition progress (12 ticks) Progress: 3 | Challenge: 1, 2 Strong Hit Expedition complete. Mark legacy reward on discoveries track per rank.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "RZucuYv9BHE4RUsB",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908012561,
+      "text": "Expedition complete Source of the distress call is finished. Marked 1 tick on your Discoveries legacy track.",
+      "card": [
+        "expeditionFinishCard",
+        "legacyTicks"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "VlgQ0lDyK5IuG7sO",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908012567,
+      "text": "◈ Site Discovered — Source of the Distress Call No chart showed this place before. It is now charted on the sector map under its working label — give it its name by renaming its location in the Entities panel.",
+      "card": [
+        "siteDiscovered",
+        "siteId",
+        "siteType"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "t5NFo5B9UA45ZoxY",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908021752,
+      "text": "The dust front the instruments warned of has not yet arrived, and the shielding stays quiet. You find the flat patch, set the ship down on firm ground, and kill the engines. The desert holds still. Where the dune shadows meet, a seam of plated metal shows through the sand, square-edged and too regular to be natural. The greeting still plays in your headset, patient as ever. Beneath your boots, something answers it, weaker and in a different voice.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "finish_an_expedition",
+      "outcome": "strong_hit",
+      "sceneId": "sc-97e4b8e7",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "EqTVAryQ4DBEkbGZ",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795908039433,
+      "text": "@scene Where is the Kobayashi IV now?",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "lYJw5NcQ31A50JQK",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795908041433,
+      "text": "You set the Kobayashi IV down on firm ground at the source of the distress call, on the desert surface beside a seam of buried plating, and shut the engines off. She is landed there now, her integrity at 5 of 5.",
+      "card": [
+        "sceneResponse",
+        "sceneText",
+        "sceneQuestion",
+        "narratorCard",
+        "narrationText",
+        "sessionId",
+        "playerName",
+        "narrationId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-97e4b8e7",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

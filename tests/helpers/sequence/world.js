@@ -271,7 +271,7 @@ export class SequenceWorld {
   }
 
   /** Reach a Milestone, the target named — or not named, which marks the one open vow or asks which. */
-  async reachMilestone(ref, { pc, name, byName, doubled = false }) {
+  async reachMilestone(ref, { pc, name, byName, doubled = false, offered = true }) {
     const item = this.vowItem(ref);
     // The picker this move posts — never one an earlier pick left open: a
     // pick the move gate refused (a vow already full, overhaul 4) marks
@@ -280,7 +280,13 @@ export class SequenceWorld {
     await this.forcedMove(pc, "reach_a_milestone", "We make headway on the quest.", byName ? { target: name } : {});
     const picker = this.table.cards(f => f.milestonePicker).slice(before)
       .filter(m => m?.flags?.[MODULE_ID]?.resolved !== true).at(-1) ?? null;
-    if (picker) await this.press(playerOf(pc), picker._id, `[data-action="sf-milestone-pick"][data-vow-id="${item.id}"]`, { also: doubled ? GM : null });
+    const button = `[data-action="sf-milestone-pick"][data-vow-id="${item.id}"]`;
+    if (picker && !offered) {
+      // A full vow is left off the picker (issue #407 BUTTON-OFFERED-THEN-REFUSED).
+      if (this.client(playerOf(pc)).render(picker._id).querySelector(button)) throw new Error(`sequence: the picker offers full vow ${ref}`);
+      return;
+    }
+    if (picker) await this.press(playerOf(pc), picker._id, button, { also: doubled ? GM : null });
   }
 
   /** Fulfill Your Vow, as 🏁 posts it: the vow by its Item id. */

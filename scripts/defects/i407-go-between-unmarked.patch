@@ -1,0 +1,17 @@
+Defect: issue #407 GO-BETWEEN-COUNTED-AS-CULPRIT — a [named] beat's rewrite of a who-vow's truth keeps no record of the names it added, so nothing marks the go-between for the readers to leave out
+Tests: tests/unit/plansPlayedToward.test.js
+Catches: the name the reply writes into the plan is kept as its go-between
+
+diff --git a/src/world/secrets.js b/src/world/secrets.js
+index 90f0f2c7..7343f4d4 100644
+--- a/src/world/secrets.js
++++ b/src/world/secrets.js
+@@ -1044,7 +1044,7 @@ export async function applyPlanSideData(sidecar, { campaignState, narrationId =
+         if (!namedHere || next.truth === r.truth) return next;
+         const added = namesAddedToTruth(r.truth, next.truth, { people: namedBeat.story?.people ?? [], exact: namedBeat.story?.drafts ?? [],
+           notNames: [...(namedBeat.story?.notNames ?? []), String(r.subject?.name ?? "")] });
+-        return added.length ? { ...next, goBetweens: [...(r.goBetweens ?? []), ...added] } : next;
++        return added.length ? next : next;
+       }, { narrationId });
+       if (decided) {
+         out.decided += 1;

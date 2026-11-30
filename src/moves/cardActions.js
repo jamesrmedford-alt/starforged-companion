@@ -47,6 +47,7 @@ import { marksForSourceRank, selectFulfilVow } from "./milestone.js";
 import { toMoveId } from "../schemas.js";
 import { consequenceChosen, retireOutcomeChoiceCards, reopenRetiredChoiceCards, reopenUpgradesForUndoneChoice } from "./resultUpgrade.js";
 import { gatePress } from "./contracts/pressGate.js";
+import { refusalNote } from "./contracts/obligations.js";
 import { offerRollContent } from "./offerLine.js";
 import { moveDisplayName } from "../system/i18n.js";
 
@@ -778,7 +779,9 @@ export async function applyMilestoneSuggestion(payload = {}, ctx = {}) {
  * sole-open-vow rung rolled another vow by its Item id, and with several open
  * the pipeline's Fulfill Your Vow fell to the roller's one open vow (issue
  * #364 ATTEMPT-FULFIL-NO-ID-CARD — the card's ⚑ asks the same way,
- * NO-VOW-ID-CARD-MARKS-WRONG-VOW).
+ * NO-VOW-ID-CARD-MARKS-WRONG-VOW). With no open vow to ask among, the press
+ * is refused, told in plain words, and nothing is posted (issue #407
+ * ATTEMPT-FULFIL-NO-OPEN-VOW).
  *
  * @param {{ messageId?: string, actorId?: string|null }} payload
  * @param {{ requesterId?: string|null, requester?: User|null, requesterIsGM?: boolean }} [ctx]
@@ -857,6 +860,23 @@ export async function applyAttemptFulfilVow(payload = {}, ctx = {}) {
     return { posted: false, reason: "not-owner" };
   }
 
+  // Nothing to roll: the vow the victory served is on no sheet by its name,
+  // and no vow is open to ask among (issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW).
+  // The forced Fulfill Your Vow went out by the vow's name all the same: at
+  // a table with a player character the move gate refused it before the
+  // dice, but with none — a GM's press on a card with no actor — the gate
+  // read no roller, and the move was rolled against no progress, a certain
+  // miss, with a recommit offered for a vow on no sheet. The press is
+  // refused instead, in the one line a refusal carries, and the card is not
+  // claimed.
+  if (askAmong && !askAmong.length) {
+    const refusal = { moveId: "fulfill_your_vow", code: "open-vow", hard: true, premise: null, offer: null,
+      why: `the vow this victory served, “${vowName}”, is on no character's sheet, and no vow is open to fulfil` };
+    console.warn(`${MODULE_ID} | attempt to fulfil: ${refusal.why} — nothing rolled.`);
+    refusePress(ctx, "cannot", actor, { note: refusalNote(refusal), refusal });
+    return { posted: false, reason: "no-open-vow" };
+  }
+
   let vowItemId = fightCard ? null : (f.milestoneSuggestion.vowItemId ?? null);
   // The vow's own copy and its name now: the holder's, found by id (AA17).
   const targetName = byId ? (byId.item?.name || vowName) : vowName;
@@ -882,8 +902,8 @@ export async function applyAttemptFulfilVow(payload = {}, ctx = {}) {
     try {
       if (askAmong?.length) {
         // Which vow? — Fulfill Your Vow's own card, its pick the roller's
-        // (applyFulfilVowPick). No open vow at all leaves the forced move
-        // below, by the name, as before: there is no other vow to roll.
+        // (applyFulfilVowPick). With no open vow at all the press was
+        // refused above: there is no vow to roll.
         const { postWhichVowCard } = await import("../index.js");
         await postWhichVowCard({ actorId: actor?.id ?? null, vows: askAmong,
           lead: `The vow this victory served, “${escapeHtml(vowName)}”, is on no character's sheet by that name — deleted, or renamed? `
@@ -1350,7 +1370,9 @@ export async function applyRecommitOffer(payload = {}, ctx = {}) {
       return { applied: false, reason: "claim-refused" };
     }
     const { performRecommit } = await import("../index.js");
-    const res = await performRecommit(f.trackId);
+    // The recommit is the Finish an Expedition miss's it was offered for (the session record's `by`, D12).
+    const res = await performRecommit(f.trackId, { by: { move: "finish_an_expedition",
+      res: typeof f.resolutionId === "string" && f.resolutionId ? f.resolutionId : null } });
     if (res?.reason === "write-refused") {
       await message.update({ [`flags.${MODULE_ID}.recommitted`]: false })
         .catch(e => console.warn(`${MODULE_ID} | recommit: releasing the claim failed:`, e?.message ?? e));
@@ -1658,11 +1680,47 @@ export async function applyCombatTrackBattle(payload = {}, ctx = {}) {
   }
 }
 
-/** The vow names a threshold card's "This fight serves" picker offers (its HTML), unescaped. */
+/**
+ * The vows a threshold card's "This fight serves" picker offers (its HTML),
+ * unescaped: each `{ id, name }` — a card offers each vow by its id across
+ * copies, its name on the option (`data-vow-name`); a card posted before it
+ * did offers the name alone (`id` null).
+ */
 function thresholdVowOptions(content) {
   const select = /<select class="sf-threshold-vow">([\s\S]*?)<\/select>/i.exec(String(content ?? ""))?.[1] ?? "";
   const unescape = (v) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
-  return [...select.matchAll(/<option value="([^"]*)"/gi)].map(m => unescape(m[1])).filter(Boolean);
+  return [...select.matchAll(/<option value="([^"]*)"(?:\s+data-vow-name="([^"]*)")?/gi)]
+    .map(m => (m[2] !== undefined ? { id: unescape(m[1]), name: unescape(m[2]) } : { id: null, name: unescape(m[1]) }))
+    .filter(o => o.name && (o.id === null || o.id));
+}
+
+/**
+ * The vow a Begin the fight press links the fight to — `{ linkedVowId,
+ * linkedVowName }`, both null for none — as the card offered it (known-issues
+ * SCENE-VOW-THRESHOLD-LINK-BY-NAME): the option the press names by the vow's
+ * id (or, a press that sends a name, the one option of that name), checked as
+ * the vows stand now — `openThreads.resolveVowChoice`, as an expedition's and
+ * a scene challenge's link is: its id and its name now, and nothing for a vow
+ * fulfilled, forsaken or deleted since the card was posted. On a card posted
+ * before it offered ids, the one option of the press's name, by name alone,
+ * as before. A vow the card does not offer links nothing (the payload is the
+ * presser's client's — rules/reachability.md §8).
+ *
+ * @param {string} content — the card's HTML
+ * @param {{ vowId?: string, vowName?: string }} payload
+ * @returns {Promise<{ linkedVowId: string|null, linkedVowName: string|null }>}
+ */
+async function thresholdVowLink(content, payload) {
+  const none = { linkedVowId: null, linkedVowName: null };
+  const offered = thresholdVowOptions(content);
+  const vowId   = typeof payload?.vowId === "string" ? payload.vowId.trim() : "";
+  const vowName = typeof payload?.vowName === "string" ? payload.vowName.trim() : "";
+  const named   = vowName ? offered.filter(o => o.name === vowName) : [];
+  const pick = (vowId ? offered.find(o => o.id && o.id === vowId) : null) ?? (named.length === 1 ? named[0] : null);
+  if (!pick) return none;
+  if (!pick.id) return { linkedVowId: null, linkedVowName: pick.name };
+  const { resolveVowChoice } = await import("../session/openThreads.js");
+  return resolveVowChoice(pick.id) ?? none;
 }
 
 /**
@@ -1681,10 +1739,10 @@ function thresholdVowOptions(content) {
  * "fray" | "wayOut") behind the in-flight guard, before the track is created
  * or the way-out card posted; an effect that does not land releases the
  * claim. The fight takes the card's own label, carried position and roller;
- * the rank, the vow (one the card's picker offers) and the objective come
- * from the presser's inputs.
+ * the rank, the vow (one the card's picker offers, by its id —
+ * thresholdVowLink) and the objective come from the presser's inputs.
  *
- * @param {{ messageId?: string, choice?: "fray"|"wayOut", rank?: string, vowName?: string, objective?: string }} payload
+ * @param {{ messageId?: string, choice?: "fray"|"wayOut", rank?: string, vowId?: string, vowName?: string, objective?: string }} payload
  * @param {Object} [_ctx] — relay context (anyone at the table may press)
  * @returns {Promise<{ applied: boolean, reason?: string }>}
  */
@@ -1754,15 +1812,19 @@ export async function applyCombatThresholdChoice(payload = {}, ctx = {}) {
     }
 
     const { normalizeCombatRank } = await import("./combat.js");
-    const vowName   = typeof payload.vowName === "string" ? payload.vowName.trim() : "";
     const objective = typeof payload.objective === "string" ? payload.objective.trim().slice(0, 120) : "";
     const { createCombatTrackFromThreshold } = await import("../index.js");
     let result = null;
     try {
+      // The vow it serves, by its id (SCENE-VOW-THRESHOLD-LINK-BY-NAME): a
+      // link by name alone gave no scene vow line once two open vows shared
+      // the name, or the vow was renamed after the link.
+      const link = await thresholdVowLink(message.content, payload);
       result = await createCombatTrackFromThreshold({
         label:     typeof f.label === "string" && f.label ? f.label : "the enemy",
         rank:      normalizeCombatRank(payload.rank),
-        vowName:   vowName && thresholdVowOptions(message.content).includes(vowName) ? vowName : "",
+        vowName:   link.linkedVowName ?? "",
+        vowId:     link.linkedVowId,
         objective,
         position:  f.position ?? null,
         actorId:   typeof f.actorId === "string" && f.actorId ? f.actorId : null,
@@ -2013,7 +2075,7 @@ export async function applyFightVowDeepenBond(payload = {}, ctx = {}) {
       // Made by a button as Develop Your Relationship (the session record's `by`, D12).
       by: { move: "develop_your_relationship", res: null },
     });
-    return { ...res, step: "deepen", connectionName: f.connectionName, marks };
+    return { ...res, step: "deepen", connectionName: f.connectionName, marks, by: { move: "develop_your_relationship", res: null } };
   });
 }
 

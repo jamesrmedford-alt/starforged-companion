@@ -40,7 +40,7 @@ const pacedBeat = (text) => card(text, { pacedNarrative: true, narrationCard: tr
 /** A move's narration card — a beat. */
 const moveBeat = (text, extra = {}) => card(text, { narrationCard: true, moveId: 'face_danger', outcome: 'weak_hit', resolutionId: `r-${text}`, ...extra });
 /** A Batch Mode round's card — a beat. */
-const roundBeat = (text) => card(text, { narrationCard: true, roundId: `round-${text}`, roundNumber: 1, roundEntries: [] });
+const roundBeat = (text) => card(text, { narrationCard: true, roundId: `round-${text}`, roundEntries: [] });
 /** Narrator prose in the ring that is no beat: an @scene answer, an oracle follow-up, a clock vignette. */
 const sceneAnswer = (text) => card(text, { sceneResponse: true, sceneText: text, sceneQuestion: 'What do I see?' });
 const oracleFollowup = (text) => card(text, { oracleNarrationCard: true, narrationKind: 'oracle' });

@@ -44,8 +44,9 @@ const LONG_HAUL = read('charters/long-haul.json');
 describe('the scenarios suite, beside the long haul', () => {
   it('names its scenarios, each a charter of its own; the long haul is not one of them, and its caps are its own still', () => {
     // Issue #402, change 6: a scenario for each open fault — a Repair spent late, a session break.
+    // Issue #405, slice 3: a scenario for each situation the suite did not reach — a journey's weak hit, a connection renamed and raised from elsewhere.
     expect(SUITE.scenarios).toEqual(['scenario-fight', 'scenario-connection', 'scenario-vow', 'scenario-recovery', 'scenario-expedition', 'scenario-scene-answer',
-      'scenario-repair', 'scenario-break']);
+      'scenario-repair', 'scenario-break', 'scenario-journey', 'scenario-elsewhere']);
     expect(new Set(SUITE.scenarios).size).toBe(SUITE.scenarios.length);
     expect(SUITE.scenarios).not.toContain('long-haul');
     expect(LONG_HAUL.caps, 'the long haul\'s caps are a settled decision — raised by the maintainer after round 8').toEqual({ actions: 400, calls: 1600, minutes: 240, usd: 15 });
@@ -399,8 +400,9 @@ describe('the stand-in: an offered move, a fact block sent unasked, a vow\'s tru
 
   it('a line the script offers a move for is read as a move available, not one made', () => {
     const vow = CHARTERS['scenario-vow'];
-    const r = createRehearsal({ charter: { ...vow, rehearsal: [vow.rehearsal.find(e => e.offer)] } });
-    reply(r, playerTurn('[m1] Gamemaster: hello'));
+    const entry = vow.rehearsal.find(e => e.offer);
+    const r = createRehearsal({ charter: { ...vow, rehearsal: [entry] } });
+    reply(r, playerTurn('[m1] Gamemaster: hello', entry.beat));
     const reading = parseReading(reply(r, lineReader).text, { narration: LINE });
     expect(reading).toMatchObject({ moveId: 'reach_a_milestone', asked: false, failed: null });
     // A move with no roll, unasked: offered on the card, at any dial (pacing/readAndRoute.js routeReading, row 6).

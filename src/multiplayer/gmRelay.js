@@ -190,7 +190,8 @@ export const GM_ACTIONS = Object.freeze({
   "factContinuity.command":    { load: () => import("../factContinuity/chatCommands.js"),            fn: "applyFactContinuityCommand" },
   "oracle.narrate":            { load: () => import("../oracles/oracleFollowup.js"),                 fn: "narrateOracleFollowupOnGm", claude: true },
   "oracle.forgetResult":       { load: () => import("../oracles/oracleFollowup.js"),                 fn: "forgetOracleResultFromRelay" },
-  "repair.apply":              { load: () => import("../moves/repair.js"),                           fn: "applyRepairSpends" },
+  // A Repair's points spent from its card's 🔧: a choice on that card, on the record by its move (issue #407, REPAIR-SPENT-TOLD-UNSPENT).
+  "repair.apply":              { load: () => import("../moves/repair.js"),                           fn: "applyRepairSpends", record: true },
   "payThePrice.advanceClocks": { load: () => import("../clocks/payThePriceClocks.js"),               fn: "advanceClocksForPayThePriceRelay" },
   "payThePrice.suffer":        { load: () => import("../index.js"),                                  fn: "applyPayThePriceSufferFromRelay" },
   // Issue #347 AB06 — forced moves a GM held, handed to the GM who became canonical
@@ -550,12 +551,13 @@ function pressedLabel(kind, payload) {
  * id, and the views printed it — "chose “enum”", "chose “any”", "chose
  * “fray”" (known-issues RECORD-VIEW-SMALLER, the fourth live run). A refusal —
  * the handler said nothing was applied — records nothing. The card's
- * resolution, when it has one, ties the choice to its move's beat.
- * Fire-and-forget; never throws.
+ * resolution, when it has one, ties the choice to its move's beat. A dialog
+ * opened from a card names that card `sourceMessageId` (a Repair's 🔧 Spend
+ * repair points): the card it was pressed on. Fire-and-forget; never throws.
  */
 function recordChoice(kind, payload, ctx, result, picked = null) {
   if (result === false || result?.applied === false || result?.posted === false || result?.ok === false) return;
-  const messageId = typeof payload.messageId === 'string' && payload.messageId ? payload.messageId : null;
+  const messageId = [payload.messageId, payload.sourceMessageId].find(id => typeof id === 'string' && id) ?? null;
   let res = null;
   try { res = (messageId && globalThis.game?.messages?.get?.(messageId)?.flags?.[MODULE_ID]?.resolutionId) || null; } catch { res = null; }
   const typed = [payload.objective, payload.text].find(t => typeof t === 'string' && t.trim());

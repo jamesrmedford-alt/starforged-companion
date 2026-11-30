@@ -1,0 +1,19 @@
+Defect: a vow's progress roll on the sheet asks the move gate of no vow, as before — a vow ticked complete by hand before its roll pays nothing when no other vow is open, a forsaken vow rolled beside an open one is paid, and a miss on a closed vow is offered a recommit its press refuses (NATIVE-VOW-TICKED-BEFORE-FULFIL)
+Tests: tests/unit/sheetRollAsksTheGate.test.js
+Catches: a vow ticked complete by hand before its roll
+Catches: a second roll of it is told it is fulfilled
+Catches: a forsaken vow rolled on the sheet while another vow is open
+Catches: a miss on a vow ticked by hand
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -7356,7 +7356,7 @@
+       // no connection of the roller's pays nothing, and the GMs are told why
+       // (it was a debug line; the roll on the sheet stands). A Fulfill Your
+       // Vow is asked of the vow it rolled, by its id (sheetRolledVowReading).
+-      const rolled = sheetRolledVowReading(moveId, parsed, actorId);
++      const rolled = {};
+       void import("./moves/contracts/pressGate.js")
+         .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null, ...rolled },
+           sheetRoll: true, label: "native progress roll" }))

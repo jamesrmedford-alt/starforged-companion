@@ -1,0 +1,21 @@
+Defect: Batch Mode's holds are not rebuilt from their messages: a GM's reload, or a GM taking over, loses a card move held for the next round and a held sheet roll's narration (FORCED-MOVE-HOLD-RELOAD stage 2)
+Tests: tests/unit/batchCardMoveHeldForNextRound.test.js tests/unit/batchSheetRollNarratedWithRound.test.js tests/unit/roundHeldCardMoveAcrossSessionEnd.test.js
+Catches: pressed while the round waits on Ren, then the GM reloads
+Catches: held for the next round, it outlives the GM's reload
+Catches: held, then the world left with Batch Mode off before it was narrated
+Catches: held, the vow it rolled renamed since, then the GM reloads
+Catches: held for the next round on Gina's page, then Gina leaves mid-round
+Catches: End a Session, then a world load before the next one
+
+diff --git a/src/batch/driver.js b/src/batch/driver.js
+--- a/src/batch/driver.js
++++ b/src/batch/driver.js
+@@ -2670,7 +2670,7 @@
+  * @param {{ modeOff?: boolean }} [opts]
+  */
+ function rebuildHeldMoves({ modeOff = false } = {}) {
+-  if (!isCanonicalGM()) return;
++  if (!isCanonicalGM() || true) return;
+   const round = getStoredRound();
+   let freeFlow = false;
+   for (const message of game.messages?.contents ?? []) {

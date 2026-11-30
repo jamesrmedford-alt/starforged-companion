@@ -341,7 +341,38 @@ export function decidedOfMove(resolution) {
   if (!rolledMove(resolution)) return [];
   const outcome = resolution?.outcome ?? null;
   const stakes = resolution?.stakes && typeof resolution.stakes === 'object' ? resolution.stakes : null;
-  const delivered = outcome === 'strong_hit' || outcome === 'weak_hit' ? stakes?.hit
-    : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);
+  // A fight's end states no stakes (issue #404, FIGHT-WON-NOT-SAID): round
+  // 11's won fight was filed "a fight decided", and its recap said "the fight
+  // was nonetheless decided". The outcome's own words are the dice's.
+  if (!stakes?.hit && !stakes?.miss && FIGHT_ENDS.has(resolution?.moveId)) return [FIGHT_END[outcome]].filter(Boolean);
+  const delivered = outcome === 'strong_hit' ? stakes?.hit
+    : outcome === 'weak_hit' ? (typeof stakes?.hit === 'string' && stakes.hit.trim() ? atACost(stakes.hit) : null)
+      : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);
   return [delivered].filter(v => typeof v === 'string' && v.trim()).map(clean);
+}
+
+/** The moves that end a fight, whose outcome is the fight's end (FIGHT-WON-NOT-SAID). */
+const FIGHT_ENDS = new Set(['take_decisive_action', 'battle']);
+const FIGHT_END = Object.freeze({
+  strong_hit: 'You prevail: the fight is won.',
+  weak_hit:   'You prevail, at a cost: the fight is won, but not cleanly.',
+  miss:       'The fight is lost: you do not prevail.',
+});
+
+// A hit line's own claim of a clean success (WEAK-HIT-FILED-AS-CLEAN).
+const CLEAN_SUCCESS = /,?\s*\b(?:without (?:any )?(?:trouble|incident|cost|harm|a hitch|a scratch|complication|resistance)|with no (?:trouble|cost|harm)|cleanly|unharmed|unscathed|unopposed|untouched|safely|easily)\b/gi;
+
+/**
+ * A hit line as a weak hit delivers it (issue #404, WEAK-HIT-FILED-AS-CLEAN):
+ * the goal reached, its own claim of a clean success taken out, and the cost
+ * said — round 11's a26 filed "You reach Bleakhold Station along the plotted
+ * route without trouble" for a Set a Course whose weak hit chose a
+ * complication, and its recap told "without trouble". Pure.
+ *
+ * @param {string} hit
+ * @returns {string}
+ */
+export function atACost(hit) {
+  const kept = clean(String(hit ?? '').replace(CLEAN_SUCCESS, '')).replace(/\s+([.,;:!?])/g, '$1').replace(/[.!]+$/, '').trim();
+  return kept ? `${kept} — though not cleanly: a cost or a complication comes with it.` : '';
 }

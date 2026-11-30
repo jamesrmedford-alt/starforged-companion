@@ -1,0 +1,20 @@
+Defect: WHAT BINDS writes a truth's own words as they were filed — after a rename, "promised Tamsin Vey…" stays in what binds and in the audit's copy (WHAT-BINDS-KEEPS-OLD-NAMES)
+Tests: tests/unit/whatBindsInTheNamesNow.test.js tests/unit/situationNameCorrected.test.js tests/unit/situationAuditAfterRename.test.js
+Catches: WHAT BINDS, STANDING NOW and what the narration described name her by her new name
+Catches: the changes the narrator is handed (the store's, in its extras) win over the snapshot's
+Catches: the audit's WHAT BINDS writes the new name
+Catches: its contract holds: the next request names her as she is now
+Catches: its contract holds: the audit after the rename is given her facts and pronouns by her new name
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -517,7 +517,7 @@
+     const fact  = String(t.fact ?? '').trim();
+     if (!fact) continue;
+     if (binds(t)) {
+-      bindLines.push(`  ${label} — ${namesNow(fact)} (${BASIS_LABELS[entryBasis(t)]})`);
++      bindLines.push(`  ${label} — ${fact} (${BASIS_LABELS[entryBasis(t)]})`);
+     } else if (inColourWindow(t, window) && !touchesLetGo(fact, playerLine, letGoList)) {
+       describedEntries.push({ line: `  ${label} — ${namesNow(fact)}`, truth: true, keep: false,
+         updatedAt: Number(t.createdAt) || 0, order: describedEntries.length });

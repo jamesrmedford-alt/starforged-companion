@@ -365,6 +365,53 @@ function swapModel(body, model, thinkingOffFor) {
   return { model, body: JSON.stringify(next) };
 }
 
+/**
+ * A request body with a rewrite applied (Part 7's step 5): `rw.system` to the
+ * text of each system block, `rw.user` to the last user message's last text.
+ * Null when there is nothing to apply, the body is not JSON, or nothing
+ * changed. Pure.
+ *
+ * @param {string} bodyText
+ * @param {{ label?: string, system?: (text: string) => string, user?: (text: string) => string }|null} rw
+ * @returns {{ body: string, system: string, user: string, label: string }|null}
+ */
+export function rewriteBody(bodyText, rw) {
+  if (!rw || (typeof rw.system !== "function" && typeof rw.user !== "function")) return null;
+  let body = null;
+  try { body = JSON.parse(bodyText); } catch { return null; }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  let changed = false;
+  const apply = (fn, text) => {
+    const next = fn(text);
+    if (typeof next !== "string" || next === text) return text;
+    changed = true;
+    return next;
+  };
+  if (typeof rw.system === "function") {
+    if (typeof body.system === "string") body.system = apply(rw.system, body.system);
+    else if (Array.isArray(body.system)) {
+      body.system = body.system.map(b => (b?.type === "text" && typeof b.text === "string" ? { ...b, text: apply(rw.system, b.text) } : b));
+    }
+  }
+  if (typeof rw.user === "function" && Array.isArray(body.messages)) {
+    const i = body.messages.map(m => m?.role).lastIndexOf("user");
+    const m = body.messages[i];
+    if (m && typeof m.content === "string") body.messages[i] = { ...m, content: apply(rw.user, m.content) };
+    else if (m && Array.isArray(m.content)) {
+      const j = m.content.map(c => c?.type).lastIndexOf("text");
+      if (j >= 0) {
+        const content = [...m.content];
+        content[j] = { ...content[j], text: apply(rw.user, String(content[j].text ?? "")) };
+        body.messages[i] = { ...m, content };
+      }
+    }
+  }
+  if (!changed) return null;
+  const text = JSON.stringify(body);
+  const sent = parseRequest(text);
+  return { body: text, system: sent.system, user: sent.user, label: String(rw.label ?? "rewritten") };
+}
+
 function messageJson(text, model, n) {
   return JSON.stringify({
     id: `msg_playthrough_${n}`, type: "message", role: "assistant", model: model ?? "playthrough-stub",
@@ -381,9 +428,12 @@ function messageJson(text, model, n) {
  *   model?: (kind: string, liveModel: string|null) => string|null }} options — `model`: a run that compares
  *   models (readers.mjs) names the model a call of `kind` is sent to in place of the one the page asked for,
  *   or null to leave the call as it is; it applies to calls that are forwarded (record mode), whose body is
- *   given the new model and that model's thinking-off form (swapModel)
+ *   given the new model and that model's thinking-off form (swapModel). `rewrite`: a run that tries a
+ *   change to the request (Part 7's step 5, issue #402 — lib/arms.mjs armRewrite) is asked, for each
+ *   forwarded call, `rewrite(kind, live, recordedSoFar)` and given `{ label, system?, user? }` — text
+ *   functions applied by rewriteBody — or null; the recording keeps the request as sent
  */
-export function createClaudeHarness({ mode, recording = null, apiKey = null, strict = false, log = console.log, gate = null, model = null }) {
+export function createClaudeHarness({ mode, recording = null, apiKey = null, strict = false, log = console.log, gate = null, model = null, rewrite = null }) {
   if (mode === "record" && !apiKey) throw new Error("record mode needs ANTHROPIC_API_KEY");
   const exchanges = Array.isArray(recording?.exchanges) ? recording.exchanges : [];
   const used      = new Set();
@@ -445,6 +495,22 @@ export function createClaudeHarness({ mode, recording = null, apiKey = null, str
       body = swapped.body;
       live = { ...live, model: swapped.model };
     }
+    // A run that tries an arm (Part 7's step 5) changes a narration's request
+    // before it leaves, where the runner already answers the module's calls;
+    // the entry and the recording keep the prompt as it was sent.
+    let rewritten = null;
+    try {
+      rewritten = typeof rewrite === "function" ? rewriteBody(body, rewrite(entry.kind, live, recorded)) : null;
+    } catch (err) {
+      log(`REWRITE ${entry.kind} failed (${err?.message ?? err}) — sent as the module wrote it`);
+    }
+    if (rewritten) {
+      body = rewritten.body;
+      live = { ...live, system: rewritten.system, user: rewritten.user };
+      entry.rewritten = rewritten.label;
+      entry.system = live.system;
+      entry.user = live.user;
+    }
     // A run with a spending cap (explore.mjs) passes a gate: it reserves the
     // call's worst cost before the request leaves, and is told what the call
     // used. A call it refuses is not sent — the page gets the neutral stub, so
@@ -494,6 +560,7 @@ export function createClaudeHarness({ mode, recording = null, apiKey = null, str
           fingerprint: promptFingerprint(sections),
           system,
           user:        live.user,
+          ...(entry.rewritten ? { rewritten: entry.rewritten } : {}),
           response: {
             model:       data.model ?? live.model,
             content:     (data.content ?? []).map(c => (c?.type === "text" ? { ...c, text: replaceIds(c.text, ids) } : c)),

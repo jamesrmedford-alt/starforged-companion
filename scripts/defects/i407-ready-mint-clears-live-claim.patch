@@ -1,0 +1,16 @@
+Defect: the ready mint clears whatever move lock the store holds when its write lands, not only the stale one it found — a move's claim made while the mint awaited the closing session's summary is wiped (READY-RESET-LIVE-LOCK-TEST-HOLLOW: the defect the hollow case could not see)
+Tests: tests/unit/readyResetLiveLock.test.js
+Catches: a move claimed while the load is still minting the session keeps its lock
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -10597,7 +10597,7 @@
+     // it minted (SESSION-MINT-RACE).
+     serialiseSessionMint(() => initSessionId(prevState).then(updated => serialiseCampaignStateWrite(() => {
+       const latest = game.settings.get(MODULE_ID, "campaignState") ?? {};
+-      const clearLock = !!staleLock && !!latest.pendingMove && (latest.pendingMoveClaim ?? null) === staleLock.claim;
++      const clearLock = !!staleLock && !!latest.pendingMove;
+       const minted = (updated?.currentSessionId ?? null) !== priorSessionId;
+       if (!clearLock && !minted) return undefined;
+       const fields = [

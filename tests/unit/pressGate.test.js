@@ -21,13 +21,17 @@ vi.mock("../../src/multiplayer/gmRelay.js", async (importOriginal) => ({
   refusePress: vi.fn((ctx, reason, actor, extra) => { refused.push({ reason, name: actor?.name ?? null, ...extra }); }),
 }));
 
-import { gatePress } from "../../src/moves/contracts/pressGate.js";
+import { gatePress, offerable } from "../../src/moves/contracts/pressGate.js";
 
 const MODULE_ID = "starforged-companion";
 
 const bond = (id, name, connectionId, { ticks = 8, completed = false } = {}) => ({
   id, name, type: "progress", system: { subtype: "bond", rank: 2, progress: ticks, completed },
   flags: { [MODULE_ID]: { connectionId } },
+});
+const vow = (id, name, { ticks = 8, completed = false } = {}) => ({
+  id, name, type: "progress", system: { subtype: "vow", rank: 2, progress: ticks, completed },
+  flags: { [MODULE_ID]: { vowId: id } },
 });
 
 let saved;
@@ -93,5 +97,44 @@ describe("a button's move asks the gate before its effect", () => {
     const [notice] = ChatMessage.create.mock.calls.map(c => c[0]);
     expect(notice.content).toMatch(/<strong>Not rolled<\/strong>.*Nothing was rolled\./);
     expect(notice.whisper.sort()).toEqual(["gm-1", "pl-1"]);
+  });
+});
+
+// Issue #407 BUTTON-OFFERED-THEN-REFUSED: a card offered what its press then
+// refused — the milestone picker a full vow, the won fight's 🤝 a person who
+// is no connection of the roller's. A card asks first, as its press will.
+describe("offerable: what a card may offer, asked as its press asks the gate", () => {
+  it("one answer a reading — a full vow is offered no milestone, the open vows with room are", async () => {
+    mira([vow("v-1", "Find the archive"), vow("v-full", "Avenge Kade", { ticks: 40 }), vow("v-3", "Chart the Maw")]);
+    expect(await offerable("reach_a_milestone", [{ targetId: "v-1" }, { targetId: "v-full" }, { targetId: "v-3" }], { actorId: "pc-mira" }))
+      .toEqual([true, false, true]);
+  });
+
+  it("a deepen is offered for the roller's connection only — by name or by the record's id", async () => {
+    mira([bond("b1", "Juro", "rec-juro")]);
+    expect(await offerable("develop_your_relationship", [{ target: "Sable" }, { target: "Juro" }, { targetId: "rec-juro", target: "Juro" }],
+      { actorId: "pc-mira" })).toEqual([false, true, true]);
+  });
+
+  it("no GM's word: a soft refusal a GM's press would pass is not offered — the button is anyone's to press", async () => {
+    mira([bond("b1", "Juro", "rec-juro", { ticks: 40 })]);
+    expect(await offerable("develop_your_relationship", [{ target: "Juro" }], { actorId: "pc-mira" })).toEqual([false]);
+    expect(await gatePress("develop_your_relationship", { actorId: "pc-mira", reading: { target: "Juro" }, ctx: { requesterIsGM: true } }))
+      .toMatchObject({ ok: true });
+  });
+
+  it("nothing is told, and the press still asks — the sheet may change between", async () => {
+    const pc = mira([vow("v-1", "Find the archive")]);
+    expect(await offerable("reach_a_milestone", [{ targetId: "v-1" }], { actorId: "pc-mira" })).toEqual([true]);
+    pc.items.contents[0].system.progress = 40;
+    expect(await gatePress("reach_a_milestone", { actorId: "pc-mira", reading: { targetId: "v-1" }, ctx: { requesterIsGM: false } }))
+      .toMatchObject({ ok: false, refusal: { code: "room-on-vow" } });
+    expect(ChatMessage.create).not.toHaveBeenCalled();
+    expect(refused).toHaveLength(1);
+  });
+
+  it("an unknown holds, as at the press: with no sheet read, every reading is offered", async () => {
+    expect(await offerable("reach_a_milestone", [{ targetId: "v-1" }, { target: "Avenge Kade" }], { actorId: "pc-nobody" })).toEqual([true, true]);
+    expect(await offerable("reach_a_milestone", [], { actorId: "pc-nobody" })).toEqual([]);
   });
 });

@@ -1,0 +1,17 @@
+Defect: the automatic keeps pass over a held card the world would not open, as if its pipeline were still recording it: the roller's next line, End a Session and Batch Mode switched on leave its price unpaid and its result untold (HELD-RESULT-UNOPENED-CARD)
+Tests: tests/unit/upgradeOpenStampRefused.test.js
+Catches: Kira's next line keeps it
+Catches: End a Session's keep takes it too
+
+diff --git a/src/moves/heldResult.js b/src/moves/heldResult.js
+--- a/src/moves/heldResult.js
++++ b/src/moves/heldResult.js
+@@ -340,7 +340,7 @@
+   const f = card?.flags?.[MODULE_ID] ?? {};
+   if (f.burn?.originalApplied === true || f.improve?.originalApplied === true) return true;
+   const id = card?.id ?? null;
+-  return !!id && allMessages().some(m => {
++  return false && !!id && allMessages().some(m => {
+     const pf = m?.flags?.[MODULE_ID];
+     return pf?.payoffFailureCard === true && m.author?.isGM === true
+       && Array.isArray(pf.steps) && pf.steps.some(s => s?.step === "upgradeOpen" && s.messageId === id);

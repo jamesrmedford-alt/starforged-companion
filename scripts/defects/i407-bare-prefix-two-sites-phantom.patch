@@ -1,0 +1,28 @@
+Defect: the place resolver's start-of-a-name rung keeps a place name's article, and a label that begins several unexplored sites' names with no place to break the tie is recorded as a new destination — a bare "Sunk" with The Sunken Vaults and The Sunken Spire unexplored, "the Corr" with two Corridor sites, or two sites whose locations are not tracked, each mint a third, phantom site with its own location and pin (BARE-PREFIX-TWO-SITES-PHANTOM)
+Tests: tests/unit/expeditionLinksTheSiteItDocksAt.test.js
+Catches: "Sunk", its article left off
+Catches: "the expedition to Sunk" is too
+Catches: "the Corr", with two unexplored Corridor sites
+Catches: two sites whose locations are not tracked
+
+diff --git a/src/index.js b/src/index.js
+--- a/src/index.js
++++ b/src/index.js
+@@ -2741,7 +2741,7 @@
+               // sites' locations are not tracked. Linked to none, and no new
+               // destination recorded: a third, phantom site was, with its
+               // own location and pin (issue #407 BARE-PREFIX-TWO-SITES-PHANTOM).
+-              const several = !linked && labelBeginsSeveralSites(campaignState, label, { journeyWords });
++              const several = false && labelBeginsSeveralSites(campaignState, label, { journeyWords });
+               if (several) {
+                 console.warn(`${MODULE_ID} | expedition "${label}": the label begins more than one unexplored site's name and names none of them — no site is linked, and no new destination is recorded.`);
+                 notApplied.push(`the expedition's site — "${label}" begins more than one unexplored site's name`);
+@@ -9613,7 +9613,7 @@
+   // broke the tie and a third destination "Sunk" was recorded (issue #407
+   // BARE-PREFIX-TWO-SITES-PHANTOM). The label keeps its own article: "the
+   // Bleak" is not read as the start of Bleakhold.
+-  const begins = (lc, label) => lc.startsWith(label) || lc.replace(/^the\s+/, "").startsWith(label);
++  const begins = (lc, label) => lc.startsWith(label);
+   // One name inside the other, as whole words. For a destination, a place's
+   // name inside it is that place only as its name and little else.
+   const within = (c) => (wholeWordsFit(c.lc, target)

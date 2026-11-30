@@ -69,6 +69,8 @@ vi.mock('../../src/moves/resolver.js', async (importOriginal) => {
 
 import { simulateTable, USERS, MODULE_ID } from '../helpers/multiClient.js';
 import { scriptClaude, holdWrites } from '../helpers/faults.js';
+import { makeJournal } from '../helpers/fullStateFixture.js';
+import { journalsKeepPages } from '../helpers/sessionRecordSeed.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 
 const P3 = Object.freeze({ id: 'pl-3', name: 'Rook', isGM: false });
@@ -349,6 +351,34 @@ describe('upgrades are decided before the narration', () => {
     const f = table.world.message(resultCard().id).flags[MODULE_ID];
     expect(f.burn.roundClosed).toBe(true);
     expect(f.burn.consumed).not.toBe(true);
+  }, 30_000);
+
+  // The narrator cards' test seam (decisions.md, issue #407): a round entry's
+  // `outcome` has no module reader (the record holds the roll), but the e2e
+  // playthrough's round check, Quench and the unit suite read it as the
+  // outcome told. Kept only while it says what the record says — here the
+  // burned outcome, which the roll's `move.upgraded` makes the record's.
+  it('composition: the round card tells each roll as the session record holds it — a Burn\'s outcome, not the rolled one', async () => {
+    const restoreJournals = journalsKeepPages(table, makeJournal);
+    try {
+      const gm = table.client('gm-1');
+      (await gm.import('../../src/record/record.js'))._resetRecordForTests();
+      await weakHitRound();
+      const roundId = round().id;
+      await relay('pl-1', 'move.burnMomentum', { messageId: resultCard().id });
+      await table.drain();
+
+      const told = roundCards()[0].flags[MODULE_ID].roundEntries.filter(e => e.outcome).map(e => [e.actorId, e.outcome]);
+      expect(told).toEqual([['pc-kira', 'strong_hit']]);
+      const record = await gm.import('../../src/record/record.js');
+      await gm.run(() => record.recordSettled());
+      const { readRecord } = await gm.import('../../src/record/read.js');
+      const rolled = await gm.run(() => (readRecord({ session: 'sess-1' }).sessions[0]?.beats ?? [])
+        .filter(b => b.move && b.round === roundId).map(b => [b.who.actor, b.move.outcome]));
+      expect(rolled).toEqual(told);
+    } finally {
+      restoreJournals();
+    }
   }, 30_000);
 });
 

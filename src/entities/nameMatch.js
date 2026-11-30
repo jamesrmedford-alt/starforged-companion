@@ -451,3 +451,42 @@ export function loreTitle(title) {
   return title.replace(/\s+/g, " ").trim().replace(/[.\s]+$/, "")
     .replace(/^(\P{L}*)(\p{L})/u, (_m, lead, first) => lead + first.toUpperCase());
 }
+
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Whether the narration gave a drafted person this name — a proper name, not
+ * the detector's label for someone it calls only by a role
+ * (CULPRIT-A-JOB-TITLE, long haul 12). Round 12's spotlight cutaway (a2) had
+ * "A priest of the Spire's dry cisterns", and the detector drafted "Spire
+ * priest": words the narration never wrote so. A name is given when the
+ * narration, or the player's line, writes it whole and as is — its case kept
+ * — other than straight after "the", "a" or "an" ("the Warden"); a name with
+ * a leading article, "Unknown" or "Unnamed" never is. Met only at the start of
+ * a sentence, where any word takes a capital ("Foreman, she calls him."), it
+ * is not decided here: `null`, and the draft is read by its words
+ * (storyPeople.js namedByRole). Read where a person is drafted
+ * (entityExtractor.js runCombinedDetectionPass), not asked of the detector: a
+ * field asking it made the detector draft people it knew only by a role in 51
+ * of 66 askings, against 1 of 33 (rounds 11–12's requests, measured live
+ * 2026-11-29). Pure.
+ *
+ * @param {string} name — the detector's name for them
+ * @param {string} text — the narration, and the player's line, that drafted them
+ * @returns {boolean|null}
+ */
+export function nameGivenIn(name, text) {
+  const n = String(name ?? "").replace(/\s+/g, " ").trim();
+  if (!n || /^(?:unknown|unnamed|the|a|an)\s/i.test(n)) return false;
+  // Speech markup apart: an <npc> tag opens a sentence as a quote does.
+  const told = String(text ?? "").replace(/<\/?npc>/gi, " ");
+  const whole = n.split(" ").map(escapeRegExp).join("\\s+");
+  let atStart = false;
+  for (const m of told.matchAll(new RegExp(`(^|[^\\p{L}\\p{N}])${whole}(?=$|[^\\p{L}\\p{N}])`, "gu"))) {
+    const before = told.slice(0, m.index + m[1].length);
+    if (/(?:^|[^\p{L}])(?:the|a|an)\s+$/iu.test(before)) continue;
+    if (/(?:^|[.!?…\n])[\s"'“”‘’([*_]*$/u.test(before)) { atStart = true; continue; }
+    return true;
+  }
+  return atStart ? null : false;
+}

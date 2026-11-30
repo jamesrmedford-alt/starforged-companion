@@ -91,7 +91,12 @@ describe('no judge verdict acts (D5): each pass is asked about the measure\'s ki
       expect(judgeMayAct(kind, 'judge') || judgeMayAct(kind, 'audit'), kind).toBe(false);
       expect(OBLIGATION_KINDS[kind].check === 'judge', kind).toBe(judgeIsAsked(kind, 'judge'));
     }
-    for (const kind of ['unsaid', 'whereabouts', 'premise']) expect(judgeIsAsked(kind, 'judge'), kind).toBe(true);
+    for (const kind of ['unsaid', 'premise']) expect(judgeIsAsked(kind, 'judge'), kind).toBe(true);
+    // Retired by issue #404's re-measure: under the bar over six runs (D10).
+    expect(judgeIsAsked('whereabouts', 'judge')).toBe(false);
+    // Retired on live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION): tripped on nearly every yes/no follow-up, both its live flags wrong.
+    expect(judgeIsAsked('oracle', 'judge')).toBe(false);
+    expect(OBLIGATION_KINDS.oracle.check).toBe('logged');
     for (const kind of ['cost', 'offer', 'state']) expect(judgeIsAsked(kind, 'audit'), kind).toBe(true);
   });
 
@@ -132,7 +137,7 @@ describe('the narration speaking of its own drafting is a certain [apparatus] br
     expect(CERTAIN_CHECKS.apparatus(prose).filter(v => v.note === DRAFTING)).toHaveLength(1);
   });
 
-  it('of every narration the kept runs and recordings hold, it flags those two alone', () => {
+  it('of every narration the kept runs and recordings hold, it flags those three alone', () => {
     const files = [];
     for (const sub of ['explorations', 'recordings']) {
       const dir = path.join(PLAYWRIGHT, sub);
@@ -157,6 +162,10 @@ describe('the narration speaking of its own drafting is a certain [apparatus] br
     expect(flagged).toEqual([
       'explorations/long-haul-live-20261126-184225/replay.json a17',
       'explorations/long-haul-live-20261127-202557/replay.json a77',
+      // Long haul 13's a68: its first draft opened "The player's line has them crossing at first light,
+      // but they cannot reach Hollow Spire without a journey's move. So I stop at the point of setting
+      // out…" — the check flagged it, and the module asked again; the second draft posted.
+      'explorations/long-haul-live-20261129-160011/replay.json a68',
     ]);
   });
 

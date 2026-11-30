@@ -1,0 +1,16 @@
+Defect: issue #407 situation S18 — an oracle follow-up under the X-Card's redirect is asked to render its result as 2-3 sentences of in-fiction prose, as before XCARD-IMAGE-RETURNS's fix: nothing asks it to say the answer without a picture of what the question asks about (round 11's a46, asked whether anyone aboard was alive after a41's "Through a cracked port, a hand moves" was removed, told "A hand, gloved and unsteady, slaps once against her cracked viewport")
+Tests: tests/unit/situationXCardBeatAfter.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index e82b2b85..fb303833 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -4696,7 +4696,6 @@ export async function narrateOracleFollowup({
+   const arrivalLines = kind === 'complication' ? oracleObligationsFor({ kind, question, rolledLine, here: arrivalHere, person }) : [];
+   const userMessage    = withKeptShowing(buildOracleUserMessage({
+     kind, oracleName, question, rolledLine, recentContext, seedLines, scope, person,
+-    xCardRedirect: !!extras.xCardRedirect,
+     sceneObligations: [...arrivalLines, ...sceneObligationsOf(extras.sceneLedger, campaignState)],
+     stepLine: step ? `It is the next escalation step of ${planSubjectName(step.plan.subject, { nameChanges: extras.nameChanges })} under UNREVEALED: "${step.step.text}". Play it as that.` : '',
+   }), extras.keptShowing);

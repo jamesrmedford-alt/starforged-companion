@@ -158,7 +158,7 @@ export function mayStart({ spent, cap, total = null, mode }) {
  * @param {number|null} [o.exitCode]
  * @param {string|null} [o.skipped] — why it was not started
  */
-export function scenarioResult({ name, flow = null, dir = null, run = null, beats = null, mechanics = null, exitCode = null, skipped = null }) {
+export function scenarioResult({ name, flow = null, dir = null, run = null, beats = null, mechanics = null, exitCode = null, skipped = null, situations = [] }) {
   if (skipped) return { name, flow, status: "skipped", why: skipped, dir: null };
   if (!run) return { name, flow, status: "crashed", why: `no run.json was written${exitCode != null ? ` (exit ${exitCode})` : ""}`, dir, exitCode };
   const goal = run.goal ?? {};
@@ -176,6 +176,8 @@ export function scenarioResult({ name, flow = null, dir = null, run = null, beat
     health: run.health?.failures ?? [],
     replay: typeof run.replay === "string" ? run.replay : null,
     reproduced: run.replay && typeof run.replay === "object" ? run.replay.reproduced ?? null : null,
+    // The situations the scenario reaches, read on its run (issue #405, depth 3 — lib/situationsLive.mjs liveResult).
+    situations: Array.isArray(situations) ? situations : [],
   };
 }
 
@@ -233,6 +235,21 @@ export function summaryMarkdown(summary) {
     if (r.health.length) out.push(`Health: ${r.health.map(cell).join("; ")}.`, "");
     if (r.ledger) out.push(`Ledger: ${r.ledger.recalled} of ${r.ledger.facts} fact(s) recalled, ${r.ledger.lost} lost, ${r.ledger.refused} refused.`, "");
     if (r.replay) out.push(`Replay: \`${r.replay}\``, "");
+    if (r.situations?.length) {
+      out.push("| Situation | Reached | Checks held | Broke | What broke, or the beat not reached |", "| --- | --- | --- | --- | --- |");
+      for (const s of r.situations) {
+        // Not reached, or reached and not staged (its premises failed): its checks unread, never a pass.
+        if (!s.reached) { out.push(`| ${s.id} | no | — | — | not reached: ${cell(s.why ?? (s.notReached ?? []).join(", "))} |`); continue; }
+        if (s.staged === false) { out.push(`| ${s.id} | not staged | — | — | ${cell((s.notStaged ?? []).map(p => `${p.id}: ${p.detail}`).join("; "))} |`); continue; }
+        const broke = (s.checks ?? []).filter(c => !c.ok && (!c.known || c.shown === null)).map(c => `${c.id}: ${cell(c.detail)}`);
+        const known = (s.checks ?? []).filter(c => c.known && c.shown !== null).map(c => `${c.id} (known ${c.known}${c.shown === false ? ", not shown" : ""})`);
+        // A check whose own premise failed: not staged, unread.
+        const unstaged = (s.unstaged ?? []).length
+          ? [`not staged: ${s.unstaged.join(", ")} — ${(s.notStaged ?? []).filter(p => p.guards).map(p => `${p.id}: ${cell(p.detail)}`).join("; ")}`] : [];
+        out.push(`| ${s.id} | yes | ${s.held} | ${s.broke} | ${[...broke, ...known, ...unstaged].join("; ") || "—"} |`);
+      }
+      out.push("");
+    }
   }
   // What the suite does not test yet: its charters to add, each with why it is not built.
   if (summary.toAdd?.length) {

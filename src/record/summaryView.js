@@ -9,6 +9,10 @@
  * Each correction needed its own drop, mark, check or catch-up to reach it.
  * Its source is the record now, read with the table's corrections:
  *
+ *   ## THE CHARACTERS' SHIP  their own ship, as the session's scenes began
+ *                         with it (each scene's `ship`, the command vehicle's
+ *                         position line): its hull, its systems and the work
+ *                         on them are theirs (issue #407).
  *   ## THE SESSION        numbered beats, oldest first: the facts of each — who
  *                         acted and the words their player typed, the move and
  *                         its outcome, what changed on a sheet, what play did,
@@ -53,6 +57,9 @@ const quote = (s) => `“${clean(s)}”`;
 /** The most of one beat's telling the source carries (characters). */
 const TOLD_AS_MAX_CHARS = 1800;
 
+/** The most of the characters' ship's position lines the source names. */
+const SHIP_LINES_MAX = 3;
+
 /** What leads the facts of sessions nobody began, after LAST SESSION's own summary. */
 const BETWEEN_SESSIONS_LEAD = 'Played between sessions, while no session was begun: ';
 
@@ -77,6 +84,28 @@ function questionFacts(beat) {
     return `established: ${subject ? `${subject} — ` : ''}${clean(t.fact)}`;
   });
   return [`${who ? `${who} asked` : 'Asked'} the narrator ${quote(asked)}`, ...established].join(' — ');
+}
+
+/**
+ * The characters' own ship, as the session's scenes began with it: each
+ * scene's `ship` — the command vehicle's position line (sceneLifecycle.js) —
+ * "SHIP POSITION:" taken off, once each, the newest SHIP_LINES_MAX. The
+ * summary was told "Repair (+wits) on “Kobayashi IV”" beside the player's "the
+ * hull and the systems the cutter's fire damaged", and nothing said the
+ * Kobayashi IV was hers: all five live summaries of situation S20 put the work
+ * on the raider's cutter, and three read the Kobayashi IV as a place ("the
+ * clerk on Kobayashi IV") — issue #407, SUMMARY-PUTS-THE-REPAIR-ON-THE-CUTTER.
+ *
+ * @param {Object|null} session — one of readRecord's sessions
+ * @returns {string[]}
+ */
+function shipLinesOf(session) {
+  const out = [];
+  for (const sc of session?.scenes ?? []) {
+    const line = clean(String(sc?.ship ?? '').replace(/^SHIP POSITION:\s*/i, ''));
+    if (line && !out.includes(line)) out.push(line);
+  }
+  return out.slice(-SHIP_LINES_MAX);
 }
 
 /**
@@ -118,6 +147,10 @@ export function summarySource(session) {
   const struck = (session.corrections ?? []).filter(c => c.kind === 'strike')
     .map(c => `- ${subjectText(c.subject) ? `${subjectText(c.subject)} — ` : ''}${clean(c.fact)}${c.replacedBy ? ` (now: ${clean(c.replacedBy)})` : (c.now?.length ? ` (now: ${c.now.join(', ')})` : '')}`);
   const out = [];
+  const ships = shipLinesOf(session);
+  if (ships.length) {
+    out.push(`## THE CHARACTERS' SHIP — their own: its hull, its systems and the work done on them are theirs, never another ship's\n\n${ships.map(l => `- ${l}`).join('\n')}`);
+  }
   const earlier = session.resumed && clean(session.story) ? clean(session.story) : '';
   if (earlier) out.push(`## EARLIER THIS SESSION (written before the record)\n\n${earlier}`);
   if (told.length) out.push(`## THE SESSION (oldest first)\n\n${told.join('\n\n')}`);
@@ -377,7 +410,9 @@ export const SESSION_SUMMARY_SYSTEM_PROMPT =
   `- TOLD AS is the narrator's telling and holds its own colour — the look of a place, a prop, ` +
   `the hook a beat ends on. None of it is an event, and nothing under LET GO is told at all, as ` +
   `an event or as something still waiting.\n` +
-  `- Keep whose things are whose, and use each name as the record writes it — and no other.\n` +
+  `- Keep whose things are whose, and use each name as the record writes it — and no other. THE ` +
+  `CHARACTERS' SHIP is theirs: its hull and its systems, and the work done on them, are never ` +
+  `another ship's.\n` +
   `- This is narrative memory, not a recap card: do not address the player, do not propose ` +
   `actions, and do not mention dice, moves, momentum or any game mechanic.\n\n` +
   `Reply with JSON only: [{"text": "<one sentence>", "because": ["<beat number>", …]}, …] — each ` +

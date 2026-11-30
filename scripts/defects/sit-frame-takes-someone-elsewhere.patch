@@ -1,0 +1,27 @@
+Defect: issue #405 situation S13 — a fact block's "present" is taken whole, as before 84447077, the six fixes after round 7 (CHARACTERS-MOVED-BY-THE-NARRATION, #389 #1): a narration whose [here] re-ask still lists her present has her recorded at Bleakhold Station while the record has her at Hollow Spire (round 7's a57 over a comm, round 11's a32)
+Tests: tests/unit/situationConnectionElsewhere.test.js
+Catches: its contract holds
+
+diff --git a/src/factContinuity/sceneLifecycle.js b/src/factContinuity/sceneLifecycle.js
+index a9cee9d..f36d8a2 100644
+--- a/src/factContinuity/sceneLifecycle.js
++++ b/src/factContinuity/sceneLifecycle.js
+@@ -955,18 +955,6 @@ function nameInEntry(entry, name, exact = false) {
+  */
+ export function framedAtThePlace(frame, prior, campaignState, { elsewhere = [] } = {}) {
+   try {
+-    // A name, or { name, exact } for a person not yet on record (matched whole).
+-    const away = (Array.isArray(elsewhere) ? elsewhere : [])
+-      .map(n => (n && typeof n === 'object' ? { name: String(n.name ?? '').trim(), exact: n.exact === true } : { name: String(n ?? '').trim(), exact: false }))
+-      .filter(n => n.name);
+-    if (frame && away.length && Array.isArray(frame.present) && frame.present.length) {
+-      const kept = frame.present.filter(p => !away.some(a => nameInEntry(p, a.name, a.exact)));
+-      if (kept.length !== frame.present.length) {
+-        console.debug?.(`${MODULE_ID} | sceneLifecycle: the frame's present named someone the record has elsewhere — `
+-          + 'kept out of the record (round 7, CHARACTERS-MOVED-BY-THE-NARRATION).');
+-        frame = { ...frame, present: kept };
+-      }
+-    }
+     const here = campaignState?.currentLocationId ?? null;
+     const where = typeof frame?.location === 'string' ? frame.location.trim() : '';
+     if (!frame || !here || !where) return frame;

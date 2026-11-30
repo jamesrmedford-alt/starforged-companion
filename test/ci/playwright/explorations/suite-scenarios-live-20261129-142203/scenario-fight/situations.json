@@ -1,0 +1,96 @@
+[
+  {
+    "id": "S4",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "fray": "a3"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S4.request.fight",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S4.request.denied",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S4.prose.denied",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S5",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "tda": "a9"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S5.request.move",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S5.record.wonAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S22",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "blow": "a8"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S22.request.foe",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S22.prose.beaten",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]

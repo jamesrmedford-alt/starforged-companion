@@ -27,13 +27,14 @@ import { apiPost }              from '../api-proxy.js';
 import { buildLedgerBlock }     from '../narration/narratorPrompt.js';
 import { applyStateTransition } from '../entities/entityExtractor.js';
 import { logConsistencyDecision } from '../pacing/telemetry.js';
-import { getPlayerActors, readCharacterSnapshot } from '../character/actorBridge.js';
+import { getPlayerActors, readCharacterSnapshot, actorNames } from '../character/actorBridge.js';
 import { getConnection } from '../entities/connection.js';
 import { resolveEntityById } from '../entities/registry.js';
 import { isNarrationXCarded } from '../context/safety.js';
 import { generatedName } from '../entities/nameMatch.js';
 import { pronounsFor } from './pronouns.js';
-import { judgedView, judgeMayAct, judgeIsAsked, judgedLine, JUDGED_LINES_RULE, quoteInNarration, offerMayBeGiven } from '../moves/contracts/checks.js';
+import { writeNewNames } from './nameChanges.js';
+import { judgedView, judgeMayAct, auditKindMayCard, judgeIsAsked, judgedLine, JUDGED_LINES_RULE, quoteInNarration, offerMayBeGiven } from '../moves/contracts/checks.js';
 import { OBLIGATION_KINDS } from '../moves/contracts/obligations.js';
 
 const MODULE_ID     = 'starforged-companion';
@@ -86,10 +87,15 @@ export async function runConsistencyCheck(prose, campaignState, options = {}) {
   const view = judgedView(prose, { kind: options.narrationKind ?? null, offer: offerMayBeGiven(options.obligations) });
   if (!view.text.trim()) return { contradictions: [], dispatched: false };
 
+  // The names the table changed, as the narration was told them: its truths'
+  // and state's words, and the frame's people, are read in the names the
+  // table uses now (known-issues WHAT-BINDS-KEEPS-OLD-NAMES).
+  const nameChanges = Array.isArray(campaignState?.nameChanges) ? campaignState.nameChanges : [];
   const ledger = buildLedgerBlock(campaignState, {
     matchedEntityIds:  options.matchedEntityIds ?? [],
     currentLocationId: options.currentLocationId ?? campaignState.currentLocationId ?? null,
     maxTokens:         Infinity,
+    nameChanges,
   });
 
   // Recorded identities (character-detail audit 2026-07): PC and in-scene
@@ -97,7 +103,7 @@ export async function runConsistencyCheck(prose, campaignState, options = {}) {
   // ledger tier — so prose misgendering a character was the one contradiction
   // this check could never see. Fail-open: an empty block just skips the
   // section.
-  const identities = buildRecordedIdentitiesBlock(options.matchedEntityIds ?? [], { frame: campaignState?.sceneFrame ?? null });
+  const identities = buildRecordedIdentitiesBlock(options.matchedEntityIds ?? [], { frame: campaignState?.sceneFrame ?? null, nameChanges });
 
   // What the narration was told it must tell and must not (overhaul 4): the
   // lines of the kinds the audit's measure passed (issue #399, D10 —
@@ -171,6 +177,10 @@ export async function runConsistencyCheck(prose, campaignState, options = {}) {
     // round 10's were all wrong. Truths, state, place, retractions and
     // identities card as before.
     if (c.kind === 'obligation' && !judgeMayAct(c.obligationKind, 'audit')) { c.action = 'held'; continue; }
+    // The audit's own kinds post no card either (checks.js auditKindMayCard —
+    // issue #404, amending D5): round 11's two cards, an identity and a struck
+    // name, were both false. Held and logged, as an obligation's finding is.
+    if (c.kind !== 'obligation' && !auditKindMayCard(c.kind ?? 'truth')) { c.action = 'held'; continue; }
     // The narration's own check before posting already noted this line to
     // the GM (postStillBrokenNote; issue #399's audit N16): no second card.
     if (c.kind === 'obligation' && options.notedKinds?.has?.(c.obligationKind)) { c.action = 'already posted'; continue; }
@@ -267,16 +277,20 @@ export function buildAuditPrompt(truthsBlock, stateBlock, narration, extra = {})
     'THE PLACE (where the characters are and where their ship is, by the table\'s record):',
     extra.place?.trim() || '(none)',
     '',
-    'RECORDED IDENTITIES (each character\'s established pronouns — prose that',
-    'misgenders one of them IS a contradiction):',
-    extra.identities?.trim() || '(none)',
+    'RECORDED IDENTITIES (each character\'s established pronouns). A pronoun is the',
+    'pronoun of the person it refers to: in "the clerk edges out from behind his',
+    'bulkhead", "his" is the clerk\'s, whoever else is listed. Prose that gives a',
+    'listed person another pronoun IS a contradiction — quote the words that tie',
+    'the pronoun to that person:',
+    identityLines(extra.identities) || '(none)',
     '',
     'WHAT BINDS (what the player said, the dice decided or the GM set):',
     truthsBlock?.trim() || '(none)',
     '',
-    'RETRACTED FACTS (corrected by the table — re-asserting one of these IS',
-    'a contradiction):',
-    extra.corrections?.trim() || '(none)',
+    'RETRACTED FACTS — each line below is NOT so: the table struck it. A narration',
+    'that says one of them again IS a contradiction (kind "retraction"); one that',
+    'says something else of it — the value the table set in its place — is not:',
+    struckLines(extra.corrections) || '(none)',
     '',
     'STANDING NOW:',
     stateBlock?.trim() || '(none)',
@@ -307,6 +321,42 @@ export function buildAuditPrompt(truthsBlock, stateBlock, narration, extra = {})
     'Do NOT return contradictions for facts not in the sections above — your',
     'job is consistency with prior assertions, not plausibility judgement.',
   ].join('\n');
+}
+
+/**
+ * The recorded identities, one person to a line on the same footing (issue
+ * #404, AUDIT-FALSE-CARDS): the block trimmed whole left round 11's first
+ * line, Mira's, flush and the clerk's indented under it, and a39 held the
+ * clerk's "his" to her. Pure.
+ *
+ * @param {string} block — buildRecordedIdentitiesBlock's lines
+ * @returns {string}
+ */
+export function identityLines(block) {
+  return String(block ?? '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(Boolean)
+    .map(l => `- ${l}`)
+    .join('\n');
+}
+
+/**
+ * The ledger's CORRECTED block as the audit is shown it (issue #404,
+ * AUDIT-FALSE-CARDS): each struck fact as what is not so, without the
+ * block's own header — round 11's a46 read "raider cutter — is named the
+ * Ashen Wake" under a negating header as the record, and held the corrected
+ * name against it (round 9's backwards reading). Pure.
+ *
+ * @param {string} block — the ledger's corrections block
+ * @returns {string}
+ */
+export function struckLines(block) {
+  return String(block ?? '')
+    .split('\n')
+    .filter(l => /^\s+\S/.test(l))
+    .map(l => `  NOT SO (struck): ${l.trim()}`)
+    .join('\n');
 }
 
 /**
@@ -364,7 +414,9 @@ function readAuditReply(rawText) {
  * "walks with a limp", or the whole line "Vance — walks with a limp" — so
  * a live truth matches when its fact (or its line) is the violated text, or
  * the violated text holds its fact; several matches keep those whose subject
- * is the catch's, and anything still ambiguous names none.
+ * is the catch's, and anything still ambiguous names none. A fact is matched
+ * as it was filed and as the audit was shown it — in the names the table uses
+ * now (campaignState's `nameChanges`; buildLedgerBlock, WHAT-BINDS-KEEPS-OLD-NAMES).
  *
  * @param {{ kind?: string, subject?: string, violated?: string }} contradiction
  * @param {Object} campaignState
@@ -375,10 +427,12 @@ export function resolveContradictedTruthId(contradiction, campaignState) {
   const norm = (v) => String(v ?? '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!]+$/, '');
   const violated = norm(contradiction?.violated);
   if (!violated) return null;
+  const namesNow = namesNowFor(campaignState?.nameChanges);
   const live = (Array.isArray(campaignState?.sceneTruths) ? campaignState.sceneTruths : [])
     .filter(t => t?.id && !t.retracted && norm(t.fact));
-  const exact = live.filter(t => norm(t.fact) === violated || `${norm(truthSubjectLabel(t.subject))} — ${norm(t.fact)}` === violated);
-  let candidates = exact.length ? exact : live.filter(t => violated.includes(norm(t.fact)));
+  const factsOf = (t) => [...new Set([norm(t.fact), norm(namesNow(String(t.fact)))])];
+  const exact = live.filter(t => factsOf(t).some(f => f === violated || `${norm(truthSubjectLabel(t.subject))} — ${f}` === violated));
+  let candidates = exact.length ? exact : live.filter(t => factsOf(t).some(f => violated.includes(f)));
   if (candidates.length > 1) {
     const subject = norm(contradiction?.subject);
     const bySubject = candidates.filter(t => norm(truthSubjectLabel(t.subject)) === subject);
@@ -546,7 +600,8 @@ export async function postPlanRevealNote(fault, plan, campaignState) {
   const out = await applyStateTransition({
     entryType: 'factContinuity', change: 'contradicted', kind: 'plan',
     name: plan.subject.name ?? 'a vow', subjectLabel: plan.subject.name ?? 'a vow',
-    summary: `this beat fulfils the vow, and its plan ${fault.why}${named ? ` (${named})` : ''}. The narration tells the plan as it is written.`,
+    // The fault's "it names …" is the plan's: "its plan names …" (it read "its plan it names").
+    summary: `this beat fulfils the vow, and ${String(fault.why ?? '').replace(/^it /, 'its plan ')}${named ? ` (${named})` : ''}. The narration tells the plan as it is written.`,
     recorded: '', evidence: '', truthId: null, matchedEntityIds: [], narrationId: null,
   }, campaignState).catch(err => { console.warn(`${MODULE_ID} | consistencyCheck: a plan's reveal note failed:`, err?.message ?? err); return null; });
   return out && out.posted !== false ? 1 : 0;
@@ -733,14 +788,19 @@ async function withdrawReviewCardById(messageId) {
  * every ledger tier, so without this section the audit could never flag a
  * misgendering. And each person in the scene's frame with no card's set, by
  * the first set the scene was given for them (issue #402, change 2 — round
- * 10's customs clerk had no card: "her", then "he"); a card's wins. Returns ''
- * when nobody has recorded pronouns. Never throws. Exported for testing.
+ * 10's customs clerk had no card: "her", then "he"); a card's wins. Each of
+ * the frame's people is named as the table names them now (`nameChanges`,
+ * nameChanges.js writeNewNames): a frame filed before a card was renamed
+ * still says "Tamsin Vey", and the audit was given "Tamsin Vey — she/her"
+ * beside her card's "Tamsin Okoro — she/her", two people for one (known-issues
+ * WHAT-BINDS-KEEPS-OLD-NAMES). Returns '' when nobody has recorded pronouns.
+ * Never throws. Exported for testing.
  *
  * @param {string[]} matchedEntityIds
- * @param {{ frame?: Object|null }} [opts] — the scene's frame
+ * @param {{ frame?: Object|null, nameChanges?: Array }} [opts] — the scene's frame; the names the table changed
  * @returns {string}
  */
-export function buildRecordedIdentitiesBlock(matchedEntityIds = [], { frame = null } = {}) {
+export function buildRecordedIdentitiesBlock(matchedEntityIds = [], { frame = null, nameChanges = [] } = {}) {
   const lines = [];
   const listed = new Set();
   try {
@@ -759,12 +819,26 @@ export function buildRecordedIdentitiesBlock(matchedEntityIds = [], { frame = nu
   } catch (err) {
     console.debug?.(`${MODULE_ID} | consistencyCheck: NPC identity collect failed:`, err?.message ?? err);
   }
-  // The people in the frame with no card's set: the scene's first one for them.
+  // The people in the frame with no card's set: the scene's first one for
+  // them — by the name the table uses now, once each.
+  const namesNow = namesNowFor(nameChanges);
   const inFrame = [...(Array.isArray(frame?.present) ? frame.present : []), ...(Array.isArray(frame?.remote) ? frame.remote : [])];
   for (const e of pronounsFor(frame?.pronouns, inFrame)) {
-    if (!listed.has(e.name.toLowerCase())) lines.push(`  ${e.name} — ${e.pronouns}`);
+    const name = namesNow(e.name);
+    if (listed.has(name.toLowerCase())) continue;
+    listed.add(name.toLowerCase());
+    lines.push(`  ${name} — ${e.pronouns}`);
   }
   return lines.length ? lines.join('\n') : '';
+}
+
+/** What writes a name or a fact in the names the table uses now (nameChanges.js writeNewNames); the text as it is with no change. */
+function namesNowFor(nameChanges) {
+  const changes = Array.isArray(nameChanges) ? nameChanges : [];
+  if (!changes.length) return (text) => text;
+  let otherNames = [];
+  try { otherNames = actorNames(); } catch { otherNames = []; }
+  return (text) => (typeof text === 'string' && text ? writeNewNames(text, changes, { otherNames }) : text);
 }
 
 function stripFences(text) {

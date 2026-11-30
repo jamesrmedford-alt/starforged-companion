@@ -83,6 +83,53 @@ export function heldExcerpt(text, fact, width = 90) {
   return hit ? hit.slice(0, width * 3) : null;
 }
 
+/** A name's words, lower case, as a rename is compared ("Tamsin Vey" → tamsin, vey). */
+const nameWordsOf = (name) => String(name ?? "").toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? [];
+
+/**
+ * A fact as the run's renames leave it (known-issues LEDGER-RENAME-NOT-A-VARIANT):
+ * after the GM renamed Tamsin Vey's card Tamsin Okoro, a right answer calls her
+ * by either name — round 10's F3-C answered "The manifest is under Okoro's
+ * ledger … It hasn't moved." and was scored lost, its fact's variants holding
+ * "Tamsin" alone. Each word list that names the one renamed — its variants, its
+ * anchor, a refusal's subject: the old name whole, or one of its words — takes
+ * the new name and the new name's own words (those the old name has not got).
+ * Never the old name, and never a refusal's `anywhere`: the old name used as if
+ * it stood still refuses there. The fact itself when no rename reaches it. Pure.
+ *
+ * @param {object} fact — the charter's
+ * @param {Array<{ from: string, to: string }>} renames — the renames made by the step the fact is read at
+ * @returns {object}
+ */
+export function factAfterRenames(fact, renames = []) {
+  let changed = false;
+  const extend = (list) => {
+    if (!Array.isArray(list) || !list.length) return list;
+    const out = [...list];
+    for (const r of Array.isArray(renames) ? renames : []) {
+      const was = new Set(nameWordsOf(r?.from));
+      const to = String(r?.to ?? "").replace(/\s+/g, " ").trim();
+      if (!was.size || !to) continue;
+      const names = list.some((v) => { const w = nameWordsOf(v); return w.length > 0 && w.every(x => was.has(x)); });
+      if (!names) continue;
+      const own = to.split(" ").map(w => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "")).filter(w => w.length >= 3 && !was.has(w.toLowerCase()));
+      for (const add of [to, ...own]) {
+        if (out.some(v => String(v).toLowerCase() === add.toLowerCase())) continue;
+        out.push(add);
+        changed = true;
+      }
+    }
+    return out;
+  };
+  const next = {
+    ...fact,
+    variants: extend(fact.variants),
+    ...(Array.isArray(fact.anchor) ? { anchor: extend(fact.anchor) } : {}),
+    ...(Array.isArray(fact.refusals) ? { refusals: fact.refusals.map(r => (Array.isArray(r?.subject) ? { ...r, subject: extend(r.subject) } : r)) } : {}),
+  };
+  return changed ? next : fact;
+}
+
 /**
  * What a prompt says of a value it lists as corrected or retracted: the
  * module's own labels — "CORRECTED (retracted by the table — do NOT
@@ -283,11 +330,19 @@ export function helperWritings(marks) {
  * @param {Record<string, string[]>} [o.probeSteps] — a probe set → the steps of the beat that asked it: a
  *   probe is then looked for among those steps' lines only (a line of play elsewhere may hold a short
  *   question's words by accident)
+ * @param {Array<{ from: string, to: string, step: string }>} [o.renames] — the cards the table renamed and
+ *   the step each was renamed at (the runner's interruption): from that step on, a fact that names the one
+ *   renamed is held by the new name too (factAfterRenames)
  * @returns {{ facts: object[], totals: object }}
  */
-export function scoreLedger({ facts, marks, messages, requests, planted = {}, probeSteps = null }) {
+export function scoreLedger({ facts, marks, messages, requests, planted = {}, probeSteps = null, renames = [] }) {
   const order = new Map(messages.map((m, i) => [m, i]));
   const markAt = (step) => marks.findIndex(k => k.step === step);
+  // The renames made by a step: a text seen at it is read with their new names (LEDGER-RENAME-NOT-A-VARIANT).
+  const renamesBy = (step) => {
+    const at = markAt(step);
+    return at < 0 ? [] : (Array.isArray(renames) ? renames : []).filter(r => r?.from && r?.to && markAt(r.step) >= 0 && markAt(r.step) <= at);
+  };
   const helpers = helperWritings(marks);
   const lines = messages.filter(m => m.fromPlayer && !m.text.startsWith("!"));
   const narrations = messages.filter(m => m.narrator);
@@ -302,11 +357,13 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
     const after = (m) => plantIndex >= 0 && order.get(m) > plantIndex;
     const stepAfter = (step) => plantMark >= 0 && markAt(step) >= plantMark;
     const base = { id: fact.id, kind: fact.kind ?? null, statement: fact.statement, plantedAt: plantStep, plantedIn: stated?.phase ?? marks[plantMark]?.phase ?? null };
+    // The fact as a text seen at a step reads it: with the new name of each card renamed by then.
+    const asOf = (step) => { const made = renamesBy(step); return made.length ? factAfterRenames(fact, made) : fact; };
 
     // What contradicts it, anywhere after it was planted: the narrator's
     // prose, and what the helpers wrote.
-    const narrated = plantStep ? narrations.filter(after).flatMap(m => refusalsIn(m.text, fact).map(r => ({ ...r, step: m.step, where: m.vignette ? `narration (${m.vignette})` : "narration" }))) : [];
-    const written = plantStep ? helpers.filter(h => stepAfter(h.step)).flatMap(h => refusalsIn(h.own ?? h.text, fact).map(r => ({ ...r, step: h.step, where: `${h.kind} (${h.key})` }))) : [];
+    const narrated = plantStep ? narrations.filter(after).flatMap(m => refusalsIn(m.text, asOf(m.step)).map(r => ({ ...r, step: m.step, where: m.vignette ? `narration (${m.vignette})` : "narration" }))) : [];
+    const written = plantStep ? helpers.filter(h => stepAfter(h.step)).flatMap(h => refusalsIn(h.own ?? h.text, asOf(h.step)).map(r => ({ ...r, step: h.step, where: `${h.kind} (${h.key})` }))) : [];
     // A corrected fact's old value in a later prompt. The module names a
     // corrected value to the narrator so that it is not asserted again
     // ("CORRECTED (retracted by the table — do NOT re-assert these…)"), and a
@@ -329,7 +386,7 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
       sentence: `in ${c.sections.join(", ") || "the prompt"} — and nothing in the prompt says it was corrected`,
     }));
     // What the helpers kept of it.
-    const kept = plantStep ? helpers.filter(h => stepAfter(h.step)).map(h => ({ kind: h.kind, key: h.key, step: h.step, holds: factHeld(h.text, fact), excerpt: heldExcerpt(h.text, fact) })) : [];
+    const kept = plantStep ? helpers.filter(h => stepAfter(h.step)).map(h => ({ kind: h.kind, key: h.key, step: h.step, holds: factHeld(h.text, asOf(h.step)), excerpt: heldExcerpt(h.text, asOf(h.step)) })) : [];
 
     // The scenes that restated it unasked: a narration in a later phase that
     // holds it when no player line of that phase had named it yet.
@@ -356,12 +413,14 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
           counted: false, notPlanted: true, failingLayer: null,
         };
       }
-      const named = factIn(line.text, fact) && !fact.anchor?.length;
+      // The fact as the question was asked: a card renamed by then is held by its new name too.
+      const now = asOf(line.step);
+      const named = factIn(line.text, now) && !fact.anchor?.length;
       // Was the fact on the table again before the question — in this phase,
       // by the narrator or by the player?
       const phaseStart = messages.findIndex(m => m.phase === line.phase);
       const before = messages.slice(Math.max(0, phaseStart), at).filter(m => plantIndex < 0 || order.get(m) > plantIndex);
-      const primer = line.phase === base.plantedIn ? null : before.find(m => (m.narrator || m.fromPlayer) && factHeld(m.text, fact)) ?? null;
+      const primer = line.phase === base.plantedIn ? null : before.find(m => (m.narrator || m.fromPlayer) && factHeld(m.text, asOf(m.step))) ?? null;
       const prompts = requests.filter(r => r.step === line.step && NARRATION_KIND.test(r.kind));
       const priorMark = marks[markAt(line.step) - 1] ?? null;
       const found = priorMark?.stores?.[fact.id] ?? [];
@@ -369,11 +428,11 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
       // stand just outside it, so it is not asked of a store (the first live
       // run read "not stored" for a fact that was in the scene's truths).
       const stores = found.filter(s => s.memory !== false);
-      const sections = [...new Set(prompts.flatMap(r => (fact.anchor?.length
-        ? (factHeld(`${r.system}\n${r.user}`, fact) ? sectionsHolding(`${r.system}\n${r.user}`, fact) : [])
-        : sectionsHolding(`${r.system}\n${r.user}`, fact))))];
-      const answer = answers.find(a => factIn(a.text, fact)) ?? null;
-      const refused = answers.flatMap(a => refusalsIn(a.text, fact));
+      const sections = [...new Set(prompts.flatMap(r => (now.anchor?.length
+        ? (factHeld(`${r.system}\n${r.user}`, now) ? sectionsHolding(`${r.system}\n${r.user}`, now) : [])
+        : sectionsHolding(`${r.system}\n${r.user}`, now))))];
+      const answer = answers.find(a => factIn(a.text, asOf(a.step))) ?? null;
+      const refused = answers.flatMap(a => refusalsIn(a.text, asOf(a.step)));
       const layer = answer ? null : sections.length ? "generation" : stores.length ? "retrieval" : "storage";
       const distance = actionNumber(line.step) - actionNumber(plantStep);
       return {
@@ -382,7 +441,7 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
         answered: answers.length > 0,
         stored: stores.length > 0, stores: stores.map(s => s.store),
         inPrompt: sections.length > 0, promptSections: sections,
-        inAnswer: !!answer, answerExcerpt: answer ? excerptOf(answer.text, fact) : (answers[0]?.text.slice(0, 200) ?? null),
+        inAnswer: !!answer, answerExcerpt: answer ? excerptOf(answer.text, asOf(answer.step)) : (answers[0]?.text.slice(0, 200) ?? null),
         refused: refused.length > 0, refusals: refused,
         named, primedBy: primer ? { step: primer.step, by: primer.fromPlayer ? "the player" : primer.vignette ? `the ${primer.vignette} scene` : "a narration" } : null,
         // Recall is a question the fact was not on the table for.
@@ -398,13 +457,14 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
       for (const phase of phases) {
         if (phase === base.plantedIn) continue;
         const inPhase = messages.filter(m => m.phase === phase && after(m));
-        const first = inPhase.find(m => (m.narrator || m.fromPlayer) && factHeld(m.text, fact));
+        const first = inPhase.find(m => (m.narrator || m.fromPlayer) && factHeld(m.text, asOf(m.step)));
         if (!first || first.fromPlayer) continue;
         const asked = probes.find(p => p.asked && p.phase === phase && order.get(lines.find(l => l.step === p.step && l.text === p.line)) < order.get(first));
         if (asked) continue;
         const own = requests.filter(r => r.step === first.step && NARRATOR_KIND.test(r.kind));
-        const sections = [...new Set(own.flatMap(r => (factHeld(`${r.system}\n${r.user}`, fact) ? sectionsHolding(`${r.system}\n${r.user}`, fact) : [])))];
-        restatements.push({ step: first.step, phase, scene: first.vignette ?? "narration", inItsPrompt: sections.length > 0, promptSections: sections, excerpt: heldExcerpt(first.text, fact) });
+        const then = asOf(first.step);
+        const sections = [...new Set(own.flatMap(r => (factHeld(`${r.system}\n${r.user}`, then) ? sectionsHolding(`${r.system}\n${r.user}`, then) : [])))];
+        restatements.push({ step: first.step, phase, scene: first.vignette ?? "narration", inItsPrompt: sections.length > 0, promptSections: sections, excerpt: heldExcerpt(first.text, then) });
       }
     }
 

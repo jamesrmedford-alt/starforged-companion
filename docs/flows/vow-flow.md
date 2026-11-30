@@ -16,6 +16,10 @@ their card and post the forced move once for the pipeline — flagged
 `deferWhileBusy`, so one that meets the move lock is held on the canonical
 GM and rolled when the lock frees, never dropped with its card claimed:
 issue #325 W02 — and handed to the next canonical GM if another takes over;
+the hold is stamped on its message (`heldFor` "lock" / "session",
+`moves/heldMoves.js`), taken off before it runs, and read back by the
+canonical GM at its load and on every GM-load change, so a GM's reload no
+longer loses it (issue #407 FORCED-MOVE-HOLD-RELOAD);
 one the pipeline does not roll (its confirm closed, its start refused, a
 failure before its dice) hands its card the press back, the `sourceCard` it
 carries, and whispers its roller "Not rolled" — issue #347 AB06; since issue #338 D1 also a new vow's ⚔ Swear it (roll),
@@ -398,7 +402,10 @@ All real progress lands on **item ticks** (`system.current`) via
   the win; a card with no id is built only on a vow its name names, and its
   ⚑ (and the GMs' Retry) asks on the milestone picker when the name names no
   open vow — it marked the holder's only other open vow (issue #364
-  NO-VOW-ID-CARD-MARKS-WRONG-VOW). The
+  NO-VOW-ID-CARD-MARKS-WRONG-VOW); its 🏁, with no open vow to ask among, is
+  refused at the press and rolls nothing — with no player character at the
+  table a GM's press on a card with no actor rolled the vow's name against no
+  progress, a certain miss (issue #407 ATTEMPT-FULFIL-NO-OPEN-VOW). The
   card's rank and 🤝 Deepen connection come
   from the same roller-first resolution (`postFightVowMilestoneCard`), not
   the first PC holding a vow of that name.
@@ -491,8 +498,9 @@ track, its progress or a milestone (the move card's ⚑ Mark Progress on Vow is
 the player's). The vow is chosen by a bounded ladder (`selectSceneVow`):
 1. an open track's linked vow — a fight first, then a scene challenge, then
    an expedition, the newest of a kind; a link by `linkedVowId` names that
-   vow whatever it is called now and nothing once it is closed; a fight's
-   threshold link (a name) names the one open vow of that name;
+   vow whatever it is called now and nothing once it is closed — a fight's
+   threshold link carries it since issue #407 (SCENE-VOW-THRESHOLD-LINK-BY-NAME);
+   one made before, a name alone, names the one open vow of that name;
 2. the session's quest focus (`campaignState.sessionFocus.quest`), when it
    names one open vow, exactly or as whole words;
 3. the only vow in play — the one quest (below), else, with no quest, the one
@@ -541,9 +549,13 @@ quest, though `isBackground` labels it "Background vow" for the narrator.
   presser's screen and sends nothing. The canonical GM checks the vow is open as the sheets stand
   (`resolveVowChoice`; refused `no-vow`, said first on the presser's screen,
   since a relayed refusal reaches no player) and stores **`linkedVowId`** (the
-  vow's id across copies — canonical) and **`linkedVowName`** (the name [4j]
-  reads; a won fight's payoff reads the id first, issue #362 AC46). A fight's
-  link stays its threshold card's (a name) and is not changed on its row.
+  vow's id across copies — canonical) and **`linkedVowName`** (the name it
+  was linked under — a fallback: [4j] names the vow by the id first, as the
+  panels and [2.6] do, issue #407 TRACK-VOW-NAME-SNAPSHOT-IN-4J; a won fight's
+  payoff reads the id first, issue #362 AC46). A fight's
+  link stays its threshold card's — by the vow's id and name since issue #407
+  (SCENE-VOW-THRESHOLD-LINK-BY-NAME; a name alone before) — and is not changed
+  on its row.
 - **The Session panel's "What's open"** (`ui/sessionPanel.js`): the open vows
   (one per vow, with rank, boxes, countdown clock and holders), the open
   tracks with the vow each serves (`trackVowName`, by id first) and a scene
@@ -586,7 +598,9 @@ Since round 8, the name is someone the story has met where one fits
 (VOW-WON-BY-A-STRANGER, the maintainer's call):
 - Who the story has met is one reader's (`world/storyPeople.js storyPeople`:
   its connection cards, the pending drafts — a draft matched only by its whole
-  name — and the names that are no person's; issue #402, change 3b). DECIDE NOW
+  name, and one its narration did not name (`named`, read where it was
+  drafted; else the role test) left out — and the names that are no person's;
+  issue #402, change 3b). DECIDE NOW
   lists its people (at most eight) and asks for one of them; the oath's re-ask
   and the stranger check read the same lists. Round 10's a75 was the readers
   disagreeing: the oath chose "the foreman", the a2 draft, and
@@ -617,6 +631,29 @@ Since round 8, the name is someone the story has met where one fits
   `revealedBy` / `playedBy`, which the X-Card takes back). The three are
   floors, logged when the prose shows none of it (`checks.js FLOOR_CHECKS`),
   never re-asked. On the canonical GM.
+- **A search that promises a name finds a go-between's, held by the plan**
+  (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT; the maintainer's call of
+  2026-11-29, a go-between only). Round 11's a75 and long haul 12's a71 —
+  Gather Information hits on stakes that promised a name, while the who-vow's
+  plan was hidden — told "Quint" and "Dessa Halloran", names neither plan
+  held, and the reveal never came back to them. A Gather Information hit on
+  such stakes (`stakes.js stakesPromiseAName`: "name" in the stated hit)
+  owes the roller's one open who-vow with a plan (`vowAsksWho`; with two,
+  nothing is owed) a TELL line, [named] (`vowPlanOwedFor`'s `nameOwed` →
+  `skeletons.vowPlanOwed` → `obligations.js`, check class "logged"): the name
+  found is someone acting for the one behind the vow, never that one's own
+  before the vow is fulfilled, and the reply writes that person into the plan
+  — `"plans": [{ id, truth }]`, its Truth word for word with who the person is
+  to it added, applied by `secrets.js applyPlanSideData` as any `plans` entry
+  is (clues and steps keep their marks). The plan is in play for the beat; no
+  clue is forced and nothing checks the reply yet: S17's depth 2 measures it
+  (`S17.facts.filed`). The names that rewrite adds are kept on the plan as
+  its `goBetweens` (`narrator.js namedPlanOf` → ctx.named → `secrets.js
+  applyPlanSideData`, `skeletons.namesAddedToTruth`; only on a beat owed
+  [named]), and the readers of who is behind the vow — the stranger line
+  (`strangersOfWhoPlans`) and R3 (`noteRevealFaults`) — read the Truth with
+  them left out (`skeletons.goBetweensLeftOut`; GO-BETWEEN-COUNTED-AS-CULPRIT,
+  issue #407: mark and skip).
 - A decided plan whose truth names someone not yet met is told "Not yet in play:
   X …" (`skeletons.strangerNamedIn`, `extras.strangers`). A pending draft is met
   only by its whole name (`exact`, `storyPeople`'s `drafts`); a recorded person by
@@ -716,13 +753,33 @@ fulfilled / gone checks, before the claim) and the won fight's ⚑
 refuses a player's press (`ROOM_ON_VOW`, soft: a GM's press is the GM's
 word), a closed one any press (`OPEN_VOW`). A refusal marks nothing, and the
 presser and the GMs are told in its one line ("Not made", gmRelay
-`refusePress` "cannot", the notice carrying `cannotMake`). A vow's progress
+`refusePress` "cannot", the notice carrying `cannotMake`). A card offers such
+a button only where its press would be made (`pressGate.js` `offerable` —
+the press's own read and check, with no GM's word and nothing told; issue
+#407 BUTTON-OFFERED-THEN-REFUSED): the milestone picker
+(`index.js applyReachMilestone`, its plan's "pick") lists only the vows a pick
+may mark — a full vow is left off, and with none left no picker is posted
+(`"none"`) — and the won fight's victory card (`postFightVowMilestoneCard`)
+builds ⚑ only for a vow with room, 🤝 only for the roller's connection. The
+presses still ask: the sheet may change between. An upgrade's raise of the
+card's milestone count finds no ⚑ on a card that never offered one, and
+raises nothing (`upgradeFightVowMilestone`). A vow's progress
 roll made **on the sheet** asks the gate before its payoff
-(`index.js registerNativeFulfilConsequenceHook` → `payNativeProgressRoll`):
-with no open vow, nothing is paid, and the GMs are whispered "No payoff" and
-why (it was a debug line; the roll on the sheet stands). The sheet's own
-ticks and the Progress Tracks panel are the table's hand and are never asked
-(D7).
+(`index.js registerNativeFulfilConsequenceHook` → `payNativeProgressRoll`),
+of the vow it rolled — the roller's own vow of the roll's exact name, by its
+Item id (`sheetRolledVowReading`, `resolveVowItemCopies`' `ownOnly`), which
+the payoff then pays by that id. A refusal pays nothing, and the GMs are
+whispered "No payoff" and why (it was a debug line; the roll on the sheet
+stands). A hit's reading is `rolledOnSheet`: a vow ticked complete by hand
+before its roll, neither forsaken nor paid (readVows' `paid`, the
+`fulfilPaid` claim), is still that roll's to pay — the maintainer's decision
+(issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL); asked of no vow, it paid
+nothing when no other vow was open, and paid a forsaken vow when one was. A
+second roll of it is told it "is fulfilled"; a forsaken one "was forsaken".
+A miss is not `rolledOnSheet`, so a vow ticked by hand is offered no
+recommit, whose press refuses a closed vow (`performVowRecommit`). The
+sheet's own ticks and the Progress Tracks panel are the table's hand and are
+never asked (D7).
 
 **Pipeline path** (typed, victory-card button, suggestion button, or a
 "Which vow?" pick):
@@ -811,7 +868,9 @@ progress roll, never burned or improved, so no upgrade retires the offer. A miss
 rolled on the sheet gets the same offer, for the roller's vow Item of the
 roll's name (`registerNativeFulfilConsequenceHook` → `offerSheetMissRecommit`,
 issue #331 X62 — the hook acted on hits only, so the player recommitted by
-hand on every copy).
+hand on every copy) — an open vow's: the move gate, asked of the vow the roll
+names, refuses one already closed (ticked by hand, forsaken, fulfilled), whose
+recommit's press would refuse it (issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
 
 **Native-sheet path**: the vendor progress-roll card is narrated where a Claude
 key lives (`registerNativeProgressRollHook` → `nativeRollNarratesHere`, the
@@ -830,11 +889,18 @@ Mode is on, a participant's roll is narrated with the round instead (issue
 as above (SHEET-ROLL-KEYLESS-ROUND): the canonical GM hands its outcome to the driver
 (`sheetRollJoinsRound` / `takeSheetRoll`), which makes it the roller's entry —
 ready, `READING_KIND.SHEET_ROLL` carrying the outcome's narration input
-(`round.enterSheetRoll`), never rolled again — or holds it for the next round;
+(`round.enterSheetRoll`), never rolled again — or holds it for the next round,
+stamped on the roll card (`heldFor: "round"`): a reload, or the GM taking
+over, rebuilds the hold, its outcome read again from the roll card
+(`index.js` `sheetRollOf`, the narration hook's own `sheetRollResolution`),
+and one that no longer reads as a vow or bond roll tells the GMs its
+narration was lost (`heldMoveNotRebuilt`; issue #407 FORCED-MOVE-HOLD-RELOAD);
 the round's one narration tells it. The canonical GM applies consequences
-(`registerNativeFulfilConsequenceHook` → `shouldPayFulfilledVow` → full
-`payFulfilledVowNative` with `actorId` = the roll card's speaker, which here
-also pays quests legacy — from the roller's vow's rank). Both hooks act only
+(`registerNativeFulfilConsequenceHook` → the move gate, of the vow the roll
+names → `shouldPayFulfilledVow` → full `payFulfilledVowNative` with `actorId`
+= the roll card's speaker and `itemId` = that vow's Item, which here also
+pays quests legacy — from the roller's vow's rank; a vow ticked complete by
+hand before its roll is paid, once — issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL). Both hooks act only
 on a player character's roll (`rolledByPlayerCharacter`; a debug line
 otherwise): an NPC or connection card carries the full sheet (FOLDER-002),
 and a GM's roll of an NPC's own vow there paid the crew's sole open vow
@@ -1073,3 +1139,9 @@ summary lives in the `known-issues.md` table and the code.
   open). Every resolver caller now passes the roller (and the scored Item
   where known): the fulfil payoff, pipeline completion, Forsake, the
   won-fight card, milestone holder and fight reward.
+
+### Issue #404 (2026-11-28)
+
+- **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one. Since long haul 12 (2026-11-29; round 12's cutaway drafted "Spire priest" for "A priest of the Spire's dry cisterns", which the role test read as a name), whether a draft's name was given is read where it is drafted — `entityExtractor.js` runCombinedDetectionPass, `nameMatch.js` nameGivenIn: the whole name written as is in the narration or the player's line, not straight after an article — and kept on its card row as `named`; the role test reads only a draft with no reading.
+- **The reveal's facts bind.** A fulfilment's narration's facts about whom the revealed truth names are the GM's (`narrator.js` basisOf).
+- **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own.

@@ -26,6 +26,7 @@
 
 import {
   MOMENTUM_START, bondReward, bondedDevelop, deepen, fulfilReward, gainMomentum, markProgress, outcomeOf, progressScore, recommit,
+  TRACK_TICKS,
 } from "./rules.js";
 
 export function createModel(pcs) {
@@ -70,6 +71,11 @@ export function swearTo(model, vow, connection) {
 
 /** The connection a vow is sworn to, or null. */
 export const swornConnection = (model, vow) => (vow?.swornTo ? model.connections.find(c => c.ref === vow.swornTo) ?? null : null);
+
+/** A vow whose track is full: a milestone marks nothing, and the picker leaves it off (issue #407). */
+export function isFull(vow) {
+  return vow.ticks >= TRACK_TICKS;
+}
 
 export function reachMilestone(model, vow) {
   vow.ticks = markProgress(vow.ticks, vow.rank);

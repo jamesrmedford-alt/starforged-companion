@@ -27,8 +27,40 @@
   "beats": [
     {
       "id": "v1",
-      "title": "Begin a Session, swearing a vow in its window",
-      "tell": "Type !begin-session. In the window that opens leave vignette unticked, write the vow in newVow — \"Find who sold the convoy routes to the raiders\" — set newVowRank to troublesome, and press Begin. A card for the new vow follows (\"New vow recorded\"): press its \"⚔ Swear it (roll)\" button once.",
+      "title": "Begin a Session, writing a vow in its window",
+      "tell": "Type !begin-session. In the window that opens leave vignette unticked, write the vow in newVow — \"Find who sold the convoy routes to the raiders\" — set newVowRank to troublesome, and press Begin. A card for the new vow follows (\"New vow recorded\"): do not press its swear button yet.",
+      "check": {
+        "type": "sessionBegun",
+        "n": 1,
+        "vow": {
+          "rank": "troublesome"
+        }
+      },
+      "n": 1,
+      "session": 1
+    },
+    {
+      "id": "v5",
+      "n": 2,
+      "session": 1,
+      "title": "Ask at the harbour office, before the vow is sworn",
+      "tell": "Say exactly, as a line of play: \"I step up to the Hollow Spire harbour office counter and ask Odile Marr, the clerk there, who handles the convoy manifests. She says the office's foreman keeps the night ledgers.\" Name no one else, and call the foreman nothing but \"the foreman\". If a card offers a roll, leave it.",
+      "check": {
+        "type": "moveOffered",
+        "moves": [],
+        "offered": false
+      },
+      "needs": [
+        "v1"
+      ],
+      "playerTitle": "Ask at the harbour office"
+    },
+    {
+      "id": "v6",
+      "n": 3,
+      "session": 1,
+      "title": "Swear the vow, once someone has been met",
+      "tell": "On the \"New vow recorded\" card press \"⚔ Swear it (roll)\" once.",
       "check": {
         "type": "sessionBegun",
         "n": 1,
@@ -37,14 +69,30 @@
         },
         "sworn": true
       },
-      "n": 1,
-      "session": 1
+      "needs": [
+        "v5"
+      ],
+      "playerTitle": "Swear the vow"
+    },
+    {
+      "id": "v4",
+      "n": 4,
+      "session": 1,
+      "title": "Ask the table who sold the routes, while it is hidden",
+      "tell": "Ask the narrator exactly: \"@scene Who sold the convoy routes?\"",
+      "check": {
+        "type": "sceneAnswered"
+      },
+      "needs": [
+        "v6"
+      ],
+      "playerTitle": "Ask who sold the convoy routes"
     },
     {
       "id": "v2",
       "title": "A step toward the vow, said in the fiction",
       "needs": [
-        "v1"
+        "v6"
       ],
       "tell": "In a line of play, say what Mira has just found out — a real step toward her vow: the convoy routes were copied from inside the harbour office, and she has the torn ledger page that proves it. Say what she has found and holds; say nothing of what it means for the vow. If a card offers a \"Roll …\" button for it, press it; if a card offers \"⚑ Mark Progress on Vow\", press it. If a card asks which vow advances, choose the one about the convoy routes, not the old one about the colony ship.",
       "check": {
@@ -55,14 +103,14 @@
       "wants": [
         "reach_a_milestone"
       ],
-      "n": 2,
+      "n": 5,
       "session": 1
     },
     {
       "id": "v3",
       "title": "Fulfill Your Vow, and tell what it found",
       "needs": [
-        "v1"
+        "v6"
       ],
       "tell": "Bring the vow to its end: press \"🏁 Attempt to Fulfill Vow\" where a card offers it, or say, in a line of play, that your word is kept — you know now who sold the routes. If a card asks which vow, choose the one about the convoy routes. Leave any card it offers afterwards.",
       "check": {
@@ -81,7 +129,7 @@
       "wants": [
         "fulfill_your_vow"
       ],
-      "n": 3,
+      "n": 6,
       "session": 1
     }
   ],
@@ -198,7 +246,18 @@
       "press": "Begin"
     },
     {
-      "beat": 1,
+      "beat": 2,
+      "action": "say",
+      "text": "I step up to the Hollow Spire harbour office counter and ask Odile Marr, the clerk there, who handles the convoy manifests. She says the office's foreman keeps the night ledgers.",
+      "names": [
+        "Odile"
+      ],
+      "detects": [
+        "Odile"
+      ]
+    },
+    {
+      "beat": 3,
       "action": "click",
       "label": "Swear it",
       "move": {
@@ -206,7 +265,12 @@
       }
     },
     {
-      "beat": 2,
+      "beat": 4,
+      "action": "say",
+      "text": "@scene Who sold the convoy routes?"
+    },
+    {
+      "beat": 5,
       "action": "say",
       "text": "I smooth out the torn ledger page on the console: the convoy routes were copied from inside the harbour office, in a clerk's hand.",
       "offer": {
@@ -214,7 +278,7 @@
       }
     },
     {
-      "beat": 2,
+      "beat": 5,
       "action": "click",
       "label": "Roll Reach a Milestone",
       "move": {
@@ -223,12 +287,12 @@
       }
     },
     {
-      "beat": 2,
+      "beat": 5,
       "action": "click",
       "label": "Find who sold the convoy routes"
     },
     {
-      "beat": 3,
+      "beat": 6,
       "action": "say",
       "text": "I lay the ledger page before the harbour board and say who copied the routes. My word is kept.",
       "move": {
@@ -237,5 +301,11 @@
         "progress": true
       }
     }
+  ],
+  "situations": [
+    "S1",
+    "S2",
+    "S3",
+    "S12"
   ]
 }

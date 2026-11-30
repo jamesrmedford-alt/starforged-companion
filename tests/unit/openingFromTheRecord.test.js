@@ -36,7 +36,7 @@ const mira = { active: [{ actor: actor('Mira Kestrel') }], absent: [] };
 const opening = async (campaignState) => (await composeOpeningScene(mira, campaignState, { draw: () => 50 })).userMessage;
 
 /** Run 4's session 1, as the record holds it once the floor has given each fact its basis. */
-function sessionOne({ question = OPEN, answered = false } = {}) {
+function sessionOne({ question = OPEN, answered = false, location = 'Tamsin\'s stall' } = {}) {
   const events = playedBeats(S1, [
     { said: 'I hand Tamsin the fee and wait for the slip.', told: 'Tamsin slides the fee slip across; Mira turns it over in her hand.' },
     { said: 'I leave the fee slip on Tamsin\'s counter and go.', told: 'The slip stays on the counter by Tamsin\'s ledger.' },
@@ -54,7 +54,7 @@ function sessionOne({ question = OPEN, answered = false } = {}) {
     truth('t-a6', 1, 'the fee slip', 'Mira holds it in her hand', 'narrator'),       // a6: colour
     truth('t-a7', 2, 'the fee slip', 'Mira left it on Tamsin\'s counter', 'player'), // a7: the line's own fact
     truth('t-a15', 3, 'the manifest', 'Mira left it with Tamsin for safekeeping', 'player'),
-    recordedEvent(S1, 'frame', { ref: { nar: nar(3) }, d: { location: 'Tamsin\'s stall', present: ['Tamsin Vey'],
+    recordedEvent(S1, 'frame', { ref: { nar: nar(3) }, d: { location, present: ['Tamsin Vey'],
       situation: 'Tamsin keeps the manifest', question, questionAnswered: answered, letGo: [LET_GO] } }),
   ];
 }
@@ -72,7 +72,7 @@ describe('overhaul 2 §9 — an opening is told where the last session stopped, 
     await seedSessionRecord(S1, sessionOne(), { number: 1 });
     const msg = await opening(minted);
     expect(msg).toContain('WHERE THE LAST SESSION STOPPED — session 1\'s record, the table\'s facts:');
-    expect(msg).toContain('  Place: Hollow Spire.');
+    expect(msg).toContain('  Place: Hollow Spire.\n  Where they were at the end: Tamsin\'s stall.\n');
     expect(msg).toContain('  With them at the end: Tamsin Vey.');
     expect(msg).toContain('the fee slip — Mira left it on Tamsin\'s counter (the player)');
     expect(msg).toContain('the manifest — Mira left it with Tamsin for safekeeping (the player)');
@@ -81,6 +81,20 @@ describe('overhaul 2 §9 — an opening is told where the last session stopped, 
     expect(msg).toContain(`  Let go — never bring these back: "${LET_GO}".`);
     // The summary paragraph is not told here (it stays in the system prompt, as narrative texture).
     expect(msg).not.toContain('as its summary has it');
+  });
+
+  it('where in the place they were is the last frame\'s Where, as the closing was told it (OPENING-WHERE-SHE-WAS-NOT)', async () => {
+    // Round 9's a95 and every opening of long haul 12 were told the settlement alone: long haul 12's closing had
+    // "Tamsin Vey's ledger stall, Hollow Spire docks", its opening "Place: Hollow Spire".
+    await seedSessionRecord(S1, sessionOne({ location: 'Tamsin Vey\'s ledger stall, Hollow Spire docks' }), { number: 1 });
+    expect(await opening(minted)).toContain('  Where they were at the end: Tamsin Vey\'s ledger stall, Hollow Spire docks.');
+  });
+
+  it('a Where that is only the place\'s name is not said twice', async () => {
+    await seedSessionRecord(S1, sessionOne({ location: 'Hollow Spire' }), { number: 1 });
+    const msg = await opening(minted);
+    expect(msg).toContain('  Place: Hollow Spire.');
+    expect(msg).not.toContain('Where they were at the end');
   });
 
   it('the rule binds what binds; the last narration is how it read', async () => {

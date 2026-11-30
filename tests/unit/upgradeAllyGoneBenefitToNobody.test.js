@@ -20,6 +20,15 @@
  * On a booted table: the real move pipeline posts the Aid Your Ally card
  * (interpretation, dice and the asset scan scripted at their boundaries), and
  * the roller's player presses its real Burn / Improve button.
+ *
+ * Issue #407, ALLY-COMBAT-POSITION-GONE-NO-LINE: in a fight, an Aid Your
+ * Ally is Gain Ground's, and its hit puts the ally in control. An upgrade
+ * mapped the move again by its id alone — Secure an Advantage's — so a
+ * burned or improved hit set neither character's position, and a gone
+ * ally's could not even be skipped (UPGRADED-AID-IN-A-FIGHT-OUT-OF-IT). The
+ * upgrade now pays the move as it was made: the ally present is put in
+ * control on the fight's track, and a gone ally's position is nobody's, the
+ * card saying so in the words of their +1 and momentum.
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from "vitest";
@@ -73,6 +82,20 @@ async function ashAidsKira(dice) {
 async function press(card, selector) {
   await table.client("pl-1").click(card._id, selector);
   await table.settle(); await table.drain();
+}
+
+/** The "Starforged Progress Tracks" journal as the store reads it: its tracks on a flag, written by a GM only. */
+function tracksJournal(tracks) {
+  const flags = { [MODULE_ID]: { tracks: structuredClone(tracks) } };
+  return {
+    id: "uag-tracks", name: "Starforged Progress Tracks", ownership: { default: 0 },
+    getFlag: (mod, key) => flags[mod]?.[key],
+    async setFlag(mod, key, value) {
+      if (!globalThis.game?.user?.isGM) throw new Error("only a GM may write the tracks journal");
+      flags[mod] ??= {};
+      flags[mod][key] = structuredClone(value);
+    },
+  };
 }
 
 beforeAll(async () => { table = await simulateTable({ users: [USERS.GM, USERS.P1, USERS.P2] }); }, 30_000);
@@ -136,5 +159,56 @@ describe("issue #364 UPGRADE-ALLY-GONE-BONUS-TO-ROLLER — an upgraded Aid Your 
     expect(ash.system.momentum.value).toBe(2);
     expect(cardText(card)).not.toContain("for the character Ash aided");
     expect(failCards()).toEqual([]);
+  }, 30_000);
+});
+
+describe("issue #407 ALLY-COMBAT-POSITION-GONE-NO-LINE — an upgraded Aid Your Ally in a fight", () => {
+  const MISS = [0.45, 0.75, 0.0];   // challenge 5, 8; die 1 — edge 2 → 3: a miss
+  let journal;
+  const fight = () => journal.getFlag(MODULE_ID, "tracks")[0];
+  beforeEach(() => {
+    journal = tracksJournal([{ id: "fight-1", label: "Corsair boarding party", type: "combat", rank: "dangerous",
+      ticks: 8, completed: false, combatState: null, createdAt: 1 }]);
+    table.journal.set(journal.id, journal);
+  });
+
+  it("control: the ally still there — the burned hit is Gain Ground's, and puts them both in control on the fight's track", async () => {
+    ash.system.momentum.value = 9;
+    const card = await ashAidsKira(MISS);
+    expect(card.flags[MODULE_ID].burn?.canBurn, "Ash can burn").toBe(true);
+    expect(fight().positions?.["pc-ash"], "a miss as Gain Ground: the roller in a bad spot").toBe("bad_spot");
+
+    await press(card, BURN);
+
+    expect(fight().positions).toMatchObject({ "pc-ash": "in_control", "pc-kira": "in_control" });
+    expect(cardText(card)).toContain("Kira in control");
+    expect(cardText(card)).not.toContain("for the character Ash aided");
+    expect(failCards()).toEqual([]);
+  }, 30_000);
+
+  it("Burn Momentum with the ally gone: their position is nobody's, and the card says why in the words of their +1 and momentum", async () => {
+    ash.system.momentum.value = 9;
+    const card = await ashAidsKira(MISS);
+    table.actors.delete("pc-kira");
+
+    await press(card, BURN);
+
+    expect(fight().positions?.["pc-kira"], "nobody takes the ally's position").toBeUndefined();
+    expect(fight().positions?.["pc-ash"], "the burner's own position is theirs").toBe("in_control");
+    expect(cardText(card)).toContain(`in control for the character Ash aided — ${GONE}`);
+    expect(failCards(), "nothing for the GMs to retry").toEqual([]);
+  }, 30_000);
+
+  it("the fight the card named over by the burn: the ally's position goes to no other fight", async () => {
+    ash.system.momentum.value = 9;
+    const card = await ashAidsKira(MISS);
+    const tracks = journal.getFlag(MODULE_ID, "tracks");
+    await table.client("gm-1").run(() => journal.setFlag(MODULE_ID, "tracks", [{ ...tracks[0], completed: true },
+      { id: "fight-2", label: "Second boarding party", type: "combat", rank: "dangerous", ticks: 0, completed: false, combatState: null, createdAt: 2 }]));
+
+    await press(card, BURN);
+
+    expect(journal.getFlag(MODULE_ID, "tracks")[1].positions?.["pc-kira"], "not the other open fight's").toBeUndefined();
+    expect(cardText(card)).toContain("Kira's position — no open fight matched");
   }, 30_000);
 });

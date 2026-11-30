@@ -1,0 +1,15 @@
+Defect: the oracle follow-up is handed no refrain line, though it wraps its message in withKeptShowing — only the beat modes run beatVariety (ORACLE-FOLLOWUP-KEPT-SHOWING-UNWIRED)
+Tests: tests/unit/keptShowingLine.test.js
+Catches: an oracle follow-up is handed it too
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -602,7 +602,6 @@
+   // An oracle follow-up is a narration of play too: told what the last six
+   // kept showing, at its message's end (issue #407) — and no shape or images.
+   if (mode === 'oracle_followup') {
+-    extras.keptShowing = followupKeptShowing(campaignState?.currentSessionId ?? null, storyNamesOf(campaignState));
+   }
+ 
+   // Rolling session summary (architecture §8.6) — the cached text. It is

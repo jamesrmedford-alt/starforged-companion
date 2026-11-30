@@ -108,6 +108,7 @@ import {
 import { applyExpeditionProgress, legacyRewardTicks, planRecommit, selectExpeditionTrack, UNNAMED_EXPEDITION_LABEL } from "./moves/expedition.js";
 import { courseReroutedText } from "./moves/travel.js";
 import { refusalNote } from "./moves/contracts/obligations.js";
+import { offerable } from "./moves/contracts/pressGate.js";
 import { siteNamedExactly } from "./sectors/precursorSites.js";
 import { shouldPayFulfilledVow, selectVowTrack } from "./moves/vow.js";
 import { isBattleStationsCommand, renderBattleStationsCardHtml } from "./moves/battleStations.js";
@@ -227,9 +228,10 @@ import { registerConnectionWatch, pageIsStale } from "./multiplayer/connectionWa
 import { registerGmRelaySocket, registerGmReadiness, announceGmRelayReady, requestGmAction } from "./multiplayer/gmRelay.js";
 import { registerOracleConsultSocket } from "./oracles/oracleConsult.js";
 import { registerPlansInPlaySocket, registerPlansTableViewSync, registerPlansTableViewSetting } from "./world/secrets.js";
-import { STATED_SUFFER_MOVES } from "./moves/stakes.js";
+import { STATED_SUFFER_MOVES, statedPricePreface } from "./moves/stakes.js";
 import { narrateHeldUpgrade, keepHeldResultsOf, holdForUpgradeEnabled, actsAsRoller } from "./moves/heldResult.js";
 import { relayCardAction, releaseSourceCard } from "./moves/cardActions.js";
+import { HELD_FOR, heldForOf, markHeldFor, heldStateOf, takeHeldFor } from "./moves/heldMoves.js";
 import { advanceClocksOnPayThePrice } from "./clocks/payThePriceClocks.js";
 import { grantNextMoveBonus } from "./moves/nextMoveAdd.js";
 import { registerSharedSupplyHook } from "./multiplayer/sharedSupply.js";
@@ -266,6 +268,7 @@ import {
   isBatchModeEnabled,
   acceptRoundUpgrade,
   setBatchFreeFlowRunner,
+  setBatchHeldMoveHost,
   noteMoveLockFreed,
   sheetRollJoinsRound,
   takeSheetRoll,
@@ -923,10 +926,22 @@ function recordLine(message, speakerActorId) {
  * A forced move a claimed card button posted (`deferWhileBusy`) that arrives
  * while another move holds the lock is held and run when the lock frees —
  * see deferForcedMove (issue #325 W02) — and one that arrives before a
- * session has begun is held until one does (issue #329 X14).
+ * session has begun is held until one does (issue #329 X14). Each hold is
+ * stamped on its message, so a reload re-reads it (FORCED-MOVE-HOLD-RELOAD).
  */
 export function registerChatHook() {
   const onMessage = async (message, hookOptions = {}) => {
+    // A held move this page handed back, on a page that is no longer the
+    // canonical GM's (its canonicity moved while the hold's stamp came off):
+    // held again, and handed to the canonical GM by the drain that follows.
+    // The canonical-GM gate below returned on it — and Batch Mode's step
+    // before that swallowed it — so the move was never rolled
+    // (FORCED-MOVE-HOLD-RELOAD).
+    if (isHandedBackHeldMove(message) && !isCanonicalGM()) {
+      holdForcedMove(message, HELD_FOR.LOCK);
+      return;
+    }
+
     // Chat commands (`@scene`, `!…`) — routed before the move pipeline. Every
     // command is consumed on EVERY client (so plain-narration handling below
     // never sees one) but executes only where its run-on policy says.
@@ -998,10 +1013,9 @@ export function registerChatHook() {
     }
     if (!sessionActive) {
       const held = message.flags?.[MODULE_ID]?.deferWhileBusy === true;
-      if (held) {
-        deferForcedMove(message, { untilSession: true });
-        markHeldUntilSession(message, true);
-      }
+      // Stamped `heldFor: "session"` on its message before the notice: its
+      // line says it is held, and a reload reads it back (FORCED-MOVE-HOLD-RELOAD).
+      if (held) await deferForcedMove(message, { untilSession: true });
       await postSessionGateNotice(message, { held, over: sessionOver }).catch(err =>
         console.warn(`${MODULE_ID} | the no-session notice failed:`, err?.message ?? err));
       return;
@@ -1144,7 +1158,7 @@ export function registerChatHook() {
         // A claimed card's forced move is held, not dropped: its button reads
         // taken everywhere, so a drop lost the action (issue #325 W02).
         if (message.flags?.[MODULE_ID]?.deferWhileBusy === true) {
-          deferForcedMove(message);
+          await deferForcedMove(message);
           return;
         }
         ui?.notifications?.info(
@@ -1373,10 +1387,19 @@ export function registerChatHook() {
   // A non-participant's forced move a Batch Mode round held while it resolved
   // runs through this pipeline once the round has closed (issue #340).
   setBatchFreeFlowRunner((message) => onMessage(message, { batchReleased: true }));
+  // The holds a Batch Mode round kept, rebuilt from their messages after a
+  // reload or by the GM taking over: a held sheet roll's outcome read again
+  // from the system's roll card, and a hold that cannot be read again handed
+  // back (FORCED-MOVE-HOLD-RELOAD).
+  setBatchHeldMoveHost({ readSheetRoll: sheetRollOf, notRebuilt: heldMoveNotRebuilt });
   // A held forced move runs once a campaignState write leaves the lock free
   // — the pipeline's own release, a stale lock cleared at load (issue #325
   // W02) — or once the claim it was held behind is refused.
   _heldMovePipeline = onMessage;
+  // …and the holds this page's earlier load kept are read back from their
+  // messages: a reload lost every one, its card left claimed and the move
+  // never rolled (FORCED-MOVE-HOLD-RELOAD).
+  requeueHeldForcedMoves();
   Hooks.on("updateSetting", (setting) => {
     if (setting?.key !== `${MODULE_ID}.campaignState`) return;
     // A write landed: the world saves again, so a held move it refused goes (issue #345 AA48).
@@ -1398,8 +1421,13 @@ export function registerChatHook() {
     console.warn(`${MODULE_ID} | freeing a departed GM's move lock failed:`, err?.message ?? err)));
   // When the canonical GM changes, held forced moves follow it: this GM's go
   // to the new one (handOverHeldForcedMoves), or this GM drains its own once
-  // it is the canonical GM again (issue #347 AB06).
-  onGmLoadChange(() => drainDeferredForcedMoves());
+  // it is the canonical GM again (issue #347 AB06). The GM canonical now also
+  // reads back the holds stamped on their messages — a departed or reloaded
+  // GM's, which no hand-over brings (FORCED-MOVE-HOLD-RELOAD).
+  onGmLoadChange(() => {
+    requeueHeldForcedMoves();
+    drainDeferredForcedMoves();
+  });
   // A GM who leaves mid-move takes their lock with them (issue #325 W25) —
   // and so does a GM whose page stood down: its connection dropped and came
   // back, perhaps before the server saw the old one go, and it writes nothing
@@ -1701,8 +1729,17 @@ function releaseLockOfAbsentClaimant(setting) {
 
 // Message ids, oldest first, of forced moves a claimed card button posted
 // while another move held the lock — this client's: only the canonical GM
-// runs the pipeline. Held in memory: a reload loses them (the claim stands).
+// runs the pipeline. This page's working order only: each hold is stamped on
+// its message (`heldFor` "lock" or "session" — moves/heldMoves.js), which a
+// reload, or a GM taking over, reads back (requeueHeldForcedMoves;
+// FORCED-MOVE-HOLD-RELOAD). A reload lost every one, its card left claimed.
 const _deferredForcedMoves = [];
+// The held move whose stamp is coming off before it runs (drainDeferredForcedMoves):
+// one at a time, so a second drain meanwhile does not take the next.
+let _heldMoveTaking = null;
+// The holds the drain and the hand-over read: a stamp of either is the
+// free-flow pipeline's (the driver's are its round's).
+const FREE_FLOW_HOLDS = [HELD_FOR.LOCK, HELD_FOR.SESSION];
 // Ids of held moves already handed back to the pipeline once: one that meets
 // the lock again (another move claimed it first) keeps its place at the front.
 const _drainedForcedMoves = new Set();
@@ -1750,19 +1787,43 @@ function resetHeldMoveRetry() {
  * move: its card is posted before the narration and the lock released after
  * the persist, so the buttons are live for the whole narration.
  *
+ * The hold is stamped on the message (holdForcedMove), so a reload of this
+ * page — or the GM who takes over from it — reads it back
+ * (FORCED-MOVE-HOLD-RELOAD).
+ *
  * @param {ChatMessage} message — carries `flags[MODULE_ID].deferWhileBusy`
+ * @returns {Promise<boolean>} whether the stamp landed (false: held here already, or refused)
  */
 function deferForcedMove(message, { untilSession = false, refused = false } = {}) {
-  const id = message?.id ?? null;
-  if (!id || _deferredForcedMoves.includes(id)) return;
-  if (_drainedForcedMoves.has(id)) _deferredForcedMoves.unshift(id);
-  else _deferredForcedMoves.push(id);
+  const stamped = holdForcedMove(message, untilSession ? HELD_FOR.SESSION : HELD_FOR.LOCK);
+  if (!stamped) return Promise.resolve(false);
   ui?.notifications?.info(untilSession
     ? "Starforged Companion: No session has begun — the move will be rolled once Begin a Session starts one."
     : refused
       ? "Starforged Companion: The held move could not start — the world did not save it. It stays held, and is rolled once the world saves again."
       : "Starforged Companion: A move is already being resolved — the next one will be rolled when it completes.",
   { permanent: false });
+  return stamped;
+}
+
+/**
+ * Put a forced move in this page's held queue — at the front when the drain
+ * has handed it back once — and stamp what holds it on its message
+ * (moves/heldMoves.js markHeldFor), the store a reload or the GM taking over
+ * reads back (FORCED-MOVE-HOLD-RELOAD). The drain and the hand-over wait for
+ * the stamp to land: a hand-over never outruns it, and a clear never
+ * overtakes it.
+ *
+ * @param {ChatMessage} message
+ * @param {string} kind — HELD_FOR.LOCK or HELD_FOR.SESSION
+ * @returns {Promise<boolean>|null} the stamp's write — null when it is held here already
+ */
+function holdForcedMove(message, kind) {
+  const id = message?.id ?? null;
+  if (!id || _deferredForcedMoves.includes(id)) return null;
+  if (_drainedForcedMoves.has(id)) _deferredForcedMoves.unshift(id);
+  else _deferredForcedMoves.push(id);
+  return markHeldFor(message, kind);
 }
 
 /**
@@ -1871,8 +1932,10 @@ async function postSessionGateNotice(message, { held = false, over = false } = {
  *
  * @param {ChatMessage} message — the line, or the card's forced move
  * @param {Object} opts
- * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"} opts.reason — "refused": the
- *   world did not save its start (the move lock's claim); "cannot": the move gate refused it
+ * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"|"lost"} opts.reason — "refused": the
+ *   world did not save its start (the move lock's claim); "cannot": the move gate refused it;
+ *   "lost": it was held, and a GM's page could not read the hold back after a reload
+ *   (heldMoveNotRebuilt — FORCED-MOVE-HOLD-RELOAD)
  * @param {string|null} [opts.moveId] — the move it was read as, when known
  * @param {boolean} [opts.handedBack] — the card that posted it is pressable again
  * @param {Object|null} [opts.refusal] — "cannot": the gate's refusal (contracts/gate.js refusalOf)
@@ -1886,8 +1949,11 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
   const name     = moveId ?? (forced ? f.forcedMoveId : null);
   const label    = name ? `<strong>${escapeChatHtml(moveDisplayName(name))}</strong>` : "the move";
   const cannot   = reason === "cannot" && refusal?.moveId ? refusal : null;
+  const lost     = reason === "lost";
   const why = cannot
     ? `${escapeChatHtml(refusalNote(cannot))} Nothing was rolled.${cannot.offer ? ` ${escapeChatHtml(moveDisplayName(cannot.offer))} can be made instead.` : ""}`
+    : lost
+    ? `${forced ? label : "A held move"} was waiting to be rolled, and could not be read again after a GM's page reloaded, so nothing was rolled.`
     : reason === "cancelled"
     ? `${forced ? label : `The reading of this line as ${label}`} was cancelled, so nothing was rolled.`
     : reason === "busy"
@@ -1898,7 +1964,9 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
   // A cancelled reading of a typed line offers the narration it may have
   // wanted all along (issue #354 P2-01): the notice said only "re-word".
   const offerNarrate = !forced && reason === "cancelled";
-  const next = !forced
+  const next = lost
+    ? (handedBack ? "Its button is live again — press it when you are ready." : "Make the move again when you are ready.")
+    : !forced
     ? (reason === "busy" ? "Send it again once that move's narration is posted."
       : reason === "refused" ? "Send it again."
       : offerNarrate ? "Re-word your line and send it again — or, if it was no move at all, have it narrated as it stands."
@@ -1908,7 +1976,7 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
       : handedBack
         ? "Its button is live again — press it when you are ready."
         : (reason === "busy" ? "Press its button again once that move's narration is posted." : "Make the move again when you are ready.");
-  const lineText = forced ? "" : String(message?.content ?? "").trim();
+  const lineText = forced || lost ? "" : String(message?.content ?? "").trim();
   const narrateButton = offerNarrate && lineText
     ? `<div class="sf-paced-actions"><button type="button" class="sf-paced-roll-btn" data-action="sf-narrate-no-move">Narrate it — no move</button></div>`
     : "";
@@ -1923,10 +1991,10 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
     : "";
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Not rolled</strong><p>${why} ${next}</p>${narrateButton}${rollAnywayButton}</div>`,
-    whisper: [...new Set([authorId, ...(forced ? speakerOwnerIds(message) : []), ...gmUserIds()].filter(Boolean))],
+    whisper: [...new Set([authorId, ...(forced || lost ? speakerOwnerIds(message) : []), ...gmUserIds()].filter(Boolean))],
     flags: { [MODULE_ID]: {
       moveNotRolledNotice: reason,
-      ...(forced && message?.id ? { gatedMessageId: message.id } : {}),
+      ...((forced || lost) && message?.id ? { gatedMessageId: message.id } : {}),
       ...(lineText && authorId ? { restoreLineFor: authorId, restoreLine: lineText } : {}),
       // "Narrate it — no move" (cardActions.applyNotRolledNarrate): the line's
       // speaker, and its author, who may press it.
@@ -1946,7 +2014,7 @@ async function postMoveNotRolledNotice(message, { reason, moveId = null, handedB
  * suffer card owing a resist roll) and the table is told. Never throws.
  *
  * @param {ChatMessage} message
- * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"} reason
+ * @param {"cancelled"|"failed"|"busy"|"refused"|"cannot"|"lost"} reason
  * @param {string|null} moveId
  * @param {{ speakerActorId?: string|null, refusal?: Object|null }} [opts] — "cannot": the move gate's refusal
  * @returns {Promise<void>}
@@ -2083,31 +2151,17 @@ function speakerOwnerIds(message) {
 }
 
 /**
- * Stamp a forced move held until a session begins — or clear it once it is
- * handed back to the pipeline. Its line in chat (posted as the roller) then
- * says so for the whole table, beside the claimed card's "taken" button
- * (issue #335 Y17; renderHeldUntilSessionNote). On the canonical GM, which
- * posted the relayed move; fire-and-forget.
- *
- * @param {ChatMessage} message — the held forced move
- * @param {boolean} held
- */
-function markHeldUntilSession(message, held) {
-  if (!message?.update || !!liveCardFlags(message)?.heldUntilSession === held) return;
-  message.update({ [`flags.${MODULE_ID}.heldUntilSession`]: held }).catch(err =>
-    console.warn(`${MODULE_ID} | marking a held move ${held ? "held" : "released"} failed:`, err?.message ?? err));
-}
-
-/**
  * A forced move held until a session begins shows it on its line — on every
- * client, while no session is active (a hold lost to a reload says nothing
- * once one has begun: FORCED-MOVE-HOLD-RELOAD).
+ * client, while no session is active (issue #335 Y17): its stamp,
+ * `heldFor: "session"` (holdForcedMove), which comes off when the drain takes
+ * it to roll it (FORCED-MOVE-HOLD-RELOAD — the display-only
+ * `heldUntilSession` mark it replaces).
  *
  * @param {ChatMessage} message
  * @param {HTMLElement} root
  */
 function renderHeldUntilSessionNote(message, root) {
-  if (!liveCardFlags(message)?.heldUntilSession) return;
+  if (heldForOf(message) !== HELD_FOR.SESSION) return;
   let active = true;
   try { active = sessionInPlay(game.settings.get(MODULE_ID, "campaignState")); }   // as the gate holds it (issue #362 D14)
   catch (err) { console.debug?.(`${MODULE_ID} | held-move note: session state unread:`, err?.message ?? err); }
@@ -2135,6 +2189,14 @@ let _heldMovePipeline = null;
  * free-flow pipeline's and a Batch Mode round's (claimPendingMoveLock): a
  * move held behind it waited for some later write to free the lock
  * (FREE-FLOW-DEFERRED-AFTER-REFUSED-ROUND-CLAIM).
+ *
+ * The hold's stamp comes off before the move runs (moves/heldMoves.js
+ * takeHeldFor), so a reload after that never rolls it a second time
+ * (FORCED-MOVE-HOLD-RELOAD). A stamp the world will not clear is not run —
+ * a reload would roll it again — and waits, at the front, for a write that
+ * lands, as a refused claim does (AA48). A hold whose stamp is already gone
+ * was taken by another GM's page — the one canonical while this one was not —
+ * and is not rolled again here.
  */
 function drainDeferredForcedMoves() {
   const runPipeline = _heldMovePipeline;
@@ -2144,6 +2206,8 @@ function drainDeferredForcedMoves() {
   if (!isCanonicalGM()) { handOverHeldForcedMoves(); return; }
   // A held move the world just refused waits for a write that lands (issue #345 AA48).
   if (_heldMovesWaitForLandedWrite) return;
+  // One held move at a time has its stamp taken off (below).
+  if (_heldMoveTaking) return;
   const state = game.settings.get(MODULE_ID, "campaignState");
   // A round's claim still on its way holds the lock too: the move would only
   // be held again — and drained again, at once, forever (issue #342 Z25).
@@ -2160,12 +2224,27 @@ function drainDeferredForcedMoves() {
   }
   if (!message) return;
   const id = message.id;
-  markHeldUntilSession(message, false);
+  _heldMoveTaking = id;
   // A move that stops before claiming the lock writes nothing: ask again
   // once it settles, so the queue cannot stall behind it.
-  Promise.resolve(runPipeline(message))
+  takeHeldFor(message, FREE_FLOW_HOLDS)
+    .then(taken => {
+      if (_heldMoveTaking === id) _heldMoveTaking = null;
+      if (taken === "refused") {
+        if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.unshift(id);
+        _heldMovesWaitForLandedWrite = true;
+        scheduleHeldMoveRetry();
+        return undefined;
+      }
+      if (taken === "elsewhere") {
+        console.debug(`${MODULE_ID} | a held move another GM's page has taken since — not rolled again here.`);
+        return undefined;
+      }
+      return runPipeline(message);
+    })
     .catch(err => console.warn(`${MODULE_ID} | a held forced move failed:`, err?.message ?? err))
     .finally(() => {
+      if (_heldMoveTaking === id) _heldMoveTaking = null;
       if (!_deferredForcedMoves.includes(id)) _drainedForcedMoves.delete(id);
       drainDeferredForcedMoves();
     });
@@ -2181,18 +2260,59 @@ function drainDeferredForcedMoves() {
  * canonical again — and then rolled out of the blue. Relayed to the canonical
  * GM, which holds them (holdHandedOverForcedMoves) and rolls them when the
  * lock frees, oldest first. Kept here if no GM is there to take them.
+ *
+ * The canonical GM takes only a hold its message says is held
+ * (FORCED-MOVE-HOLD-RELOAD), so each stamp lands before the hand-over goes —
+ * one this page's world refused is stamped once more, and kept here if it is
+ * refused again. A hold whose stamp is gone was taken by the GM canonical
+ * meanwhile (it read the stamps back): dropped here, never handed over to be
+ * rolled twice.
  */
 function handOverHeldForcedMoves() {
   if (!game.user?.isGM || isCanonicalGM() || !_deferredForcedMoves.length) return;
   const messageIds = _deferredForcedMoves.splice(0);
   for (const id of messageIds) _drainedForcedMoves.delete(id);
-  const keep = () => { for (const id of messageIds) if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.push(id); };
-  Promise.resolve(requestGmAction("forcedMove.hold", { messageIds }))
-    .then(res => { if (!res?.ok) keep(); })
+  const keep = (ids) => { for (const id of ids) if (!_deferredForcedMoves.includes(id)) _deferredForcedMoves.push(id); };
+  Promise.all(messageIds.map(handOverReady))
+    .then(ready => {
+      keep(messageIds.filter((_, i) => ready[i] === "kept"));
+      const stamped = messageIds.filter((_, i) => ready[i] === "held");
+      if (!stamped.length) return undefined;
+      return Promise.resolve(requestGmAction("forcedMove.hold", { messageIds: stamped }))
+        .then(res => { if (!res?.ok) keep(stamped); })
+        .catch(err => {
+          console.warn(`${MODULE_ID} | handing the held moves to the canonical GM failed — kept here:`, err?.message ?? err);
+          keep(stamped);
+        });
+    })
     .catch(err => {
-      console.warn(`${MODULE_ID} | handing the held moves to the canonical GM failed — kept here:`, err?.message ?? err);
-      keep();
+      console.warn(`${MODULE_ID} | the held moves could not be readied for the canonical GM — kept here:`, err?.message ?? err);
+      keep(messageIds);
     });
+}
+
+/**
+ * Whether a held move of this page's can be handed over
+ * (handOverHeldForcedMoves): "held" — its message says so; "gone" — its
+ * message is gone, or another GM's page took it since; "kept" — this page
+ * alone holds it (its stamp was refused, and is refused again now).
+ *
+ * @param {string} id — the held message's id
+ * @returns {Promise<"held"|"gone"|"kept">}
+ */
+async function handOverReady(id) {
+  const message = game.messages?.get?.(id) ?? null;
+  if (!message) return "gone";
+  const state = await heldStateOf(message, FREE_FLOW_HOLDS);
+  if (state === "held") return "held";
+  if (state === "elsewhere") return "gone";
+  let kind = HELD_FOR.LOCK;
+  try {
+    if (!sessionInPlay(game.settings.get(MODULE_ID, "campaignState"))) kind = HELD_FOR.SESSION;
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | held move: the session was not read — stamped as held at the lock:`, err?.message ?? err);
+  }
+  return (await markHeldFor(message, kind)) ? "held" : "kept";
 }
 
 /**
@@ -2200,7 +2320,10 @@ function handOverHeldForcedMoves() {
  * AB06): forced moves another GM held, handed over when this GM became
  * canonical. Each is held here, after any already held, and rolled when the
  * lock frees (drainDeferredForcedMoves). Only a GM may hand moves over, and
- * only a card button's held forced move (`deferWhileBusy`) is taken.
+ * only a card button's held forced move (`deferWhileBusy`) is taken — and
+ * only while its message says it is held (FORCED-MOVE-HOLD-RELOAD): a
+ * hand-over that arrives after the move was taken to run — here, read back
+ * from its stamp, or on another GM — does not roll it again.
  *
  * @param {{ messageIds?: string[] }} payload
  * @param {{ requesterIsGM?: boolean }} [ctx]
@@ -2212,16 +2335,110 @@ export function holdHandedOverForcedMoves(payload = {}, ctx = {}) {
     return { held: 0 };
   }
   const ids = Array.isArray(payload?.messageIds) ? payload.messageIds.filter(id => typeof id === "string" && id) : [];
-  let held = 0;
-  for (const id of ids) {
-    const f = game.messages?.get?.(id)?.flags?.[MODULE_ID];
-    if (f?.deferWhileBusy !== true || typeof f.forcedMoveId !== "string" || _deferredForcedMoves.includes(id)) continue;
-    _deferredForcedMoves.push(id);
-    held += 1;
-  }
+  const { held } = holdStampedForcedMoves(ids);
   if (held) console.debug(`${MODULE_ID} | ${held} held move(s) handed over by another GM — rolled when the lock frees.`);
   drainDeferredForcedMoves();
   return { held };
+}
+
+/**
+ * Take into this page's held queue, oldest first, the forced moves among
+ * `ids` whose messages say they are held at the lock or until a session
+ * (`heldFor`, FORCED-MOVE-HOLD-RELOAD) and that this page neither holds nor
+ * is running. A stamp on a message that is no card button's forced move is
+ * returned apart (`unreadable`).
+ *
+ * @param {string[]} ids
+ * @returns {{ held: number, unreadable: ChatMessage[] }}
+ */
+function holdStampedForcedMoves(ids) {
+  let held = 0;
+  const unreadable = [];
+  for (const id of ids) {
+    const message = game.messages?.get?.(id) ?? null;
+    if (!FREE_FLOW_HOLDS.includes(heldForOf(message))) continue;
+    const f = message.flags?.[MODULE_ID] ?? {};
+    if (f.deferWhileBusy !== true || typeof f.forcedMoveId !== "string") { unreadable.push(message); continue; }
+    if (_deferredForcedMoves.includes(id) || _drainedForcedMoves.has(id)) continue;
+    _deferredForcedMoves.push(id);
+    held += 1;
+  }
+  return { held, unreadable };
+}
+
+/**
+ * The canonical GM's page reads the held forced moves back from their
+ * messages (FORCED-MOVE-HOLD-RELOAD): at its load (registerChatHook) and
+ * whenever a GM's load or departure may have made it canonical
+ * (onGmLoadChange). A hold was page memory alone: a reload lost it — its card
+ * left claimed, its button reading taken, the move never rolled — and a GM
+ * taking over from a departed one never had it. In chat order, after any
+ * held here; one held or being run here is left as it is, and the drain rolls
+ * them when the lock is free and a session is in play.
+ */
+function requeueHeldForcedMoves() {
+  if (!_heldMovePipeline || !isCanonicalGM()) return;
+  const stamped = (game.messages?.contents ?? []).filter(m => FREE_FLOW_HOLDS.includes(heldForOf(m))).map(m => m.id);
+  if (!stamped.length) return;
+  const { held, unreadable } = holdStampedForcedMoves(stamped);
+  for (const message of unreadable) void heldMoveNotRebuilt(message);
+  if (held) console.log(`${MODULE_ID} | ${held} held move(s) read back from chat — rolled once the move lock is free and a session is in play.`);
+  drainDeferredForcedMoves();
+}
+
+/**
+ * A message whose stamp says it is held (`heldFor`) that a GM's page cannot
+ * read back as a held move (FORCED-MOVE-HOLD-RELOAD) — no card button's forced
+ * move, nor a sheet roll whose outcome still parses (sheetRollOf): its stamp
+ * comes off, and the table is told. A held move holds no move lock, so there
+ * is no lock to free: a card's is the card's claim, handed back with its
+ * roller and the GMs told "Not rolled" (moveNotRolled — only a GM's post may
+ * name a card); a sheet roll's result stands on the sheet, and the GMs are
+ * told its narration was lost. Never throws.
+ *
+ * @param {ChatMessage} message
+ * @returns {Promise<void>}
+ */
+async function heldMoveNotRebuilt(message) {
+  try {
+    if (!(await markHeldFor(message, null))) return;
+    const content = String(message?.content ?? "");
+    if (ironswornRollKind(content) !== "not-a-roll") {
+      const who = escapeChatHtml(message?.speaker?.alias ?? game.actors?.get?.(message?.speaker?.actor ?? "")?.name ?? "A character");
+      await ChatMessage.create({
+        content: `<div class="sf-ptp-card"><strong>A held roll's narration was lost</strong><p>${who}'s roll on the character sheet was held to be narrated with the next Batch Mode round, `
+          + "and could not be read again after a GM's page reloaded. Its result stands on the sheet; its narration was not told.</p></div>",
+        whisper: gmUserIds(),
+        flags: { [MODULE_ID]: { heldNarrationLost: true } },
+      });
+      return;
+    }
+    if (message?.author?.isGM !== true) {
+      console.warn(`${MODULE_ID} | a held mark on a player's line that is no held move was cleared.`);
+      return;
+    }
+    await moveNotRolled(message, "lost", null);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | a held move that could not be read again was not handed back:`, err?.message ?? err);
+  }
+}
+
+/**
+ * The outcome of a vow or bond progress roll made on the system's sheet, as
+ * its narration takes it, read from the system's roll card — for a Batch Mode
+ * round's held sheet roll, rebuilt after a reload (driver.js; issue #407
+ * FORCED-MOVE-HOLD-RELOAD). Null when the card is not a player character's
+ * vow or bond progress roll.
+ *
+ * @param {ChatMessage} message — the system's roll card
+ * @returns {{ resolution: Object, actorId: string }|null}
+ */
+function sheetRollOf(message) {
+  if (!rolledByPlayerCharacter(message)) return null;
+  const parsed = parseIronswornProgressRoll(String(message?.content ?? ""));
+  const moveId = parsed ? classifyProgressRoll(parsed, nativeProgressSubtypeLookup(message, "held sheet roll")) : null;
+  if (!moveId) return null;
+  return { resolution: sheetRollResolution(message, parsed, moveId), actorId: message.speaker.actor };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -2689,7 +2906,7 @@ async function applyOutcomeEffects({
           // recorded place its label names, else the site it is linked to.
           const bound = { towards: null, recordedNow: false };
           try {
-            const { selectExpeditionSite, siteNamedBy, recordUnchartedDestination, saveUnchartedSite } = await import("./sectors/siteDiscovery.js");
+            const { selectExpeditionSite, siteNamedBy, labelBeginsSeveralSites, recordUnchartedDestination, saveUnchartedSite } = await import("./sectors/siteDiscovery.js");
             const label  = result.track.label;
             const journeyWords = !resolution.courseRerouted;
             // The tracked place the label names (below: asked as for a
@@ -2733,7 +2950,19 @@ async function applyOutcomeEffects({
             // EXPEDITION-JOURNEY-WORDS-FRAGMENT).
             if (!linked && label && label !== UNNAMED_EXPEDITION_LABEL && !place) {
               linked = siteNamedBy(campaignState, label);
-              const recorded = linked ? null : await recordUnchartedDestination(label, campaignState);
+              // A label that begins several unexplored sites' names is for one
+              // of them — the resolver's pick breaks that tie (decisions.md),
+              // and here there is none: it read the label as no place, as
+              // when it keeps the label's own article ("the Corr") or the
+              // sites' locations are not tracked. Linked to none, and no new
+              // destination recorded: a third, phantom site was, with its
+              // own location and pin (issue #407 BARE-PREFIX-TWO-SITES-PHANTOM).
+              const several = !linked && labelBeginsSeveralSites(campaignState, label, { journeyWords });
+              if (several) {
+                console.warn(`${MODULE_ID} | expedition "${label}": the label begins more than one unexplored site's name and names none of them — no site is linked, and no new destination is recorded.`);
+                notApplied.push(`the expedition's site — "${label}" begins more than one unexplored site's name`);
+              }
+              const recorded = linked || several ? null : await recordUnchartedDestination(label, campaignState);
               // The pipeline's persist saves its working copy — when the world
               // refuses it the record is a step on the GMs' card, whose Retry
               // saves it: it was lost, and the expedition's link named no
@@ -2797,13 +3026,18 @@ async function applyOutcomeEffects({
   // mutates its working copy in place — persistResolution deep-clones and
   // persists campaignState, so no separate write is needed. An upgrade's
   // mark is saved now, its box XP once the save lands (writeLegacyTicks).
+  // An upgrade's mark is the upgrade's, its roller's, on the session record
+  // (LEGACY-MARK-REACHES-NO-VIEW); the pipeline's is its move's, said by its
+  // persist (persistResolution).
+  const upgradeMark = { cause: recordCause({ kind: "upgrade", move: resolution.moveId ?? null, res: resolution._id ?? null }),
+    creditedTo: rollerActor?.id ?? null };
   const legacy = legacyMarkAdded(next.legacyMark, orig.legacyMark);
   if (legacy) {
     const { track, ticks } = legacy;
     const label = String(LEGACY_LABELS[track] ?? track).toLowerCase();
     try {
       if (upgrade) {
-        const failed = await writeLegacyTicks(track, ticks);
+        const failed = await writeLegacyTicks(track, ticks, upgradeMark);
         if (failed.length) {
           await postPayoffFailureCard({ source: "legacyXp", failures: failed }).catch(err =>
             console.warn(`${MODULE_ID} | legacy XP failure card failed:`, err?.message ?? err));
@@ -2830,7 +3064,7 @@ async function applyOutcomeEffects({
       const plan = await applyDevelopRelationship({
         resolution, interpretation, campaignState, rollerActor, against,
         markBonds: async (ticks) => {
-          const failed = await writeLegacyTicks("bonds", ticks);
+          const failed = await writeLegacyTicks("bonds", ticks, upgradeMark);
           if (failed.length) {
             await postPayoffFailureCard({ source: "legacyXp", failures: failed }).catch(err =>
               console.warn(`${MODULE_ID} | legacy XP failure card failed:`, err?.message ?? err));
@@ -2853,8 +3087,11 @@ async function applyOutcomeEffects({
   // hit's +1 heals 2.
   const companionDelta = Number(next.companionHealthChange ?? 0) - Number(orig.companionHealthChange ?? 0);
   if (companionDelta !== 0 && rollerActor) {
+    // The move's (an upgrade's), on the session record: it was the module's,
+    // a beat of its own (RECORD-SHEET-CHANGE-NO-CAUSE).
     const healed = await applyCompanionHealthChange(rollerActor, companionDelta,
-      { itemId: interpretation?.companionItemId ?? null });
+      { itemId: interpretation?.companionItemId ?? null,
+        options: recordCause({ kind: upgrade ? "upgrade" : "move", move: resolution.moveId ?? null, res: resolution._id ?? null }) });
     const signed = `${companionDelta > 0 ? "+" : ""}${companionDelta}`;
     if (!healed.ok) {
       // Why, in words — its code was printed, "(no-companion)" (issue #364
@@ -2969,8 +3206,13 @@ async function applyOutcomeEffects({
       // fight, so no card was posted and no second fight begun).
       const existing = selectCombatTrack(await listProgressTracks(), moveTarget, { soleFallback: false });
       if (!existing || existing.completed) {
-        const vowNames = (readVows(speakerActor) ?? [])
-          .filter(v => v && !v.completed).map(v => v.name).filter(Boolean);
+        // The vows the fight may serve, each by its id across copies (its
+        // `vowId`, else its Item id) and its name: the card's press links the
+        // fight to the one chosen by its id (SCENE-VOW-THRESHOLD-LINK-BY-NAME).
+        const vows = (readVows(speakerActor) ?? [])
+          .filter(v => v && !v.completed && v.name)
+          .map(v => ({ id: v.vowId ?? v.id ?? null, name: v.name }))
+          .filter(v => v.id);
         // Posted after the Enter the Fray's roll card, which it follows
         // (known-issues FIGHT-COMMIT-CARD-AFTER-THE-ROLL): above the roll, it
         // read as a choice the roll had already made, and the long haul's
@@ -2979,7 +3221,7 @@ async function applyOutcomeEffects({
         out.afterMoveCard.push(() => postCombatThresholdCard({
           label:         moveTarget ?? "the enemy",
           suggestedRank: interpretation?.combatRank,
-          vowNames,
+          vows,
           position:      next.combatPosition ?? null,
           actorId:       speakerActor?.id ?? null,
           resolutionId:  resolution._id ?? null,
@@ -3094,12 +3336,18 @@ async function applyOutcomeEffects({
     }
   }
 
-  // Aid Your Ally in a fight: the ally's own position (issue #325 W17).
+  // Aid Your Ally in a fight: the ally's own position (issue #325 W17). An
+  // ally gone since the move takes none, and the card says so in the words
+  // its +1 and momentum use (issue #407, ALLY-COMBAT-POSITION-GONE-NO-LINE). An
+  // upgrade holds to the fight its card named: over, there is none.
   const allyPosition = next.allyCombatPosition ?? null;
-  if (allyPosition && allyPosition !== (orig.allyCombatPosition ?? null) && isPlayerCharacterActor(allyActor)) {
+  const allyMoved = !!allyPosition && allyPosition !== (orig.allyCombatPosition ?? null);
+  if (allyMoved && allyGone) {
+    notApplied.push(`${allyPosition === "in_control" ? "in control" : "in a bad spot"} for the character ${rollerActor?.name ?? "the roller"} aided — ${payoffReasonWords("no-pc", { final: true })}`);
+  } else if (allyMoved && isPlayerCharacterActor(allyActor)) {
     try {
-      const fight = out.moveFight ?? selectCombatTrack(await listProgressTracks(), moveTarget,
-        { trackId: interpretation?.moveTargetId ?? null });
+      const fight = out.moveFight ?? (upgrade ? null : selectCombatTrack(await listProgressTracks(), moveTarget,
+        { trackId: interpretation?.moveTargetId ?? null }));
       if (fight) {
         await applyCombatPositionToTrack(fight.id, allyPosition, allyActor);
         applied.push(`${allyActor.name} ${allyPosition === "in_control" ? "in control" : "in a bad spot"}`);
@@ -3154,6 +3402,11 @@ async function applyOutcomeEffects({
         // last beat, and the next beat turns the scene (overhaul 2 §4.3 —
         // begins before, ends after).
         resolution.endingTrackIds = [...(Array.isArray(resolution.endingTrackIds) ? resolution.endingTrackIds : []), fin.track.id];
+        // …and the vow it served, whose milestone the victory offers: the
+        // narration tells that milestone's clue (issue #404, FIRST-MILESTONE-UNTOLD).
+        if (fin.track.linkedVowId || fin.track.linkedVowName) {
+          resolution.fightServes = { vowId: fin.track.linkedVowId ?? null, vowName: fin.track.linkedVowName ?? null };
+        }
         // "Fight over" follows the roll that ended the fight (afterMoveCard).
         out.afterMoveCard.push(() => postCombatFinishCard(fin).catch(err =>
           console.warn(`${MODULE_ID} | combat finish card failed:`, err?.message ?? err)));
@@ -3482,6 +3735,10 @@ async function upgradeFightVowMilestone({ cardId = null, marks = 1, lacking = nu
   const pressed = !f || !!f.resolvedActions?.markMilestone
     || payoffStepLanded(payoffVowCopies(vow), `milestone:${cardId}`);
   if (!pressed) {
+    // A card that never offered ⚑ — its vow full when the card was posted
+    // (postFightVowMilestoneCard, issue #407 BUTTON-OFFERED-THEN-REFUSED) —
+    // has no milestone to raise: none can be pressed, and none is owed.
+    if (!/⚑ Mark milestone \(×\d+\)/.test(String(card.content ?? ""))) return { ok: true, skipped: true };
     const what = `the strong hit's milestone ×${marks} on the victory card`;
     try {
       await card.update({
@@ -4019,6 +4276,57 @@ function recordSheetProgressRoll(message) {
 }
 
 /**
+ * The resolution a sheet roll's narration takes — the move, its score, dice
+ * and outcome, what the outcome means, and the vow its fulfilment ends — built
+ * from the system's roll card: by the narration hook as the roll lands
+ * (registerNativeProgressRollHook), and again for a Batch Mode round's held
+ * sheet roll that a reload lost (sheetRollOf; FORCED-MOVE-HOLD-RELOAD), so the
+ * two always tell the same roll.
+ *
+ * @param {ChatMessage} message — the system's roll card
+ * @param {Object} parsed — parseIronswornProgressRoll's
+ * @param {"fulfill_your_vow"|"forge_a_bond"} moveId — classifyProgressRoll's
+ * @returns {Object}
+ */
+function sheetRollResolution(message, parsed, moveId) {
+  const isMatch = Array.isArray(parsed.challengeDice) && parsed.challengeDice.length >= 2
+    && parsed.challengeDice[0] === parsed.challengeDice[1];
+  const resolution = {
+    _id:             `native-${message.id}`,
+    moveId,
+    moveName:        moveId === "fulfill_your_vow" ? "Fulfill Your Vow" : "Forge a Bond",
+    outcome:         parsed.outcome,
+    outcomeLabel:    parsed.outcome === "strong_hit" ? "Strong Hit" : parsed.outcome === "weak_hit" ? "Weak Hit" : "Miss",
+    isMatch,
+    isProgressMove:  true,
+    statUsed:        null,
+    statValue:       0,
+    adds:            0,
+    progressScore:   parsed.score,
+    challengeDice:   parsed.challengeDice,
+    playerNarration: parsed.source ? `Resolving: ${parsed.source}` : "",
+  };
+  // The narrator's MOVE OUTCOME — the move, its score and outcome and what
+  // the outcome means — as a pipeline resolution carries it: a sheet-rolled
+  // Fulfill Your Vow was narrated from "Resolving: …" alone (issue #325 W20).
+  resolution.consequences = mapConsequences(moveId, parsed.outcome, isMatch);
+  resolution.loremasterContext = buildLoremasterContext({ ...resolution, rollKind: "progress" });
+  // A hit ends the vow, and this is the narration that tells it: the vow's
+  // hidden plan — resolved in code as the vow is completed (issue #362 D4) —
+  // is in play to reveal its end, by the vow's stable id, as a typed Fulfill
+  // Your Vow's is (movePipeline.js). The sheet roll's narration named no
+  // ending vow, so the plan was left out and what was really behind the vow
+  // never came out (issue #364 NATIVE-FULFIL-NO-ENDING-TRACK). With the round
+  // too, in Batch Mode.
+  if (moveId === "fulfill_your_vow" && resolution.consequences?.fulfillVow) {
+    // The sheet's speaker rolled it, as the payoff hook reads the roller.
+    const vowIds = sheetRolledVowIds(parsed.source, typeof message?.speaker?.actor === "string" ? message.speaker.actor : null);
+    if (vowIds.length) resolution.endingTrackIds = vowIds;
+  }
+  return resolution;
+}
+
+/**
  * Narrate NATIVE foundry-ironsworn vow/connection progress rolls (#236
  * follow-up). When a player rolls a vow (or connection) progress on the system
  * character sheet, the system posts only its own roll card and fires no hook,
@@ -4095,10 +4403,6 @@ function registerNativeProgressRollHook() {
         return;
       }
 
-      const moveName     = moveId === "fulfill_your_vow" ? "Fulfill Your Vow" : "Forge a Bond";
-      const outcomeLabel = parsed.outcome === "strong_hit" ? "Strong Hit"
-        : parsed.outcome === "weak_hit" ? "Weak Hit" : "Miss";
-
       import("./narration/narrator.js").then(async ({ narrateResolution }) => {
         if (keptFirst) await keptFirst;
         // A working copy: narrateResolution starts the scene and applies the
@@ -4106,41 +4410,7 @@ function registerNativeProgressRollHook() {
         const campaignState = foundry.utils.deepClone(game.settings.get(MODULE_ID, "campaignState") ?? {});
         // The roller's PC (the sheet's speaker), not this client's own.
         const speakerActorId = resolveSpeakerActorId(message, campaignState);
-        const isMatch = Array.isArray(parsed.challengeDice) && parsed.challengeDice.length >= 2
-          && parsed.challengeDice[0] === parsed.challengeDice[1];
-        const resolution = {
-          _id:             `native-${message.id}`,
-          moveId,
-          moveName,
-          outcome:         parsed.outcome,
-          outcomeLabel,
-          isMatch,
-          isProgressMove:  true,
-          statUsed:        null,
-          statValue:       0,
-          adds:            0,
-          progressScore:   parsed.score,
-          challengeDice:   parsed.challengeDice,
-          playerNarration: parsed.source ? `Resolving: ${parsed.source}` : "",
-        };
-        // The narrator's MOVE OUTCOME — the move, its score and outcome and
-        // what the outcome means — as a pipeline resolution carries it: a
-        // sheet-rolled Fulfill Your Vow was narrated from "Resolving: …"
-        // alone (issue #325 W20).
-        resolution.consequences = mapConsequences(moveId, parsed.outcome, isMatch);
-        resolution.loremasterContext = buildLoremasterContext({ ...resolution, rollKind: "progress" });
-        // A hit ends the vow, and this is the narration that tells it: the
-        // vow's hidden plan — resolved in code as the vow is completed (issue
-        // #362 D4) — is in play to reveal its end, by the vow's stable id, as
-        // a typed Fulfill Your Vow's is (movePipeline.js). The sheet roll's
-        // narration named no ending vow, so the plan was left out and what
-        // was really behind the vow never came out (issue #364
-        // NATIVE-FULFIL-NO-ENDING-TRACK). With the round too, in Batch Mode.
-        if (moveId === "fulfill_your_vow" && resolution.consequences?.fulfillVow) {
-          // The sheet's speaker rolled it, as the payoff hook reads the roller.
-          const vowIds = sheetRolledVowIds(parsed.source, typeof message?.speaker?.actor === "string" ? message.speaker.actor : null);
-          if (vowIds.length) resolution.endingTrackIds = vowIds;
-        }
+        const resolution = sheetRollResolution(message, parsed, moveId);
         // Narrate-only: the system already rolled; we do NOT re-roll or re-apply
         // mechanics, just narrate the outcome — with the round, in Batch Mode.
         if (toRound && await takeSheetRoll(message, resolution)) return null;
@@ -5751,7 +6021,7 @@ async function postWhichLegacyCard({ narration, actorId = null, tracks }) {
 
 // ── Finish an Expedition miss: recommit offer (play kit) ─────────────────────
 
-async function postRecommitOfferCard(track) {
+async function postRecommitOfferCard(track, { resolutionId = null } = {}) {
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Expedition — recommit?</strong>`
       + `<p>The way to <strong>${escapeChatHtml(track.label ?? "your destination")}</strong> is lost to you — for now. `
@@ -5759,7 +6029,10 @@ async function postRecommitOfferCard(track) {
       + `roll both challenge dice, clear filled boxes equal to the lowest, and raise the expedition's rank by one.</p>`
       + `<div class="sf-milestone-suggest-row"><button type="button" class="sf-followup-btn" data-action="sf-recommit" `
       + `title="Roll challenge dice, clear the lowest die's boxes, raise the rank">🔁 Recommit to the Expedition</button></div></div>`,
-    flags: { [MODULE_ID]: { recommitOfferCard: true, trackId: track.id, trackLabel: track.label ?? null } },
+    // `resolutionId`: the miss it is offered for — the recommit's `by` on the
+    // session record (D12, RECORD-BY-GAPS).
+    flags: { [MODULE_ID]: { recommitOfferCard: true, trackId: track.id, trackLabel: track.label ?? null,
+      ...(typeof resolutionId === "string" && resolutionId ? { resolutionId } : {}) } },
   });
 }
 
@@ -5769,12 +6042,14 @@ async function postRecommitOfferCard(track) {
  * "expedition.recommit", issue #321 U20) runs it once per card.
  *
  * @param {string} trackId
+ * @param {{ by?: Object|null }} [opts] — what made it, the session record's `by` (D12): the Finish an
+ *   Expedition miss it was offered for (RECORD-BY-GAPS)
  * @returns {Promise<{ ok: boolean, reason?: "no-track"|"write-refused", why?: "finished"|"gone", name?: string|null }>}
  *   "write-refused": the track write failed and nothing changed; "no-track":
  *   the expedition is `finished` or `gone` (the offer's handler says which —
  *   cardActions.tellRecommitOutcome, issue #342 Z58)
  */
-export async function performRecommit(trackId) {
+export async function performRecommit(trackId, { by = null } = {}) {
   let track = null;
   try {
     track = (await listProgressTracks()).find(t => t.id === trackId);
@@ -5789,7 +6064,7 @@ export async function performRecommit(trackId) {
   const dice = rollChallengeDice();
   const plan = planRecommit(track.ticks, track.rank, dice);
   try {
-    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank });
+    await updateTrackFields(trackId, { ticks: plan.newTicks, rank: plan.newRank }, { by });
   } catch (err) {
     console.warn(`${MODULE_ID} | recommit failed — the track was not changed:`, err?.message ?? err);
     return { ok: false, reason: "write-refused" };
@@ -6072,8 +6347,11 @@ export function addLegacyTicks(campaignState, key, ticks, { awardXp = true } = {
     // Once the copy is saved, every PC's sheet shows the mark — and the XP a
     // filled box earns (issue #326 D3). A PC whose sheet write is refused is
     // told to the GMs, with a Retry for that sheet alone (issue #309 N06).
-    deferLegacyXp(campaignState, async () => {
-      const failed = await payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared });
+    // The copy's writer says which move marked it (`cause`, `creditedTo` —
+    // persistResolution, bond.apply): the mark is that move's on the record
+    // (LEGACY-MARK-REACHES-NO-VIEW).
+    deferLegacyXp(campaignState, async ({ cause = null, creditedTo = null } = {}) => {
+      const failed = await payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared, cause, creditedTo });
       if (failed.length) await postPayoffFailureCard({ source: "legacyXp", failures: failed });
     });
   }
@@ -6139,11 +6417,12 @@ async function reportUnsavedMoveRecord(campaignState, { actorId = null, moveName
  * Exported for bond.apply (src/moves/bondCommand.js).
  *
  * @param {Object} campaignState — the copy the ticks were marked on
+ * @param {{ cause?: Object|null, creditedTo?: string|null }} [mark] — the move that marked them, and its roller
  * @returns {Promise<void>}
  */
-export async function awardSavedLegacyXp(campaignState) {
+export async function awardSavedLegacyXp(campaignState, mark = {}) {
   try {
-    await payDeferredLegacyXp(campaignState);
+    await payDeferredLegacyXp(campaignState, mark);
   } catch (err) {
     console.warn(`${MODULE_ID} | legacy XP award failed:`, err?.message ?? err);
   }
@@ -6159,11 +6438,13 @@ export async function awardSavedLegacyXp(campaignState) {
  *
  * @param {"quests"|"bonds"|"discoveries"} key
  * @param {number} ticks
+ * @param {{ cause?: Object|null, creditedTo?: string|null }} [mark] — the move that made it and its
+ *   roller: the mark is that move's on the session record (payLegacyMark)
  * @returns {Promise<Array<Object>>} the box XP awards that did not land
  *   (awardLegacyBoxXP) — the ticks did; rejects when the world refuses the
  *   legacy write itself
  */
-async function writeLegacyTicks(key, ticks) {
+async function writeLegacyTicks(key, ticks, { cause = null, creditedTo = null } = {}) {
   // On the client's campaignState write chain (CAMPSTATE-CHAIN-REST).
   let marked;
   await serialiseCampaignStateWrite(async () => {
@@ -6173,7 +6454,7 @@ async function writeLegacyTicks(key, ticks) {
     await game.settings.set(MODULE_ID, "campaignState", cs);
     marked = mark;
   }, "legacy ticks");
-  return payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared });
+  return payLegacyMark(key, marked.boxes, marked.xp, { clearedNow: marked.cleared, cause, creditedTo });
 }
 
 /**
@@ -6190,13 +6471,18 @@ async function writeLegacyTicks(key, ticks) {
  * @param {"quests"|"bonds"|"discoveries"} key
  * @param {number} boxes — newly filled boxes (0: a mark that filled none)
  * @param {number} xp — per PC
- * @param {{ pcs?: Actor[]|null, clearedNow?: boolean }} [opts] — a Retry's PC;
+ * @param {{ pcs?: Actor[]|null, clearedNow?: boolean, cause?: Object|null, creditedTo?: string|null }} [opts] — a Retry's PC;
  *   every PC when absent. `clearedNow`: this mark filled the tenth box, so
- *   the note says the track has cleared and started again
+ *   the note says the track has cleared and started again. `cause`: the move
+ *   that made the mark (record/sheetWatch.js recordCause), and `creditedTo`
+ *   its roller — the mark is that move's on the roller's sheet write and the
+ *   mirror's on the others', so the session record tells it once
+ *   (LEGACY-MARK-REACHES-NO-VIEW: every write was the mirror's, and no view
+ *   showed it); a Retry of one sheet's refused write is the mirror's
  * @returns {Promise<Array<{ step: "xp", pcId: string|null, xp: number, track: string, boxes: number, reason: string, error: string }>>}
  */
-async function payLegacyMark(key, boxes, xp, { pcs = null, clearedNow = false } = {}) {
-  const { written, failed: refused } = await mirrorLegacyToSheets(key, { pcs });
+async function payLegacyMark(key, boxes, xp, { pcs = null, clearedNow = false, cause = null, creditedTo = null } = {}) {
+  const { written, failed: refused } = await mirrorLegacyToSheets(key, { pcs, cause, creditedTo });
   const failed = refused.map(({ actor, error }) =>
     ({ step: "xp", pcId: actor?.id ?? null, xp, track: key, boxes, reason: "refused", error }));
   if (boxes <= 0 || !written.length) return failed;
@@ -6326,10 +6612,10 @@ async function postExpeditionFinishCard({ track, legacyTicks }) {
 
 // ── Combat threshold (#241): offer Enter the Fray vs. a way out ──────────────
 
-async function postCombatThresholdCard({ label, suggestedRank, vowNames, position = null, actorId = null, resolutionId = null }) {
+async function postCombatThresholdCard({ label, suggestedRank, vows = [], position = null, actorId = null, resolutionId = null }) {
   try {
     const card = await ChatMessage.create({
-      content: buildCombatThresholdHtml({ label, suggestedRank, vowNames, position }),
+      content: buildCombatThresholdHtml({ label, suggestedRank, vows, position }),
       // position/actorId: Enter the Fray's own outcome position (in control on
       // a strong hit, bad spot on a miss) rides here — the combat track doesn't
       // exist yet when the consequence fires, so createCombatTrackFromThreshold
@@ -6353,10 +6639,11 @@ async function postCombatThresholdCard({ label, suggestedRank, vowNames, positio
 }
 
 // GM-side: create (or resume) the combat track from a threshold choice, carrying
-// the chosen rank, objective, the vow it serves, and Enter the Fray's carried
+// the chosen rank, objective, the vow it serves — by its id across copies and
+// its name (SCENE-VOW-THRESHOLD-LINK-BY-NAME) — and Enter the Fray's carried
 // opening position. Reuses applyCombatProgress so a double-click resumes the
 // same fight instead of duplicating it. Exported so Quench can drive it.
-export async function createCombatTrackFromThreshold({ label, rank, vowName, objective, position = null, actorId = null }) {
+export async function createCombatTrackFromThreshold({ label, rank, vowName, vowId = null, objective, position = null, actorId = null }) {
   const result = await applyCombatProgress(
     {
       moveTarget:    label ?? "the enemy",
@@ -6364,6 +6651,7 @@ export async function createCombatTrackFromThreshold({ label, rank, vowName, obj
       markCount:     0,
       objective:     objective || null,
       linkedVowName: vowName || null,
+      linkedVowId:   vowId || null,
       beginsFight:   true,    // a new foe is a new fight, whatever else is open (issue #321 U16)
     },
     {
@@ -6418,10 +6706,18 @@ function registerCombatThresholdHook() {
     for (const { btn, choice } of wired) {
       btn.addEventListener("click", async (event) => {
         event.preventDefault(); event.stopPropagation();
+        // The vow chosen: by its id on a card that offers each vow by it
+        // (its option names it, `data-vow-name`), else by the name a card
+        // posted before offers (SCENE-VOW-THRESHOLD-LINK-BY-NAME).
+        const vowSelect = root.querySelector('.sf-threshold-vow');
+        const vowValue  = vowSelect?.value || "";
+        const vowOption = vowValue ? [...(vowSelect?.querySelectorAll('option') ?? [])].find(o => o.value === vowValue) ?? null : null;
+        const vowNamed  = vowOption?.dataset?.vowName ?? null;
         const input = {
           rank:      root.querySelector('.sf-threshold-rank')?.value
                      || root.querySelector('.sf-combat-threshold')?.dataset?.suggestedRank,
-          vowName:   root.querySelector('.sf-threshold-vow')?.value || "",
+          vowId:     vowNamed ? vowValue : "",
+          vowName:   vowNamed || vowValue,
           objective: root.querySelector('.sf-threshold-objective')?.value || "",
         };
         for (const b of buttons) b.disabled = true;
@@ -6508,15 +6804,31 @@ export async function postFightVowMilestoneCard(vowName, marks, actorId = null, 
   // The connection's card, by its id: the name is what the button says, the
   // id is whose bond it deepens (known-issues VOW-CONNECTION-LINK-BY-NAME).
   const connectionId   = connectionName ? vowLinkedConnectionId(item) : null;
+  // ⚑ and 🤝 are offered only where their press would be made, each asked of
+  // the gate with its press's own reading (cardActions.applyFightVowMarkMilestone,
+  // applyFightVowDeepenBond — issue #407 BUTTON-OFFERED-THEN-REFUSED): ⚑ is a
+  // Reach a Milestone on the card's vow, so a full vow gets none — it was
+  // offered, and its press refused; 🤝 is a Develop Your Relationship with the
+  // vow's person, offered only when they are the roller's connection — the
+  // inciting vow's target is a person linked to the vow, not a connection
+  // (overhaul 4, D5), and its 🤝 was offered and refused. The presses still ask.
+  const [markOffered] = await offerable("reach_a_milestone", [{ targetId: vowId ?? null, target: vowName ?? null }], { actorId });
+  const [deepenOffered] = connectionName
+    ? await offerable("develop_your_relationship", [{ targetId: connectionId ?? vowConnectionLinkOf({ vowId, vowName, actorId }),
+      target: connectionName }], { actorId })
+    : [false];
   const safeVow   = escapeChatHtml(vowName ?? "your vow");
-  const deepenBtn = connectionName
+  const markBtn = markOffered
+    ? `<button type="button" class="entity-btn" data-action="sf-mark-milestone">⚑ Mark milestone (×${marks})</button> `
+    : "";
+  const deepenBtn = deepenOffered
     ? ` <button type="button" class="entity-btn" data-action="sf-deepen-bond">🤝 Deepen your bond with ${escapeChatHtml(connectionName)}</button>`
     : "";
   try {
     await ChatMessage.create({
       content: `<div class="sf-card sf-fight-vow"><div class="sf-card-header">⚔ Victory — a milestone toward your vow</div>`
         + `<div class="sf-card-body"><p>You won the fight serving &ldquo;${safeVow}&rdquo;.</p>`
-        + `<p><button type="button" class="entity-btn" data-action="sf-mark-milestone">⚑ Mark milestone (×${marks})</button> `
+        + `<p>${markBtn}`
         + `<button type="button" class="entity-btn" data-action="sf-fulfill-vow">🏁 Attempt to Fulfill</button>${deepenBtn}</p></div></div>`,
       // actorId: the PC whose winning roll ended the fight — the milestone
       // marks their copy of the vow (credit the roller). vowId: the vow whose
@@ -7133,7 +7445,7 @@ const _nativePayoffsInFlight = new Set();
 // the one paid, before any other PC's vow of the same name (issue #301 B02:
 // another PC's independent, still-open "Background Vow" took the stamp, the
 // reward, the legacy rank and the connection deepen).
-export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = false, actorId = null, itemId = null } = {}) {
+export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = false, actorId = null, itemId = null, res = null } = {}) {
   // vowId-first resolution with a name ladder — a renamed vow or stale
   // linkedVowName snapshot still resolves (VOW-RENAME-PAYOFF). The completed
   // filter is bypassed here: the vendor sheet — or the pipeline's
@@ -7174,14 +7486,17 @@ export async function payFulfilledVowNative(vowName, outcome, { skipLegacy = fal
   }
   _nativePayoffsInFlight.add(claim);
   try {
-    await payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId });
+    await payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res });
   } finally {
     _nativePayoffsInFlight.delete(claim);
   }
 }
 
+/** A fulfilment's deepen is the fulfilment's (the session record's `by`, D12) — its Retry's too. */
+const FULFIL_DEEPEN_BY = Object.freeze({ move: "fulfill_your_vow", res: null });
+
 /** payFulfilledVowNative's payoff, once its claim is held. */
-async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId }) {
+async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLegacy, actorId, res = null }) {
   // The paid flag is the durable claim: nothing is paid until it has landed
   // on a copy (issue #309 N05). A refusal used to be swallowed and the steps
   // ran anyway; with this client's in-flight claim released afterwards, a
@@ -7218,7 +7533,7 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
   if (!claimed) {
     // Unclaimed, nothing is applied: the GMs' Retry applies the steps, once.
     if (legacyTicks > 0 && owed("legacy")) failures.push({ step: "legacy", track: "quests", ticks: legacyTicks, reason: "unclaimed" });
-    if (connectionName && owed("deepen"))  failures.push({ step: "deepen", connectionName, connectionId, marks, reason: "unclaimed" });
+    if (connectionName && owed("deepen"))  failures.push({ step: "deepen", connectionName, connectionId, marks, reason: "unclaimed", by: FULFIL_DEEPEN_BY });
     const promised = allCopies.find(({ item: i }) => i?.flags?.[MODULE_ID]?.reward?.status === "promised");
     if (promised && owed("reward")) {
       failures.push({ step: "reward", reason: "unclaimed", rewardDescription: promised.item.flags[MODULE_ID].reward.description ?? null });
@@ -7238,7 +7553,8 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
     // object (persisted once at pipeline end) and passes true so this fresh
     // read-modify-write can't race/clobber that persist.
     if (legacyTicks > 0 && owed("legacy")) {
-      await settle("legacy", await runLegacyStep("quests", legacyTicks), { track: "quests", ticks: legacyTicks });
+      await settle("legacy", await runLegacyStep("quests", legacyTicks,
+        { cause: recordCause({ kind: "move", move: "fulfill_your_vow", res }), creditedTo: actorId ?? null }), { track: "quests", ticks: legacyTicks });
     }
 
     // Deepen the linked connection (scaled by the vow's rank) — or, its bond
@@ -7249,7 +7565,7 @@ async function payFulfilledVowCopies(item, allCopies, vowName, outcome, { skipLe
       const rollerId = actorId ?? allCopies.find(({ item: i }) => i === item)?.actor?.id ?? null;
       // A fulfilment's deepen is the fulfilment's (the session record's `by`, D12).
       await settle("deepen", await deepenLinkedConnection(connectionName, marks, { connectionId, actorId: rollerId,
-        by: { move: "fulfill_your_vow", res: null } }), { connectionName, connectionId, marks });
+        by: FULFIL_DEEPEN_BY }), { connectionName, connectionId, marks, by: FULFIL_DEEPEN_BY });
     } else if (connectionName) {
       // Spent already — a won fight's 🤝 deepened the bond for this vow, and a
       // vow deepens its connection once. The fulfilment says so where its
@@ -7328,15 +7644,50 @@ function registerNativeFulfilConsequenceHook() {
       // Its payoff is the move's: the gate is asked first (overhaul 4, design
       // §6.2) — a vow already closed, a bond already forged, someone who is
       // no connection of the roller's pays nothing, and the GMs are told why
-      // (it was a debug line; the roll on the sheet stands).
+      // (it was a debug line; the roll on the sheet stands). A Fulfill Your
+      // Vow is asked of the vow it rolled, by its id (sheetRolledVowReading).
+      const rolled = sheetRolledVowReading(moveId, parsed, actorId);
       void import("./moves/contracts/pressGate.js")
-        .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null }, sheetRoll: true, label: "native progress roll" }))
-        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId); })
+        .then(({ gatePress }) => gatePress(moveId, { actorId, reading: { target: parsed.source || null, ...rolled },
+          sheetRoll: true, label: "native progress roll" }))
+        .then((gate) => { if (gate.ok) payNativeProgressRoll(moveId, parsed, actorId, { itemId: rolled.targetId ?? null, res: message?.id ? `native-${message.id}` : null }); })
         .catch(err => console.warn(`${MODULE_ID} | native progress roll: its payoff failed:`, err?.message ?? err));
     } catch (err) {
       console.warn(`${MODULE_ID} | native-fulfil hook failed:`, err?.message ?? err);
     }
   });
+}
+
+/**
+ * The vow a Fulfill Your Vow rolled on the system's sheet is asked of the move
+ * gate by (registerNativeFulfilConsequenceHook): the roller's own vow of the
+ * roll's exact name — the roll card names its Item as the sheet does
+ * (resolveVowItemCopies' `ownOnly`, as sheetRolledVowIds) — by its Item id.
+ * Asked of no vow, the gate let the payoff through whenever any vow was open,
+ * so a forsaken vow rolled beside an open one was paid, and refused it when
+ * none was, so a vow ticked complete by hand before its roll paid nothing. A
+ * roll whose outcome pays is `rolledOnSheet`: a vow ticked by hand, neither
+ * forsaken nor paid, is still that roll's to pay (the maintainer, 2026-11-29;
+ * issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL). A miss is not — its recommit
+ * offer's press refuses a closed vow (performVowRecommit), so none is offered.
+ * Empty for another move, or a vow of that name the roller does not hold (the
+ * gate is asked by the name alone, as before).
+ *
+ * @param {string} moveId
+ * @param {Object} parsed — parseIronswornProgressRoll's
+ * @param {string|null} actorId — the PC who rolled
+ * @returns {{ targetId?: string, rolledOnSheet?: true }}
+ */
+function sheetRolledVowReading(moveId, parsed, actorId) {
+  if (moveId !== "fulfill_your_vow" || !actorId) return {};
+  try {
+    const item = resolveVowItemCopies(parsed?.source, { actorId, ownOnly: true }).primary?.item ?? null;
+    if (typeof item?.id !== "string" || !item.id) return {};
+    return { targetId: item.id, ...(shouldPayFulfilledVow({ moveId, outcome: parsed.outcome }) ? { rolledOnSheet: true } : {}) };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | native-fulfil: the vow "${parsed?.source ?? "?"}" could not be read — the gate is asked by its name:`, err?.message ?? err);
+    return {};
+  }
 }
 
 /**
@@ -7347,17 +7698,20 @@ function registerNativeFulfilConsequenceHook() {
  * @param {string} moveId — "fulfill_your_vow" | "forge_a_bond" | another progress move
  * @param {Object} parsed — parseIronswornProgressRoll's
  * @param {string|null} actorId — the PC who rolled
+ * @param {{ itemId?: string|null, res?: string|null }} [opts] — `itemId`: the vow Item the gate was asked of
+ *   (sheetRolledVowReading); `res`: the roll's id on the session record (`native-<card id>`,
+ *   recordSheetProgressRoll), what its legacy mark is recorded with (LEGACY-MARK-REACHES-NO-VIEW)
  */
-function payNativeProgressRoll(moveId, parsed, actorId) {
+function payNativeProgressRoll(moveId, parsed, actorId, { itemId = null, res = null } = {}) {
   if (shouldPayFulfilledVow({ moveId, outcome: parsed.outcome })) {
-    // Their copy gets the reward.
-    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId }).catch(err =>
+    // Their copy gets the reward — the vow the gate was asked of, by its id.
+    payFulfilledVowNative(parsed.source, parsed.outcome, { actorId, itemId, res }).catch(err =>
       console.warn(`${MODULE_ID} | native-fulfil consequence failed:`, err?.message ?? err));
   } else if (shouldForgeBond({ moveId, outcome: parsed.outcome })) {
     // BOND-NATIVE-FORGE fix — a Forge a Bond rolled on the vendor sheet
     // used to narrate only; the record kept bonded:false and no legacy.
     // The roller's bond Item names the connection (issue #330 D5).
-    payForgedBondNative(parsed.source, { actorId }).catch(err =>
+    payForgedBondNative(parsed.source, { actorId, res }).catch(err =>
       console.warn(`${MODULE_ID} | native-forge consequence failed:`, err?.message ?? err));
   } else if (parsed.outcome === "miss" && (moveId === "fulfill_your_vow" || moveId === "forge_a_bond")) {
     // A sheet roll's miss gets the recommit the pipeline offers (issue
@@ -7438,7 +7792,7 @@ async function findSheetBondConnection(itemName, actorId = null) {
 // the pipeline forgeABond branch does. Idempotent — an already-bonded
 // connection pays nothing (the bond can only forge once). Exported for unit
 // testing.
-export async function payForgedBondNative(connectionName, { actorId = null } = {}) {
+export async function payForgedBondNative(connectionName, { actorId = null, res = null } = {}) {
   let claim = null;
   try {
     const conn = await import("./entities/connection.js");
@@ -7465,7 +7819,9 @@ export async function payForgedBondNative(connectionName, { actorId = null } = {
     // says the legacy is not yet marked (issue #306 R04 — it was logged, and
     // the card claimed the ticks).
     const ticks  = legacyRewardTicks(target.rank, 0);
-    const legacy = ticks > 0 ? await runLegacyStep("bonds", ticks) : { ok: true };
+    const legacy = ticks > 0
+      ? await runLegacyStep("bonds", ticks, { cause: recordCause({ kind: "move", move: "forge_a_bond", res }), creditedTo: actorId ?? null })
+      : { ok: true };
     await postForgeABondCard(target, ticks, { legacyPending: !legacy.ok }).catch(err =>
       console.warn(`${MODULE_ID} | native-forge card failed:`, err?.message ?? err));
     // A refused legacy, or a box XP award that did not land (issue #309 N06).
@@ -7501,12 +7857,13 @@ const errText = (err) => String(err?.message ?? err ?? "unknown error");
  * A legacy mark as a payoff step (writeLegacyTicks); reports, never throws.
  * Once the ticks land the step is done: a box XP award that did not land
  * rides along as `xpFailures`, a step of its own per PC — re-running the
- * legacy would add its ticks again (issue #309 N06).
+ * legacy would add its ticks again (issue #309 N06). `mark`: the move that
+ * pays it and its roller (LEGACY-MARK-REACHES-NO-VIEW).
  */
-async function runLegacyStep(track, ticks) {
+async function runLegacyStep(track, ticks, mark = {}) {
   let xpFailures;
   try {
-    xpFailures = await writeLegacyTicks(track, ticks);
+    xpFailures = await writeLegacyTicks(track, ticks, mark);
   } catch (err) {
     console.warn(`${MODULE_ID} | ${track} legacy write failed:`, err?.message ?? err);
     return { ok: false, reason: "refused", error: errText(err) };
@@ -7685,13 +8042,26 @@ export async function postPayoffFailureCard({ source, vowName = null, vowId = nu
   });
 }
 
+/**
+ * What made a failed step's write, as its Retry carries it — the session
+ * record's `by` (overhaul 4, D12): a move's `{ move, res }`, `"hand"` or
+ * `"setup"`; null for anything else, or none (RECORD-BY-GAPS: a Retry's
+ * deepen and a rider's mark were recorded without it).
+ */
+function payoffStepBy(by) {
+  if (by === "hand" || by === "setup") return by;
+  if (!by || typeof by !== "object" || typeof by.move !== "string" || !by.move) return null;
+  return { move: by.move, res: typeof by.res === "string" && by.res ? by.res : null };
+}
+
 // What a Retry needs of a failed step — its display fields stay on the card's text.
 function payoffStepRecord(f) {
   switch (f?.step) {
     case "legacy":      return { step: "legacy", track: f.track ?? null, ticks: f.ticks ?? 0 };
     // connectionId: the connection's NPC card, when the vow's link carries it — whose bond the Retry deepens.
     case "deepen":      return { step: "deepen", connectionName: f.connectionName ?? null, marks: f.marks ?? 1,
-      ...(typeof f.connectionId === "string" && f.connectionId ? { connectionId: f.connectionId } : {}) };
+      ...(typeof f.connectionId === "string" && f.connectionId ? { connectionId: f.connectionId } : {}),
+      ...(payoffStepBy(f.by) ? { by: payoffStepBy(f.by) } : {}) };
     case "rewardGrant": return { step: "rewardGrant", pcId: f.pcId ?? null, reward: f.reward ?? null, plan: f.plan ?? null };
     case "rewardUpgrade": return { step: "rewardUpgrade", rewardDescription: f.rewardDescription ?? null };
     case "milestone":   return { step: "milestone", marks: f.marks ?? 1 };
@@ -7709,7 +8079,8 @@ function payoffStepRecord(f) {
     case "momentum":    return { step: "momentum", pcId: f.pcId ?? null, amount: f.amount ?? 1, sessionId: f.sessionId ?? null, award: f.award ?? null };
     case "clocks":      return { step: "clocks", sessionId: f.sessionId ?? null,
       clocks: (Array.isArray(f.clocks) ? f.clocks : []).map(c => ({ _id: c?._id ?? null, name: c?.name ?? null, filled: c?.filled ?? 0, segments: c?.segments ?? null })) };
-    case "rider":       return { step: "rider", rider: f.rider ?? null, track: f.track ?? null, shipActorId: f.shipActorId ?? null };
+    case "rider":       return { step: "rider", rider: f.rider ?? null, track: f.track ?? null, shipActorId: f.shipActorId ?? null,
+      ...(payoffStepBy(f.by) ? { by: payoffStepBy(f.by) } : {}) };
     case "arrival":     return { step: "arrival", locationId: f.locationId ?? null, locationType: f.locationType ?? null, name: f.name ?? null };
     case "site":        return { step: "site", sectorId: f.sectorId ?? null, siteId: f.siteId ?? null, name: f.name ?? null };
     case "uncharted":   return { step: "uncharted", sectorId: f.sectorId ?? null, name: f.name ?? null,
@@ -8052,7 +8423,9 @@ async function runPayoffStep(s, card, copies) {
       // A bond forged by now is offered its roll, as the card's roller's.
       return deepenLinkedConnection(s.connectionName ?? null, Math.max(1, Math.floor(Number(s.marks)) || 1),
         { connectionId: (typeof s.connectionId === "string" && s.connectionId ? s.connectionId : null) ?? linkedConnectionIdOf(copies),
-          actorId: typeof card?.actorId === "string" && card.actorId ? card.actorId : null });
+          actorId: typeof card?.actorId === "string" && card.actorId ? card.actorId : null,
+          // What made it, as the step that failed recorded it (RECORD-BY-GAPS).
+          by: payoffStepBy(s.by) });
     case "reward":
       if (!copies.length) return VOW_GONE;
       return grantLinkedVowReward(card.vowName ?? null, card.outcome ?? null, { actorId: card.actorId ?? null, copies });
@@ -8522,9 +8895,9 @@ async function postDevelopRelationshipCard(plan) {
  * @param {number} [marks]
  * @param {{ itemId?: string|null, askUnnamed?: boolean, post?: Function|null }} [opts] — `post`: what
  *   schedules its card after the move's roll card (the pipeline's), else it posts at once
- * @returns {Promise<"mark"|"pick"|"none"|null>} what it did — null when it
- *   could not act here (no PC, not a GM client); rejects when the mark's
- *   write is refused
+ * @returns {Promise<"mark"|"pick"|"none"|null>} what it did — "none": no open
+ *   vow, or none the gate lets a pick mark (each full); null when it could not
+ *   act here (no PC, not a GM client); rejects when the mark's write is refused
  */
 async function applyReachMilestone(actor, target, marks = 1, { itemId = null, askUnnamed = false, res = null, post = null } = {}) {
   // GM-only: vow Item writes are GM-gated (PERSIST-001), and the result card
@@ -8553,9 +8926,17 @@ async function applyReachMilestone(actor, target, marks = 1, { itemId = null, as
     await markVowProgress(actor, plan.vow.id, ticks, recordCause({ kind: "move", move: "reach_a_milestone", res }));
     await show(() => postReachMilestoneCard(plan.vow, ticks));
   } else if (plan.action === "pick") {
+    // The picker offers only the vows a pick may mark, each asked as its pick
+    // asks the gate (milestonePicker.applyMilestonePick → gatePress): a full
+    // vow was offered and its pick refused, the picker left open (issue #407
+    // BUTTON-OFFERED-THEN-REFUSED). None left: no picker.
+    const can = await offerable("reach_a_milestone",
+      plan.vows.map(v => ({ targetId: v.id ?? null, target: v.name ?? null })), { actorId: actor.id ?? null });
+    const offered = plan.vows.filter((_, i) => can[i]);
+    if (!offered.length) return "none";
     // The marks ride the picker: a won fight's ×2 that falls to the picker
     // (its vow renamed since) marked the picked vow once (issue #326 W43).
-    await show(() => postMilestonePickerCard(plan.vows, actor.id, marks));
+    await show(() => postMilestonePickerCard(offered, actor.id, marks));
   }
   // action "none" → no open vow to mark; the move card's otherEffect already
   // tells the player Reach a Milestone marks vow progress.
@@ -8761,8 +9142,9 @@ export async function postMovePayThePriceCard(actorId = null, moveName = null, r
   // miss included — a defeat that never happened (issue #325 W03).
   const paidFor = typeof moveName === "string" && moveName.trim() ? moveName.trim() : "";
   const qBlock  = paidFor ? `<p><em>${escapeChatHtml(paidFor)}</em></p>` : "";
+  // "As stated before the roll" only where the roller saw it so (issue #404, STAKES-NEVER-SHOWN).
   const priceLine = statedText
-    ? `<p>As stated before the roll: <strong>${escapeChatHtml(result.result)}</strong></p>`
+    ? `<p>${statedPricePreface(stated)}: <strong>${escapeChatHtml(result.result)}</strong></p>`
     : `<p>d100 = <strong>${result.roll}</strong> · ${escapeChatHtml(result.result)}</p>`;
   // The price is paid whether or not its card posts (issue #362 D12, decided
   // — as payChosenPrice's is): a refused card dropped the suffer routes, the
@@ -8995,7 +9377,7 @@ export async function payChosenPrice(price, actor) {
   const paidFor = typeof price.moveName === "string" && price.moveName.trim() ? price.moveName.trim() : "";
   const qBlock  = paidFor ? `<p><em>${escapeChatHtml(paidFor)}</em></p>` : "";
   const priceLine = stated
-    ? `<p>As stated before the roll: <strong>${escapeChatHtml(result.result)}</strong></p>`
+    ? `<p>${statedPricePreface(price)}: <strong>${escapeChatHtml(result.result)}</strong></p>`
     : `<p>d100 = <strong>${result.roll}</strong> · ${escapeChatHtml(result.result)}</p>`;
   await ChatMessage.create({
     content: `<div class="sf-ptp-card"><strong>Pay the Price</strong>${qBlock}${priceLine}${sufferRoutesFooter(result.sufferRoutes)}</div>`,
@@ -9522,6 +9904,15 @@ export function resolveCurrentLocationName(name, campaignState, { siteRecordName
   // Bleakhold. Null when there are none to take off, or nothing else is left.
   const core = journeyWords ? withoutJourneyWords(target) : "";
   const bare = core && core !== target ? core : null;
+  // A name the label begins — as written, or once the name's own leading
+  // article is set aside, as the site ladder takes it (precursorSites
+  // normalizeLabel): "Sunk" begins "The Sunken Vaults". Compared with the
+  // article kept, a bare "Sunk" began no place for the resolver but both
+  // "The Sunken Vaults" and "The Sunken Spire" for the ladder, so nothing
+  // broke the tie and a third destination "Sunk" was recorded (issue #407
+  // BARE-PREFIX-TWO-SITES-PHANTOM). The label keeps its own article: "the
+  // Bleak" is not read as the start of Bleakhold.
+  const begins = (lc, label) => lc.startsWith(label) || lc.replace(/^the\s+/, "").startsWith(label);
   // One name inside the other, as whole words. For a destination, a place's
   // name inside it is that place only as its name and little else.
   const within = (c) => (wholeWordsFit(c.lc, target)
@@ -9530,7 +9921,7 @@ export function resolveCurrentLocationName(name, campaignState, { siteRecordName
     || (!!bare && wholeWordPattern(bare).test(c.lc));
   return pick(c => c.lc === target)
       ?? (siteRecordNames ? byRecordName() : null)
-      ?? pick(c => c.lc.startsWith(target) || (!!bare && c.lc.startsWith(bare)))
+      ?? pick(c => begins(c.lc, target) || (!!bare && begins(c.lc, bare)))
       ?? pick(within)
       ?? null;
 }
@@ -9877,6 +10268,9 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
   // Automatic meter riders — apply immediately. A supply loss while unprepared
   // goes to a picker bound to this move (issue #336 Y19).
   const resolutionId = resolution._id ?? null;
+  // What a rider's track mark was made by, for the session record's `by`
+  // (overhaul 4, D12): this move (RECORD-BY-GAPS).
+  const riderBy = { move: resolution.moveId ?? null, res: resolutionId };
   outcomes.push(...withShip(await applyMeterRiders(automatic, { characterActor, shipActorId, resolutionId })));
 
   // Progress riders: a mark that is the outcome's own — not "you may", not one
@@ -9893,7 +10287,7 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
     if (r.resource === "progress" && !tracks.length) {
       outcomes.push({ rider: r, ok: false, reason: "no-track" });
     } else if (r.resource === "progress" && !r.optional && !r.choiceGroup && tracks.length === 1) {
-      outcomes.push(await applyProgressRider(r, tracks[0]));
+      outcomes.push(await applyProgressRider(r, tracks[0], { by: riderBy }));
     } else {
       promptList.push(r);
     }
@@ -9905,7 +10299,7 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
     outcomes.push(...withShip(await applyMeterRiders(apply.filter(r => r.resource !== "progress"),
       { characterActor, shipActorId, resolutionId })));
     for (const { rider, trackId } of progress ?? []) {
-      outcomes.push(await applyProgressRider(rider, tracks.find(t => t.id === trackId) ?? { id: trackId }));
+      outcomes.push(await applyProgressRider(rider, tracks.find(t => t.id === trackId) ?? { id: trackId }, { by: riderBy }));
     }
   }
 
@@ -9919,17 +10313,19 @@ async function applyMoveConsequenceRiders(resolution, interpretation, campaignSt
  *
  * @param {Object} rider
  * @param {{ id: string, label?: string }} track
+ * @param {{ by?: Object|null }} [opts] — the move it rides, the session record's `by` (D12): kept on a
+ *   refused mark's Retry step
  * @returns {Promise<Object>} the rider's outcome
  */
-async function applyProgressRider(rider, track) {
-  const at = { rider, track: { id: track.id, label: track.label ?? null } };
+async function applyProgressRider(rider, track, { by = null } = {}) {
+  const at = { rider, track: { id: track.id, label: track.label ?? null }, ...(by ? { by } : {}) };
   try {
     // The track as it stands now: it can finish while the prompt is open, or
     // before a Retry (issue #315 S06).
     const current = await getProgressTrack(track.id);
     if (!current) return { ...at, ok: false, reason: "track-gone" };
     if (current.completed) return { ...at, ok: false, reason: "track-done" };
-    const marked = await adjustProgressById(track.id, rider.amount);
+    const marked = await adjustProgressById(track.id, rider.amount, { by });
     if (!marked) return { ...at, ok: false, reason: "track-gone" };
     return { ...at, track: { id: marked.id, label: marked.label }, ok: true };
   } catch (err) {
@@ -9985,7 +10381,7 @@ async function reportRiderOutcomes(outcomes, characterActor) {
 
   const failures = missed.filter(o => o.reason === "refused").map(o => ({
     step: "rider", rider: o.rider, track: o.track ?? null, shipActorId: o.shipActorId ?? null,
-    reason: o.reason, error: o.error ?? null,
+    ...(o.by ? { by: o.by } : {}), reason: o.reason, error: o.error ?? null,
   }));
   if (failures.length) {
     await postPayoffFailureCard({ source: "rider", actorId: characterActor?.id ?? null, failures })
@@ -10031,7 +10427,7 @@ async function retryRiderStep(s, actorId) {
   if (!rider) return { ok: false, reason: "invalid step" };
   if (rider.resource === "progress") {
     if (!s.track?.id) return { ok: false, reason: "invalid step" };
-    const { ok, reason, error } = await applyProgressRider(rider, s.track);
+    const { ok, reason, error } = await applyProgressRider(rider, s.track, { by: payoffStepBy(s.by) });
     // The track the step names by id deleted since, or finished — nothing
     // reopens one: `final`, told once with no Retry. It went on a fresh Retry
     // card each time (issue #364 PAYOFF-RETRY-SUFFER-TARGET-GONE).

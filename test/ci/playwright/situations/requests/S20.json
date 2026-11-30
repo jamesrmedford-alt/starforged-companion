@@ -1,0 +1,27 @@
+{
+ "situation": "S20",
+ "beats": {
+  "summary": {
+   "hash": "0140b97cd2081d980e3ce592",
+   "body": {
+    "model": "claude-haiku-5-5",
+    "max_tokens": 1200,
+    "system": [
+     {
+      "type": "text",
+      "text": "You are the continuity scribe for an Ironsworn: Starforged campaign. You are given one play session as its record: numbered beats, oldest first. A beat's first line is its facts — who acted and the words their player typed, the move and its outcome, what changed on a sheet, what play did, what was established and still stands. Under some is TOLD AS: the narrator's prose for that beat.\n\nWrite the story so far of THIS SESSION for the narrator to hold as background memory: 4-8 sentences, past tense, plain prose.\n- State only what the facts state. TOLD AS may lend wording for what a fact line already says; nothing found only in TOLD AS is an event, a change, an injury, a gain, an arrival, a name or a decision. Where the record shows nothing between two beats, write nothing between them.\n- What a player's line claims about the world is their character's claim, unless an outcome or an established line supports it.\n- Every beat marked LASTING is told.\n- A question asked of the narrator is not an event: nothing happened because one was asked. QUESTIONS are no beats: never cite one, and never tell what an answer said as something that happened.\n- What is STRUCK BY THE TABLE did not happen: never tell it.\n- TOLD AS is the narrator's telling and holds its own colour — the look of a place, a prop, the hook a beat ends on. None of it is an event, and nothing under LET GO is told at all, as an event or as something still waiting.\n- Keep whose things are whose, and use each name as the record writes it — and no other. THE CHARACTERS' SHIP is theirs: its hull and its systems, and the work done on them, are never another ship's.\n- This is narrative memory, not a recap card: do not address the player, do not propose actions, and do not mention dice, moves, momentum or any game mechanic.\n\nReply with JSON only: [{\"text\": \"<one sentence>\", \"because\": [\"<beat number>\", …]}, …] — each sentence with the numbers of the beats it tells. A sentence that rests on no beat is left out."
+     }
+    ],
+    "messages": [
+     {
+      "role": "user",
+      "content": "## THE CHARACTERS' SHIP — their own: its hull, its systems and the work done on them are theirs, never another ship's\n\n- Kobayashi IV docked at Bleakhold Station (Cinder Expanse)\n\n## THE SESSION (oldest first)\n\n[1] Mira Kestrel — the player wrote “What is the raider cutter called?”\nTOLD AS: “\"Cinder Wren,\" the clerk says, before you can ask him twice. He reads it off the berth log like a man glad to be useful. Out past the glass, the cutter lies dark in the ring, name unlit on her hull. One of the dockhands mutters that someone ought to know the lane timings that brought her here. The clerk stops coughing and asks, quietly, who exactly you plan to tell.”\n\n[2] Mira Kestrel — the player wrote “I rest aboard until the next morning.”\nTOLD AS: “Morning on the Kobayashi IV comes as a change in the hum of the ventilators, not in the light. You wake to knuckles on the outer hatch, patient and regular. Through the viewport the cutter still lies dark in the ring, though her berth log has been wiped clean of its last lines. The clerk stands on the dock with a data slate pressed to his chest. \"Your timings,\" he says, low. \"Someone has been asking after them already.\"”\n\n[3] Mira Kestrel — the player wrote “I see to the hull and the systems the cutter's fire damaged, patching the plating and rerouting power where the berth took hits.”\nTOLD AS: “You pull the panel off the damaged conduit and start on the burn-scarred plating. The clerk keeps his post at the hatch, shifting his weight, slate against his chest. \"Water chits,\" he says, and glances down the dock. \"Odd amounts, paid across a broker's counter. That's what the asker wanted timings for.\" Behind him, a dockhand stops hauling and listens. *Seeing the hull sound again would be a Repair.*”\n\n[4] Mira Kestrel — Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend\nTOLD AS: “The work goes slowly. You strip the scorched plating, seat a new conduit, and splice the power run by hand. Solder smoke stings your eyes. Behind you the clerk watches the hatch, not the repair, and the dockhand has quietly gone back to hauling. Whatever the hull will be when you finish, it is not yet that. A shadow crosses the dock lights, and the clerk clears his throat.”\n\nWrite the summary of this session now, as the JSON list asked for."
+     }
+    ],
+    "thinking": {
+     "type": "disabled"
+    }
+   }
+  }
+ }
+}

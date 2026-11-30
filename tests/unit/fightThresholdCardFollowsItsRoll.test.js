@@ -123,7 +123,7 @@ describe('the fight threshold card follows the Enter the Fray it answers (FIGHT-
 
 describe('the card says the roll has not made the fight', () => {
   it('names its button, and offers the way out', () => {
-    const html = buildCombatThresholdHtml({ label: 'Ashen Wake', suggestedRank: 'dangerous', vowNames: ['Find the raiders'], position: 'in_control' });
+    const html = buildCombatThresholdHtml({ label: 'Ashen Wake', suggestedRank: 'dangerous', vows: [{ id: 'v-raiders', name: 'Find the raiders' }], position: 'in_control' });
     expect(html).toContain('⚔ A fight looms — Ashen Wake');
     expect(html).toContain('data-action="sf-enter-fray">⚔ Begin the fight</button>');
     expect(html).toContain('data-action="sf-way-out">🚪 Find another way</button>');

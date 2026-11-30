@@ -1,0 +1,102 @@
+[
+  {
+    "id": "S13",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "journey": "a6",
+      "line": "a7"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S13.request.where",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.request.inPlay",
+        "ok": false,
+        "known": "IN-PLAY-SAYS-THE-ABSENT-ARE-HERE",
+        "shown": true,
+        "detail": "request@line holds /^- In this scene: .*Tamsin Okoro/m: \"…playthrough-sector)\n- Current location: Bleakhold Station (id 0fz60UP3l0cRLv12)\n- In this scene: Kobayashi IV (Ship, id wxlmE0OzBV3njpQh); Tamsin Okoro (Connection, id v0kQrbb4Tok2Vrg1); Bleakhold Station (Settlement, id 0fz60UP3l0…\""
+      },
+      {
+        "id": "S13.record.present",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.facts.present",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S14",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "journey": "a6",
+      "next": "a7"
+    },
+    "staged": true,
+    "notStaged": [],
+    "checks": [
+      {
+        "id": "S14.request.binds",
+        "ok": true,
+        "known": "WHAT-BINDS-KEEPS-OLD-NAMES",
+        "shown": false,
+        "detail": null
+      },
+      {
+        "id": "S14.request.planName",
+        "ok": true,
+        "known": "PLAN-SUBJECT-KEEPS-OLD-NAME",
+        "shown": false,
+        "detail": null
+      },
+      {
+        "id": "S14.request.new",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.request.toldAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.prose.old",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.prose.short",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 4,
+    "broke": 0
+  }
+]

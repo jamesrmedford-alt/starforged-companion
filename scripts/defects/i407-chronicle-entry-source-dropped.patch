@@ -1,0 +1,18 @@
+Defect: the canonical GM's add stores an automatic Chronicle entry with its narration id alone — its narration event (eventId) and the hash of what the scribe was given (sourceHash) are dropped, so neither a strike by event nor a supersede's check has anything to read (CHRONICLE-SUPERSEDED-ENTRY-STAYS, folding CHRONICLE-SOURCE-HASH-UNREAD)
+Tests: tests/unit/chronicleSupersededEntryGoes.test.js
+Catches: the canonical GM stores an automatic entry with its narration event and the hash
+Catches: the re-narration's own entry is written from its beat
+
+diff --git a/src/character/chronicle.js b/src/character/chronicle.js
+--- a/src/character/chronicle.js
++++ b/src/character/chronicle.js
+@@ -344,8 +344,7 @@
+     // …its event on the session record, and the hash of what the scribe was
+     // given (issue #382 slice 4): read by a strike and a supersede. Dropped
+     // here, neither was ever stored (CHRONICLE-SUPERSEDED-ENTRY-STAYS).
+-    ...entrySourceOf(raw),
+-  };
++  };   // DEFECT: the entry's record source is dropped
+ }
+ 
+ /** An automatic entry's record source — its narration event and the hash of what its scribe was given — as it may be stored. */

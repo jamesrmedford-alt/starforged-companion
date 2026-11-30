@@ -1,0 +1,17 @@
+Defect: issue #405 situation S1 — a who-vow's DECIDE NOW names none of the people the story has met, as before the round-8 fix of VOW-WON-BY-A-STRANGER: it asks for "someone the story has met, or a new name" and offers no one, and round 8's vow was won by a stranger (a91)
+Tests: tests/unit/situationWhoVowSworn.test.js
+Catches: its contract holds
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 226b0fd..a1edafc 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -3314,7 +3314,7 @@ export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSub
+     // shown in play before the truth comes out.
+     const met = (Array.isArray(people) ? people : []).map(n => String(n ?? '').trim()).filter(Boolean);
+     const whoOf = (kind, name) => (kind === 'vow' && vowAsksWho(name)
+-      ? ` Its truth names the one behind it — a person, by name: ${met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name` : 'someone the story has met, or a new name'}; a new one is shown in play, by name, before the truth is revealed.`
++      ? ' Its truth names the one behind it — a person, by name: someone the story has met, or a new name.'
+       : '');
+     for (const q of requests) {
+       const seeds = Array.isArray(q.oracleSeeds) && q.oracleSeeds.length ? ` Oracle: ${q.oracleSeeds.join('; ')}.` : '';

@@ -1,0 +1,3251 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "5 of 5 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 5,
+      "done": 5,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [
+      {
+        "client": "player",
+        "text": "User Playthrough Player lacks permission to create Item [iDWWSLzzdo9H8bvM] in parent Actor [8ucnvdp1vo6otSqF] ",
+        "module": false,
+        "known": "PLAYER-CLIENT-ITEM-CREATE-REFUSED"
+      },
+      {
+        "client": "player",
+        "text": "pageerror: User Playthrough Player lacks permission to create Item [iDWWSLzzdo9H8bvM] in parent Actor [8ucnvdp1vo6otSqF]",
+        "module": true,
+        "known": "PLAYER-CLIENT-ITEM-CREATE-REFUSED"
+      }
+    ],
+    "knownFailures": [
+      "PLAYER-CLIENT-ITEM-CREATE-REFUSED"
+    ]
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ho9lyfDQrVodVhfp",
+          "timestamp": 1795964101174
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "peIDaoMe6cLw4cpL",
+          "timestamp": 1795964127850
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-15f24e48",
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-15f24e48",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-15f24e48",
+          "frame": {
+            "location": "security locker aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira idly pokes through the security locker and finds an empty drawer behind the lockbox.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-15f24e48",
+            "updatedAt": 1795964142253,
+            "narrationId": "nar-bf13240e7f12481d"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-15f24e48",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-29 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 2607
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-29 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "KjqBc5ajKdhCQN8v",
+          "timestamp": 1795964134035,
+          "lifecycle": true
+        },
+        {
+          "id": "1kCKyyQqTwNLIf4f",
+          "timestamp": 1795964142257,
+          "narration": {
+            "narrationId": "nar-bf13240e7f12481d"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-15f24e48",
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-15f24e48",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-15f24e48",
+          "frame": {
+            "location": "Tamsin Vey's ledger stall, Hollow Spire docks",
+            "present": [
+              "Mira Kestrel",
+              "Tamsin Vey"
+            ],
+            "situation": "Mira has asked Tamsin Vey to keep a crate of salvage under her stall until Mira returns.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              }
+            ],
+            "question": "will Tamsin Vey keep the crate",
+            "sceneId": "sc-15f24e48",
+            "updatedAt": 1795964165965,
+            "narrationId": "nar-f7e0386005454f91",
+            "previous": {
+              "location": "security locker aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira idly pokes through the security locker and finds an empty drawer behind the lockbox.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-15f24e48",
+              "updatedAt": 1795964142253,
+              "narrationId": "nar-bf13240e7f12481d"
+            },
+            "questionBeats": 0
+          },
+          "truths": [
+            {
+              "id": "tr-d292cb2d",
+              "subject": "Tamsin Vey",
+              "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            },
+            {
+              "id": "tr-9cbcc1c3",
+              "subject": "Tamsin Vey",
+              "fact": "wants a fee for holding the crate and has not yet named it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-15f24e48",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-11-29 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 5309
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-11-29 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "gsCcUBQchTfHE9Sn",
+          "timestamp": 1795964154211
+        },
+        {
+          "id": "LziWCKNDFbG37hiI",
+          "timestamp": 1795964165969,
+          "narration": {
+            "narrationId": "nar-f7e0386005454f91",
+            "playerText": "I step up to Tamsin Vey's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Vey, will you keep this crate of my salvage under your stall until I'm back?\"",
+            "pacedNarrative": true,
+            "suggestedMove": "make_a_connection"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-15f24e48",
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-15f24e48",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": [
+              {
+                "id": "uezmxTIY88qn4aTe",
+                "name": "Tamsin Vey",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "connectionId": "zgQAXxZsotMScZvH",
+                "lost": false
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "hostId": "8ucnvdp1vo6otSqF",
+            "recordId": "zgQAXxZsotMScZvH",
+            "name": "Tamsin Vey",
+            "recordName": "Tamsin Vey",
+            "rank": "dangerous",
+            "bonded": false,
+            "active": true,
+            "ticks": 0,
+            "pronouns": "she/her",
+            "role": "stallholder"
+          }
+        ],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "8ucnvdp1vo6otSqF",
+            "name": "Tamsin Vey",
+            "entityType": "connection"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-15f24e48",
+          "frame": {
+            "location": "Tamsin Vey's ledger stall, Hollow Spire docks",
+            "present": [
+              "Mira Kestrel",
+              "Tamsin Vey",
+              "the neighbouring stallholder"
+            ],
+            "situation": "Tamsin Vey has agreed to keep the crate under her stall, and a neighbouring stallholder is listening in.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "the neighbouring stallholder",
+                "pronouns": "he/him"
+              }
+            ],
+            "question": "will Tamsin Vey keep the crate",
+            "questionAnswered": true,
+            "sceneId": "sc-15f24e48",
+            "updatedAt": 1795964194271,
+            "narrationId": "nar-51a5780d7f504e7f",
+            "previous": {
+              "location": "Tamsin Vey's ledger stall, Hollow Spire docks",
+              "present": [
+                "Mira Kestrel",
+                "Tamsin Vey"
+              ],
+              "situation": "Mira has asked Tamsin Vey to keep a crate of salvage under her stall until Mira returns.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Tamsin Vey",
+                  "pronouns": "she/her"
+                }
+              ],
+              "question": "will Tamsin Vey keep the crate",
+              "sceneId": "sc-15f24e48",
+              "updatedAt": 1795964165965,
+              "narrationId": "nar-f7e0386005454f91",
+              "questionBeats": 0,
+              "previous": {
+                "location": "security locker aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira idly pokes through the security locker and finds an empty drawer behind the lockbox.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-15f24e48",
+                "updatedAt": 1795964142253,
+                "narrationId": "nar-bf13240e7f12481d"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d292cb2d",
+              "subject": "Tamsin Vey",
+              "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            },
+            {
+              "id": "tr-9cbcc1c3",
+              "subject": "Tamsin Vey",
+              "fact": "wants a fee for holding the crate and has not yet named it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            },
+            {
+              "id": "tr-a4528426",
+              "subject": "Tamsin Vey",
+              "fact": "agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set)",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-9f0f56b9",
+              "subject": "Tamsin Vey",
+              "fact": "keeps a ledger, writes entries without tearing pages; will remember the PC's face whether or not the PC returns",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-90a2dcd6",
+              "subject": "neighbouring stallholder",
+              "fact": "a man at the next stall who has been listening to the exchange",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-a55ba969",
+              "subject": "Tamsin Vey",
+              "fact": "Tamsin agrees to keep your crate and becomes a contact you can count on.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-15f24e48",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "JCHt9AvwhW93xP7o",
+              "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+              "type": "relationship",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-51a5780d7f504e7f",
+              "automated": true,
+              "moveId": "make_a_connection"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Vey's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Vey, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Vey's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit. Established and standing Tamsin Vey — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Vey — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Vey — Tamsin agrees to keep your crate and becomes a contact you can count on.",
+              "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Vey's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit. Established and standing Tamsin Vey — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Vey — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Vey — Tamsin agrees to keep your crate and becomes a contact you can count on."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 10249
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "JCHt9AvwhW93xP7o",
+            "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+            "type": "relationship",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "automated": true,
+            "moveId": "make_a_connection"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Vey's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Vey, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Vey's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit. Established and standing Tamsin Vey — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Vey — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Vey — Tamsin agrees to keep your crate and becomes a contact you can count on.",
+            "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Vey's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit. Established and standing Tamsin Vey — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Vey — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Vey — Tamsin agrees to keep your crate and becomes a contact you can count on."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ux0unI8CBQvVrYCV",
+          "timestamp": 1795964186422
+        },
+        {
+          "id": "c7LG6apa9elgOHof",
+          "timestamp": 1795964187364,
+          "move": {
+            "resolutionId": "KReuVsUEUFEuHg0O",
+            "actorId": "BNTqde2AgUymzWUc",
+            "name": "Make a Connection",
+            "statLine": "+heart (2)",
+            "diceLine": "Action: 6 + 2 = 8 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "Connection made. Give them a role and rank.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "jfAijQKXLajIcN6h",
+          "timestamp": 1795964194272,
+          "narration": {
+            "moveId": "make_a_connection",
+            "outcome": "strong_hit",
+            "resolutionId": "KReuVsUEUFEuHg0O",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "playerText": "I step up to Tamsin Vey's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Vey, will you keep this crate of my salvage under your stall until I'm back?\"",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "I4oWsDLiKSzGSe5S",
+          "timestamp": 1795964196698
+        }
+      ]
+    },
+    {
+      "step": "x3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-15f24e48",
+        "locationId": "Rl8exLSp20YjoYAz",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-15f24e48",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "Rl8exLSp20YjoYAz",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": [
+              {
+                "id": "uezmxTIY88qn4aTe",
+                "name": "Tamsin Okoro",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "connectionId": "zgQAXxZsotMScZvH",
+                "lost": false
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "hostId": "8ucnvdp1vo6otSqF",
+            "recordId": "zgQAXxZsotMScZvH",
+            "name": "Tamsin Okoro",
+            "recordName": "Tamsin Okoro",
+            "rank": "dangerous",
+            "bonded": false,
+            "active": true,
+            "ticks": 0,
+            "pronouns": "she/her",
+            "role": "stallholder"
+          }
+        ],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "8ucnvdp1vo6otSqF",
+            "name": "Tamsin Okoro",
+            "entityType": "connection"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-15f24e48",
+          "frame": {
+            "location": "Tamsin Vey's ledger stall, Hollow Spire docks",
+            "present": [
+              "Mira Kestrel",
+              "Tamsin Vey",
+              "the neighbouring stallholder"
+            ],
+            "situation": "Tamsin Vey has agreed to keep the crate under her stall, and a neighbouring stallholder is listening in.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "the neighbouring stallholder",
+                "pronouns": "he/him"
+              }
+            ],
+            "question": "will Tamsin Vey keep the crate",
+            "questionAnswered": true,
+            "sceneId": "sc-15f24e48",
+            "updatedAt": 1795964194271,
+            "narrationId": "nar-51a5780d7f504e7f",
+            "previous": {
+              "location": "Tamsin Vey's ledger stall, Hollow Spire docks",
+              "present": [
+                "Mira Kestrel",
+                "Tamsin Vey"
+              ],
+              "situation": "Mira has asked Tamsin Vey to keep a crate of salvage under her stall until Mira returns.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Tamsin Vey",
+                  "pronouns": "she/her"
+                }
+              ],
+              "question": "will Tamsin Vey keep the crate",
+              "sceneId": "sc-15f24e48",
+              "updatedAt": 1795964165965,
+              "narrationId": "nar-f7e0386005454f91",
+              "questionBeats": 0,
+              "previous": {
+                "location": "security locker aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira idly pokes through the security locker and finds an empty drawer behind the lockbox.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-15f24e48",
+                "updatedAt": 1795964142253,
+                "narrationId": "nar-bf13240e7f12481d"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d292cb2d",
+              "subject": "Tamsin Okoro",
+              "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            },
+            {
+              "id": "tr-9cbcc1c3",
+              "subject": "Tamsin Okoro",
+              "fact": "wants a fee for holding the crate and has not yet named it",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-f7e0386005454f91",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-f7e0386005454f91"
+              ]
+            },
+            {
+              "id": "tr-a4528426",
+              "subject": "Tamsin Okoro",
+              "fact": "agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set)",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-9f0f56b9",
+              "subject": "Tamsin Okoro",
+              "fact": "keeps a ledger, writes entries without tearing pages; will remember the PC's face whether or not the PC returns",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-90a2dcd6",
+              "subject": "neighbouring stallholder",
+              "fact": "a man at the next stall who has been listening to the exchange",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-51a5780d7f504e7f"
+              ]
+            },
+            {
+              "id": "tr-a55ba969",
+              "subject": "Tamsin Okoro",
+              "fact": "Tamsin agrees to keep your crate and becomes a contact you can count on.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-51a5780d7f504e7f",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-15f24e48",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [
+            {
+              "id": "JCHt9AvwhW93xP7o",
+              "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+              "type": "relationship",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-51a5780d7f504e7f",
+              "automated": true,
+              "moveId": "make_a_connection"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person).",
+              "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person)."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 10536
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [
+          {
+            "id": "JCHt9AvwhW93xP7o",
+            "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+            "type": "relationship",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "automated": true,
+            "moveId": "make_a_connection"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person).",
+            "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person)."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "0BdmqlIjF7sV2LjJ",
+          "timestamp": 1795964207666
+        },
+        {
+          "id": "3RUtnxeoO050Vokz",
+          "timestamp": 1795964208528
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-3127c9da",
+        "locationId": "ov35RQnJ5hDxP7OY",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-3127c9da",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "ov35RQnJ5hDxP7OY",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": [
+              {
+                "id": "uezmxTIY88qn4aTe",
+                "name": "Tamsin Okoro",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "connectionId": "zgQAXxZsotMScZvH",
+                "lost": false
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "hostId": "8ucnvdp1vo6otSqF",
+            "recordId": "zgQAXxZsotMScZvH",
+            "name": "Tamsin Okoro",
+            "recordName": "Tamsin Okoro",
+            "rank": "dangerous",
+            "bonded": false,
+            "active": true,
+            "ticks": 0,
+            "pronouns": "she/her",
+            "role": "stallholder"
+          }
+        ],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "8ucnvdp1vo6otSqF",
+            "name": "Tamsin Okoro",
+            "entityType": "connection"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-3127c9da",
+          "frame": {
+            "location": "Bleakhold Station docking concourse",
+            "present": [
+              "Mira Kestrel",
+              "a freight handler"
+            ],
+            "situation": "The Kobayashi IV has docked at Bleakhold Station without trouble, and a freight handler is studying her hull markings.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "the neighbouring stallholder",
+                "pronouns": "he/him"
+              }
+            ],
+            "sceneId": "sc-3127c9da",
+            "updatedAt": 1795964239539,
+            "narrationId": "nar-b6e5f1d309804ea3",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel",
+                "Tamsin Vey",
+                "the neighbouring stallholder"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Tamsin Vey",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "the neighbouring stallholder",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-3127c9da",
+              "updatedAt": 1795964228841
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-91eee4e7",
+              "subject": "freight handler",
+              "fact": "stopped at the Kobayashi IV's lock and read her hull markings on arrival at Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b6e5f1d309804ea3"
+              ]
+            },
+            {
+              "id": "tr-929a5972",
+              "subject": "Bleakhold Station",
+              "fact": "You reach Bleakhold Station without trouble along the known route.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-3127c9da",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+            "narrationId": "nar-f7e0386005454f91"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set)",
+            "narrationId": "nar-51a5780d7f504e7f"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "Tamsin agrees to keep your crate and becomes a contact you can count on.",
+            "narrationId": "nar-51a5780d7f504e7f"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pLefxudgiHhB6QW1",
+              "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "JCHt9AvwhW93xP7o",
+              "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+              "type": "relationship",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-51a5780d7f504e7f",
+              "automated": true,
+              "moveId": "make_a_connection"
+            },
+            {
+              "id": "DMsR6p4c3vbcihHd",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+              "type": "discovery",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit. Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+              "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Mira Kestrel : — Set a Course (+supply), strong hit. Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 15537
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-cY2IlRVgGib8LRFh",
+            "kind": "npcAgenda",
+            "subject": "Tamsin Okoro",
+            "truth": "Tamsin keeps a ledger stall as cover. She is quietly working against the power that controls Hollow Spire's water, and she holds Mira's crate partly for her own use.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pLefxudgiHhB6QW1",
+            "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "JCHt9AvwhW93xP7o",
+            "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+            "type": "relationship",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "automated": true,
+            "moveId": "make_a_connection"
+          },
+          {
+            "id": "DMsR6p4c3vbcihHd",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+            "type": "discovery",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-b6e5f1d309804ea3",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit. Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+            "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). Mira Kestrel : — Set a Course (+supply), strong hit. Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "K4GddYE62I29wESO",
+          "timestamp": 1795964222637
+        },
+        {
+          "id": "tNipGzTVYMmvV6iq",
+          "timestamp": 1795964227893,
+          "move": {
+            "resolutionId": "GpzDdDjZCRSjrAbu",
+            "actorId": "BNTqde2AgUymzWUc",
+            "name": "Set a Course",
+            "statLine": "+supply (5)",
+            "diceLine": "Action: 6 + 5 = 10 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "Arrived, situation favors you. Take +1 momentum.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "LHx4X3YWYBTxNCoK",
+          "timestamp": 1795964227900,
+          "course": {
+            "outcome": "strong_hit",
+            "destination": "Bleakhold Station",
+            "tokenMoved": true
+          }
+        },
+        {
+          "id": "nZRRCgN5W68L3Wgf",
+          "timestamp": 1795964239542,
+          "narration": {
+            "moveId": "set_a_course",
+            "outcome": "strong_hit",
+            "resolutionId": "GpzDdDjZCRSjrAbu",
+            "narrationId": "nar-b6e5f1d309804ea3",
+            "playerText": "I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "ujuVcyAAp1dkUr1A",
+          "timestamp": 1795964240337
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-3127c9da",
+        "locationId": "ov35RQnJ5hDxP7OY",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-3127c9da",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "ov35RQnJ5hDxP7OY",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": [
+              {
+                "id": "uezmxTIY88qn4aTe",
+                "name": "Tamsin Okoro",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "connectionId": "zgQAXxZsotMScZvH",
+                "lost": false
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "hostId": "8ucnvdp1vo6otSqF",
+            "recordId": "zgQAXxZsotMScZvH",
+            "name": "Tamsin Okoro",
+            "recordName": "Tamsin Okoro",
+            "rank": "dangerous",
+            "bonded": false,
+            "active": true,
+            "ticks": 0,
+            "pronouns": "she/her",
+            "role": "stallholder"
+          }
+        ],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "8ucnvdp1vo6otSqF",
+            "name": "Tamsin Okoro",
+            "entityType": "connection"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-3127c9da",
+          "frame": {
+            "location": "aboard the Kobayashi IV, docked at Bleakhold Station",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has raised Tamsin on the comm from her berth while a freight handler watches her ship from the concourse.",
+            "remote": [
+              "Tamsin Okoro"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "the neighbouring stallholder",
+                "pronouns": "he/him"
+              },
+              {
+                "name": "Tamsin Okoro",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-3127c9da",
+            "updatedAt": 1795964265091,
+            "narrationId": "nar-9cfacc2d59984e59",
+            "previous": {
+              "location": "Bleakhold Station docking concourse",
+              "present": [
+                "Mira Kestrel",
+                "a freight handler"
+              ],
+              "situation": "The Kobayashi IV has docked at Bleakhold Station without trouble, and a freight handler is studying her hull markings.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Tamsin Vey",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "the neighbouring stallholder",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-3127c9da",
+              "updatedAt": 1795964239539,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "previous": {
+                "location": "",
+                "present": [
+                  "Mira Kestrel",
+                  "Tamsin Vey",
+                  "the neighbouring stallholder"
+                ],
+                "situation": "",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  },
+                  {
+                    "name": "Tamsin Vey",
+                    "pronouns": "she/her"
+                  },
+                  {
+                    "name": "the neighbouring stallholder",
+                    "pronouns": "he/him"
+                  }
+                ],
+                "sceneId": "sc-3127c9da",
+                "updatedAt": 1795964228841
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-91eee4e7",
+              "subject": "freight handler",
+              "fact": "stopped at the Kobayashi IV's lock and read her hull markings on arrival at Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b6e5f1d309804ea3"
+              ]
+            },
+            {
+              "id": "tr-929a5972",
+              "subject": "Bleakhold Station",
+              "fact": "You reach Bleakhold Station without trouble along the known route.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-5eeac0f1",
+              "subject": "Tamsin Okoro",
+              "fact": "told the PC over the comm that water is short at Hollow Spire this week and not to dawdle",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-9cfacc2d59984e59",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-9cfacc2d59984e59"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-3127c9da",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+            "narrationId": "nar-f7e0386005454f91"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set)",
+            "narrationId": "nar-51a5780d7f504e7f"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "Tamsin agrees to keep your crate and becomes a contact you can count on.",
+            "narrationId": "nar-51a5780d7f504e7f"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pLefxudgiHhB6QW1",
+              "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "JCHt9AvwhW93xP7o",
+              "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+              "type": "relationship",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-51a5780d7f504e7f",
+              "automated": true,
+              "moveId": "make_a_connection"
+            },
+            {
+              "id": "DMsR6p4c3vbcihHd",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+              "type": "discovery",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : “From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"” Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+              "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 17779
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-cY2IlRVgGib8LRFh",
+            "kind": "npcAgenda",
+            "subject": "Tamsin Okoro",
+            "truth": "Tamsin keeps a ledger stall as cover. She is quietly working against the power that controls Hollow Spire's water, and she holds Mira's crate partly for her own use.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pLefxudgiHhB6QW1",
+            "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "JCHt9AvwhW93xP7o",
+            "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+            "type": "relationship",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "automated": true,
+            "moveId": "make_a_connection"
+          },
+          {
+            "id": "DMsR6p4c3vbcihHd",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+            "type": "discovery",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-b6e5f1d309804ea3",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : “From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"” Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+            "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "WC7o1QchxON3JqY9",
+          "timestamp": 1795964258277
+        },
+        {
+          "id": "ztMgsP4iSRkk3kcm",
+          "timestamp": 1795964265092,
+          "narration": {
+            "narrationId": "nar-9cfacc2d59984e59",
+            "playerText": "From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pLefxudgiHhB6QW1",
+        "pendingMove": false,
+        "sceneId": "sc-3127c9da",
+        "locationId": "ov35RQnJ5hDxP7OY",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pLefxudgiHhB6QW1",
+          "pendingMove": false,
+          "sceneId": "sc-3127c9da",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "ov35RQnJ5hDxP7OY",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "BNTqde2AgUymzWUc",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "eCOWoKUn8UEJtCvy",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": [
+              {
+                "id": "uezmxTIY88qn4aTe",
+                "name": "Tamsin Okoro",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "connectionId": "zgQAXxZsotMScZvH",
+                "lost": false
+              }
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "hostId": "8ucnvdp1vo6otSqF",
+            "recordId": "zgQAXxZsotMScZvH",
+            "name": "Tamsin Okoro",
+            "recordName": "Tamsin Okoro",
+            "rank": "dangerous",
+            "bonded": false,
+            "active": true,
+            "ticks": 0,
+            "pronouns": "she/her",
+            "role": "stallholder"
+          }
+        ],
+        "entityCards": [
+          {
+            "id": "n3ECVBGkzn1sQmbi",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "Rl8exLSp20YjoYAz",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "ov35RQnJ5hDxP7OY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          },
+          {
+            "id": "8ucnvdp1vo6otSqF",
+            "name": "Tamsin Okoro",
+            "entityType": "connection"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-3127c9da",
+          "frame": {
+            "location": "aboard the Kobayashi IV, docked at Bleakhold Station",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has raised Tamsin on the comm from her berth while a freight handler watches her ship from the concourse.",
+            "remote": [
+              "Tamsin Okoro"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "Tamsin Vey",
+                "pronouns": "she/her"
+              },
+              {
+                "name": "the neighbouring stallholder",
+                "pronouns": "he/him"
+              },
+              {
+                "name": "Tamsin Okoro",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-3127c9da",
+            "updatedAt": 1795964265091,
+            "narrationId": "nar-9cfacc2d59984e59",
+            "previous": {
+              "location": "Bleakhold Station docking concourse",
+              "present": [
+                "Mira Kestrel",
+                "a freight handler"
+              ],
+              "situation": "The Kobayashi IV has docked at Bleakhold Station without trouble, and a freight handler is studying her hull markings.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "Tamsin Vey",
+                  "pronouns": "she/her"
+                },
+                {
+                  "name": "the neighbouring stallholder",
+                  "pronouns": "he/him"
+                }
+              ],
+              "sceneId": "sc-3127c9da",
+              "updatedAt": 1795964239539,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "previous": {
+                "location": "",
+                "present": [
+                  "Mira Kestrel",
+                  "Tamsin Vey",
+                  "the neighbouring stallholder"
+                ],
+                "situation": "",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  },
+                  {
+                    "name": "Tamsin Vey",
+                    "pronouns": "she/her"
+                  },
+                  {
+                    "name": "the neighbouring stallholder",
+                    "pronouns": "he/him"
+                  }
+                ],
+                "sceneId": "sc-3127c9da",
+                "updatedAt": 1795964228841
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-91eee4e7",
+              "subject": "freight handler",
+              "fact": "stopped at the Kobayashi IV's lock and read her hull markings on arrival at Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b6e5f1d309804ea3"
+              ]
+            },
+            {
+              "id": "tr-929a5972",
+              "subject": "Bleakhold Station",
+              "fact": "You reach Bleakhold Station without trouble along the known route.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-5eeac0f1",
+              "subject": "Tamsin Okoro",
+              "fact": "told the PC over the comm that water is short at Hollow Spire this week and not to dawdle",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-9cfacc2d59984e59",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-9cfacc2d59984e59"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-3127c9da",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage",
+            "narrationId": "nar-f7e0386005454f91"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set)",
+            "narrationId": "nar-51a5780d7f504e7f"
+          },
+          {
+            "where": "the connection Tamsin Okoro",
+            "fact": "Tamsin agrees to keep your crate and becomes a contact you can count on.",
+            "narrationId": "nar-51a5780d7f504e7f"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pLefxudgiHhB6QW1",
+              "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "JCHt9AvwhW93xP7o",
+              "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+              "type": "relationship",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-51a5780d7f504e7f",
+              "automated": true,
+              "moveId": "make_a_connection"
+            },
+            {
+              "id": "DMsR6p4c3vbcihHd",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+              "type": "discovery",
+              "sessionId": "pLefxudgiHhB6QW1",
+              "narrationId": "nar-b6e5f1d309804ea3",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-11-29",
+              "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : “From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"” Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+              "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "chars": 17779
+          }
+        ],
+        "plans": [
+          {
+            "id": "sk-cY2IlRVgGib8LRFh",
+            "kind": "npcAgenda",
+            "subject": "Tamsin Okoro",
+            "truth": "Tamsin keeps a ledger stall as cover. She is quietly working against the power that controls Hollow Spire's water, and she holds Mira's crate partly for her own use.",
+            "question": "",
+            "truthRevealed": false,
+            "status": "active",
+            "clues": [
+              {
+                "id": "c1",
+                "revealed": false
+              },
+              {
+                "id": "c2",
+                "revealed": false
+              },
+              {
+                "id": "c3",
+                "revealed": false
+              }
+            ]
+          }
+        ],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pLefxudgiHhB6QW1",
+            "text": "Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "JCHt9AvwhW93xP7o",
+            "text": "Tamsin Vey agreed to keep Mira Kestrel's crate of salvage under her stall, becoming a dangerous but reliable contact.",
+            "type": "relationship",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-51a5780d7f504e7f",
+            "automated": true,
+            "moveId": "make_a_connection"
+          },
+          {
+            "id": "DMsR6p4c3vbcihHd",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station without trouble, and a docking clerk waved her to a berth without asking about her cargo.",
+            "type": "discovery",
+            "sessionId": "pLefxudgiHhB6QW1",
+            "narrationId": "nar-b6e5f1d309804ea3",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-11-29",
+            "text": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : “I step up to Tamsin Okoro's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Okoro, will you keep this crate of my salvage under your stall until I'm back?\"” The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : “I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.” — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : “From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"” Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there.",
+            "own": "Session 1 — 2026-11-29 What happened A new scene — the session begins (security locker aboard Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — Tamsin Okoro's ledger stall, Hollow Spire docks. Mira Kestrel : Make a Connection (+heart), strong hit — made a connection: Tamsin Okoro (dangerous). A new scene — the characters have reached Bleakhold Station (Bleakhold Station docking concourse). Mira Kestrel : — Set a Course (+supply), strong hit — Momentum 2 → 3 — arrived at Bleakhold Station. Mira Kestrel : Established and standing Tamsin Okoro — runs a ledger stall on the Hollow Spire docks (she/her); the PC is asking her to hold a crate of salvage Tamsin Okoro — agreed to keep the PC's crate of salvage under her stall; now a reliable contact for the PC (rank to be set) Tamsin Okoro — Tamsin agrees to keep your crate and becomes a contact you can count on. Bleakhold Station — You reach Bleakhold Station without trouble along the known route. Corrected by the table A name was changed: Tamsin Okoro (a person). Session summary Mira Kestrel asked Tamsin Okoro, who runs a ledger stall on the Hollow Spire docks, to keep a crate of Mira's salvage under her stall until Mira returned. Tamsin agreed to hold the crate, and she and Mira became a contact Mira can count on. Mira plotted a route to Bleakhold Station and took the Kobayashi IV out from the Hollow Spire docks, arriving there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a4",
+      "did": "accepted the proposed move",
+      "note": "make_a_connection"
+    },
+    {
+      "step": "a5",
+      "did": "accepted the proposed move",
+      "note": "set_a_course"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ho9lyfDQrVodVhfp",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964101174,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "peIDaoMe6cLw4cpL",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795964127850,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "KjqBc5ajKdhCQN8v",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795964134035,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "1kCKyyQqTwNLIf4f",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964142257,
+      "text": "You are in the ship's security locker, which you only ever visit when something has gone wrong, and today nothing has, so you are poking around out of simple nosiness. The locker holds the usual: a rack of sidearms, a lockbox, a mop someone has chosen to store here. You count the sidearms twice and find them agreeable. Behind the lockbox, you find a drawer you have no memory of, and you slide it open with the delicacy of someone defusing a casserole. Inside is nothing, a drawer-shaped emptiness that has plainly been waiting for you to ask. You close it again, and the mop, for its part, offers no comment.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-15f24e48",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "gsCcUBQchTfHE9Sn",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795964154211,
+      "text": "I step up to Tamsin Vey's ledger stall on the Hollow Spire docks and ask her, \"Tamsin Vey, will you keep this crate of my salvage under your stall until I'm back?\"",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "LziWCKNDFbG37hiI",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964165969,
+      "text": "\"Under my stall? Depends what's in it, and whether it ticks.\" Tamsin Vey doesn't look up from her ledger, but her pen stops moving. You set the crate on the counter between you. It is smaller than it looked in your arms, and heavier. She taps a fingernail on the lid, twice, then finally lifts her eyes to yours. \"Fee's the first thing I'll name, and the second is what I'll do if you don't come back.\" *If you want her to say yes, this would be a Make a Connection.*",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "offerReading",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-15f24e48",
+      "suggestedMove": "make_a_connection",
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "ux0unI8CBQvVrYCV",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1795964186422,
+      "text": "↳ Make a Connection — rolled from the offer above",
+      "card": [
+        "offerLine",
+        "forcedMoveId",
+        "forcedReading",
+        "fromOffer",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "c7LG6apa9elgOHof",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964187364,
+      "text": "Make a Connection +heart (2) Action: 6 + 2 = 8 | Challenge: 1, 2 Strong Hit Connection made. Give them a role and rank.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "jfAijQKXLajIcN6h",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964194272,
+      "text": "Tamsin Vey slides the crate off the counter and down behind her stall in one motion. It scrapes once on the deck plating, then goes still. She writes something in her ledger, tears no page, and keeps her eyes on the ink. \"Hold it, I will,\" she says. \"Come back for it, or don't. Either way, I'll know your face.\" She looks up, finally. A man at the next stall has been listening, and has stopped pretending otherwise.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "make_a_connection",
+      "outcome": "strong_hit",
+      "sceneId": "sc-15f24e48",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "I4oWsDLiKSzGSe5S",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964196698,
+      "text": "Mira Kestrel: Added Tamsin Vey",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "0BdmqlIjF7sV2LjJ",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Tamsin Okoro",
+      "timestamp": 1795964207666,
+      "text": "Renamed to Tamsin Okoro",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "x3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "3RUtnxeoO050Vokz",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964208528,
+      "text": "Mira Kestrel: Tamsin Vey renamed to Tamsin Okoro",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "x3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "K4GddYE62I29wESO",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795964222637,
+      "text": "I plot the route to Bleakhold Station and take the Kobayashi IV out from the Hollow Spire docks, setting course there.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "tNipGzTVYMmvV6iq",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964227893,
+      "text": "Set a Course +supply (5) Action: 6 + 5 = 10 | Challenge: 1, 2 Strong Hit Arrived, situation favors you. Take +1 momentum. ⚑ Mark Progress on Vow 🏁 Attempt to Fulfill Vow",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "milestoneSuggestion"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "LHx4X3YWYBTxNCoK",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964227900,
+      "text": "Set a Course resolved Arrived at Bleakhold Station . Course held cleanly (+1 momentum). Token moved to Bleakhold Station .",
+      "card": [
+        "setACourseFeedback",
+        "outcome",
+        "destination",
+        "tokenMoved"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": "strong_hit",
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "nZRRCgN5W68L3Wgf",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964239542,
+      "text": "The dock lights of Bleakhold Station come up steady, and the approach lane is clear. A docking clerk waves you to a berth without asking a single question about your cargo. You note how little curiosity that is. The clamps seat with a clean thud, and the Kobayashi IV goes still. On the concourse, a freight handler is already hauling a cart past your lock. He stops, reads the hull markings, and looks back at you for a long moment.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "set_a_course",
+      "outcome": "strong_hit",
+      "sceneId": "sc-3127c9da",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "ujuVcyAAp1dkUr1A",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964240337,
+      "text": "Mira Kestrel: +1 momentum (now 3)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "WC7o1QchxON3JqY9",
+      "authorId": "rNppeuRNLHLA4eJ1",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1795964258277,
+      "text": "From the Kobayashi IV's berth I raise Tamsin Okoro on the comm. \"Tamsin, it's Mira. I made Bleakhold safely. Keep that crate warm for me.\"",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "ztMgsP4iSRkk3kcm",
+      "authorId": "DyKKqxnhkjNVol8r",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1795964265092,
+      "text": "The comm hisses, then clears. Tamsin's voice comes through flat and unhurried, a pen scratching behind it. \"Warm, is it? It's a crate under a stall, not a stew.\" A pause, and the scratching stops. \"You've got your trouble, I've got mine. Water's short this week, so don't dawdle.\" On the concourse, the freight handler is still by your lock, and he has not looked away.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-3127c9da",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

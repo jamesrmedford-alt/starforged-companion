@@ -78,8 +78,14 @@ The audit prompt (`buildAuditPrompt`) compares that view against what binds in
 the ledger block (`buildLedgerBlock` at `maxTokens: Infinity`; overhaul 2
 §5.8, D15) — THE PLACE (THE SCENE's Place and Ship lines: where the
 characters and their ship are by the table's record), RECORDED IDENTITIES
-(PC + matched-NPC pronouns, 2026-07), WHAT BINDS (the player's, the dice's,
-the GM's, the premise's truths), RETRACTED FACTS (this scene's strikes and,
+(PC + matched-NPC pronouns, 2026-07; the frame's people with no card's, each by
+the name the table uses now and once — issue #407, WHAT-BINDS-KEEPS-OLD-NAMES:
+a frame filed before a rename listed "Tamsin Vey — she/her" beside her card's
+"Tamsin Okoro — she/her"), WHAT BINDS (the player's, the dice's,
+the GM's, the premise's truths — their words in the names the table uses now,
+the store's changes as the narration's prompt read them: `auditCampaignState`
+takes `nameChanges` from the store, and `resolveContradictedTruthId` matches a
+finding's words to a truth as filed or as shown), RETRACTED FACTS (this scene's strikes and,
 since issue #286 B6, the session's earlier scenes' — never a truth the
 X-Card retracted, which `sessionRetractedFacts` leaves out so the removed
 content is not handed back; issue #321 U07), STANDING NOW (binding state),
@@ -150,9 +156,17 @@ one call a narration, and no second re-ask. It runs only on a
 GM, with this audit's setting on (`narrator.js obligationJudgeOn`); a
 narration on a player's key gets neither pass. **The judge-class kinds are
 the ones that passed its measure** (issue #399 D7, D10): [cost], [fight],
-[foe], [oracle], [premise], [price], [unsaid], [whereabouts]
-(`JUDGE_KINDS_ASKED.judge`, on the pooled bar). [dice], [offer], [place] and
-[state] failed it and are "logged": no trip, no call. **No verdict asks
+[foe], [premise], [unsaid] (`JUDGE_KINDS_ASKED.judge`, on the
+judge pass's pooled bar). [dice], [offer], [place] and [state] failed it and
+are "logged": no trip, no call. So are [whereabouts] and [price] since issue
+#404's re-measure (the pools are kept by pass, `judges/pool.json`); the
+audit is still asked about [price]. So is [oracle] since issue #407, retired
+on live verdicts though it passes the labelled set
+(ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the question's
+own words on nearly every yes/no follow-up, and the two flags of the 18 live
+follow-ups judged were both wrong — so an oracle follow-up, its lines
+[oracle], [here], [apparatus], [person] and the scene's, makes no judge call.
+**No verdict asks
 again** (issue #402, change 5; decisions.md → "Issue #402"): every verdict is
 logged — `action: "logged"` — and the draft posts. `JUDGE_KINDS_THAT_ACT` is
 empty for both passes (`judgeMayAct`); a kind is put back there on live
@@ -390,3 +404,10 @@ stays out of narrator memory (it carries no `narratorCard` since issue #399); th
 correction dialog scopes to the card's matched entities and re-renders in
 place; and all API traffic rides `api-proxy.js` per the architecture
 constraint.
+
+### Issue #404 (2026-11-28) — the audit's own kinds log only
+
+- `runConsistencyCheck` holds every finding whose kind `checks.js auditKindMayCard` refuses (`action: 'held'`, logged with `logConsistencyDecision`) — today every audit kind. An obligation's finding still goes through `judgeMayAct`, which no kind may pass (#402 D5). The card machinery is kept for a kind that earns it back on #399 D7's bar.
+- The prompt's RETRACTED FACTS lines are `struckLines` ("NOT SO (struck): …"), and RECORDED IDENTITIES is `identityLines`, one person a line.
+- [apparatus] reads the table's words (`TABLE_TALK`, `GM_TALK`), and `@scene` answers carry it.
+- The logged pronoun check's span (`pronouns.js pronounBreaks`) skips the next sentence's speech attribution when the person kept silent, or another named speaker spoke earlier in the narration.

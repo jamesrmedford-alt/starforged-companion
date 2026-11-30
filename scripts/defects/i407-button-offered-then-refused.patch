@@ -1,0 +1,21 @@
+Defect: a card offers every button its move might make, whatever the gate says of its press — the milestone picker lists a full vow, the won fight's card builds ⚑ for a full vow and 🤝 for someone who is no connection of the roller's (BUTTON-OFFERED-THEN-REFUSED)
+Tests: tests/unit/milestonePicker.test.js tests/unit/cardButtonWiring.test.js tests/unit/pressGate.test.js tests/unit/wonFightUpgradePaysDifference.test.js tests/unit/wonFightNoVowIdCardAsksWhichVow.test.js
+Catches: a full vow is left off the picker
+Catches: is not offered for a person linked to the vow who is no connection
+Catches: is not offered for a vow already full
+Catches: a full vow is offered no milestone
+Catches: a full vow's victory card offers no
+Catches: the victory card keeps the fight's vow id
+
+diff --git a/src/moves/contracts/pressGate.js b/src/moves/contracts/pressGate.js
+--- a/src/moves/contracts/pressGate.js
++++ b/src/moves/contracts/pressGate.js
+@@ -94,7 +94,7 @@
+   const list = Array.isArray(readings) ? readings : [];
+   try {
+     const situation = await situationFor(actorId, campaignState);
+-    return list.map(reading => verdictOn(moveId, situation, reading, false).ok === true);
++    return list.map(() => situation !== undefined);
+   } catch (err) {
+     console.warn(`${MODULE_ID} | the move gate could not be asked what a card may offer — every ${moveId} is offered:`, err?.message ?? err);
+     return list.map(() => true);

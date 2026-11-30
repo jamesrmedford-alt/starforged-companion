@@ -52,7 +52,7 @@ async function press(userId, id, selector, index = 0) {
 
 /** Kira's threshold card, as her Enter the Fray posts it (its actorId is hers — issue #329 X06). */
 const postKirasThreshold = () => gmPosts({
-  content: buildCombatThresholdHtml({ label: 'Raiders', suggestedRank: 'dangerous', vowNames: [] }),
+  content: buildCombatThresholdHtml({ label: 'Raiders', suggestedRank: 'dangerous', vows: [] }),
   flags: { [MODULE_ID]: { combatThresholdCard: true, label: 'Raiders', position: null, actorId: 'pc-kira', resolutionId: 'res-1' } },
 });
 

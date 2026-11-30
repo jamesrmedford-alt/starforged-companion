@@ -1,0 +1,17 @@
+Defect: the audit's RECORDED IDENTITIES name the frame's people as the frame was filed — after a rename, "Tamsin Vey — she/her" beside her card's "Tamsin Okoro — she/her" (WHAT-BINDS-KEEPS-OLD-NAMES)
+Tests: tests/unit/whatBindsInTheNamesNow.test.js tests/unit/situationAuditAfterRename.test.js
+Catches: a person in a frame filed before the rename is listed once, by the name the table uses now
+Catches: its contract holds: the audit after the rename is given her facts and pronouns by her new name
+
+diff --git a/src/factContinuity/consistencyCheck.js b/src/factContinuity/consistencyCheck.js
+--- a/src/factContinuity/consistencyCheck.js
++++ b/src/factContinuity/consistencyCheck.js
+@@ -824,7 +824,7 @@
+   const namesNow = namesNowFor(nameChanges);
+   const inFrame = [...(Array.isArray(frame?.present) ? frame.present : []), ...(Array.isArray(frame?.remote) ? frame.remote : [])];
+   for (const e of pronounsFor(frame?.pronouns, inFrame)) {
+-    const name = namesNow(e.name);
++    const name = e.name;
+     if (listed.has(name.toLowerCase())) continue;
+     listed.add(name.toLowerCase());
+     lines.push(`  ${name} — ${e.pronouns}`);

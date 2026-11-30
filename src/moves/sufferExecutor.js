@@ -91,12 +91,14 @@ const MODULE_ID = "starforged-companion";
  * What caused a suffer's sheet change, for the session record (issue #382):
  * the move whose price it is (`resolutionId`, the Pay the Price path), or the
  * pick made on its suffer card (`sufferCardId`, with the card's move).
- * Rides the write's options (record/sheetWatch.js).
+ * Rides the write's options (record/sheetWatch.js) — the executors' writes,
+ * and the suffer dialog's own (sufferDialog.js runSufferResolution: a pick's
+ * meters, companion health and integrity — RECORD-SHEET-CHANGE-NO-CAUSE).
  *
  * @param {Object} [opts] — the executor's opts
  * @returns {Object} update options
  */
-function sufferCause(opts = {}) {
+export function sufferCause(opts = {}) {
   return recordCause({
     kind: opts.sufferCardId ? "choice" : "move",
     res:  opts.recordRes ?? opts.resolutionId ?? null,
@@ -1229,7 +1231,7 @@ export async function withstandDamage(actor, vehicleItemId, amount, opts = {}) {
     const { getCommandVehicleActorId, changeIntegrity } = await import("../entities/ship.js");
     vehicleActorId = opts.vehicleActorId
       ?? getCommandVehicleActorId(globalThis.game?.settings?.get?.(MODULE_ID, "campaignState") ?? {}) ?? null;
-    res = await withoutSystemNotes(() => changeIntegrity(vehicleActorId, -amount));
+    res = await withoutSystemNotes(() => changeIntegrity(vehicleActorId, -amount, { options: sufferCause(opts) }));
   }
   if (res.reason === "refused") throw new Error(res.error ?? "the world did not save the vehicle's integrity");
   if (!res.ok) {

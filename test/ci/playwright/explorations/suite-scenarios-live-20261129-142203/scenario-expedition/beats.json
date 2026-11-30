@@ -1,0 +1,128 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+    "forced": null,
+    "status": "done",
+    "actions": 8,
+    "steps": [
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "a9",
+      "a10"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a10",
+    "detail": "the dangerous expedition \"The source of the distress call\" was begun at a3 and marked to 2 of 10 boxes, a waypoint explored at a9 (a miss) — and finished (a weak hit), the ship at Source of the Distress Call",
+    "progress": 5,
+    "sinceProgress": 1,
+    "lines": 5,
+    "linesAtProgress": 5,
+    "lastResort": true,
+    "lastResortGivenAt": 3,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 4,
+        "step": "a6"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "undertake_an_expedition",
+        "outcome": "miss"
+      },
+      {
+        "step": "a4",
+        "moveId": "undertake_an_expedition",
+        "outcome": "miss"
+      },
+      {
+        "step": "a5",
+        "moveId": "undertake_an_expedition",
+        "outcome": "miss"
+      },
+      {
+        "step": "a6",
+        "moveId": "undertake_an_expedition",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a9",
+        "moveId": "explore_a_waypoint",
+        "outcome": "miss"
+      },
+      {
+        "step": "a10",
+        "moveId": "finish_an_expedition",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 5,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Where the journey ended",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a11"
+    ],
+    "enteredAt": "a10",
+    "doneAt": "a11",
+    "detail": "the scene question at a11 was answered in 2 sentence(s), and nothing of the answer was written back: \"You have landed the Kobayashi IV in the dust beside the wreck at the source of the distress call, in the Cinder Expanse. You are in the cockpit, and the lights \"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

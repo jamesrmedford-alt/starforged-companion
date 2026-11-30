@@ -228,7 +228,7 @@ describe("a vow fulfilled for a connection already bonded (issue #373 decision 4
     expect(ledger().deepen, "not on the vow's ledger").toBeUndefined();
     const [report] = failCards();
     expect(report, "the GMs are told").toBeTruthy();
-    expect(report.flags[MODULE_ID].steps).toEqual([{ step: "deepen", connectionName: "Sable", marks: 2 }]);
+    expect(report.flags[MODULE_ID].steps).toEqual([{ step: "deepen", connectionName: "Sable", marks: 2, by: { move: "fulfill_your_vow", res: null } }]);
     expect(report.content).toMatch(/Develop Your Relationship/);
     expect(report.content, "the report promises no progress").not.toMatch(/of relationship progress/);
 

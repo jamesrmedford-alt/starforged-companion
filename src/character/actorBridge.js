@@ -612,7 +612,7 @@ function readGrantedRewards(actor) {
  * convention explicit.
  *
  * @param {Actor} actor
- * @returns {Array<{ id, name, rank, progress, ticks, completed, forsaken, isBackground, shared, clock, vowId, linkedConnectionName }>}
+ * @returns {Array<{ id, name, rank, progress, ticks, completed, forsaken, paid, isBackground, shared, clock, vowId, linkedConnectionName }>}
  */
 export function readVows(actor) {
   const items = actor?.items?.contents ?? actor?.items ?? [];
@@ -644,6 +644,12 @@ export function readVows(actor) {
       // stamps on every copy) — a card refusing a closed vow words by it
       // (issue #345 AA51).
       forsaken:     v.flags?.[MODULE_ID]?.forsaken === true,
+      // Its fulfilment paid — the payoff's claim (index.js
+      // payFulfilledVowNative stamps `fulfilPaid` on every copy). A vow ticked
+      // complete by hand on the sheet is closed and not yet paid: its own
+      // sheet roll still pays it (moves/contracts/predicates.js OPEN_VOW,
+      // issue #407 NATIVE-VOW-TICKED-BEFORE-FULFIL).
+      paid:         v.flags?.[MODULE_ID]?.fulfilPaid === true,
       isBackground: i === bgIdx,
       // The shared inciting vow (its copies on every PC): the campaign's first
       // quest. "Is a quest in play?" (session/openThreads.js questVows, issue
@@ -1164,15 +1170,17 @@ export function unreconciledRecordIntegrity(record, sheet) {
  *
  * @param {Actor} shipActor
  * @param {number} value
+ * @param {Object} [options] — the update's options (what caused it, record/sheetWatch.js recordCause)
  * @returns {Promise<number|null>} the value now on the track, or null for a
  *   starship with no STARSHIP asset
  */
-export async function setCommandVehicleIntegrity(shipActor, value) {
+export async function setCommandVehicleIntegrity(shipActor, value, options = undefined) {
   const asset = getCommandVehicleAsset(shipActor);
   if (!asset) return null;
   const track = asset.system.track;
   const after = clamp(Number(value), Number(track.min ?? 0), Number(track.max ?? 5));
-  if (after !== Number(track.value ?? 0)) await staleChecked('setCommandVehicleIntegrity', () => moduleUpdate(asset, { 'system.track.value': after }));
+  // `options`: what caused it, for the session record (record/sheetWatch.js recordCause).
+  if (after !== Number(track.value ?? 0)) await staleChecked('setCommandVehicleIntegrity', () => moduleUpdate(asset, { 'system.track.value': after }, options));
   return after;
 }
 
@@ -2233,12 +2241,17 @@ export async function setBondItemRank(keys = {}, rank) {
  * vow is written to answer (moves/sojournNeed.js) — rides the same write as a
  * module flag: the vow's one link to its card (vowNeedCardId).
  *
+ * `options` ride the create: what swore the vow — the move, the card's
+ * pick — for the session record (record/sheetWatch.js recordCause: its
+ * `vow.sworn` joins its move's beat; RECORD-SHEET-CHANGE-NO-CAUSE).
+ *
  * @param {Actor} actor
  * @param {{ name: string, rank?: string, vowId?: string,
  *           clock?: { max: number } | null, sojournNeedCard?: string }} data
+ * @param {Object} [options] — the create's options
  * @returns {Promise<Item|null>}
  */
-export async function createCharacterVowItem(actor, data) {
+export async function createCharacterVowItem(actor, data, options = undefined) {
   return createCharacterProgressItem(actor, {
     subtype:    "vow",
     name:       data?.name || "Unnamed Vow",
@@ -2257,12 +2270,12 @@ export async function createCharacterVowItem(actor, data) {
           ...(typeof data?.sojournNeedCard === "string" && data.sojournNeedCard ? { sojournNeedCard: data.sojournNeedCard } : {}),
         }
       : null,
-  });
+  }, options);
 }
 
 const VALID_CLOCK_MAX = [4, 6, 8, 10, 12];
 
-async function createCharacterProgressItem(actor, { subtype, name, rank, flagKey, flagValue, clock = null, extraFlags = null }) {
+async function createCharacterProgressItem(actor, { subtype, name, rank, flagKey, flagValue, clock = null, extraFlags = null }, options = undefined) {
   if (!actor) return null;
   const ItemCls = globalThis.Item;
   if (!ItemCls?.create) {
@@ -2303,7 +2316,7 @@ async function createCharacterProgressItem(actor, { subtype, name, rank, flagKey
         system,
         flags:  Object.keys(moduleFlags).length ? { [MODULE_ID]: moduleFlags } : {},
       },
-      { parent: actor, suppressLog: true },
+      { ...(options ?? {}), parent: actor, suppressLog: true },
     ));
     invalidateActorCache(actor.id);
     return item ?? null;

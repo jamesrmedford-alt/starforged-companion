@@ -120,7 +120,7 @@ describe("a stated vehicle price lands on the vehicle the interpreter names (iss
     expect(table.cards(f => f.moveResolution)[0].content).toContain("+edge (2)");
 
     expect(priceCards()).toHaveLength(1);
-    expect(priceCards()[0].content).toContain(`As stated before the roll: <strong>${MISS_LINE}</strong>`);
+    expect(priceCards()[0].content).toContain(`The price: <strong>${MISS_LINE}</strong>`);
     expect(priceCards()[0].flags[MODULE_ID].sufferRoutes).toEqual([{ move: "withstand_damage", amount: 1, vehicleItemId: "bike-1" }]);
     expect(bike.system.track.value).toBe(2);
     expect(shipIntegrity()).toBe(5);
