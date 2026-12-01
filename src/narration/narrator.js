@@ -42,6 +42,7 @@ import { recentImages, pickBeatShape, beatShapeAfter, BEAT_SHAPES, IMAGE_SOURCE_
 import { extractSidecar, normaliseSidecar } from '../factContinuity/sidecarParser.js';
 import { markSeedsUsed, rolledWordsOf } from '../session/sceneSeeds.js';
 import { applySidecar, applySceneFrame, retractNarrations, newNarrationId, fileDiceFact, resolveSubject } from '../factContinuity/ledgers.js';
+import { tellingOf, toldFact, toldAnswerOf, oneAnswered, placeWordsOf, atPlaceIn } from '../factContinuity/oracleTelling.js';
 import { normalisePronounList, pronounsIn, pronounBreaks } from '../factContinuity/pronouns.js';
 import { readRecentOracleResults, dropOracleResultsFor, yesNoAnswerOfCard } from '../oracles/oracleMemory.js';
 import { logNarratorUsage, logConsistencyDecision } from '../pacing/telemetry.js';
@@ -169,10 +170,15 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * narrations, 61 lines, the PC's own ship's two of them contradicting each
  * other. Never throws: a record that cannot be read tells nothing.
  *
+ * An oracle's answer is kept as its follow-up told it (oracleTelling.js). A
+ * YES that put someone at the place the line names, whom no narration since
+ * has brought to the characters, comes back with `answered`: it is told as
+ * TELL [answered], not NOT SO [dice] (issue #410, slice 6 — answeredOwed).
+ *
  * @param {string} line
  * @param {{ source?: Object, own?: string[], sceneId?: string|null }} [opts] — the record to read (default: the
  *   stored pages); the table's own names (meterOwnersOf); the current scene's id
- * @returns {Array<{ subject: string, fact: string }>}
+ * @returns {Array<{ subject: string, fact: string, answered?: { question: string, answer: "YES", one: string, known: string[] } }>}
  */
 export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
   try {
@@ -188,16 +194,26 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
     // Each session's beats, the newest first: a beat's truths with its scene
     // (the same truths as the session's `open.established`, which carries none).
     const told = (session) => (Array.isArray(session?.beats) ? session.beats : []).filter(b => !b?.removed).reverse()
-      .flatMap(b => [...(Array.isArray(b.established) ? b.established : [])].reverse().map(t => ({ t, scene: b.scene ?? null })));
+      .flatMap(b => [...(Array.isArray(b.established) ? b.established : [])].reverse().map(t => ({ t, scene: b.scene ?? null, beat: b })));
+    // Every frame the record holds, in order: the frame each beat began under
+    // (read.js `where` — the narration before it left it so), then the newest.
+    const inOrder = (record?.sessions ?? []).flatMap(session => (Array.isArray(session?.beats) ? session.beats : []).filter(b => !b?.removed));
+    const newest = (record?.sessions ?? []).flatMap(session => session?.scenes ?? []).at(-1)?.last ?? null;
     for (const session of [...(record?.sessions ?? [])].reverse()) {
-      for (const { t, scene } of told(session)) {
+      for (const { t, scene, beat } of told(session)) {
         if (t?.basis !== 'dice') continue;
         if (sceneId && scene === sceneId) continue;
         // As the record's views read it (summaryView.js subjectText): its words, or the name read gave it.
         const subject = typeof t.subject === 'string' ? t.subject.trim()
           : String(t.subject?.text ?? t.subject?.name ?? '').trim();
-        const fact = String(t.fact ?? '').trim();
-        if (!subject || !fact) continue;
+        const whole = String(t.fact ?? '').trim();
+        if (!subject || !whole) continue;
+        // An oracle's answer as its follow-up told it (oracleTelling.js): a
+        // YES that put someone at this place, whom no narration since has
+        // brought to the characters, is owed to the beat whose line names it.
+        const answer = toldAnswerOf(whole);
+        const owed = answer ? answeredOwed({ subject, answer, beat, inOrder, newest }) : null;
+        const fact = owed ? answer.fact : whole;
         if (ownKeys.has(subject.toLowerCase())) continue;
         if ((perSubject.get(subject.toLowerCase()) ?? 0) >= DICE_FACTS_PER_SUBJECT) continue;
         const also = changes.flatMap(c => (same(c?.to, subject) ? [c.about] : same(c?.about, subject) ? [c.to] : []));
@@ -207,7 +223,7 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (seen.has(key)) continue;
         seen.add(key);
         perSubject.set(subject.toLowerCase(), (perSubject.get(subject.toLowerCase()) ?? 0) + 1);
-        facts.push({ subject, fact });
+        facts.push({ subject, fact, ...(owed ? { answered: owed } : {}) });
         if (facts.length >= DICE_FACTS_MAX) return facts;
       }
     }
@@ -216,6 +232,40 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
     console.debug?.(`${MODULE_ID} | narrator: what the dice decided could not be read — none told:`, err?.message ?? err);
     return [];
   }
+}
+
+/**
+ * The one an oracle's YES put at a place, still owed to a beat that goes
+ * there (issue #410, slice 6 — SURVIVOR-DROPPED): who they are in the
+ * question's words, and the frame entries that already named someone at the
+ * place when the answer was told (`known` — the crewman who had come out
+ * before the oracle was asked is not the one the answer speaks of). Null for
+ * a NO, for a question that asks after no one, for a telling whose subject
+ * is not the place the question names, and once a later narration's
+ * fact block has had someone new at that place "present": they have been met,
+ * and the frame and the people's own paths carry them from there.
+ *
+ * @param {{ subject: string, answer: { fact: string, answer: string, question: string }, beat: Object, inOrder: Object[], newest: Object|null }} at
+ * @returns {{ question: string, answer: "YES", one: string, known: string[] }|null}
+ */
+function answeredOwed({ subject, answer, beat, inOrder, newest }) {
+  if (answer.answer !== 'YES') return null;
+  const one = oneAnswered(answer.question);
+  const words = placeWordsOf(subject);
+  if (!one || !words.length) return null;
+  // The telling is about the place the question names ("Cinder Wren: has at
+  // least one survivor aboard"). One told about a person by name ("Teo Varga:
+  // a salvager camped aboard the derelict") has named them: the frame and the
+  // people's own paths carry a named person, and a line that names them is
+  // not a line that goes anywhere.
+  const asked = new Set(placeWordsOf(answer.question));
+  if (!words.every(w => asked.has(w))) return null;
+  const at = inOrder.indexOf(beat);
+  // The frames since: the one this telling left, then each later narration's.
+  const since = [...(at >= 0 ? inOrder.slice(at + 1).map(b => b.where) : []), newest].filter(Boolean);
+  const known = atPlaceIn(since[0] ?? null, words);
+  const met = since.slice(1).some(frame => atPlaceIn(frame, words, { remote: false }).some(e => !known.includes(e)));
+  return met ? null : { question: answer.question, answer: 'YES', one, known };
 }
 
 /** What the line names elsewhere, with the words that trip its judge (issue #393 D6); null for nothing. */
@@ -8241,7 +8291,13 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
   // text is no fact of the beat's — round 10's a75 told a name and "one hand
   // behind all of it", and the plan's whole truth (who runs the raids, why,
   // what he holds, a second name) was filed as the GM's and told by the recap.
-  const filteredSidecar = { ...sidecar, stateChanges: otherChanges };
+  // An oracle's yes or no, and the fact of this block that tells it (issue
+  // #410, slice 6): the telling is filed by the code as what the dice
+  // decided, in its own words (below), so it is no fact of the narrator's.
+  const answered = oracleAnswerOf(ctx);
+  const telling = answered ? tellingOf(answered.question, sidecar.newTruths) : null;
+  const filteredSidecar = { ...sidecar, stateChanges: otherChanges,
+    ...(telling ? { newTruths: sidecar.newTruths.filter((_t, i) => i !== telling.index) } : {}) };
 
   try {
     // Narrator-memory A2 — resolve sidecar subjects against the full
@@ -8313,8 +8369,15 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
     // stakes line a rolled move's outcome delivered (D1: a `result` tag binds
     // nothing; factBasis).
     const filedAt = { narrationId, sessionId: campaignState.currentSessionId ?? null, sceneId: campaignState.currentSceneId ?? null };
-    const answered = oracleAnswerOf(ctx);
-    if (answered) {
+    if (answered && telling) {
+      // The answer as its follow-up told it — who or what, and where — with
+      // the question it answers (oracleTelling.js toldFact). "The oracle
+      // answered YES" named no one, and a scene later the line that went back
+      // aboard was shown no one: 30 askings of 30 (issue #410, slice 6).
+      fileDiceFact(campaignState, { subject: resolveSubject(telling.subject, campaignState, entities), fact: toldFact(telling.fact, answered),
+        source: 'oracle_answer' }, filedAt);
+    } else if (answered) {
+      // A follow-up whose block told nothing of the answer: the answer itself.
       fileDiceFact(campaignState, { subject: { kind: 'text', text: answered.question }, fact: `the oracle answered ${answered.answer}`,
         source: 'oracle_answer' }, filedAt);
     }

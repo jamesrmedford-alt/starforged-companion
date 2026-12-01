@@ -46,9 +46,20 @@ describe('a sample is the request as the module sent it', () => {
     const exported = JSON.parse(fs.readFileSync(path.join(ROOT, 'situations/requests/S24.json'), 'utf8')).beats.aboard.body;
     expect(bodyUnderArm(r, underArm(r, { id: 'as-sent' }, 'exported'))).toEqual(exported);
     // An arm that edits the user message keeps the export's own system blocks.
-    const armed = bodyUnderArm(r, underArm(r, { id: 'x', edits: [{ in: 'user', from: DICE, to: `${DICE} It is still so.` }] }, 'exported'));
+    const armed = bodyUnderArm(r, underArm(r, { id: 'x', edits: [{ in: 'user', from: '## MOVE OUTCOME', to: '## MOVE OUTCOME (as rolled)' }] }, 'exported'));
     expect(armed.system).toEqual(exported.system);
-    expect(armed.messages[0].content).toContain('the oracle answered YES. It is still so.');
+    expect(armed.messages[0].content).toContain('## MOVE OUTCOME (as rolled)');
+  });
+
+  it('a body kept with the measure: an export changes when the fix it measured lands, so the measure keeps what it asked', () => {
+    const dir = path.join(ROOT, 'measures/oracle-yes-told');
+    const kept = JSON.parse(fs.readFileSync(path.join(dir, 'samples/S24-aboard.json'), 'utf8'));
+    const r = requestOfSample({ id: 'S24', body: 'samples/S24-aboard.json' }, { root: ROOT, dir });
+    expect(bodyUnderArm(r, underArm(r, { id: 'as-sent' }, 'S24'))).toEqual(kept.body);
+    // As it was asked: a question and a bare YES, which the export no longer holds.
+    expect(r.user).toContain(DICE);
+    expect(requestOfSample(EXPORTED, { root: ROOT }).user).not.toContain(DICE);
+    expect(() => requestOfSample({ id: 'x', body: 'spec.json' }, { root: ROOT, dir })).toThrow(/holds no body/);
   });
 
   it('a run kept before its prompts were, or a call it does not hold, cannot be asked', () => {
@@ -111,7 +122,7 @@ describe('a spec says what it is to answer, and has an arm that changes nothing'
     expect(specProblems({ ...good, arms: [{ id: 'b', edits: good.arms[1].edits }, { id: 'c', edits: good.arms[1].edits }] })).toEqual([expect.stringContaining('no arm asks the request as it was sent')]);
     expect(specProblems({ ...good, arms: [{ id: 'as-sent' }] })).toEqual([expect.stringContaining('fewer than two arms')]);
     expect(specProblems({ ...good, reads: [{ id: 'r', holds: 'x' }] })).toEqual([expect.stringContaining('/regular expression/')]);
-    expect(specProblems({ ...good, samples: [{ id: 's' }] })).toEqual([expect.stringContaining('neither a situation\'s beat nor a kept run\'s call')]);
+    expect(specProblems({ ...good, samples: [{ id: 's' }] })).toEqual([expect.stringContaining('neither a situation\'s beat, a kept body nor a kept run\'s call')]);
   });
 
   it('a report says so when it is short of D5', () => {
@@ -132,7 +143,7 @@ describe('every kept measure', () => {
     expect(spec.id).toBe(id);
     expect(specProblems(spec)).toEqual([]);
     for (const s of spec.samples) {
-      const request = requestOfSample(s, { root: ROOT });
+      const request = requestOfSample(s, { root: ROOT, dir: path.join(MEASURES, id) });
       for (const a of spec.arms) {
         const armed = underArm(request, a, s.id);
         const edited = (a.edits ?? []).some(e => !e.sample || e.sample === s.id);

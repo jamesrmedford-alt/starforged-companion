@@ -3,7 +3,7 @@
 Made by `node test/ci/playwright/rule-inventory.mjs --write` from the code, the kept long hauls and the reviews' labels; do not edit it.
 What a reader decided for the kinds no code reads is `test/ci/playwright/rules/inventory.json` (issue #410, change 1).
 
-36 kinds of line. A check in code reads 16. Of the other 20: 1 is read by another kind's check, 9 are the only place their request says a fact, 7 say again what the request says elsewhere, and 3 were sent in no kept run.
+37 kinds of line. A check in code reads 17. Of the other 20: 1 is read by another kind's check, 9 are the only place their request says a fact, 7 say again what the request says elsewhere, and 3 were sent in no kept run.
 
 - **check** — A check in code reads the reply and asks again, or logs (class certain or floor).
 - **held-by** — No check of its own; what it tells is read by another kind's check (`by`).
@@ -30,13 +30,13 @@ Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was 
 | [recommit] | logged | nothing | 0 (0) | 0 | unreached |  |  | A situation: a missed Fulfill Your Vow whose recommit is still the player's to choose. |
 | [milestone] | logged | nothing | 10 (8) | 0 | restated — it states no fact: "Tell the headway as the scene has shown it" is an instruction alone | No breach labelled. |  | D2's measure first, as the cheapest: S2's milestone request, fifteen askings with and without; cut if the replies do not differ. |
 | [named] | logged | nothing | 1 (1) | 0 | carrier | Sent once (round 13's a9); its reply wrote the go-between into the plan as asked. CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT is the fault it answers. | Not built: "the reply's plans hold this plan's id" is exact, but one kept sample shows nothing, and issue #410 D3 moves when a who-vow's plan is decided. | Decided with D3 (the culprit at the first milestone): the line is rewritten or goes with that change. |
-| [oracle] | logged | nothing | 10 (10) | 1 | restated — also in the follow-up's own "Mechanical result: d100 = … → YES" | 1 breach labelled (run 20261124-0321's a46: a NO not honoured). The answer told and then dropped by later beats is SURVIVOR-DROPPED (4 of the 5 runs with a yes). Retired from the judge on live verdicts (#407): it tripped on the question's own words. |  | The later beats are a change to what is stored, not a line (issue #410, the oracle's yes kept as someone in the scene). The line itself: D2's measure on S8. |
+| [oracle] | logged | nothing | 10 (10) | 1 | restated — also in the follow-up's own "Mechanical result: d100 = … → YES" | 1 breach labelled (run 20261124-0321's a46: a NO not honoured). The answer told and then dropped by later beats is SURVIVOR-DROPPED (4 of the 5 runs with a yes). Retired from the judge on live verdicts (#407): it tripped on the question's own words. |  | The later beats were a change to what is stored, built in slice 6: the answer is kept as its follow-up told it, and the beat whose line names the place is told TELL [answered], held in code. The line itself: D2's measure on S8. |
 | [premise] | judge | judge and audit: logs only | 6 (3) | 6 | carrier | 6 breaches labelled, all a wound told on a character the sheet holds unhurt — read in code since by [sheet]'s harm check (10 flags on the labelled set, 10 right). No breach labelled of a refusal's other claims. A judge is asked and only logs. |  | None: its one family of breaches is the harm check's. |
 | [offer] | logged | audit: logs only | 107 (10) | 1 | restated — also in the SUGGESTED MOVE block | 1 breach labelled (run 20261124-0321's a4: the journey told, then offered). The closing sentence that offers the move is there in all 107 narrations sent the line. The pre-post judge failed its measure on it; the audit is asked and only logs. |  | D2's measure: a paced request with an offer, with and without the line, each reply read for the move performed. |
 | [overridden] | logged | nothing | 0 (0) | 0 | unreached |  |  | A situation: a soft refusal the GM rolls anyway. |
 | [state] | logged | audit: logs only | 193 (10) | 0 | carrier | TRACK-TOLD-AS-A-BOND held: none of the 163 narrations sent "… a connection, not a bond" tells a bond forged. | A word check for a bond told: 7 flags on those 163, none right — five are the closing offer of Forge a Bond, two are Tamsin's own "A bond,". | None. |
 | [whereabouts] | logged | nothing | 67 (7) | 5 | held-by: [here] | 5 breaches labelled (rounds 6 to 9: the characters walked to another settlement; a connection present at the wrong station). [here]'s check reads all three ways it was broken: the fact block's location, its present, and the prose taking "you" there. |  | D2's measure for the line itself: it says again what [here] says, with who is elsewhere. Cut it, or fold the people into [here]'s line, if the fault rate does not move. |
-| [dice] | logged | nothing | 148 (7) | 1 | restated — also in ESTABLISHED LORE, in the world snapshot | 1 breach labelled (round 6's a77: the cutter a wreck where the dice had her driven off). The pre-post judge failed its measure on it: 21 flags, 3 right. An oracle's yes filed as the dice's and then never shown again is SURVIVOR-DROPPED. |  | With the oracle's: a change to what is stored. The line itself: D2's measure on a kept request that carries one. |
+| [dice] | logged | nothing | 148 (7) | 1 | restated — also in ESTABLISHED LORE, in the world snapshot | 1 breach labelled (round 6's a77: the cutter a wreck where the dice had her driven off). The pre-post judge failed its measure on it: 21 flags, 3 right. An oracle's yes filed as the dice's and then never shown again is SURVIVOR-DROPPED. |  | An oracle's answer no longer rides on this line where it put someone at a place (slice 6: TELL [answered]). The line itself: D2's measure on a kept request that carries one. |
 
 ## The kinds a check in code reads
 
@@ -56,6 +56,7 @@ Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was 
 | [unsaid] | certain | code: asks again | 34 (9) | 1 |
 | [arrival] | certain | code: asks again | 10 (5) | 0 |
 | [here] | certain | code: asks again | 273 (6) | 0 |
+| [answered] | certain | code: asks again | 0 (0) | 0 |
 | [person] | certain | code: asks again | 297 (6) | 0 |
 | [material] | certain | code: asks again | 8 (6) | 0 |
 
@@ -97,6 +98,7 @@ Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was 
 | [arrival] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 2 | 2 | 2 |
 | [here] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 51 | 53 | 41 | 43 | 41 | 44 |
 | [dice] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 28 | 23 | 19 | 22 | 16 | 18 |
+| [answered] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [person] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | 58 | 45 | 45 | 44 | 48 |
 | [material] | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 3 |
 

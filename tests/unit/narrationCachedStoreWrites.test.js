@@ -115,14 +115,17 @@ describe('issue #329 X09 — a narration never applies its facts onto the cached
     await seed(A_SCENE);
     await table.client('pl-1').chat('!oracle yes likely is the dockmaster friendly', { speaker: { actor: 'pc-kira' } });
     await table.settle();
-    // The narration's own fact, and the question with its answer — the dice's (issue #402, change 1a).
+    // The narration's fact about the one the question asks after is its telling of the answer: filed once, as
+    // the dice's, with the question it answers (issues #402 change 1a, #410 slice 6) — and not again as its own.
     const told = (truths) => truths.filter(t => t.source !== 'oracle_answer').map(t => t.fact);
-    const answered = (truths) => truths.filter(t => t.source === 'oracle_answer').map(t => [t.subject?.text, t.basis]);
-    expect(told(world().sceneTruths)).toEqual(['Owes the crew a favour']);
-    expect(answered(world().sceneTruths)).toEqual([['is the dockmaster friendly', 'dice']]);
+    // (The table's d100 is its own here: the scripted fact is filed with whichever answer it gave.)
+    const answered = (truths) => truths.filter(t => t.source === 'oracle_answer').map(t => [t.subject?.text, t.fact.replace(/the oracle's (?:YES|NO) to/, 'the oracle\'s answer to'), t.basis]);
+    const TOLD = [['the dockmaster', 'Owes the crew a favour — the oracle\'s answer to "is the dockmaster friendly"', 'dice']];
+    expect(told(world().sceneTruths)).toEqual([]);
+    expect(answered(world().sceneTruths)).toEqual(TOLD);
     expect(world().sceneFrame?.location).toBe('the loading bay');
-    expect(told(gmCache().sceneTruths)).toEqual(['Owes the crew a favour']);
-    expect(answered(gmCache().sceneTruths)).toEqual([['is the dockmaster friendly', 'dice']]);
+    expect(told(gmCache().sceneTruths)).toEqual([]);
+    expect(answered(gmCache().sceneTruths)).toEqual(TOLD);
   }, 30_000);
 
   // An answer records nothing (known-issues SCENE-ANSWER-NOT-A-CAMERA): the

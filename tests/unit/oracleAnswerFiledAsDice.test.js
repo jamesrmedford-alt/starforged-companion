@@ -12,9 +12,18 @@
  * raider cutter — is named the Cinder Wren (the player)", and the survivor was
  * gone.
  *
- * The code now files the question with its answer, in those words, from the
- * card: no tag and no word test. Replayed here through the real follow-up with
- * a43's own card and reply, then session 3's opening from the record.
+ * The code now files the answer from the card: no tag. Replayed here through
+ * the real follow-up with a43's own card and reply, then session 3's opening
+ * from the record.
+ *
+ * Issue #410, slice 6 (SURVIVOR-DROPPED): what it files is the answer as the
+ * follow-up told it — the first fact of its block whose subject or words
+ * share a telling word with the question, here by its subject, "Cinder Wren"
+ * — with the question it answers: one entry the dice decided, naming who and
+ * where. "The oracle answered YES" named no one, and a scene later the line
+ * that went back aboard was shown no one (measures/oracle-yes-told). A
+ * follow-up whose block tells nothing of the answer files the bare answer, as
+ * before.
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
@@ -59,7 +68,8 @@ const reply = (text) => ({ content: [{ type: 'text', text }], usage: { input_tok
 const actor = (name) => ({ id: `a-${name}`, name, type: 'character', system: { biography: '' } });
 const mira = { active: [{ actor: actor('Mira Kestrel') }], absent: [] };
 const stored = () => game.settings.get(MODULE_ID, 'campaignState');
-const answerTruths = () => (stored().sceneTruths ?? []).filter(t => t.subject?.text === QUESTION);
+const answerTruths = () => (stored().sceneTruths ?? []).filter(t => t.source === 'oracle_answer');
+const TOLD = `at least one crew member survived the disabling of her engine bay and is moving inside the open side lock — the oracle's YES to "${QUESTION}"`;
 
 let journals;
 beforeEach(async () => {
@@ -99,23 +109,35 @@ async function a43() {
   return ChatMessage._created.find(m => m.flags?.[MODULE_ID]?.oracleCardId === CARD.id);
 }
 
-describe('round 10\'s a43: an answered oracle question is filed as the dice decided it (issue #402, change 1a)', () => {
+describe('round 10\'s a43: an answered oracle question is filed as the dice decided it (issues #402 change 1a, #410 slice 6)', () => {
   it('reads the kept run (setup): the reply\'s own fact was the survivor, tagged result', () => {
     expect(A43).toMatch(/something moves inside it: a figure hauling itself along a bulkhead/);
     expect(A43).toContain('"fact": "at least one crew member survived the disabling of her engine bay and is moving inside the open side lock", "from": "result"');
     expect(yesNoAnswerOfCard(CARD)).toEqual({ question: QUESTION, answer: 'YES' });
   });
 
-  it('the question and its answer bind, in those words, stamped with the narration that told them', async () => {
+  it('the answer binds as its follow-up told it, with the question it answers, stamped with the narration that told it', async () => {
     const card = await a43();
+    expect(answerTruths(), 'one entry: the telling, not a question beside it').toHaveLength(1);
     const [truth] = answerTruths();
-    expect(truth).toMatchObject({ fact: 'the oracle answered YES', basis: 'dice', source: 'oracle_answer', retracted: false, sceneId: 'sc-s-2' });
+    expect(truth).toMatchObject({ fact: TOLD, basis: 'dice', source: 'oracle_answer', retracted: false, sceneId: 'sc-s-2', subject: { kind: 'text', text: 'Cinder Wren' } });
     expect(truth.narrationId, 'the follow-up\'s own').toBe(card.flags[MODULE_ID].narrationId);
+    // Filed once: the narrator's own facts do not hold it a second time, as colour.
+    expect((stored().sceneTruths ?? []).filter(t => /crew member survived/.test(t.fact))).toHaveLength(1);
     // On the record, a truth the dice decided, on the follow-up's beat.
     const events = Object.values(sessionPageOf('s-2').flags[MODULE_ID].sessionRecord.events);
     expect(events.find(e => e.k === 'truth.set' && e.ref?.truth === truth.id)).toMatchObject({
-      ref: { nar: truth.narrationId }, d: { fact: 'the oracle answered YES', basis: 'dice', subject: { kind: 'text', text: QUESTION } },
+      ref: { nar: truth.narrationId }, d: { fact: TOLD, basis: 'dice', subject: { kind: 'text', text: 'Cinder Wren' } },
     });
+  });
+
+  it('a follow-up whose block tells nothing of the answer files the answer itself, as before', async () => {
+    apiPost.mockResolvedValue(reply('The channel hisses, and then it is quiet.\n```json\n{"newTruths":[{"subject":"clerk","fact":"keeps her palm on the curled manifest"}],"stateChanges":[]}\n```'));
+    await a43();
+    const [truth] = answerTruths();
+    expect(truth).toMatchObject({ fact: 'the oracle answered YES', basis: 'dice', source: 'oracle_answer', subject: { kind: 'text', text: QUESTION } });
+    // The clerk's fact is the narrator's own, as any other.
+    expect((stored().sceneTruths ?? []).find(t => /curled manifest/.test(t.fact))?.basis).not.toBe('dice');
   });
 
   it('a47: the next session\'s opening is given it in what binds', async () => {
@@ -123,14 +145,16 @@ describe('round 10\'s a43: an answered oracle question is filed as the dice deci
     game.settings._store.set(KEY, { ...stored(), currentSessionId: 's-3', sessionNumber: 3, currentSceneId: null });
     const { userMessage } = await composeOpeningScene(mira, stored(), { draw: () => 50 });
     expect(userMessage).toContain('WHERE THE LAST SESSION STOPPED — session 2\'s record, the table\'s facts:');
-    expect(userMessage).toMatch(/ {2}What binds: [^\n]*Is anyone left alive aboard the Cinder Wren\? — the oracle answered YES \(the dice\)/);
+    expect(userMessage).toContain(`Cinder Wren — ${TOLD} (the dice)`);
+    expect(userMessage).toMatch(/ {2}What binds: [^\n]*Cinder Wren — at least one crew member survived/);
   });
 
   it('the X-Card on the follow-up takes it with the narration', async () => {
     const card = await a43();
     const cs = structuredClone(stored());
     applyXCardToNarratorMemory(cs, { cards: [card] });
-    expect(cs.sceneTruths.filter(t => t.subject?.text === QUESTION && !t.retracted), 'retracted with the narration').toEqual([]);
+    expect(cs.sceneTruths.filter(t => t.source === 'oracle_answer' && !t.retracted), 'retracted with the narration').toEqual([]);
+    expect(cs.sceneTruths.filter(t => t.source === 'oracle_answer'), 'it was there to retract').toHaveLength(1);
   });
 
   it('control: a table oracle and a yes/no asked with no question file nothing', async () => {

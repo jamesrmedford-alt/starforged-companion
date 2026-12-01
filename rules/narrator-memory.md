@@ -114,7 +114,10 @@ layers. This file is the never-break list.
    A newTruth's and a stateChange's `from` ("line", else null — the
    narrator's own colour; "result" is no tag since issue #402's D1: what the
    dice decided the code files itself, `narrator.js moveDiceFacts` /
-   `ledgers.js fileDiceFact`) is normalised in `sidecarParser.js`, asked for
+   `ledgers.js fileDiceFact` — and of a yes/no oracle's follow-up, the one
+   fact that tells its answer, picked by the code and filed as the dice's in
+   the words `oracleTelling.js toldFact` gives it, issue #410 slice 6: the
+   narrator writes no tag for it and cannot choose which fact it is) is normalised in `sidecarParser.js`, asked for
    in `appendSidecarInstruction` (a fact the player's own line states is
    always tagged "line", shown by a worked example whose facts pass the
    floor — the tag is the only way a narrator fact binds), and floored in

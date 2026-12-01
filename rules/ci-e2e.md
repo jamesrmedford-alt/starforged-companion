@@ -1527,9 +1527,10 @@ the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-invent
   A line that is the only carrier of its fact is not cut: the narrator needs the fact.
 - **A kind that leaves the judge for a check in code** loses its judge sentence and its trip
   words in the same commit, and is scored on the labelled set by `lib/judges.mjs` `codeScore`
-  with no call. The kept judge run and the kept depth-2 run still hold its verdicts until the
-  next live measure of each; `tests/unit/judgeMeasure.test.js` and `situationsMeasure.test.js`
-  name what is left out of their replays, and why. No run is bought only to drop them.
+  with no call. No run is bought only for that: until the next live measure of each, the two
+  replay tests (`tests/unit/judgeMeasure.test.js`, `situationsMeasure.test.js`) leave the kind's
+  kept verdicts out of their comparison by name, and say why. ([unsaid]'s were left out so for
+  one commit, and came out with the runs of 2026-12-01.)
 
 ### A measure: kept requests asked with and without a change (issue #410, change 3, D5)
 

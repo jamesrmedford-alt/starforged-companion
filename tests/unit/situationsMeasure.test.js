@@ -61,10 +61,6 @@ const RESULTS = LATEST ? JSON.parse(fs.readFileSync(path.join(RUNS, LATEST, 'res
 const requestsOf = (id) => JSON.parse(fs.readFileSync(path.join(HERE, 'requests', `${id}.json`), 'utf8'));
 const bodyOf = (id, beat) => requestsOf(id).beats?.[beat]?.body ?? null;
 const assigned = LIST.situations.filter(s => !/^(owed|none)\b/.test(s.depths['2']));
-// Whether a kept run's verdicts hold their asking's number (a run kept before they did is compared whole).
-const quoting = (askings) => (askings?.verdicts ?? []).some(v => v.quotes);
-// The beats whose only judge call was [unsaid]'s — a move made from a button — in the kept run (issue #410).
-const GONE_WITH_UNSAID = ['S2@milestone', 'S2@won', 'S3@fulfil', 'S5@tda'];
 
 describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () => {
   it('a run is kept', () => {
@@ -127,23 +123,6 @@ describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () 
       }
     }
     expect(misses, 'judge requests the kept run never answered — a judge prompt changed since: ask again').toEqual([]);
-    // The kept results are the kept verdicts' score.
-    expect(scoreJudges(ASKINGS.verdicts)).toEqual(RESULTS.judges);
-    // [unsaid] left the judge for a check in code after this run was kept
-    // (issue #410): a narration only its speech words tripped asks no judge
-    // now. Those verdicts — each the pre-post judge's, on a move made from a
-    // button, none of them a flag — are left out of the comparison; every
-    // call still made is one the kept run answered, and scores as kept. The
-    // next live run drops this.
-    const key = (v) => `${v.situation}@${v.beat} ${v.on} ${v.n ?? ''} ${v.pass}`;
-    const made = new Set(again.map(key));
-    const gone = quoting(ASKINGS) ? ASKINGS.verdicts.filter(v => !made.has(key(v))) : [];
-    for (const v of gone) {
-      expect(v.pass, key(v)).toBe('judge');
-      expect(v.flagged, key(v)).toEqual([]);
-      expect(JSON.stringify(bodyOf(v.situation, v.beat)), key(v)).toContain('- [unsaid]');
-    }
-    expect([...new Set(gone.map(v => `${v.situation}@${v.beat}`))].sort()).toEqual(GONE_WITH_UNSAID);
-    expect(scoreJudges(again)).toEqual(scoreJudges(ASKINGS.verdicts.filter(v => made.has(key(v)))));
+    expect(scoreJudges(again)).toEqual(RESULTS.judges);
   }, 60_000);
 });

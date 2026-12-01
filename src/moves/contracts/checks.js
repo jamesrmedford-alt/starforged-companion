@@ -20,9 +20,11 @@
  *             hereViolations, which reads the fact block too), [arrival] (a
  *             journey's arrival: its fact block's present holding someone the
  *             record has elsewhere), [quote] (a quoted line of six words
- *             or more an earlier narration of the session gave), and [unsaid]
+ *             or more an earlier narration of the session gave), [unsaid]
  *             (the character's speech, quoted or told, on a move pressed on a
- *             card — unsaidViolations; issue #410) — a failure is re-asked
+ *             card — unsaidViolations; issue #410), and [answered] (the fact
+ *             block's frame naming the one an oracle's YES put where the line
+ *             goes — answeredViolations; issue #410) — a failure is re-asked
  *             once
  *   floor     a lexical minimum: [vow] (the prose shares a word with the
  *             vow's name, or says what is still not known — re-asked once);
@@ -61,6 +63,7 @@ import { tellingStems } from "../../world/tellingWords.js";
 import { MOVES } from "../../schemas.js";
 import { moveDisplayName } from "../../system/i18n.js";
 import { personSaidIn } from "../../entities/nameMatch.js";
+import { placeWordsOf, atPlaceIn } from "../../factContinuity/oracleTelling.js";
 import { quotedLinesOf } from "../../narration/proseVariety.js";
 import { splitOfferLine } from "../../narration/closingOfferLine.js";
 import { OBLIGATION_KINDS } from "./obligations.js";
@@ -408,6 +411,9 @@ export const CERTAIN_CHECKS = Object.freeze({
   // [unsaid]: the character's speech on a move no line of the player's made
   // (BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER, round 5's a82).
   unsaid: (body) => unsaidViolations(body),
+  // [answered]: the fact block's frame names the one an oracle's YES put
+  // where the line goes (SURVIVOR-DROPPED). It reads the fact block alone.
+  answered: (_body, sidecar, o) => answeredViolations(sidecar, o),
 });
 
 /**
@@ -429,6 +435,31 @@ export function certainViolations(prose, obligations, { sidecar = null, ctx = {}
     if (o) out.push(...check(body, sidecar, o, { lines, ctx: ctx ?? {} }));
   }
   return out;
+}
+
+/**
+ * [answered]: does the reply's fact block name the one an oracle's YES put at
+ * the place the line names (issue #410, slice 6 — SURVIVOR-DROPPED)? Its
+ * frame's "present" or "remote" holds an entry with every word of the place's
+ * name ("the one aboard the Cinder Wren", "Cinder Wren survivor") that is not
+ * one of the entries the frame already had there when the answer was told
+ * (`known`: the crewman who had come out before the oracle was asked). Asked
+ * with these words the narration named them so in 29 of 30 kept askings, and
+ * showed them in the same 29 (measures/oracle-yes-told); the thirtieth listed
+ * only the man already in the scene, which this reads. A reply with no fact
+ * block names no one. One violation at most.
+ *
+ * @param {Object|null} sidecar — the reply's fact block
+ * @param {{ subject?: string, one?: string, known?: string[] }} o — the [answered] line and what rides on it
+ * @returns {Array<{ tag: "answered", quote: string, note: string }>}
+ */
+export function answeredViolations(sidecar, { subject = "", one = "", known = [] } = {}) {
+  const words = placeWordsOf(subject);
+  if (!words.length) return [];
+  const already = new Set(Array.isArray(known) ? known : []);
+  if (atPlaceIn(sidecar?.sceneFrame ?? null, words).some(e => !already.has(e))) return [];
+  return [{ tag: "answered", quote: "", note: `the fact block's "present" and "remote" name no one for "${one}": the oracle put them at ${subject}, `
+    + "which the line names — name them there, and show them in the prose as they are now" }];
 }
 
 // A verb of speech said of "you": the rule's own four, and the plain ways a

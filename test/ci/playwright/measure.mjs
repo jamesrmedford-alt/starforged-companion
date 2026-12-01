@@ -46,7 +46,7 @@ if (process.argv.includes("--report")) {
 // Every request, under every arm: an edit that does not apply stops the measure before a call is made.
 const plan = [];
 for (const s of spec.samples) {
-  const request = requestOfSample(s, { root: HERE });
+  const request = requestOfSample(s, { root: HERE, dir });
   for (const a of spec.arms) plan.push({ sample: s.id, arm: a.id, body: bodyUnderArm(request, underArm(request, a, s.id)) });
 }
 const worstOf = (body) => costOf(PRICES[body.model], { input_tokens: Math.ceil(JSON.stringify(body).length / 3), output_tokens: 1500 });

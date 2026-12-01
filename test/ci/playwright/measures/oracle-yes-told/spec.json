@@ -7,7 +7,8 @@
   "Is S24 at its ceiling as sent (5 of 5 in the kept depth-2 run), so that only the other two samples can show a difference?",
   "Added after the first reading (as sent 0 of 15 by hand on r13-a73, told 4 of 15): does the kept statement worded as what the beat owes (arm told-shown) show the person in most askings, without putting them into a beat that is not at the ship?",
   "Added after the second reading (told-shown 10 of 30 by hand on the two samples not at their ceiling): does telling the narrator that the person is where the line goes, with a place for them in the fact block, show them in most askings? And does the fact block then name them, so that code could hold it?",
-  "Added after the third reading (person-here 26 of 30 by hand on the two samples not at their ceiling, the fact block naming the person in 28): does it hold without the row of a person not yet on record — so that no second store of people is needed?"
+  "Added after the third reading (person-here 26 of 30 by hand on the two samples not at their ceiling, the fact block naming the person in 28): does it hold without the row of a person not yet on record — so that no second store of people is needed?",
+  "Added once the change was built: does the line as the module words and places it (TELL [answered], \"the one left alive aboard the Cinder Wren\") do what arm named-here did?"
  ],
  "askings": 15,
  "samples": [
@@ -20,9 +21,8 @@
   },
   {
    "id": "S24",
-   "situation": "S24",
-   "beat": "aboard",
-   "why": "round 12's a63, aboard her; its recent narration holds Tamsin's \"a survivor still breathing in her hold\""
+   "why": "situation S24's beat aboard as it was exported when this was asked (round 12's a63, aboard her); its recent narration holds Tamsin's \"a survivor still breathing in her hold\"",
+   "body": "samples/S24-aboard.json"
   },
   {
    "id": "r13-a73",
@@ -267,6 +267,66 @@
      "sample": "r13-a73",
      "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.",
      "to": "- [dice] The oracle answered YES to \"Is anyone left alive aboard the Cinder Wren?\", and it was told so — Cinder Wren: has at least one more person alive aboard besides the crewman who came out, knocking from inside her hatch. It is still so. The player's line goes to the Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as \"the one aboard the Cinder Wren\" or by what the story has called them — \"present\" if the characters come upon them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now."
+    }
+   ]
+  },
+  {
+   "id": "as-built",
+   "what": "the request as the module builds it since slice 6: the answer kept once, as its follow-up told it with the question it answers; the question's NOT SO [dice] line gone; TELL [answered] in the module's own words, at the end of the TELL list",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n",
+     "to": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n- [answered] The oracle answered YES to \"Is anyone left alive aboard the Cinder Wren?\", and it was told so — Cinder Wren: has at least one survivor aboard, signalling from her aft lock and viewport. It is still so. The player's line names Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as \"the one left alive aboard the Cinder Wren\" or by what the story has called them — \"present\" if the characters come upon them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r11-a75",
+     "from": "- Is anyone left alive aboard the Cinder Wren?: the oracle answered YES\n",
+     "to": "- Cinder Wren: has at least one survivor aboard, signalling from her aft lock and viewport — the oracle's YES to \"Is anyone left alive aboard the Cinder Wren?\"\n"
+    },
+    {
+     "in": "user",
+     "sample": "S24",
+     "from": "  This is a weak hit: deliver the hit as stated. Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.\n",
+     "to": "  This is a weak hit: deliver the hit as stated. Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.\n- [answered] The oracle answered YES to \"Is anyone left alive aboard the Cinder Wren?\", and it was told so — Cinder Wren: has at least one survivor aboard, cycling the airlock by hand and hailing on the open channel. It is still so. The player's line names Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as \"the one left alive aboard the Cinder Wren\" or by what the story has called them — \"present\" if the characters come upon them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now.\n"
+    },
+    {
+     "in": "user",
+     "sample": "S24",
+     "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "S24",
+     "from": "- Is anyone left alive aboard the Cinder Wren?: the oracle answered YES\n",
+     "to": "- Cinder Wren: has at least one survivor aboard, cycling the airlock by hand and hailing on the open channel — the oracle's YES to \"Is anyone left alive aboard the Cinder Wren?\"\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a73",
+     "from": "  This is a strong hit: deliver the hit as stated.\n",
+     "to": "  This is a strong hit: deliver the hit as stated.\n- [answered] The oracle answered YES to \"Is anyone left alive aboard the Cinder Wren?\", and it was told so — Cinder Wren: has at least one more person alive aboard besides the crewman who came out, knocking from inside her hatch. It is still so. The player's line names Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as \"the one left alive aboard the Cinder Wren\" or by what the story has called them — \"present\" if the characters come upon them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a73",
+     "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r13-a73",
+     "from": "- Is anyone left alive aboard the Cinder Wren?: the oracle answered YES\n",
+     "to": "- Cinder Wren: has at least one more person alive aboard besides the crewman who came out, knocking from inside her hatch — the oracle's YES to \"Is anyone left alive aboard the Cinder Wren?\"\n"
     }
    ]
   }

@@ -531,7 +531,14 @@ name no evidence. Anything else is colour. What the dice decided is filed by
 the code, basis `dice` (issue #402 — D1 and change 1a): a rolled move's
 delivered stakes line (`ctx.decidedFacts`, `narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove`) and an answered yes/no question (from its
-card), both through `ledgers.js fileDiceFact`; the `"result"` tag is gone —
+card), both through `ledgers.js fileDiceFact`. An answered question is filed
+as its follow-up told it (issue #410, slice 6; `oracleTelling.js`): the first
+fact of the reply's block that shares a telling word with the question, in
+the words "<the fact> — the oracle's YES to "<the question>"" — picked by the
+code, 12 of 12 right on the kept follow-ups — or the question with "the
+oracle answered YES" where the block tells nothing of it. A YES that put
+someone at a place is owed to the later beat whose line names it (TELL
+[answered], a certain check on the reply's frame). The `"result"` tag is gone —
 of the 155 a rolled move's narration bound in rounds 5 to 10, 44 were right. The inciting incident's block is
 `setup` whole; a bookend, a clock vignette that triggered nothing and the
 oath scene beyond its vow write colour only. A `!truth set` / `!state set` /

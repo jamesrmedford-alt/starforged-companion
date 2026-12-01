@@ -1504,6 +1504,25 @@ Cinder Wren: engines hit and burning; driven off the docking ring with her guns
 silent. A line that takes otherwise for granted does not make it so: tell what
 is there." — its fact said as one sentence (`asSentence`: a delivered stakes
 line keeps its own full stop, DICE-LINE-DOUBLE-STOP, issue #407).
+**TELL `[answered]`** (issue #410, slice 6): an oracle's YES that put someone at
+a place, owed to the beat whose line names it — "The oracle answered YES to
+"Is anyone left alive aboard the Cinder Wren?", and it was told so — Cinder
+Wren: has at least one survivor aboard, … It is still so. The player's line
+names Cinder Wren, where the one the answer put there is: they are in this
+beat. Name them in your fact block, as "the one left alive aboard the Cinder
+Wren" or by what the story has called them — "present" … "remote" … — and show
+them in the prose as they are now." `diceFactsOf` marks the fact `answered`
+(`answeredOwed`): the kept telling read back (`toldAnswerOf`), a YES, a
+question that asks after someone (`oneAnswered`: "Is anyone / someone …", "Are
+there any survivors …" — their handle is the question's own words), and no
+frame since with someone new at the place under "present" — the record's
+frames in order, `known` being who the frame already had there when the
+answer was told. It replaces that fact's NOT SO `[dice]` line; a NO, a
+question that asks after no one, and an answer whose person has been met ride
+as `[dice]`. Certain: `checks.js` `answeredViolations` reads the reply's
+frame, and a reply that names no one new at the place is asked again. As sent
+before, two kept requests showed no one in 30 askings of 30; in these words,
+30 of 30 (`test/ci/playwright/measures/oracle-yes-told`).
 `narrator.js` `diceFactsOf` reads the record (`readRecord({ session:
 'campaign' })`, its names corrected): every session's established truths of
 basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
@@ -2220,12 +2239,19 @@ carries the id of its result card (`cardId`, the hook's own message id), so
 an X-Card on the narration that told it drops it too (issue #345 AA01). An
 answered yes/no question is a fact the dice decided as well (issue #402
 change 1a): the follow-up's sidecar apply, on the canonical GM, files the
-card's question with its answer — "the oracle answered YES", basis `dice`,
-read from the card itself (`oracleMemory.yesNoAnswerOfCard` →
-`ledgers.fileDiceFact`, relayed by card id from a player's own key and
-filed only from that player's card) — stamped with the follow-up narration,
-so it binds, is on the record in that beat, and goes with the narration's
-X-Card. So is a rolled move's delivered stakes line (issue #402, D1): a
+card's answer, basis `dice`, read from the card itself
+(`oracleMemory.yesNoAnswerOfCard` → `ledgers.fileDiceFact`, relayed by card
+id from a player's own key and filed only from that player's card) — stamped
+with the follow-up narration, so it binds, is on the record in that beat, and
+goes with the narration's X-Card. **What it files is the answer as the
+follow-up told it** (issue #410, slice 6 — SURVIVOR-DROPPED;
+`factContinuity/oracleTelling.js`): the first fact of the reply's block whose
+subject or words share a telling word with the question (`tellingOf` — 12 of
+the kept long hauls' 14 yes/no follow-ups wrote one, each a statement of the
+answer), under the narrator's own subject, in the words "<the fact> — the
+oracle's YES to "<the question>"" (`toldFact`): one entry, who and where,
+and no fact of the narrator's a second time. A block that tells nothing of
+the answer files the question with "the oracle answered YES", as before. So is a rolled move's delivered stakes line (issue #402, D1): a
 narration's `ctx.decidedFacts` (`narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove` — the hit on a strong or a weak hit, the miss
 where `priceStated`, none for a Repair hit before its spend or a move with

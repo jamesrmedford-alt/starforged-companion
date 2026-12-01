@@ -20,16 +20,24 @@ const text = (content) => (typeof content === "string" ? content : (content ?? [
 
 /**
  * A sample's request, as the module sent it: an exported situation's body
- * (`{ situation, beat }` — situations/requests/<id>.json, exact), or a kept
- * run's recorded call (`{ run, step, kind }` — its user message and its
- * system prompt put back together from the recording's store; a run kept
- * before issue #402's change 6 holds no prompts and cannot be asked).
+ * (`{ situation, beat }` — situations/requests/<id>.json, exact), a body kept
+ * with the measure (`{ body: "samples/<file>.json" }`, under `dir` — an
+ * export changes when the fix it measured lands, so a measure that asked one
+ * keeps it), or a kept run's recorded call (`{ run, step, kind }` — its user
+ * message and its system prompt put back together from the recording's
+ * store; a run kept before issue #402's change 6 holds no prompts and cannot
+ * be asked).
  *
  * @param {Object} sample
- * @param {{ root: string }} at — test/ci/playwright
+ * @param {{ root: string, dir?: string }} at — test/ci/playwright, and the measure's own folder
  * @returns {{ model: string, system: string, user: string, maxTokens: number|null, body: Object|null }}
  */
-export function requestOfSample(sample, { root }) {
+export function requestOfSample(sample, { root, dir = null }) {
+  if (sample.body) {
+    const body = JSON.parse(fs.readFileSync(path.join(dir ?? root, sample.body), "utf8")).body ?? null;
+    if (!body) throw new Error(`${sample.id}: ${sample.body} holds no body`);
+    return { model: body.model, system: text(body.system), user: text(body.messages?.[0]?.content), maxTokens: body.max_tokens ?? null, body };
+  }
   if (sample.situation) {
     const file = path.join(root, "situations", "requests", `${sample.situation}.json`);
     const body = JSON.parse(fs.readFileSync(file, "utf8")).beats?.[sample.beat]?.body ?? null;
@@ -120,7 +128,7 @@ export function specProblems(spec) {
   for (const s of spec?.samples ?? []) {
     if (!s?.id || samples.has(s.id)) problems.push(`a sample with no id, or one used twice: ${JSON.stringify(s?.id)}`);
     samples.add(s?.id);
-    if (!(s.situation && s.beat) && !(s.run && s.step && s.kind)) problems.push(`sample ${s?.id}: neither a situation's beat nor a kept run's call`);
+    if (!(s.situation && s.beat) && !(s.run && s.step && s.kind) && !s.body) problems.push(`sample ${s?.id}: neither a situation's beat, a kept body nor a kept run's call`);
   }
   if (!samples.size) problems.push("no samples");
   const arms = (spec?.arms ?? []).map(a => a?.id);
@@ -172,7 +180,7 @@ export function measureReport(spec, rows, { usd = 0 } = {}) {
     `${spec.samples.length} sample(s), ${spec.arms.length} arms, ${spec.askings} askings an arm a sample; ${rows.length} replies kept (\`rows.jsonl\`); $${usd.toFixed(2)}.`,
     ...(short ? ["", `**Short of issue #410 D5** (at least ${D5.samples} kept samples from rounds the fix was not written from, ${D5.askings} askings an arm): read it as a lead.`] : []),
     "", "## Samples", "",
-    ...spec.samples.map(s => `- \`${s.id}\` — ${s.situation ? `situation ${s.situation}, beat ${s.beat}` : `${s.run}, ${s.step} (${s.kind.split(">").pop()})`}${s.why ? `: ${s.why}` : ""}`),
+    ...spec.samples.map(s => `- \`${s.id}\` — ${s.body ? `the request kept with the measure (\`${s.body}\`)` : s.situation ? `situation ${s.situation}, beat ${s.beat}` : `${s.run}, ${s.step} (${s.kind.split(">").pop()})`}${s.why ? `: ${s.why}` : ""}`),
     "", "## Arms", "",
     ...spec.arms.map(a => `- \`${a.id}\` — ${a.what ?? ((a.edits ?? []).length ? `${a.edits.length} edit(s)` : "the request as it was sent")}`),
   ];

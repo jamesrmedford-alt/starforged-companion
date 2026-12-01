@@ -57,6 +57,9 @@
  *   [apparatus]  no dice, no sheet number, no outcome's or move's name
  *   [unsaid]     a move pressed on a card, with no line of the player's: no
  *                words for the character (issue #388 #10)
+ *   [answered]   the one an oracle's YES put at the place the line names,
+ *                not yet met: in this beat, named in the fact block and shown
+ *                (issue #410, slice 6)
  *   [material]   a set-piece's rolled words, never written as rolled — as a
  *                name, a label or together (issue #388 #11; the MATERIAL
  *                block's own rule, sceneSeeds.js formatMaterial)
@@ -772,6 +775,26 @@ export const OBLIGATION_KINDS = Object.freeze({
     text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
       + "does not make it so: tell what is there.",
   }),
+  // The one an oracle's YES put at the place the line names (issue #410,
+  // slice 6 — SURVIVOR-DROPPED). "Is anyone left alive aboard the Cinder
+  // Wren?" — YES, and its follow-up told someone alive in there. A scene
+  // later the line went back aboard, the request held "the oracle answered
+  // YES" as NOT SO [dice], and the narration showed no one: 30 askings of 30
+  // on two kept requests (measures/oracle-yes-told, read by hand). A reworded
+  // line moved nothing, nor did a row among the people not yet on record.
+  // These words — the answer as it was told, the one it put there in this
+  // beat, a place for them in the fact block — showed them in 29 of 30, and
+  // the fact block named them in 29: held by its certain check (checks.js
+  // answeredViolations), the place's words and the entries that named someone
+  // there already riding on the line.
+  answered: Object.freeze({
+    list: "TELL", check: "certain",
+    text: ({ subject, fact, answered }) => `The oracle answered ${answered.answer} to "${answered.question}", and it was told so — ${subject}: `
+      + `${asSentence(fact)} It is still so. The player's line names ${subject}, where the one the answer put there is: they are in this beat. `
+      + `Name them in your fact block, as "${answered.one}" or by what the story has called them — "present" if the characters come upon `
+      + "them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now.",
+    carry: ({ subject, answered }) => ({ subject, one: answered.one, known: Array.isArray(answered.known) ? answered.known : [] }),
+  }),
   // A second-person set-piece's character is "you" (issue #389 #4,
   // OPENING-IN-THE-THIRD-PERSON: three of the sixth live round's six openings
   // were told "Mira is counting the water ration…" against their PERSPECTIVE
@@ -1225,7 +1248,9 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
   const personNames = Array.isArray(person?.names) ? [...new Set(person.names.map(n => String(n ?? "").trim()).filter(n => n.length >= 2))] : [];
   const you = () => (personNames.length ? [{ ...line("person", { names: personNames }), names: personNames }] : []);
   // What the dice decided about what the line names: told after the state (issue #389 #2).
-  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact).map(f => line("dice", f));
+  // …and the one an oracle's YES put where the line goes, owed to this beat (issue #410, slice 6).
+  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact)
+    .map(f => (f.answered?.one ? line("answered", f) : line("dice", f)));
   const state = () => stateFacts({ situation, line: said, target: resolution?.moveTarget ?? null, cast })
     .map(fact => line("state", { fact }));
   // A cost chosen after its narration, told here — a beat of play (D10).

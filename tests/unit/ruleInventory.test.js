@@ -2,8 +2,8 @@
  * The rule inventory (issue #410, change 1: a narrator's rule gets a check on
  * the reply, or it goes).
  *
- * Of the 36 kinds of line a narration is given, a check in code read 15 when
- * the inventory was made; the rest were told to the narrator and read by a
+ * Of the 36 kinds of line a narration was given when the inventory was made, a
+ * check in code read 15; the rest were told to the narrator and read by a
  * judge that only logs, or by nothing. The inventory is one row a kind:
  * what reads it, how often the kept long hauls sent it, the breaches the
  * reviews labelled, and — for a kind no code reads — which of four things it
@@ -36,9 +36,10 @@ describe('every kind of line has a row, and the row agrees with the code', () =>
     const coded = Object.keys(OBLIGATION_KINDS).filter(k => ['certain', 'floor'].includes(checkClassOf(k)));
     expect(rows.filter(r => r.disposition === 'check').map(r => r.kind).sort()).toEqual(coded.sort());
     for (const k of coded) expect(!!(CERTAIN_CHECKS[k] || FLOOR_CHECKS[k]), `[${k}] has its check`).toBe(true);
-    // Sixteen: [unsaid] left the judge for a check in code with this inventory.
-    expect(coded).toHaveLength(16);
-    expect(coded).toContain('unsaid');
+    // Seventeen: [unsaid] left the judge for a check in code with this inventory, and
+    // [answered] arrived with its check (slice 6: the one an oracle's YES put where the line goes).
+    expect(coded).toHaveLength(17);
+    expect(coded).toEqual(expect.arrayContaining(['unsaid', 'answered']));
   });
 
   it('a kind held by another names a kind whose check is in code', () => {

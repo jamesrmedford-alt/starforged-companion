@@ -96,17 +96,8 @@ describe(`the kept measure (${LATEST})`, () => {
     }
     // A request the kept run never answered: a prompt changed since — measure again (judges.mjs, live).
     expect(misses, 'stale requests').toEqual([]);
-    // [unsaid] left the judge for a check in code after the kept run (issue
-    // #410): no pass has a sentence for it now, so the replay scores no row of
-    // it, and the kept run's two — the judge's last measure of it, 4 flags,
-    // all right — are left out. Every request made is still one the kept run
-    // answered. The check's own row is scored below, with no call.
-    const { unsaid: judgeUnsaid, ...judgeKept } = RESULTS.score.judge;
-    const { unsaid: _auditUnsaid, ...auditKept } = RESULTS.score.audit;
-    expect(judgeUnsaid).toMatchObject({ asked: true, lines: 20, flags: 4, right: 4, breaches: 4, caught: 4 });
-    expect(JUDGE_KINDS).not.toContain('unsaid');
-    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: { harm: codeScore(entries).harm } })
-      .toEqual({ judge: judgeKept, audit: auditKept, code: RESULTS.score.code });
+    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: codeScore(entries) })
+      .toEqual(RESULTS.score);
   }, 60000);
 
   it('the run replayed is the pool\'s newest, as the module ships', () => {
