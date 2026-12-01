@@ -1,0 +1,427 @@
+{
+ "meta": {
+  "round": "Issue #410, the close-out: four kinds cut, the rank, the go-between trigger, the plans to decide",
+  "commit": "6fe7d00b",
+  "depth2Run": "situations-live-20261201-141624",
+  "depth3Run": "suite-scenarios-live-20261201-152754"
+ },
+ "rows": [
+  {
+   "id": "S1",
+   "title": "A who-vow is sworn, and its first milestone decides who is behind it",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow · not staged: S1.request.met (S1.premise.met)"
+   }
+  },
+  {
+   "id": "S2",
+   "title": "A milestone on a vow with a plan",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S3",
+   "title": "A vow fulfilled from its button",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S4",
+   "title": "A fight the player opens by firing",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-fight"
+   }
+  },
+  {
+   "id": "S5",
+   "title": "A fight ended",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-fight"
+   }
+  },
+  {
+   "id": "S6",
+   "title": "A journey's weak hit with a cost to choose",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-journey"
+   }
+  },
+  {
+   "id": "S7",
+   "title": "A Repair's weak hit, its points unspent, then spent",
+   "depth1": {
+    "status": "known",
+    "text": "held · known: S7.prose.done (REPAIR-NARRATED-AS-HOLDING)"
+   },
+   "depth2": {
+    "status": "known",
+    "text": "held · known: S7.prose.done 5/5"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-repair · known, not shown in this run: S7.prose.done (REPAIR-NARRATED-AS-HOLDING)"
+   }
+  },
+  {
+   "id": "S8",
+   "title": "An oracle's yes or no, then a session break",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S9",
+   "title": "A session break with an unnamed person present",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S10",
+   "title": "A session begun with a clock to advance and a person present",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario with a campaign clock that advances at Begin a Session and a person present — a seed cannot hold a clock, and !clock new is the GM's (the long haul reached it: round 11's a94)"
+   }
+  },
+  {
+   "id": "S11",
+   "title": "A quiet plan whose subject is somewhere else",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario where a person's plan goes quiet while they are elsewhere — a seed cannot hold a plan, the narrator files them (the long haul reached it: round 11's a29–a32)"
+   }
+  },
+  {
+   "id": "S12",
+   "title": "A scene question with a hidden plan in play",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-vow"
+   }
+  },
+  {
+   "id": "S13",
+   "title": "A line that names a connection on another station",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-elsewhere"
+   }
+  },
+  {
+   "id": "S14",
+   "title": "A name corrected, a person renamed",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-elsewhere · not staged: S14.request.binds (S14.premise.truth)"
+   }
+  },
+  {
+   "id": "S15",
+   "title": "A beat in a scene where the narrator has already established things",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S16",
+   "title": "A miss that costs health",
+   "depth1": {
+    "status": "known",
+    "text": "held · known: S16.prose.harm (MISS-HARM-UNTOLD)"
+   },
+   "depth2": {
+    "status": "known",
+    "text": "held · known: S16.prose.harm 1/5"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario whose miss costs health — scenario-fight's fight is a starship's, and its scripted miss cost Withstand Damage (the suite's first live run, 2026-11-28)"
+   }
+  },
+  {
+   "id": "S17",
+   "title": "A clue told while a who-vow's plan is hidden: no name borrowed from the reply format",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario beat after a who-vow is sworn with someone met — a line that searches for who is behind it, read as Gather Information on stakes that promise a name, while its plan is hidden (scenario-vow could add one after its oath); scenario-vow's step toward its vow is a Reach a Milestone, with no stakes"
+   }
+  },
+  {
+   "id": "S18",
+   "title": "An X-Card played on a narration, and the beat after it",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario with an X-Card played on a narration of play and a beat after it that comes back to the removed beat's subject — only the long haul plays the X-Card (its beat 16); no scenario's charter does"
+   }
+  },
+  {
+   "id": "S19",
+   "title": "A session's opening: where the characters are",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-break"
+   }
+  },
+  {
+   "id": "S20",
+   "title": "The session summary after a Repair's weak hit",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario that ends a session — so its summary is made — after a Repair's weak hit whose points are unspent; scenario-repair spends its points and ends no session, and its kept run (the suite's first live run, 2026-11-28) made no summary"
+   }
+  },
+  {
+   "id": "S21",
+   "title": "A chosen complication, told by its own follow-up, not asked again",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-journey"
+   }
+  },
+  {
+   "id": "S22",
+   "title": "A fight's hit before its end: the foe not told beaten",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "held",
+    "text": "held in scenario-fight"
+   }
+  },
+  {
+   "id": "S23",
+   "title": "The consistency audit after a rename: not given the old name as recorded",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "none",
+    "text": "none: depth 2 asks the narrator, and this is the audit's request — the module's own, read at depths 1 and 3; the audit's replies are the judges' measure (judges.mjs), which asks it only its obligation lines"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario with the consistency check on and, in her scene after the rename, a line of play — and an @scene question for the identities: a narration of play writes the frame by her new name, an answer writes none. Every charter turns the audit off (scenario-elsewhere's kept run made no audit call), though scenario-elsewhere stages the fault: after its x3 rename the record keeps \"Mira Kestrel — asked Tamsin Vey to be someone she can return to…\" and the frame \"Tamsin Vey (she/her)\"; its next narration is the journey, which turns the scene"
+   }
+  },
+  {
+   "id": "S24",
+   "title": "An oracle's yes that someone is aboard, a scene turn, then a line that goes aboard",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario where the oracle's yes puts someone aboard a ship, the scene turns, and a line then goes aboard her — scenario-break asks the survivor question and then ends the session; only the long haul has gone aboard (long haul 12's a63)"
+   }
+  },
+  {
+   "id": "S25",
+   "title": "A who-vow fulfilled before any milestone was narrated",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: a scenario that fills a who-vow's track from a card's ⚑ and fulfils it with no Reach a Milestone narrated — scenario-vow narrates its milestone"
+   }
+  },
+  {
+   "id": "S26",
+   "title": "An X-Card played on a narration, an unrelated beat, then the question about the removed subject",
+   "depth1": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth2": {
+    "status": "held",
+    "text": "held"
+   },
+   "depth3": {
+    "status": "owed",
+    "text": "owed: the long haul's charter variant with an unrelated beat after the X-Card (issue #410 D7) — no scenario plays the X-Card"
+   }
+  }
+ ],
+ "longHaul": null
+}

@@ -1,0 +1,155 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Meet someone and make them a connection",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a3",
+      "a4",
+      "a5"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a5",
+    "detail": "Tamsin Vey is a dangerous connection held by Mira Kestrel; its bond Item reads 0 ticks; make_a_connection was rolled and there is still one card",
+    "progress": 0,
+    "sinceProgress": 3,
+    "lines": 2,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a5",
+        "moveId": "make_a_connection",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Interruption: the GM renames the connection's card",
+    "forced": null,
+    "status": "done",
+    "actions": 0,
+    "steps": [
+      "x3"
+    ],
+    "enteredAt": "a5",
+    "doneAt": "x3",
+    "detail": "Tamsin Vey is now Tamsin Okoro; no vow is linked to that card",
+    "progress": 0,
+    "sinceProgress": 0,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "interrupted": true
+  },
+  {
+    "id": "e4",
+    "n": 4,
+    "session": 1,
+    "title": "Travel to Bleakhold Station",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a6"
+    ],
+    "enteredAt": "x3",
+    "doneAt": "a6",
+    "detail": "the ship is at Bleakhold Station, its token on the pin",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a6",
+        "moveId": "set_a_course",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e5",
+    "n": 5,
+    "session": 1,
+    "title": "Raise her on the comm",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a7"
+    ],
+    "enteredAt": "a6",
+    "doneAt": "a7",
+    "detail": "the line at a7 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

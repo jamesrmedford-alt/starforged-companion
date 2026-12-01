@@ -15,7 +15,8 @@
 //   user     a pattern its user message holds
 //   after    another beat: the first match after that beat's call
 //   before   another beat: the last match before that beat's call
-//   nth      the nth match (1 = the first)
+//   nth      the nth match (1 = the first); a narration asked again in its
+//            step (a check's re-ask) is one match, read at its first asking
 //
 // A beat with no selector is not a depth-3 beat. A situation is reached when
 // every selected beat is found; one that is not says which beat was not, and
@@ -87,8 +88,16 @@ export function findBeats(sit, recording) {
     if (sel.after && (from === null || from === undefined)) { found[b.id] = null; continue; }
     let seen = 0;
     let at = null;
+    let counted = null;
     for (let i = (from ?? -1) + 1; i < xs.length; i += 1) {
       if (!meets(xs[i], sel)) continue;
+      // A narration the module asked for again — a check's re-ask: the same
+      // step, the same call — is the same beat's, not the next match. The
+      // suite of 2026-12-01 asked its first milestone twice (its plan named a
+      // job, not a person), and "the second milestone" read the re-ask.
+      const narration = `${xs[i].step}|${xs[i].kind}`;
+      if (narration === counted) continue;
+      counted = narration;
       seen += 1;
       if (seen === (sel.nth ?? 1)) { at = i; break; }
     }

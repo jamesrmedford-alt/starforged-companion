@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "charter": "scenario-expedition",
+  "mode": "live",
+  "questions": [
+    "After [scene], [place], [oracle] and [dice] were cut from every narration's request: do all ten scenarios still pass, beat by beat?",
+    "Does a scene's first narration still open where the characters are, now told by the scene's head alone?",
+    "scenario-break: is the oracle's answer still told as given, with no line saying it twice?",
+    "scenario-vow: with the closing paragraph naming every plan to decide, is the vow's plan decided at its first milestone and nothing else decided by mistake?"
+  ],
+  "startedAt": "2026-12-01T15:43:41.281Z",
+  "finishedAt": "2026-12-01T15:49:40.132Z",
+  "commit": "6fe7d00b24b89238b3fbc0ed12d89018e9348b89",
+  "versions": {
+    "foundry": "13.351",
+    "system": "foundry-ironsworn 1.28.4",
+    "module": "1.1.1",
+    "browser": "chromium 158.0.8127.36"
+  },
+  "models": {
+    "player": {
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "maxTokens": 6000
+    },
+    "module": [
+      "claude-sonnet-5-5",
+      "claude-haiku-5-5"
+    ]
+  },
+  "prices": {
+    "asOf": "2026-11-23",
+    "notes": "Standard rates, read from Anthropic's price list on the date above. A cache write is charged at 1.25 times input when it is kept five minutes and twice input when it is kept an hour, by the split the response reports (lib/budget.mjs); a write that does not say is priced as an hour's. Haiku 5.5 costs five times these rates on a prompt over 100,000 tokens; the module's prompts are a few thousand.",
+    "usdPerMillionTokens": {
+      "claude-opus-5-5": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2
+      },
+      "claude-sonnet-5-5": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1
+      },
+      "claude-haiku-5-5": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01
+      }
+    }
+  },
+  "settings": {
+    "narrationEnabled": true,
+    "narratorSessionSummary": true,
+    "sessionLogAutoWrite": true,
+    "factContinuity.enabled": true,
+    "factContinuity.ledgerInContext": true,
+    "factContinuity.sceneFrame": true,
+    "factContinuity.consistencyCheck": false,
+    "autoSeedStarship": false,
+    "autoSeedConnection": false,
+    "factContinuity.shipPositioning": true,
+    "factContinuity.shipAutoMoveOnCourse": true,
+    "factContinuity.shipTokenEnabled": true,
+    "factContinuity.shipTokenSnapRadius": 1,
+    "recapGmOnly": false
+  },
+  "gm": {
+    "draftHolder": "none"
+  },
+  "classification": "not-exercised",
+  "because": "2 of 3 beats were not exercised — more than a quarter, so the run is not counted (the first: beat 2, not reached in 8 actions — the formidable expedition \"Source of the clipped distress call\" stands at 1 of 10 boxes, a waypoint explored at a13 (a miss); the expedition is still open)",
+  "playerStopped": "every beat has been walked",
+  "goal": {
+    "status": "walked",
+    "reason": "1 of 3 beats done, 0 failed, 2 not exercised",
+    "beats": {
+      "beats": 3,
+      "done": 1,
+      "failed": 0,
+      "notExercised": 2
+    },
+    "checks": {
+      "made": 164,
+      "violated": 0
+    },
+    "ledger": {
+      "facts": 0,
+      "recalled": 0,
+      "inPart": 0,
+      "carriedUnasked": 0,
+      "lost": 0,
+      "refused": 0,
+      "notProbed": 0,
+      "notPlanted": 0,
+      "probesAsked": 0,
+      "probesCounted": 0,
+      "probesRecalled": 0,
+      "probesInPart": 0,
+      "bands": {
+        "near": 0,
+        "mid": 0,
+        "far": 0
+      },
+      "refusals": 0
+    },
+    "scripted": [],
+    "interruptions": []
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "knownFailures": [],
+    "errors": 0,
+    "uncaught": [],
+    "refused": []
+  },
+  "budget": {
+    "caps": {
+      "actions": 15,
+      "calls": 60,
+      "minutes": 10,
+      "usd": 1.5
+    },
+    "stopped": null,
+    "actions": 15,
+    "calls": 55,
+    "minutes": 5.92,
+    "usd": 0.3833,
+    "inFlightUsd": 0,
+    "byRole": {
+      "player": {
+        "calls": 15,
+        "usd": 0.1262,
+        "input": 35868,
+        "output": 4291,
+        "cacheRead": 41370,
+        "cacheWrite": 2955
+      },
+      "module": {
+        "calls": 40,
+        "usd": 0.2571,
+        "input": 96650,
+        "output": 8767,
+        "cacheRead": 153395,
+        "cacheWrite": 10079
+      }
+    }
+  },
+  "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/suite-scenarios-live-20261201-152754/scenario-expedition node explore.mjs"
+}

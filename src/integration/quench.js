@@ -12421,7 +12421,10 @@ function registerPromptContractTests(quench) {
 
       function lacks(request, name, label) {
         const section = findSection(request.system, name) ?? findSection(request.user, name);
-        assert.isNull(section, `${label}: the request should not carry ${name}`);
+        // The section's own words are in the failure: a LAST SESSION here is read from the world's
+        // Session Log, which other batches write to — one CI run carried it in all ten bare-world
+        // requests and passed again unchanged (known-issues QUENCH-BARE-WORLD-CARRIES-LAST-SESSION).
+        assert.isNull(section, `${label}: the request should not carry ${name}${section ? ` — it reads: ${String(section.text).slice(0, 400)}` : ""}`);
       }
 
       /** Run a mode and return the narrator request it sent (the last one whose user message has its marker). */
