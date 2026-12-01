@@ -61,13 +61,14 @@ const depth3 = summary ? { ...summary, results: (summary.results ?? []).map((r) 
   return { ...r, situations: situationsOfRun(charter?.situations, { recording, marks: readIf(path.join(out, "observer.json"))?.marks ?? [] }, LIST) };
 }) } : null;
 
-// The long haul.
+const rows = reportRows(LIST, { depth1, depth2, depth3 });
+
+// The long haul, and of its new faults how many these depths flagged beforehand.
 const lh = arg("--long-haul");
-const longHaul = lh ? longHaulRow({ name: path.basename(lh), run: readIf(path.join(lh, "run.json")), faults: readIf(path.join(lh, "new-faults.json")) }) : null;
+const longHaul = lh ? longHaulRow({ name: path.basename(lh), run: readIf(path.join(lh, "run.json")), faults: readIf(path.join(lh, "new-faults.json")), rows }) : null;
 
 let commit = null;
 try { commit = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).trim(); } catch { commit = null; }
-const rows = reportRows(LIST, { depth1, depth2, depth3 });
 const meta = { round: arg("--round"), commit, depth2Run, depth3Run: suiteDir ? path.basename(suiteDir) : null };
 const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..*$/, "").replace("T", "-");
 const dir = path.join(HERE, "situations", "reports");

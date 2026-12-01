@@ -89,16 +89,27 @@ export function reportRows(list, { depth1 = null, depth2 = null, depth3 = null }
  * The long haul's row (D5: it runs once depths 1 to 3 pass): its ledger, and
  * its new faults — each `{ id, title, situation }`, `situation` the one that
  * should have caught it or "none: add one" (rules/ci-e2e.md).
+ *
+ * And the depth tests' hit rate (issue #410, change 4): of those faults, how
+ * many a situation flagged beforehand — its row in this report, the depths
+ * run before the long haul, broke or showed a known fault at some depth
+ * (`rows`: reportRows'). It was 1 of 11 over rounds 12 and 13. A situation
+ * that names the fault and held at every depth did not flag it. `flagged` is
+ * null where no rows were given.
  */
-export function longHaulRow({ run = null, faults = null, name = null } = {}) {
+export function longHaulRow({ run = null, faults = null, name = null, rows = null } = {}) {
   if (!run) return null;
   const ledger = run.goal?.ledger ?? null;
   const list = Array.isArray(faults) ? faults : null;
-  const caught = list ? list.filter(f => f?.situation && !/^none\b/.test(String(f.situation))).length : null;
+  const named = (f) => f?.situation && !/^none\b/.test(String(f.situation));
+  const caught = list ? list.filter(named).length : null;
+  const showed = new Set((Array.isArray(rows) ? rows : [])
+    .filter(r => ["depth1", "depth2", "depth3"].some(d => r?.[d]?.status === "broke" || r?.[d]?.status === "known")).map(r => r.id));
   return {
     name, ledger: ledger ? { facts: ledger.facts ?? 0, recalled: ledger.recalled ?? 0, lost: ledger.lost ?? 0 } : null,
     faults: list ? list.length : null, hadASituation: caught,
-    unlisted: list ? list.filter(f => !f?.situation || /^none\b/.test(String(f.situation))).map(f => f.id) : null,
+    unlisted: list ? list.filter(f => !named(f)).map(f => f.id) : null,
+    flagged: list && Array.isArray(rows) ? list.filter(f => named(f) && showed.has(String(f.situation))).map(f => f.id) : null,
   };
 }
 
@@ -120,7 +131,9 @@ export function renderSituationsReport(rows, { longHaul = null, meta = {} } = {}
   if (longHaul) {
     out.push("## The long haul", "");
     out.push(`${longHaul.name ?? "The run"}: ${longHaul.ledger ? `${longHaul.ledger.recalled} of ${longHaul.ledger.facts} facts recalled, ${longHaul.ledger.lost} lost` : "no ledger"}; `
-      + (longHaul.faults === null ? "its new faults not yet listed (new-faults.json)." : `${longHaul.faults} new fault(s), ${longHaul.hadASituation} with a situation that should have caught it${longHaul.unlisted?.length ? `; none for ${longHaul.unlisted.join(", ")} — add one each` : ""}.`), "");
+      + (longHaul.faults === null ? "its new faults not yet listed (new-faults.json)." : `${longHaul.faults} new fault(s), ${longHaul.hadASituation} with a situation that should have caught it${longHaul.unlisted?.length ? `; none for ${longHaul.unlisted.join(", ")} — add one each` : ""}.`)
+      // The depth tests' hit rate (issue #410, change 4).
+      + (Array.isArray(longHaul.flagged) && longHaul.faults ? ` The depth tests' hit rate: ${longHaul.flagged.length} of ${longHaul.faults} flagged beforehand by a situation that broke or showed a known fault${longHaul.flagged.length ? ` (${longHaul.flagged.join(", ")})` : ""}.` : ""), "");
   }
   return `${out.join("\n")}\n`;
 }

@@ -1580,6 +1580,21 @@ measure).
   with none adds a situation to the list (the list is the long haul's memory). The round's
   report counts them: `node test/ci/playwright/situations-report.mjs --long-haul <run folder>`.
   The share with a situation should fall round on round.
+- **The report gives the depth tests' hit rate** (issue #410, change 4): of the long haul's new
+  faults, how many a situation flagged beforehand — its row broke, or showed a known fault, at
+  some depth before the long haul ran. A situation that names the fault and held everywhere did
+  not flag it. It was 1 of 11 over rounds 12 and 13; quote it in the review.
+- **The review's template** (issue #410, change 4) — `review-notes.md` has, beside the table of
+  fixes under test:
+  1. **Faults a player would meet that no fix under test covers** — a section of its own, read
+     for on the transcript before the fixes are. A review written fix by fix finds what it was
+     looking for: round 8's sigil (a48) and round 13's closing scene that turned a scanner
+     contact into a person (a90) were each in a cold read and in no review.
+  2. **Every cold-read point, answered or listed as open** — one row a point of `cold-read.md`:
+     a known-issues row, "not a fault" with the reason, or "open". None is dropped.
+  3. **The run's class said for what it is.** "Pass" means the charter was walked and the
+     arithmetic was right. It reads no sentence of narration: the prose is the scorecard's
+     (`node test/ci/playwright/prose-score.mjs`) and the reader's.
 - **A kept run keeps its requests' system prompts**, each section's text once: the recording's
   `systemSections` (by hash) and each exchange's `system` (its sections' ids, in order) —
   `lib/claude.mjs splitSections`, `sectionId`, `systemPromptOf`. A replay kept a call's user turn
