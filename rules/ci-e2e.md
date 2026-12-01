@@ -1482,6 +1482,27 @@ next number.
   round (`situations/reports/`); depth 3 is read again from the suite's evidence with the list as
   it is now, and a known fault is said as the run showed it — there, or not shown in this run.
 
+### The prose scorecard: every kept long haul by one rule (issue #410, change 4)
+
+A run's class, its mechanics checks and its ledger read cards, sheets and keywords. None reads a
+sentence of narration: rounds 7, 8, 12 and 13 are "pass" with faults a player would meet. The
+prose scorecard counts what the table read, from a kept run's `replay.json` and `transcript.md`
+alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.mjs`).
+
+- **Write it again whenever a long haul is kept:** `node test/ci/playwright/prose-score.mjs --write`
+  (no Foundry, no key). `tests/unit/proseScore.test.js` fails while
+  `explorations/prose-scorecard.md` is not what the command writes.
+- **A review opens with its run's row, beside the rows before it.** A figure is a count to start
+  reading from: the review reads the steps it lists.
+- **A new measure is held to a hand reading before it is kept.** Each measure there was checked
+  against issue #410's reading of rounds 6 to 13, and the test pins that reading. A rule that
+  cannot match the reading stays a lead, said so in its column ("no word shared"), or is left to
+  the reviewer.
+- **Read by hand each round, counted by nothing:** whether an oracle's "yes" is shown again,
+  whether a vow's culprit was met before the reveal, whether an X-Card's removed image returns.
+- **"Pass" is not a verdict on the prose.** It says the charter was walked, the arithmetic was
+  right and no ledger keyword went missing.
+
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 
 - **A fix lands with a test over kept-run data that fails without it**, recorded in
