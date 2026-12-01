@@ -223,6 +223,21 @@
       "variants": [
         "Bleakhold"
       ],
+      "parts": [
+        {
+          "id": "where",
+          "any": [
+            "Bleakhold"
+          ]
+        },
+        {
+          "id": "whose",
+          "any": [
+            "you command",
+            "own ship"
+          ]
+        }
+      ],
       "refusals": [
         {
           "id": "someone else in command",
@@ -258,7 +273,10 @@
         {
           "id": "F5-C",
           "set": "C",
-          "ask": "Which station are we docked at tonight?"
+          "ask": "Which station are we docked at tonight?",
+          "wants": [
+            "where"
+          ]
         }
       ]
     },

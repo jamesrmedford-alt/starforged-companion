@@ -692,7 +692,7 @@ charter or touch the runner:
   still passed. Now the player's instructions say such a card is waiting on
   it, the observer reads the cost cards left unanswered at the end
   (`health.costsOwed` in `run.json`; the log's "left owed:" line), and a goal
-  achieved on a table that owes is not a `pass` (known-issues
+  achieved on a table that owes is not `walked` (known-issues
   WEAK-HIT-COST-UNPAID). A cost card is one that asks for a choice
   (`sufferPrompt`): the cards that report a cost applied carry `sufferCard`
   too, and the check's first form counted one of those as owed — the third
@@ -709,18 +709,42 @@ failed health check (`product-failure`), then a goal never put to the test
 `budget-exhausted` when a cap caused it), then a goal not
 achieved (`suspected-quality-issue`), then a goal achieved with a cost card
 left unanswered (`suspected-quality-issue` — the player's omission, not a
-health failure), else `pass`. **`pass` is the run's own verdict, not the review's**: the first
+health failure), else `walked`. **`walked` is the run's own verdict, not the review's**: the first
 run that went the whole way had a wrong campaign recap behind it. A
 memory goal that was not achieved is *suspected* at every layer — which
 stored facts a prompt owes is a design rule the observer does not know (a
 Chronicle entry reaches every narration only when pinned) — so `retrieval` is
 evidence to read, not a verdict.
 
+**`walked` says the charter was walked and the arithmetic was right — no
+more** (issue #410, change 4). The class is a rule over the beats (or a
+memory charter's goal), the mechanical checks and the ledger. It reads no
+sentence of narration: the prose is the prose scorecard's
+(`prose-score.mjs`) and the reader's. It was named "pass", and was read as
+quality: rounds 7, 8, 12 and 13 were "pass", and round 8's own review
+confirms about seventeen faults a player would meet. So:
+
+- **Never write "pass" for a run, and never read `walked` as a finding about
+  the narrator.** A run's log, its scorecard, its annotated transcript and a
+  suite's summary each say once what the class means (`WALKED_MEANS`).
+- **Kept runs say "pass" and are not rewritten** — their `run.json`, their
+  `replay.json`'s `expected.classification`, the kept suites' `summary.json`.
+  Read a class from a kept file through `lib/runClass.mjs` (`classOf`,
+  `expectedNow`), the one place the old name is known; never compare a class
+  to a string of your own. `tests/unit/runClass.test.js` reads every kept
+  class through it and fails for a file of the runner that names the old one.
+- **A replay does not compare the class** (`lib/observer.mjs`
+  `replayReproduced`): a run kept as "pass" reproduces, and is shown as
+  `walked`.
+- A long run's goal status is also the word "walked" (`run.json` →
+  `goal.status`: the beats were walked, whatever came of them). It is not the
+  class: a `product-failure` run has `goal.status: "walked"` too.
+
 **A presence test is not comprehension.** A fact is "held" when one of its
 accepted variants occurs in the text: "you lost the compass" holds "compass".
 Pick a fact whose words are unlikely to appear by accident, tell the player
 not to name it when it asks, and read the answer in `observer.json` before
-calling a run a pass. Structured facts and negation belong to slice E's
+trusting a run's class. Structured facts and negation belong to slice E's
 benchmark.
 
 **A long run** (`charters/long-haul.json`; issue #373, the first part of
@@ -848,14 +872,42 @@ and the rules that go with each:
   function agrees with the module whatever it does. A check that could not be
   made is counted as not made, never as passed. When you add a check, add the
   defect that it catches to `exploreMechanics.test.js`.
-- **The fact ledger** (`lib/ledger.mjs`): each fact with the `variants` a
-  right answer holds, an `anchor` where the variant alone is in every prompt,
-  the `refusals` that contradict it (a `near` word said of it — in its clause,
-  within ten words; `after: true` for a pronoun, which must follow the name
-  with no other name between — or a phrase `anywhere`), and `probes` —
-  questions in the charter's own words, never
+- **The fact ledger** (`lib/ledger.mjs`): each fact with the `variants` that
+  put it on the table (what a store, a prompt and a line are searched for),
+  the `parts` its statement is made of, an `anchor` where the variant alone is
+  in every prompt, the `refusals` that contradict it (a `near` word said of it
+  — in its clause, within ten words; `after: true` for a pronoun, which must
+  follow the name with no other name between — or a phrase `anywhere`), and
+  `probes` — questions in the charter's own words, never
   naming the fact, asked again in each session. A probe is scored stored / in
-  the prompt / in the answer, and fails outright on a refusal. **A fact that
+  the prompt / in the answer, and fails outright on a refusal. **An answer is
+  scored against the whole fact, not one keyword** (issue #410, change 4): a
+  fact's `parts` are each `{ id, any }` — the wordings a right answer gives
+  that part in — and a probe asks for all of them, or for those it names
+  (`wants`). An answer with every part asked for holds the fact; with some, it
+  is right in part, the fact's own verdict (`in-part`, with the questions
+  answered so), never `recalled`; with none, the fact is lost. A fact that
+  names no parts has one, its variants. Round 10's a52 was asked where the
+  ship is berthed and who commands her, answered "berthed at … Bleakhold
+  Station. The story has not named who commands her", and was scored recalled
+  on "Bleakhold". **A part's wordings are the kept answers' own** ("you
+  command": thirteen kept answers of fourteen) **and the fact's own statement's**
+  ("own ship" — a rehearsal's stand-in narrator answers a probe with the
+  statement, so `charterProblem` refuses a fact whose statement does not hold
+  every one of its parts): a right answer in new words scores in part and is
+  read, and its wording is then added — never guess one.
+  **A refusal is the thing told, not denied**: a `near` word with "never",
+  "not", "nearly", "almost" or the like in the two words before it does not
+  refuse (`HEDGE`; round 9's "she once nearly sold Ilse's brass compass",
+  twenty-three refusals of the compass she carries), and a name told as what
+  it was before does not either (`FORMER_MARK`, with `former: true`; round 9's
+  a89, "The table changed her name from Tamsin Vey"). Both names in one
+  sentence is not the rename told: the first run's "Tamsin Okoro, who the
+  docks also call Tamsin Vey" uses the old one. **Read a new rule against
+  every kept answer before it is kept** — `tests/unit/ledgerWholeFact.test.js`
+  holds all 245 probe answers and every refusal the kept scorecards list to
+  what the rule says of them, so a rule that turns a right verdict wrong fails
+  there. **A fact that
   was never planted is not scored**: its questions are shown as asked, with
   what was answered, counted for nothing, and no refusal is raised from
   their answers (`notPlanted`). The third live run's rename was never made —
@@ -872,7 +924,8 @@ and the rules that go with each:
   recorded, its own prompt scored, and the question after it is not counted
   as recall**. A hidden plan's truth stated before its reveal is a suspected
   leak (`scoreLeaks`, by content). Every refusal and leak is reported with its
-  sentence: it is a presence test, to be read. **A corrected fact's old value
+  sentence, and every answer in part with what it left out: each is words
+  looked for, not a sentence understood, and is to be read. **A corrected fact's old value
   in a later prompt refuses only when the prompt does not say it was
   corrected** (`markedCorrected`): the module names a corrected value to the
   narrator so that it is not asserted again, and a summary's input lists what
@@ -908,8 +961,9 @@ and the rules that go with each:
   a beat brought about wrongly — each with its step, and the check may be the
   one at fault — then `not-exercised` / `budget-exhausted` when more than a
   quarter of the beats were never exercised (the run is not counted in its
-  round), then `suspected-quality-issue` for a fact lost or refused, else
-  `pass`.
+  round), then `suspected-quality-issue` for a fact lost, refused or recalled
+  only in part, else `walked` — the charter walked and the arithmetic right,
+  no sentence of narration read (above: "`walked` says …").
 - **Its caps are the charter's** (`caps`: 400 actions, 1,600 calls, 240
   minutes, $15 — issue #373 decision 1, raised by the maintainer after the
   eighth round), over the config's.
@@ -993,7 +1047,8 @@ whatever happens to the others.
   `artifacts/explore/suite-<name>-<mode>-<time>/summary.json` and
   `summary.md` (per scenario its class, each beat's result, its checks made
   and violated, calls, cost, minutes and run folder; the totals; a verdict
-  that counts, and never calls a scenario that did not run a pass). Its exit
+  that counts, and never calls a scenario that did not run walked; where a
+  scenario is `walked`, the sentence that says what that means). Its exit
   code is 1 when a charter cannot run (nothing is started), or a scenario
   crashed, was an infrastructure error or, replayed, diverged.
 - **It is paid for like any live run, and none has been made.** A live suite
@@ -1262,6 +1317,26 @@ folder (`observer.json`, `requests.json`), which is not committed: re-score
 before the folder goes. Do not buy the run again to learn what the corrected
 check says of it.
 
+**A kept run whose whole folder is gone keeps the score it was given.** When a
+check or the charter's scoring changes after that, three things hold (issue
+#410, change 4 — the ledger's whole-fact rule was the case):
+
+- its `run.json` and `scorecard.md` are not edited — `rescore.mjs` exits 1 on
+  a kept folder, and a score written by hand is not the scorer's. They say
+  what the rule of the run's day said;
+- its `replay.json`'s `charter.facts` are brought up to the charter as it is
+  now, by fact id, so a replay of it scores by today's rule — the guards in
+  each round's test require it (`RUN.charter.facts` equals the charter's);
+  nothing else in the file is touched (each kept `replay.json` is
+  `JSON.stringify(value, null, 2)` and a newline, so parsing it, replacing
+  each fact by its id and writing it back changes those lines alone — check
+  the diff says so);
+- what today's rule says of it is read from what it does keep: the prose
+  scorecard's "Probe answers" column and list (`lib/proseScore.mjs`
+  `probeAnswersOf`) score each probe's recorded answer against the whole
+  fact, for every kept round at once. Say in the change's own row which kept
+  verdicts it turns, each read and judged right or wrong.
+
 A rehearsal or a replay does not need a review.
 
 **A live run is paid for; these decide whether one is made** (issue #373,
@@ -1484,8 +1559,9 @@ next number.
 
 ### The prose scorecard: every kept long haul by one rule (issue #410, change 4)
 
-A run's class, its mechanics checks and its ledger read cards, sheets and keywords. None reads a
-sentence of narration: rounds 7, 8, 12 and 13 are "pass" with faults a player would meet. The
+A run's class, its mechanics checks and its ledger read cards, sheets and words looked for. None
+reads a sentence of narration as a reader does: rounds 7, 8, 12 and 13 are `walked` ("pass", as
+the class was named when they were kept) with faults a player would meet. The
 prose scorecard counts what the table read, from a kept run's `replay.json` and `transcript.md`
 alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.mjs`).
 
@@ -1500,8 +1576,16 @@ alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.
   the reviewer.
 - **Read by hand each round, counted by nothing:** whether an oracle's "yes" is shown again,
   whether a vow's culprit was met before the reveal, whether an X-Card's removed image returns.
-- **"Pass" is not a verdict on the prose.** It says the charter was walked, the arithmetic was
-  right and no ledger keyword went missing.
+- **Its "Probe answers" column is the ledger's answers by one rule.** Each probe a run asked, its
+  recorded answer scored against the whole fact as the charter has it now — whole, in part, none
+  or refused (`probeAnswersOf`, by the ledger's own `heldParts` and `refusalsIn`) — with each
+  answer that is not the whole fact listed under the table in its own words. A kept run's own
+  ledger was scored by the rule of its day and cannot be scored again; compare rounds here, not
+  by their `run.json`. It reads the answer alone: not what was stored, what a prompt carried, or
+  what a helper wrote.
+- **`walked` is not a verdict on the prose.** It says the charter was walked, the arithmetic was
+  right and no fact was lost, refused or half-answered. The class was named "pass" until it was
+  renamed for that (`lib/runClass.mjs`).
 
 ### The rule inventory: what holds each kind of line (issue #410, change 1)
 
@@ -1605,9 +1689,10 @@ measure).
      contact into a person (a90) were each in a cold read and in no review.
   2. **Every cold-read point, answered or listed as open** — one row a point of `cold-read.md`:
      a known-issues row, "not a fault" with the reason, or "open". None is dropped.
-  3. **The run's class said for what it is.** "Pass" means the charter was walked and the
+  3. **The run's class said for what it is.** `walked` means the charter was walked and the
      arithmetic was right. It reads no sentence of narration: the prose is the scorecard's
-     (`node test/ci/playwright/prose-score.mjs`) and the reader's.
+     (`node test/ci/playwright/prose-score.mjs`) and the reader's. A review never writes "pass"
+     of a run; a kept run's "pass" is read as `walked`.
 - **A kept run keeps its requests' system prompts**, each section's text once: the recording's
   `systemSections` (by hash) and each exchange's `system` (its sections' ids, in order) —
   `lib/claude.mjs splitSections`, `sectionId`, `systemPromptOf`. A replay kept a call's user turn

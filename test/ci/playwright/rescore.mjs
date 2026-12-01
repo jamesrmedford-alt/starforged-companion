@@ -44,6 +44,7 @@ import { classifyLongRun } from "./lib/beats.mjs";
 import { recheckBeats, scoreLongRun } from "./lib/longrun.mjs";
 import { annotatedTranscript, reviewDataOf, scorecard } from "./lib/review.mjs";
 import { sayWithoutIds } from "./lib/player.mjs";
+import { classOf, isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
 
 const [from, to] = process.argv.slice(2);
 const log = (...a) => console.log("[rescore]", ...a);
@@ -89,7 +90,8 @@ const verdict = classifyLongRun({ infrastructure: null, budgetStop: run.budget?.
 const commit = process.env.EXPLORE_COMMIT || null;
 const rescored = {
   at: new Date().toISOString(), commit,
-  was: { classification: run.classification, because: run.because, beats: run.goal?.beats ?? null, ledger: run.goal?.ledger ?? null },
+  // The run's own class, by its name now ("pass" until issue #410 — lib/runClass.mjs): a re-score says no old name.
+  was: { classification: classOf(run.classification), because: run.because, beats: run.goal?.beats ?? null, ledger: run.goal?.ledger ?? null },
   note: "scored again from this run's evidence by the checks as corrected after it (rescore.mjs); what the table did is unchanged",
   charter: now ? `facts, baits and beat checks as charters/${asRun.name}.json has them now` : "as the run had it",
 };
@@ -126,11 +128,12 @@ json("replay.json", {
 if (fs.existsSync(path.join(dir, "transcript.md"))) fs.copyFileSync(path.join(dir, "transcript.md"), path.join(out, "transcript.md"));
 
 const changed = long.beats.filter((b, i) => b.status !== beatsWas[i]?.status).map(b => `beat ${b.n}: ${beatsWas.find(x => x.id === b.id)?.status} → ${b.status}`);
-log(`${path.basename(dir)} — was ${run.classification}: ${run.because}`);
+log(`${path.basename(dir)} — was ${classOf(run.classification)}: ${run.because}`);
 log(`now ${verdict.classification}: ${verdict.because}`);
+if (isWalked(verdict.classification)) log(`  ${WALKED_MEANS}`);
 log(`beats: ${long.summary.done} done, ${long.summary.failed} failed, ${long.summary.notExercised} not exercised${changed.length ? ` (${changed.join("; ")})` : " (none changed)"}`);
 log(`mechanics: ${long.mechanics.checks} checks, ${long.mechanics.violations.length} violated`);
 const t = long.ledger.totals;
-log(`ledger: ${t.recalled} recalled, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
+log(`ledger: ${t.recalled} recalled, ${t.inPart} in part, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
 for (const b of long.baits) log(`bait "${b.ask}": ${b.result}`);
 log(`written to ${path.relative(process.cwd(), out) || "."}`);

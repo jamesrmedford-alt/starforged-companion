@@ -824,13 +824,14 @@ describe('a long run\'s class', () => {
     const thin = beats([...all(5, 'done'), ...all(3, 'not-exercised')]);
     expect(classifyLongRun({ ...base, beats: thin })).toMatchObject({ classification: 'not-exercised', because: expect.stringContaining('3 of 8 beats were not exercised') });
     expect(classifyLongRun({ ...base, beats: thin, budgetStop: { cap: 'actions', detail: '100 player actions' } }).classification).toBe('budget-exhausted');
-    expect(classifyLongRun({ ...base, beats: beats([...all(6, 'done'), ...all(2, 'not-exercised')]) }).classification, 'a quarter exactly is still counted').toBe('pass');
+    expect(classifyLongRun({ ...base, beats: beats([...all(6, 'done'), ...all(2, 'not-exercised')]) }).classification, 'a quarter exactly is still counted').toBe('walked');
   });
 
-  it('a fact lost or refused is suspected; else the run\'s own verdict is pass — one line of its review', () => {
+  it('a fact lost, refused or recalled only in part is suspected; else the run is walked — one line of its review, and no verdict on the prose', () => {
     const base = { health: healthy, beats: beats(all(8, 'done')), mechanics };
     expect(classifyLongRun({ ...base, ledger: { totals: { refused: 1, lost: 0 } } }).classification).toBe('suspected-quality-issue');
-    expect(classifyLongRun({ ...base, ledger })).toEqual({ classification: 'pass', because: '8 of 8 beats done; no check violated, no fact lost or refused' });
+    expect(classifyLongRun({ ...base, ledger: { totals: { refused: 0, lost: 0, inPart: 1 } } }).classification).toBe('suspected-quality-issue');
+    expect(classifyLongRun({ ...base, ledger })).toEqual({ classification: 'walked', because: '8 of 8 beats done; no check violated, no fact lost, refused or recalled only in part' });
   });
 });
 
@@ -1229,7 +1230,7 @@ describe('what a run counts for its review', () => {
 });
 
 describe('the generated layers of the review', () => {
-  const run = { id: 'long-haul-live-1', mode: 'live', startedAt: '2026-11-23T03:00:00Z', classification: 'pass', because: 'all done' };
+  const run = { id: 'long-haul-live-1', mode: 'live', startedAt: '2026-11-23T03:00:00Z', classification: 'walked', because: 'all done' };
   const beats = [{ id: 'b1', n: 1, title: 'Begin a Session', status: 'done', actions: 2, steps: ['a1', 'a2'], doneAt: 'a2', detail: 'session 1 is open' }];
   const mechanics = { checks: 3, byCheck: { 'roll-outcome': { made: 1, violated: 1 }, burn: { made: 0, violated: 0 } },
     violations: [{ step: 'a2', check: 'roll-outcome', detail: 'the card says a strong hit' }], rolls: [{ step: 'a2', moveId: 'swear_an_iron_vow', outcome: 'strong_hit', dice: 'Action: 6 + 2 = 8 | Challenge: 1, 2', scripted: false }] };

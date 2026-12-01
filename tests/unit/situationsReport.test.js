@@ -50,8 +50,12 @@ describe('the round\'s report (issue #405, slice 4)', () => {
   it('the long haul\'s row: its ledger, and its new faults by whether a situation should have caught them', () => {
     const lh = longHaulRow({ name: 'long-haul-live-x', run: { goal: { ledger: { facts: 9, recalled: 7, lost: 1 } } },
       faults: [{ id: 'A', situation: 'S3' }, { id: 'B', situation: 'none: add one' }, { id: 'C', situation: 'S5' }] });
-    expect(lh).toEqual({ name: 'long-haul-live-x', ledger: { facts: 9, recalled: 7, lost: 1 }, faults: 3, hadASituation: 2, unlisted: ['B'], flagged: null });
+    // A run scored before a fact could be recalled in part (issue #410, change 4) has none; its line reads as it did.
+    expect(lh).toEqual({ name: 'long-haul-live-x', ledger: { facts: 9, recalled: 7, inPart: 0, lost: 1 }, faults: 3, hadASituation: 2, unlisted: ['B'], flagged: null });
     expect(renderSituationsReport([], { longHaul: lh })).toContain('7 of 9 facts recalled, 1 lost; 3 new fault(s), 2 with a situation that should have caught it; none for B — add one each.');
+    // A fact answered with some of what was asked is neither recalled nor lost, and is said.
+    const part = longHaulRow({ name: 'long-haul-live-y', run: { goal: { ledger: { facts: 8, recalled: 4, inPart: 1, lost: 0 } } } });
+    expect(renderSituationsReport([], { longHaul: part })).toContain('long-haul-live-y: 4 of 8 facts recalled, 1 in part, 0 lost; ');
     expect(renderSituationsReport([], { longHaul: longHaulRow({ run: { goal: {} } }) })).toContain('its new faults not yet listed (new-faults.json).');
   });
 

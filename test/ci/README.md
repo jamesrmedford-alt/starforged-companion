@@ -295,9 +295,13 @@ mechanics together:
   alone: it has no probe, so the kept runs' beat checks stand) —
   each asked about in every later session, scored stored / in the prompt / in
   the answer, with the words that would contradict it (a rename's old name
-  told as what it was — "renamed her from" — contradicts nothing); read against the
+  told as what it was — "renamed her from" — contradicts nothing, and neither
+  does a thing denied: "once nearly sold"); read against the
   narrator's answers **and** against every summary, Chronicle entry and recap
-  the helpers wrote.
+  the helpers wrote. An answer is scored against the whole fact (issue #410):
+  a fact names the parts its statement is made of, and an answer with some of
+  what its question asked for is `in-part` — its own verdict, never
+  `recalled`.
 - **Mechanical checks after every action**, from the game's text: each roll
   recomputed from the dice on its card, meters and tracks in bounds, progress
   and rewards by rank — an expedition's mark, and its finish on the
@@ -546,10 +550,10 @@ in none of them. The folder is not committed; to keep a finding, turn its
 
 | | |
 | --- | --- |
-| `pass` | The goal was achieved and nothing failed. The run's own verdict — read the review before trusting it. |
+| `walked` | The charter was walked and the arithmetic was right: the goal achieved, or the beats done, with no check failed and the ledger held. It reads no sentence of narration — the prose is `prose-score.mjs`'s and the reader's — so it is no verdict on what the narrator wrote. Named `pass` until issue #410; kept runs still say so, and are read through `lib/runClass.mjs`. |
 | `product-failure` | A check that holds whatever the charter failed: the move lock still held at the end, an error of the module's on a page, a step the table never finished — and, in a long run, a mechanical check violated or a beat brought about wrongly (each named with its step; the check may be the one at fault). |
-| `suspected-quality-issue` | The goal was not achieved (the layer is named); in a long run, a fact lost or refused. For a person to read. |
-| `not-exercised` | The goal was never put to the test — the player stopped early or named the fact itself, or the GM's screen was left waiting on a question the GM's rules do not answer (the window is named); in a long run, more than a quarter of the beats were never exercised. Not a pass. |
+| `suspected-quality-issue` | The goal was not achieved (the layer is named); in a long run, a fact lost, refused or recalled only in part. For a person to read. |
+| `not-exercised` | The goal was never put to the test — the player stopped early or named the fact itself, or the GM's screen was left waiting on a question the GM's rules do not answer (the window is named); in a long run, more than a quarter of the beats were never exercised. Not `walked`. |
 | `budget-exhausted` | A cap ended the run before the goal was put to the test. |
 | `infrastructure-error` | The run could not be made: Foundry, the browser, or the model API failed. |
 

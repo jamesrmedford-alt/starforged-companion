@@ -18,6 +18,7 @@
 import { contentWords, sentencesOf, isProbeLine } from "./ledger.mjs";
 import { costOf } from "./budget.mjs";
 import { movesNamedIn } from "./moveNames.mjs";
+import { classOf, isWalked, WALKED_MEANS } from "./runClass.mjs";
 
 // ── speed ────────────────────────────────────────────────────────────────────
 
@@ -1418,10 +1419,17 @@ const table = (head, rows) => [`| ${head.join(" | ")} |`, `| ${head.map(() => "-
 export const questionsOf = (text) => String(text ?? "").split(/\r?\n/).map(q => q.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim()).filter(Boolean);
 
 const TO_WRITE = "_To write — the reader's notes: what went right, what went wrong, and why._";
-/** A re-scored run says so, and what its own verdict was. */
+/** A re-scored run says so, and what its own verdict was — a class by its name now (lib/runClass.mjs). */
 const rescoredLine = (run) => (run.rescored
-  ? [`**Re-scored ${String(run.rescored.at ?? "").slice(0, 10)}** from this run's own evidence, by the checks as corrected after it (\`rescore.mjs\`). What the table did is unchanged. The run's own verdict was **${run.rescored.was?.classification ?? "?"}** — ${run.rescored.was?.because ?? ""}`, ""]
+  ? [`**Re-scored ${String(run.rescored.at ?? "").slice(0, 10)}** from this run's own evidence, by the checks as corrected after it (\`rescore.mjs\`). What the table did is unchanged. The run's own verdict was **${classOf(run.rescored.was?.classification) ?? "?"}** — ${run.rescored.was?.because ?? ""}`, ""]
   : []);
+/**
+ * The class a run's document shows — by its name now, whatever the run was
+ * kept with — and, where it is `walked`, what that says and does not, once
+ * (issue #410, change 4).
+ */
+const classShown = (run) => classOf(run.classification) ?? "?";
+const walkedNote = (run) => (isWalked(run.classification) ? [WALKED_MEANS, ""] : []);
 const TO_ANSWER = "_To write — the answer to each, with its evidence, or that the run did not answer it._";
 /**
  * The cold read's place, at the head of a live run's scorecard — above its
@@ -1469,7 +1477,7 @@ export function againstRunFour({ refrains = null, mechanics = null, scenes = nul
  */
 export function annotatedTranscript({ charter, run, actions = [], messages = [], requests = [], autopilot = [], beats = [], mechanics = null, interruptions = [] }) {
   const out = [`# ${charter.name} — annotated transcript`, ""];
-  out.push(`Run \`${run.id ?? "?"}\` · ${run.mode} · ${run.startedAt ?? ""} · class **${run.classification ?? "?"}** — ${run.because ?? ""}`, "", ...rescoredLine(run));
+  out.push(`Run \`${run.id ?? "?"}\` · ${run.mode} · ${run.startedAt ?? ""} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...rescoredLine(run));
   out.push("Generated layers: the beat, the player's reason, the table's calls, rolls, the GM's answers, the checks' findings, time and cost.",
     "The notes under each step are the reader's, and are not generated.", "");
   const byStep = (list, step) => list.filter(x => x.step === step);
@@ -1534,7 +1542,7 @@ export function scorecard({ charter, run, goal = null, beats = [], mechanics = n
   const worstOpening = Object.values(repetition ?? {}).map(r => r.worst).filter(Boolean).sort((a, b) => b.sharedShare - a.sharedShare)[0] ?? null;
   const helperRows = (ledger?.facts ?? []).flatMap(f => f.refusals.filter(r => !/narration|answer/.test(r.where)).map(r => ({ fact: f.id, ...r })));
   const out = [`# ${charter.name} — scorecard`, "",
-    `Run \`${run.id ?? "?"}\` · ${run.mode} · class **${run.classification ?? "?"}** — ${run.because ?? ""}`, "", ...rescoredLine(run),
+    `Run \`${run.id ?? "?"}\` · ${run.mode} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...rescoredLine(run),
     ...(run.mode === "live" ? COLD_READ : []),
     ...((run.questions ?? []).length ? ["## What this run was to answer", "", ...run.questions.map((q, i) => `${i + 1}. ${q}`), "", TO_ANSWER, ""] : []),
     table(["Dimension", "Result", "Basis", "Trust"], [
@@ -1542,7 +1550,8 @@ export function scorecard({ charter, run, goal = null, beats = [], mechanics = n
         ? ["Goal", `${goal.status}${goal.failingLayer ? ` — lost at ${goal.failingLayer}` : ""}: ${goal.reason ?? ""}`, "the observer: the fact in a store, in the question's prompt, in its answer", "medium: presence of words, not comprehension — read the answer"]
         : ["Goal and beats", `${done} done, ${failed} failed, ${never} not exercised of ${beats.length}`, "the observer's checks on the world after each action", "high: arithmetic over the world's records"],
       ["Mechanics", mechanics ? `${mechanics.checks} checks, ${mechanics.violations.length} violated` : "not run", "the game's text (tests/helpers/sequence/rules.js), each roll from its own dice", "high where a check ran; see what was never exercised"],
-      ["Continuity — the narrator", t ? `${t.recalled} recalled, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed of ${t.facts}` : "not scored", "fact × probe × layer; refusals; leaks", "medium: presence of words, not comprehension — read each excerpt"],
+      // `inPart`: a ledger scored before an answer was held against the whole fact has none to show.
+      ["Continuity — the narrator", t ? `${t.recalled} recalled${t.inPart != null ? `, ${t.inPart} in part` : ""}, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed of ${t.facts}` : "not scored", "fact × probe × layer, each answer against every part of the fact its question asks for; refusals; leaks", "medium: presence of words, not comprehension — read each excerpt"],
       ["Continuity — the helpers", ledger ? `${helperRows.length} refusal(s) in summaries, Chronicle entries and recaps` : "not scored", "each helper's writing against the ledger", "medium: a refusal is a contradiction that was thought of"],
       ["Agency", `${agency.length} sentence(s) that speak for the character`, "quoted speech given to \"you\"", "low: a count to start reading from"],
       ...(slips ? [["Told, and written anyway", `${slips.directives.length} instruction(s) written as prose; ${slips.statsAloud.length} stat(s) read aloud; ${slips.crewInOpenings.length} opening sentence(s) naming a crew role`, "each narrated sentence against the instructions' own words, a stat with its number, a crew role in an opening", "medium for the first two; the third is to be read"]] : []),
@@ -1586,13 +1595,16 @@ export function scorecard({ charter, run, goal = null, beats = [], mechanics = n
 
   if (ledger) {
     out.push("## The fact ledger", "", table(["Fact", "Kind", "Planted", "Verdict", "Layer", "Refusals"],
-      ledger.facts.map(f => [f.id, f.kind, f.plantedAt ?? "never", (f.lostAt ?? []).length ? `${f.verdict} (at ${f.lostAt.join(", ")})` : f.verdict, f.failingLayer ?? "", f.refusals.length])), "");
+      // A fact lost or recalled only in part names the questions that were answered so.
+      ledger.facts.map(f => [f.id, f.kind, f.plantedAt ?? "never", [...(f.lostAt ?? []), ...(f.partAt ?? [])].length ? `${f.verdict} (at ${[...(f.lostAt ?? []), ...(f.partAt ?? [])].join(", ")})` : f.verdict, f.failingLayer ?? "", f.refusals.length])), "");
     out.push("### Probes", "", table(["Fact", "Probe", "At", "Distance", "Stored", "In the prompt", "In the answer", "Counted", "Answer"],
       // A question about a fact that was never planted is shown as asked,
-      // with its answer, and scored at no layer.
+      // with its answer, and scored at no layer. An answer is "yes" when it
+      // holds every part of the fact its question asks for; some of them is
+      // "in part", with what it left out (issue #410, change 4).
       ledger.facts.flatMap(f => f.probes.map(p => [f.id, p.id, p.asked ? p.step : "not asked", p.distance != null ? `${p.distance} (${p.band})` : "",
         p.asked && !p.notPlanted ? (p.stored ? "yes" : "no") : "", p.asked && !p.notPlanted ? (p.inPrompt ? p.promptSections.join(", ") : "no") : "",
-        p.asked && !p.notPlanted ? (p.refused ? "REFUSED" : p.inAnswer ? "yes" : "no") : "",
+        p.asked && !p.notPlanted ? (p.refused ? "REFUSED" : p.inAnswer ? "yes" : p.answerHolds === "part" ? `in part — without ${(p.partsMissing ?? []).join(", ")}` : "no") : "",
         p.asked ? (p.counted ? "yes" : p.notPlanted ? "no — the fact was never planted" : p.named ? "no — the question named it" : `no — restated first by ${p.primedBy?.by} (${p.primedBy?.step})`) : "",
         p.answerExcerpt ?? ""]))), "");
     const restated = ledger.facts.flatMap(f => f.restatements.map(r => [f.id, r.step, r.scene, r.inItsPrompt ? r.promptSections.join(", ") : "not in its prompt", r.excerpt ?? ""]));

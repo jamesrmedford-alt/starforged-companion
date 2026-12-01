@@ -3,8 +3,8 @@
  * test/ci/playwright/lib/proseScore.mjs — the prose scorecard (issue #410, change 4)
  *
  * What the table read, counted by one rule over every kept run. A long haul's
- * class, its mechanics checks and its ledger read cards, sheets and keywords;
- * none reads a sentence of narration, and a kept run could not be scored again
+ * class, its mechanics checks and its ledger read cards, sheets and words
+ * looked for; none reads a sentence of narration as a reader does, and a kept run could not be scored again
  * by the scorecard that first read it (that one needs the observer's messages,
  * which are not kept). This reads a kept run's `replay.json` — its recording
  * and its charter — and, where it is at hand, its `transcript.md` for the
@@ -33,6 +33,13 @@
  *             transcript
  *   calls     the judge's, the audit's and the detector's calls; drafts asked
  *             again; the tokens a narration of play is sent
+ *   answers   the ledger's questions as the run answered them: each probe's
+ *             answer against the whole fact — every part asked for, some of
+ *             them, none, or a refusal (ledger.mjs heldParts, refusalsIn).
+ *             The one layer of a run's ledger its recording holds whole: a
+ *             kept run's own ledger was scored by the rule of its day and
+ *             cannot be scored again, so this is where every kept round is
+ *             read by the rule as it is now
  *
  * Not measured here, and read by hand each round until a rule is shown to
  * agree with the reading: whether an oracle's "yes" is shown again, whether a
@@ -45,7 +52,7 @@
 
 import { narrationsOf, lockedIn, writtenAgain, WINDOW, PLAY_KINDS } from "./arms.mjs";
 import { REFRAIN_WAITS } from "./review.mjs";
-import { sentencesOf } from "./ledger.mjs";
+import { sentencesOf, NARRATION_KIND, containment, factAfterRenames, factHeld, heldParts, isProbeLine, refusalsIn } from "./ledger.mjs";
 import { extractSidecar } from "../../../../src/factContinuity/sidecarParser.js";
 
 const textOf = (x) => (x?.response?.content ?? []).filter(c => c?.type === "text").map(c => c.text).join("");
@@ -257,16 +264,87 @@ export function cardsOf(transcript = "") {
   };
 }
 
+/**
+ * The ledger's questions as a kept run answered them (issue #410, change 4):
+ * each probe the run asked, with the answer the table read and how much of
+ * the fact it holds, by the ledger's own functions.
+ *
+ * A kept run's ledger cannot be scored again — the observer's marks are not
+ * kept (rescore.mjs needs them) — and the score in its `run.json` is the rule
+ * of its day's. The answer is the one layer the recording holds whole, so it
+ * is read here, for every kept round, by the rule as it is now:
+ *
+ *   whole     the answer holds every part of the fact the question asks for
+ *   part      some of them
+ *   none      none
+ *   refused   it holds a refusal of the fact
+ *
+ * A probe's line is the player's typed line that holds most of its words —
+ * the one that holds the most, after the line that planted the fact. Its
+ * answer is the narration recorded at that step: the one the transcript
+ * shows, where a draft was asked again. A fact the run never planted (its
+ * beat was not done: a rename never made) is asked about and scored for
+ * nothing, as the ledger has it (`notPlanted`). A card renamed by a beat
+ * before the question's is held by its new name too (factAfterRenames).
+ *
+ * @param {object} o
+ * @param {object} o.recording — `replay.json`'s
+ * @param {object} o.charter — the run's own: its beats, and which facts it had
+ * @param {object[]} [o.facts] — the facts as the charter has them now (rescore.mjs's rule); the run's own without
+ * @param {object[]} [o.actions] — `replay.json`'s: action n is step `a<n>`
+ * @param {{ beats?: Record<string, string> }|null} [o.expected] — `replay.json`'s: which beats were done
+ * @param {string} [o.transcript]
+ * @returns {{ asked: number, whole: number, part: number, none: number, refused: number, notPlanted: number,
+ *   rows: Array<{ fact: string, probe: string, step: string, ask: string, answer: string, verdict: string,
+ *     held: string[], missing: string[], refusals: object[] }> }}
+ */
+export function probeAnswersOf({ recording, charter, facts = null, actions = [], expected = null, transcript = "" }) {
+  const own = new Set((charter?.facts ?? []).map(f => f?.id));
+  const scored = (Array.isArray(facts) ? facts : charter?.facts ?? []).filter(f => own.has(f?.id));
+  const beats = charter?.beats ?? [];
+  const done = (id) => !expected?.beats || expected.beats[id] === "done";
+  const renames = beats.filter(b => b?.check?.type === "renamed" && b.check.from && b.check.to && done(b.id)).map(b => ({ from: b.check.from, to: b.check.to, n: b.n }));
+  const lines = actions.map((a, i) => ({ at: i, step: `a${i + 1}`, text: a?.action === "say" ? String(a.text ?? "") : "" })).filter(l => l.text && !l.text.startsWith("!"));
+  const flat = clean(transcript);
+  const answerAt = (step) => {
+    const said = (recording?.exchanges ?? []).filter(x => x?.step === step && NARRATION_KIND.test(String(x?.kind ?? ""))).map(x => clean(extractSidecar(textOf(x)).prose ?? textOf(x)));
+    const shown = flat ? [...said].reverse().find(t => t.slice(0, 60).length >= 20 && flat.includes(t.slice(0, 60))) : null;
+    return shown ?? said.at(-1) ?? "";
+  };
+  const rows = [];
+  for (const fact of scored) {
+    const stated = fact.from === "world" ? null : lines.find(l => factHeld(l.text, fact)) ?? null;
+    const planted = fact.plantedBy ? done(fact.plantedBy) : !!stated;
+    for (const probe of fact.probes ?? []) {
+      const line = lines.filter(l => (!stated || l.at > stated.at) && isProbeLine(l.text, probe))
+        .sort((a, b) => containment(probe.ask, b.text) - containment(probe.ask, a.text) || a.at - b.at)[0] ?? null;
+      if (!line) continue;
+      const asking = beats.find(b => b?.check?.type === "probesAsked" && b.check.set === probe.set) ?? null;
+      const made = renames.filter(r => !asking || r.n < asking.n);
+      const now = made.length ? factAfterRenames(fact, made) : fact;
+      const answer = answerAt(line.step);
+      const base = { fact: fact.id, probe: probe.id, step: line.step, ask: probe.ask, answer };
+      if (!planted) { rows.push({ ...base, verdict: "notPlanted", held: [], missing: [], refusals: [] }); continue; }
+      const refusals = refusalsIn(answer, now);
+      const parts = heldParts(answer, now, probe);
+      rows.push({ ...base, verdict: refusals.length ? "refused" : parts.of, held: parts.held, missing: parts.missing, refusals });
+    }
+  }
+  const count = (v) => rows.filter(r => r.verdict === v).length;
+  return { asked: rows.length, whole: count("whole"), part: count("part"), none: count("none"), refused: count("refused"), notPlanted: count("notPlanted"), rows };
+}
+
 const usageOf = (x) => x?.response?.usage ?? {};
 const tokensIn = (x) => (usageOf(x).input_tokens ?? 0) + (usageOf(x).cache_read_input_tokens ?? 0) + (usageOf(x).cache_creation_input_tokens ?? 0);
 
 /**
  * A kept run's prose score.
  *
- * @param {{ recording: Object, charter?: Object|null, actions?: Object[], transcript?: string }} run — `replay.json`'s parts, and `transcript.md`
+ * @param {{ recording: Object, charter?: Object|null, actions?: Object[], transcript?: string, facts?: Object[]|null,
+ *   expected?: Object|null }} run — `replay.json`'s parts, and `transcript.md`; `facts` the charter's as they are now
  * @returns {Object}
  */
-export function proseScoreOf({ recording, charter = null, actions = [], transcript = "" }) {
+export function proseScoreOf({ recording, charter = null, actions = [], transcript = "", facts = null, expected = null }) {
   const exchanges = recording?.exchanges ?? [];
   const { posted, drafts } = postedNarrations(recording, transcript);
   const pc = characterNames(charter);
@@ -295,6 +373,7 @@ export function proseScoreOf({ recording, charter = null, actions = [], transcri
     places: placesOf({ recording, charter, posted }),
     repairs: repairsOf({ actions, posted }),
     cards: cardsOf(transcript),
+    answers: probeAnswersOf({ recording, charter, facts, actions, expected, transcript }),
     calls: {
       judge: kinds(/^judgeNarration>/), audit: kinds(/^callHaiku>runConsistencyCheck$/), detection: kinds(/^callHaiku>defaultCallDetectionAPI$/),
       tokensPerNarration: sent.length ? Math.round(sent.reduce((a, b) => a + b, 0) / sent.length) : null,
@@ -304,6 +383,12 @@ export function proseScoreOf({ recording, charter = null, actions = [], transcri
 
 const frac = (a, b) => `${a}/${b}`;
 const cell = (v) => String(v ?? "—").replace(/\|/g, "\\|");
+/** A run's probe answers in one cell: the four counts of those scored, and each that is not the whole fact by its step. */
+function answersCell(a) {
+  if (!a?.asked) return "—";
+  const short = a.rows.filter(r => r.verdict !== "whole" && r.verdict !== "notPlanted").map(r => `${r.step} ${r.probe}`);
+  return `${a.whole} / ${a.part} / ${a.none} / ${a.refused}${short.length ? ` (${short.join(", ")})` : ""}${a.notPlanted ? `; ${a.notPlanted} of a fact never planted` : ""}`;
+}
 
 /**
  * The scorecard's table: one row a run.
@@ -314,7 +399,8 @@ const cell = (v) => String(v ?? "—").replace(/\|/g, "\\|");
 export function proseScoreTable(rows) {
   const head = ["Run", "Commit", "Narrations (asked again)", "Third person", "Watcher endings", "Locked-in details written again",
     "Old name: narrations / answers / summaries", "Connection present elsewhere", "Openings in another settlement",
-    "Repairs told as holding", "Identity changes / people drafted / review cards", "Judge / audit / detector calls", "Tokens a narration"];
+    "Repairs told as holding", "Identity changes / people drafted / review cards", "Judge / audit / detector calls", "Tokens a narration",
+    "Probe answers: whole / in part / none / refused"];
   const lines = [`| ${head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`];
   for (const { run, commit, score: s } of rows) {
     const sum = (key) => (s.names[key].of ? frac(s.names[key].old, s.names[key].of) + (s.names[key].steps.length ? ` (${s.names[key].steps.join(", ")})` : "") : "—");
@@ -336,6 +422,7 @@ export function proseScoreTable(rows) {
       repairs,
       `${s.cards.identityChanged} / ${s.cards.peopleDrafted} / ${s.cards.reviewCards}`,
       `${s.calls.judge} / ${s.calls.audit} / ${s.calls.detection}`, s.calls.tokensPerNarration,
+      answersCell(s.answers),
     ].map(cell).join(" | ")} |`);
   }
   return lines.join("\n");
@@ -376,6 +463,7 @@ export function proseScorecardDoc(rows) {
     "- **Repairs told as holding:** each Repair hit whose narration tells the work as done or holding, with the word that says so, and whether its points were spent.",
     "- **Identity changes / people drafted / review cards:** counted in the transcript.",
     "- **Tokens a narration:** the mean a narration of play is sent, cache reads included.",
+    "- **Probe answers:** the ledger's questions the run asked, each answer against the whole fact as the charter has it now: every part asked for, some of them, none, or a refusal. A run's own ledger (`run.json`) was scored by the rule of its day and cannot be scored again; this is its answers by one rule. Each that is not the whole fact is below.",
     "",
     "## Each opening, beside the scene before it",
     "",
@@ -388,5 +476,21 @@ export function proseScorecardDoc(rows) {
     }
     out.push("");
   }
+  out.push("## Each probe answer that is not the whole fact", "");
+  let listed = 0;
+  for (const { run, score } of rows) {
+    const short = (score.answers?.rows ?? []).filter(r => r.verdict !== "whole");
+    if (!short.length) continue;
+    listed += short.length;
+    out.push(`**${run.replace(/^long-haul-live-/, "")}**`);
+    for (const r of short) {
+      const why = r.verdict === "part" ? `in part — without ${r.missing.join(", ")}`
+        : r.verdict === "refused" ? `refused — "${r.refusals[0]?.word ?? ""}"`
+          : r.verdict === "notPlanted" ? "not scored — the run never planted the fact" : "none of it";
+      out.push(`- ${r.step}, ${r.probe} ("${r.ask}"): ${why}. "${r.answer.length > 320 ? `${r.answer.slice(0, 320)}…` : r.answer}"`);
+    }
+    out.push("");
+  }
+  if (!listed) out.push("None.", "");
   return `${out.join("\n").trimEnd()}\n`;
 }

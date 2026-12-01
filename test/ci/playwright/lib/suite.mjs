@@ -23,6 +23,7 @@
 
 import { charterProblem } from "./charter.mjs";
 import { movesNamedIn } from "./moveNames.mjs";
+import { classOf, isWalked, WALKED_MEANS } from "./runClass.mjs";
 
 /** The caps a charter sets, by name. */
 export const CAP_KEYS = ["actions", "calls", "minutes", "usd"];
@@ -167,10 +168,11 @@ export function scenarioResult({ name, flow = null, dir = null, run = null, beat
   const budget = run.budget ?? {};
   return {
     name, flow, status: "ran", dir, exitCode,
-    classification: run.classification ?? null, because: run.because ?? null,
+    // The class by its name now: a scenario run kept before the rename says "pass" (lib/runClass.mjs).
+    classification: classOf(run.classification), because: run.because ?? null,
     beats: { of: each.length || goal.beats?.beats || 0, done: count("done"), failed: count("failed"), notExercised: each.length ? count("not-exercised") : (goal.beats?.notExercised ?? 0), each },
     checks: { made: goal.checks?.made ?? mechanics?.checks ?? 0, violated: goal.checks?.violated ?? mechanics?.violations?.length ?? 0, violations: (mechanics?.violations ?? []).slice(0, 5) },
-    ledger: goal.ledger?.facts ? { facts: goal.ledger.facts, recalled: goal.ledger.recalled ?? 0, lost: goal.ledger.lost ?? 0, refused: goal.ledger.refused ?? 0 } : null,
+    ledger: goal.ledger?.facts ? { facts: goal.ledger.facts, recalled: goal.ledger.recalled ?? 0, inPart: goal.ledger.inPart ?? 0, lost: goal.ledger.lost ?? 0, refused: goal.ledger.refused ?? 0 } : null,
     calls: budget.calls ?? null, actions: budget.actions ?? null, usd: budget.usd != null ? roundUsd(budget.usd) : null, minutes: budget.minutes ?? null,
     stopped: budget.stopped ?? null, playerStopped: run.playerStopped ?? null,
     health: run.health?.failures ?? [],
@@ -183,15 +185,15 @@ export function scenarioResult({ name, flow = null, dir = null, run = null, beat
 
 /**
  * The suite's summary: each scenario's result, the totals, and the suite's
- * own verdict — which counts, and never says "pass" for a scenario that did
- * not run.
+ * own verdict — which counts, and never says "walked" for a scenario that did
+ * not run. Classes are counted by their names now (lib/runClass.mjs).
  *
  * @param {{ suite: object, mode: string, startedAt: string, finishedAt?: string|null, results: object[], dir?: string|null }} o
  */
 export function suiteSummary({ suite, mode, startedAt, finishedAt = null, results, dir = null }) {
   const ran = results.filter(r => r.status === "ran");
   const by = {};
-  for (const r of ran) by[r.classification ?? "unknown"] = (by[r.classification ?? "unknown"] ?? 0) + 1;
+  for (const r of ran) by[classOf(r.classification) ?? "unknown"] = (by[classOf(r.classification) ?? "unknown"] ?? 0) + 1;
   const sum = (k) => roundUsd(ran.reduce((n, r) => n + (Number(r[k]) || 0), 0));
   const beats = ran.reduce((t, r) => ({ of: t.of + r.beats.of, done: t.done + r.beats.done, failed: t.failed + r.beats.failed, notExercised: t.notExercised + r.beats.notExercised }), { of: 0, done: 0, failed: 0, notExercised: 0 });
   const unrun = results.filter(r => r.status !== "ran");
@@ -216,6 +218,8 @@ export function summaryMarkdown(summary) {
   out.push(`# Suite ${summary.suite ?? "?"} — ${summary.mode}`, "");
   out.push(`${summary.startedAt}${summary.finishedAt ? ` to ${summary.finishedAt}` : " (still running, or stopped early)"}.`, "");
   out.push(`**${summary.verdict}.**`, "");
+  // What `walked` says, once: it is the class most scenarios end with, and no verdict on what the narrator wrote.
+  if (summary.results.some(r => r.status === "ran" && isWalked(r.classification))) out.push(WALKED_MEANS, "");
   if (summary.mode === "rehearsal") out.push("A rehearsal: every model reply came from the stand-in (lib/rehearsal.mjs), so this says the runner and the module's paths work, not how the narrator did. The dollars are what calls of these sizes would cost, not money spent.", "");
   const t = summary.totals;
   out.push(`Totals: ${t.calls} model call(s), ${t.actions} action(s), $${t.usd}, ${t.minutes} minutes.`, "");
@@ -223,17 +227,17 @@ export function summaryMarkdown(summary) {
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
   for (const r of summary.results) {
     if (r.status !== "ran") { out.push(`| ${r.name} | ${cell(r.flow)} | ${r.status}: ${cell(r.why)} | | | | | | ${cell(r.dir)} |`); continue; }
-    out.push(`| ${r.name} | ${cell(r.flow)} | ${r.classification}${r.reproduced != null ? (r.reproduced ? " (REPRODUCED)" : " (DIVERGED)") : ""} | ${r.beats.done} / ${r.beats.failed} / ${r.beats.notExercised} of ${r.beats.of} | ${r.checks.made} / ${r.checks.violated} | ${r.calls ?? "—"} | $${r.usd ?? "—"} | ${r.minutes ?? "—"} | ${cell(r.dir)} |`);
+    out.push(`| ${r.name} | ${cell(r.flow)} | ${classOf(r.classification)}${r.reproduced != null ? (r.reproduced ? " (REPRODUCED)" : " (DIVERGED)") : ""} | ${r.beats.done} / ${r.beats.failed} / ${r.beats.notExercised} of ${r.beats.of} | ${r.checks.made} / ${r.checks.violated} | ${r.calls ?? "—"} | $${r.usd ?? "—"} | ${r.minutes ?? "—"} | ${cell(r.dir)} |`);
   }
   out.push("");
   for (const r of summary.results.filter(x => x.status === "ran")) {
-    out.push(`## ${r.name}${r.flow ? ` — ${r.flow}` : ""}`, "", `${r.classification} — ${cell(r.because)}`, "");
+    out.push(`## ${r.name}${r.flow ? ` — ${r.flow}` : ""}`, "", `${classOf(r.classification)} — ${cell(r.because)}`, "");
     out.push("| Beat | Title | Status | What the observer saw |", "| --- | --- | --- | --- |");
     for (const b of r.beats.each) out.push(`| ${b.n} (${b.id}) | ${cell(b.title)} | ${b.status} | ${cell(b.detail)} |`);
     out.push("");
     if (r.checks.violations.length) out.push(`Checks violated: ${r.checks.violations.map(v => `${v.step} ${v.check}: ${cell(v.detail)}`).join("; ")}.`, "");
     if (r.health.length) out.push(`Health: ${r.health.map(cell).join("; ")}.`, "");
-    if (r.ledger) out.push(`Ledger: ${r.ledger.recalled} of ${r.ledger.facts} fact(s) recalled, ${r.ledger.lost} lost, ${r.ledger.refused} refused.`, "");
+    if (r.ledger) out.push(`Ledger: ${r.ledger.recalled} of ${r.ledger.facts} fact(s) recalled, ${r.ledger.inPart ?? 0} in part, ${r.ledger.lost} lost, ${r.ledger.refused} refused.`, "");
     if (r.replay) out.push(`Replay: \`${r.replay}\``, "");
     if (r.situations?.length) {
       out.push("| Situation | Reached | Checks held | Broke | What broke, or the beat not reached |", "| --- | --- | --- | --- | --- |");

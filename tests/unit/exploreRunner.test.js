@@ -546,7 +546,7 @@ describe('health, and the run\'s class', () => {
     expect(healthOf({ endSession: { pendingMove: true }, clients: clients(), stalls: [{ step: 'a4', detail: 'still busy', waitingOnGm: [] }] }).failures).toHaveLength(2);
   });
 
-  it('a cost card nobody answered is reported, and the run is not a clean pass — nor the module\'s failure', () => {
+  it('a cost card nobody answered is reported, and the run is not walked — nor the module\'s failure', () => {
     // The third live run: two weak hits' cost cards typed past, both unpaid at the end, and the run passed.
     const owed = [{ actor: 'Mira Kestrel', move: 'face_danger' }, { actor: 'Mira Kestrel', move: 'face_danger' }];
     const health = healthOf({ endSession: { pendingMove: false, owed }, clients: clients() });
@@ -561,17 +561,17 @@ describe('health, and the run\'s class', () => {
     expect(classifyRun({ outcome: achieved, health: { ...health, failures: ['the move lock was still held'] } }).classification).toBe('product-failure');
     // Nothing owed: as before.
     expect(healthOf({ endSession: { pendingMove: false }, clients: clients() }).costsOwed).toEqual([]);
-    expect(classifyRun({ outcome: achieved, health: healthOf({ endSession: { pendingMove: false, owed: [] }, clients: clients() }) }).classification).toBe('pass');
+    expect(classifyRun({ outcome: achieved, health: healthOf({ endSession: { pendingMove: false, owed: [] }, clients: clients() }) }).classification).toBe('walked');
   });
 
   it.each([
-    ['pass', { outcome: achieved }],
+    ['walked', { outcome: achieved }],
     ['infrastructure-error', { outcome: achieved, infrastructure: 'the player model could not be reached', health: { failures: ['x'] } }],
     ['product-failure', { outcome: achieved, health: { failures: ['the move lock was still held'] } }],
     ['not-exercised', { outcome: { status: 'not-exercised', reason: 'never asked' } }],
     ['budget-exhausted', { outcome: { status: 'not-exercised', reason: 'never asked' }, budgetStop: { cap: 'usd', detail: '$10' } }],
     ['suspected-quality-issue', { outcome: { status: 'not-achieved', reason: 'lost', failingLayer: 'retrieval' } }],
-    ['pass', { outcome: achieved, budgetStop: { cap: 'actions', detail: '30' } }],
+    ['walked', { outcome: achieved, budgetStop: { cap: 'actions', detail: '30' } }],
   ])('%s', (classification, input) => {
     expect(classifyRun({ health: { failures: [] }, ...input }).classification).toBe(classification);
   });

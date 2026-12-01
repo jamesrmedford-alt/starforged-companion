@@ -28,6 +28,7 @@ import { parseDiceLine, parsePriceLine } from "./table.mjs";
 import { castMembers, castMemberFor } from "./cast.mjs";
 import { movesNamedIn } from "./moveNames.mjs";
 import { METER_MAX, TICKS_PER_BOX, rankOf } from "../../../../tests/helpers/sequence/rules.js";
+import { WALKED } from "./runClass.mjs";
 
 /** Actions on a beat with no progress before it is given up as not exercised. */
 export const STALL_ACTIONS = 8;
@@ -1014,7 +1015,7 @@ export function createPointer(beats) {
 /**
  * A long run's class (issue #373; issue #302 §7's classes). A deterministic
  * failure outranks an opinion, and a run that never put most of its beats to
- * the test is not a pass:
+ * the test is not walked:
  *
  *   infrastructure-error   the run itself broke
  *   product-failure        a health check failed, a mechanical check was
@@ -1023,8 +1024,14 @@ export function createPointer(beats) {
  *                          the one at fault
  *   budget-exhausted /     more than a quarter of the beats were never
  *   not-exercised          exercised — the run is not counted in its round
- *   suspected-quality-issue  a fact was lost or refused
- *   pass                   the run's own verdict — one line of its review
+ *   suspected-quality-issue  a fact was lost, refused or recalled only in
+ *                          part (lib/ledger.mjs: an answer scored against the
+ *                          whole fact — issue #410, change 4)
+ *   walked                 the charter was walked and the mechanical checks
+ *                          and the ledger held. It reads no sentence of
+ *                          narration: one line of the run's review, and no
+ *                          verdict on the prose ("pass" until issue #410,
+ *                          change 4 — lib/runClass.mjs reads a kept run's)
  */
 export function classifyLongRun({ infrastructure = null, budgetStop = null, health, beats, mechanics, ledger }) {
   if (infrastructure) return { classification: "infrastructure-error", because: infrastructure };
@@ -1040,6 +1047,7 @@ export function classifyLongRun({ infrastructure = null, budgetStop = null, heal
     return budgetStop ? { classification: "budget-exhausted", because: `${budgetStop.cap} cap reached (${budgetStop.detail}) — ${because}` } : { classification: "not-exercised", because };
   }
   const t = ledger?.totals ?? {};
-  if (t.refused || t.lost) return { classification: "suspected-quality-issue", because: `the ledger: ${t.refused ?? 0} fact(s) refused, ${t.lost ?? 0} lost — each excerpt is to be read` };
-  return { classification: "pass", because: `${beats.length - never.length} of ${beats.length} beats done${never.length ? `, ${never.length} not exercised` : ""}; no check violated, no fact lost or refused` };
+  // A fact recalled in part is not the ledger holding: a kept run's totals, scored before there was such a verdict, have none.
+  if (t.refused || t.lost || t.inPart) return { classification: "suspected-quality-issue", because: `the ledger: ${t.refused ?? 0} fact(s) refused, ${t.lost ?? 0} lost${t.inPart ? `, ${t.inPart} recalled only in part` : ""} — each excerpt is to be read` };
+  return { classification: WALKED, because: `${beats.length - never.length} of ${beats.length} beats done${never.length ? `, ${never.length} not exercised` : ""}; no check violated, no fact lost, refused or recalled only in part` };
 }

@@ -7,7 +7,10 @@
  * source, [person] on every beat, a who-vow named, an offer's Roll posting no
  * line again, details already worn — kept with its review:
  * explorations/long-haul-live-20261126-184225/, commit 3cf00fd7, classed
- * `pass` (24 of 27 beats, 3 not exercised; 1,593 checks, none violated).
+ * `walked` — "pass", as the class was named then and as its kept files say
+ * (24 of 27 beats, 3 not exercised; 1,593 checks, none violated). Its review
+ * confirms about seventeen faults a player would meet: the class reads no
+ * sentence of narration (issue #410, change 4).
  *
  * What it recorded, its verdict, its charter's scoring as it is now, and the
  * replies and prompts its findings rest on: the six fixes held where they
@@ -19,6 +22,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isSceneQuestion } from '../../test/ci/playwright/lib/beats.mjs';
+import { expectedNow } from '../../test/ci/playwright/lib/runClass.mjs';
 
 const PLAYWRIGHT = path.resolve(__dirname, '../../test/ci/playwright');
 const CHARTER_NOW = JSON.parse(fs.readFileSync(path.join(PLAYWRIGHT, 'charters/long-haul.json'), 'utf8'));
@@ -51,7 +55,9 @@ describe('the eighth live round, kept as a replay (explorations/long-haul-live-2
     // Beat 12 (b11): a weak hit the runner could not script with momentum 2;
     // its eight actions spent, the 100-action cap stopped beat 26 (b25) and 27.
     expect(beats.filter(([, s]) => s !== 'done')).toEqual([['b11', 'not-exercised'], ['b25', 'current'], ['b26', 'pending']]);
-    expect(RUN.expected).toMatchObject({ violations: [], healthFailed: false, classification: 'pass' });
+    // Its class by the name it has now; the kept file says "pass" and is not rewritten (issue #410, change 4).
+    expect(expectedNow(RUN.expected)).toMatchObject({ violations: [], healthFailed: false, classification: 'walked' });
+    expect(RUN.expected.classification).toBe('pass');
     expect(RUN.charter.facts).toEqual(CHARTER_NOW.facts);
     expect(RUN.charter.baits).toEqual(CHARTER_NOW.baits);
     expect(checksById(RUN.charter.beats)).toEqual(checksById(CHARTER_NOW.beats));

@@ -195,7 +195,9 @@ describe('the suite runner: which scenarios run, whether the next may start, wha
     expect(mayStart({ spent: 3, cap: 1.5, total: null, mode: 'live' })).toEqual({ ok: true });
   });
 
-  // A run's own files, as explore.mjs writes them for a long run.
+  // A run's own files, as explore.mjs writes them for a long run — this one as
+  // a run kept before the class was renamed has them: "pass", read as `walked`
+  // (issue #410, change 4; lib/runClass.mjs).
   const RUN = {
     classification: 'pass', because: '5 of 5 beats done; no check violated, no fact lost or refused',
     goal: { status: 'walked', beats: { beats: 5, done: 5, failed: 0, notExercised: 0 }, checks: { made: 88, violated: 0 }, ledger: { facts: 0 } },
@@ -213,7 +215,7 @@ describe('the suite runner: which scenarios run, whether the next may start, wha
   it('reads a scenario\'s run from its own files: its class, each beat, its checks, its calls and cost', () => {
     const r = scenarioResult({ name: 'scenario-fight', flow: 'a fight', dir: 'artifacts/explore/suite-x/scenario-fight', run: RUN, beats: BEATS, mechanics: { checks: 88, violations: [] }, exitCode: 0 });
     expect(r).toMatchObject({
-      name: 'scenario-fight', status: 'ran', classification: 'pass', calls: 41, actions: 12, usd: 0.3123, minutes: 4.21,
+      name: 'scenario-fight', status: 'ran', classification: 'walked', calls: 41, actions: 12, usd: 0.3123, minutes: 4.21,
       beats: { of: 5, done: 2, failed: 1, notExercised: 2 }, checks: { made: 88, violated: 0 }, ledger: null, reproduced: null,
     });
     expect(r.beats.each.map(b => b.status), 'a beat left current or pending was not exercised').toEqual(['done', 'done', 'failed', 'not-exercised', 'not-exercised']);
@@ -227,17 +229,21 @@ describe('the suite runner: which scenarios run, whether the next may start, wha
     expect(scenarioResult({ name: 'scenario-vow', skipped: 'over the total' })).toMatchObject({ status: 'skipped', why: 'over the total', dir: null });
   });
 
-  it('sums the suite and never calls a scenario that did not run a pass', () => {
+  it('sums the suite and never calls a scenario that did not run walked — a class kept under its old name counted with its new', () => {
     const ran = scenarioResult({ name: 'scenario-fight', flow: 'a fight', dir: 'd/f', run: RUN, beats: BEATS, mechanics: { checks: 88, violations: [{ step: 'a4', check: 'burn', detail: 'twice' }] } });
-    const pass = scenarioResult({ name: 'scenario-vow', flow: 'a vow', dir: 'd/v', run: { ...RUN, budget: { ...RUN.budget, usd: 0.2, calls: 20 } }, beats: BEATS.slice(0, 2) });
+    const walked = scenarioResult({ name: 'scenario-vow', flow: 'a vow', dir: 'd/v', run: { ...RUN, classification: 'walked', budget: { ...RUN.budget, usd: 0.2, calls: 20 } }, beats: BEATS.slice(0, 2) });
     const crashed = scenarioResult({ name: 'scenario-recovery', dir: 'd/r', run: null, exitCode: 1 });
-    const s = suiteSummary({ suite: SUITE, mode: 'rehearsal', startedAt: 't0', finishedAt: 't1', results: [ran, pass, crashed], dir: 'd' });
-    expect(s.totals).toMatchObject({ scenarios: 3, ran: 2, byClass: { pass: 2 }, beats: { of: 7, done: 4, failed: 1, notExercised: 2 }, calls: 61, actions: 24, usd: 0.5123 });
-    expect(s.verdict).toBe('2 of 3 scenario(s) ran (scenario-recovery: crashed); 2 pass; 4 of 7 beats done, 1 failed, 2 not exercised');
+    const s = suiteSummary({ suite: SUITE, mode: 'rehearsal', startedAt: 't0', finishedAt: 't1', results: [ran, walked, crashed], dir: 'd' });
+    expect(s.totals).toMatchObject({ scenarios: 3, ran: 2, byClass: { walked: 2 }, beats: { of: 7, done: 4, failed: 1, notExercised: 2 }, calls: 61, actions: 24, usd: 0.5123 });
+    expect(s.verdict).toBe('2 of 3 scenario(s) ran (scenario-recovery: crashed); 2 walked; 4 of 7 beats done, 1 failed, 2 not exercised');
     const md = summaryMarkdown(s);
     expect(md).toContain('# Suite scenarios — rehearsal');
     expect(md).toContain('A rehearsal: every model reply came from the stand-in');
-    expect(md).toContain('| scenario-fight | a fight | pass | 2 / 1 / 2 of 5 | 88 / 0 | 41 | $0.3123 | 4.21 | d/f |');
+    expect(md).toContain('| scenario-fight | a fight | walked | 2 / 1 / 2 of 5 | 88 / 0 | 41 | $0.3123 | 4.21 | d/f |');
+    // What `walked` says, once in the summary — and not at all where no scenario walked.
+    expect(md.split('`walked` says the charter was walked and the mechanical checks and the ledger held.')).toHaveLength(2);
+    expect(md).toContain('It reads no sentence of narration');
+    expect(summaryMarkdown(suiteSummary({ suite: SUITE, mode: 'live', startedAt: 't0', results: [crashed] }))).not.toContain('`walked` says');
     expect(md).toContain('| scenario-recovery |  | crashed: no run.json was written (exit 1) |');
     expect(md).toContain('| 3 (f3) | A miss | failed | no price |');
     expect(md).toContain('Checks violated: a4 burn: twice.');

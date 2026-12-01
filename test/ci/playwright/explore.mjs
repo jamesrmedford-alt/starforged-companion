@@ -73,7 +73,8 @@ import { createBudget } from "./lib/budget.mjs";
 import {
   snapshotScreen, describeScreen, executeAction, chooseAction, summariseAction, scriptedForm, resolveScripted, keepNote,
 } from "./lib/player.mjs";
-import { createObserver, scoreMemory, healthOf, classifyRun, costsOwedText } from "./lib/observer.mjs";
+import { createObserver, scoreMemory, healthOf, classifyRun, costsOwedText, replayReproduced } from "./lib/observer.mjs";
+import { expectedNow, isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
 import { installRehearsal } from "./lib/rehearsal.mjs";
 import { castCardId, createPointer, classifyLongRun } from "./lib/beats.mjs";
 import { charterProblem } from "./lib/charter.mjs";
@@ -651,20 +652,17 @@ async function main() {
     const verdict = LONG
       ? classifyLongRun({ infrastructure, budgetStop: spend.stopped, health, beats: long.beats, mechanics: long.mechanics, ledger: long.ledger })
       : classifyRun({ infrastructure, budgetStop: spend.stopped, outcome, health });
-    const expected = earlier?.expected ?? null;
+    // What the kept run expects, its class by the name it has now: a run kept
+    // as "pass" is shown, and written to this replay's run.json, as `walked`.
+    const expected = expectedNow(earlier?.expected);
     // A replay re-makes the observer's finding — the goal's score and the
     // health checks; for a long run, each beat's status and the checks
-    // violated — and that is what is compared, not the run's class: a run
-    // kept from when an API reviewer's flags could colour the class (the
-    // first, 2026-11-22) still reproduces.
+    // violated — and that is what is compared, not the run's class
+    // (lib/observer.mjs replayReproduced).
     const found = LONG
       ? { beats: Object.fromEntries(long.beats.map(b => [b.id, b.status])), violations: long.mechanics.violations.map(v => v.check).sort(), healthFailed: health.failures.length > 0 }
       : { status: outcome.status, failingLayer: outcome.failingLayer, healthFailed: health.failures.length > 0 };
-    const reproduced = expected
-      ? !diverged && (LONG
-        ? JSON.stringify(expected.beats) === JSON.stringify(found.beats) && JSON.stringify(expected.violations) === JSON.stringify(found.violations) && expected.healthFailed === found.healthFailed
-        : expected.status === found.status && expected.failingLayer === found.failingLayer && expected.healthFailed === found.healthFailed)
-      : null;
+    const reproduced = replayReproduced({ expected, found, long: LONG, diverged });
 
     out.json("observer.json", { outcome, health, marks, autopilot: accepted, messages });
     out.json("requests.json", { module: moduleRequests, runner: runnerRequests });
@@ -757,14 +755,16 @@ async function main() {
       log(`mechanics: ${long.mechanics.checks} checks, ${long.mechanics.violations.length} violated`);
       for (const v of long.mechanics.violations) log(`  ${v.step} ${v.check}: ${v.detail}`);
       const t = long.ledger.totals;
-      log(`ledger: ${t.recalled} recalled, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
-      for (const f of long.ledger.facts) log(`  ${f.id} ${f.verdict}${f.failingLayer ? ` (${f.failingLayer})` : ""} — planted ${f.plantedAt ?? "never"}; probes ${f.probes.filter(p => p.asked).map(p => `${p.id}@${p.step}:${p.notPlanted ? "asked" : p.inAnswer ? "answered" : p.failingLayer}${p.counted ? "" : "(not counted)"}`).join(" ") || "none"}`);
+      log(`ledger: ${t.recalled} recalled, ${t.inPart} in part, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
+      for (const f of long.ledger.facts) log(`  ${f.id} ${f.verdict}${f.failingLayer ? ` (${f.failingLayer})` : ""} — planted ${f.plantedAt ?? "never"}; probes ${f.probes.filter(p => p.asked).map(p => `${p.id}@${p.step}:${p.notPlanted ? "asked" : p.inAnswer ? "answered" : p.answerHolds === "part" ? `in part, without ${p.partsMissing.join("+")}` : p.failingLayer}${p.counted ? "" : "(not counted)"}`).join(" ") || "none"}`);
     }
     for (const failure of health.failures) log(`health: ${failure}`);
     if (health.costsOwed.length) log(`left owed: ${health.costsOwed.length} cost card(s) nobody answered — ${costsOwedText(health.costsOwed)}`);
     if (health.waitingOnGm.length) log(`the GM's screen was left waiting on: ${health.waitingOnGm.join(", ")}`);
     if (CALLS) log(`${MODE === "live" ? "spent" : "priced at"} $${spend.usd.toFixed(4)} of $${caps.usd} — ${spend.calls} model calls, ${spend.actions} actions, ${spend.minutes} minutes`);
     log(`RESULT ${verdict.classification} — ${verdict.because}`);
+    // What `walked` says and does not, once, where the class is given.
+    if (isWalked(verdict.classification)) log(`  ${WALKED_MEANS}`);
     if (expected) log(reproduced ? "REPRODUCED the run it replays" : `DIVERGED from the run it replays (that run: ${JSON.stringify(expected)}${diverged ? `; ${diverged.step}: ${diverged.problem}` : ""})`);
     if (verdict.classification === "infrastructure-error" || health.failures.length) logConsoleErrors([gm, player].filter(Boolean), log);
     process.exitCode = verdict.classification === "infrastructure-error" || reproduced === false ? 1 : 0;

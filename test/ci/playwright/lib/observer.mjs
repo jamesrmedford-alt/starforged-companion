@@ -23,6 +23,7 @@
 
 import { MODULE_ID } from "./foundry.mjs";
 import { readTable, readCards } from "./table.mjs";
+import { WALKED } from "./runClass.mjs";
 
 /** The module calls that narrate in answer to a player's line. */
 // A scene question (`@scene …`) is answered by the narrator too: its call is `interrogateScene`.
@@ -346,7 +347,7 @@ export function costsOwedText(owed) {
  * Nor is a cost card left unanswered (`costsOwed`): the card waits on the
  * player and the module holds nothing for it. It is the player's omission,
  * and it means the run's mechanics are not what the rules give — reported,
- * and the run is not a clean pass (classifyRun).
+ * and the run is not `walked` (classifyRun).
  */
 export function healthOf({ endSession, clients, stalls = [], knownErrors = [], refused = [] }) {
   const errors = [];
@@ -376,7 +377,11 @@ export function healthOf({ endSession, clients, stalls = [], knownErrors = [], r
 
 /**
  * The run's class (issue #302 §7). A deterministic failure outranks an
- * opinion; a goal that was never put to the test is not a pass.
+ * opinion; a goal that was never put to the test is not `walked`.
+ *
+ * `walked` — "pass" until issue #410, change 4 (lib/runClass.mjs) — is the
+ * class of a run that went the whole way with nothing found by these checks.
+ * It reads no sentence of narration, and is no verdict on the prose.
  *
  * A memory goal that was not achieved is a *suspected* issue at every layer,
  * with the layer named. Storage and the answer are a model's output (the
@@ -402,10 +407,33 @@ export function classifyRun({ infrastructure = null, budgetStop = null, outcome,
     return { classification: "suspected-quality-issue", because: `${outcome.failingLayer}: ${outcome.reason}` };
   }
   // The goal was met, on a table that owes: a cost card the player never
-  // answered. Not the module's failure and not a clean pass — for a person.
+  // answered. Not the module's failure and not a run walked clean — for a person.
   if (health?.costsOwed?.length) {
     const n = health.costsOwed.length;
     return { classification: "suspected-quality-issue", because: `the goal was achieved, but ${n} cost card${n === 1 ? " was" : "s were"} left unanswered — ${n === 1 ? "that cost was" : "those costs were"} never paid (${costsOwedText(health.costsOwed)})` };
   }
-  return { classification: "pass", because: outcome.reason };
+  return { classification: WALKED, because: outcome.reason };
+}
+
+/**
+ * Whether a replay re-made the run it replays. What is compared is the
+ * observer's finding — the goal's score and the health checks; for a long
+ * run, each beat's status and the checks violated — **not the run's class**:
+ * a run kept from when an API reviewer's flags could colour the class (the
+ * first, 2026-11-22) still reproduces, and so does one kept under a class's
+ * old name ("pass", now `walked` — lib/runClass.mjs). Pure.
+ *
+ * @param {object} o
+ * @param {object|null} o.expected — the kept run's `replay.json` → `expected`
+ * @param {object} o.found — the same finding, re-made by the replay
+ * @param {boolean} [o.long] — a charter with beats
+ * @param {object|null} [o.diverged] — the step the replay could not take as the run did
+ * @returns {boolean|null} null when there is nothing to compare with
+ */
+export function replayReproduced({ expected, found, long = false, diverged = null }) {
+  if (!expected) return null;
+  if (diverged) return false;
+  return long
+    ? JSON.stringify(expected.beats) === JSON.stringify(found.beats) && JSON.stringify(expected.violations) === JSON.stringify(found.violations) && expected.healthFailed === found.healthFailed
+    : expected.status === found.status && expected.failingLayer === found.failingLayer && expected.healthFailed === found.healthFailed;
 }

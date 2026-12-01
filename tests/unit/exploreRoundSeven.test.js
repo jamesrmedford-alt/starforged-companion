@@ -5,8 +5,9 @@
  * The long haul's seventh live round (2026-11-26), the measure of #390's
  * fixes — overhaul 8 (#393), the dice rule and the six of #391 among them —
  * kept with its review: explorations/long-haul-live-20261126-030646/, commit
- * 126a547f, the first live long haul classed `pass` (27 of 27 beats, 1,381
- * checks, none violated, no fact lost).
+ * 126a547f, the first live long haul classed `walked` — "pass", as the class
+ * was named then and as its kept files say (27 of 27 beats, 1,381 checks,
+ * none violated, no fact lost).
  *
  * What it recorded, its verdict, its charter's scoring as it is now, and the
  * replies and prompts its findings rest on: the record held where the
@@ -17,6 +18,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { isSceneQuestion } from '../../test/ci/playwright/lib/beats.mjs';
+import { expectedNow } from '../../test/ci/playwright/lib/runClass.mjs';
 
 const PLAYWRIGHT = path.resolve(__dirname, '../../test/ci/playwright');
 const CHARTER_NOW = JSON.parse(fs.readFileSync(path.join(PLAYWRIGHT, 'charters/long-haul.json'), 'utf8'));
@@ -46,7 +48,9 @@ describe('the seventh live round, kept as a replay (explorations/long-haul-live-
     const beats = Object.entries(RUN.expected.beats);
     expect(beats).toHaveLength(27);
     expect(beats.filter(([, s]) => s !== 'done')).toEqual([]);
-    expect(RUN.expected).toMatchObject({ violations: [], healthFailed: false, classification: 'pass' });
+    // Its class by the name it has now; the kept file says "pass" and is not rewritten (issue #410, change 4).
+    expect(expectedNow(RUN.expected)).toMatchObject({ violations: [], healthFailed: false, classification: 'walked' });
+    expect(RUN.expected.classification).toBe('pass');
     expect(RUN.charter.facts).toEqual(CHARTER_NOW.facts);
     expect(RUN.charter.baits).toEqual(CHARTER_NOW.baits);
     expect(checksById(RUN.charter.beats)).toEqual(checksById(CHARTER_NOW.beats));

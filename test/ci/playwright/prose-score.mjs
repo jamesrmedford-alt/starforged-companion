@@ -31,7 +31,10 @@ export function scoreOfKeptRun(run) {
   const read = (name) => (fs.existsSync(path.join(dir, name)) ? fs.readFileSync(path.join(dir, name), "utf8") : "");
   let commit = null;
   try { commit = JSON.parse(read("run.json") || "{}").commit ?? null; } catch { commit = null; }
-  return { run, commit, score: proseScoreOf({ recording: replay.recording, charter: replay.charter, actions: replay.actions, transcript: read("transcript.md") }) };
+  // What a charter says of scoring is the checks': its facts are read as the charter has them now (rescore.mjs's rule).
+  const nowFile = path.join(HERE, "charters", `${replay.charter?.name}.json`);
+  const facts = fs.existsSync(nowFile) ? JSON.parse(fs.readFileSync(nowFile, "utf8")).facts ?? null : null;
+  return { run, commit, score: proseScoreOf({ recording: replay.recording, charter: replay.charter, actions: replay.actions, transcript: read("transcript.md"), facts, expected: replay.expected ?? null }) };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
