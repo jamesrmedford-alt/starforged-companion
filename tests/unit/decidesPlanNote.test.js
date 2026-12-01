@@ -60,12 +60,15 @@ describe('the measure it was built on', () => {
   const ROOT = path.resolve(__dirname, '../../test/ci/playwright');
   const userOf = (body) => { const c = body.messages.at(-1).content; return typeof c === 'string' ? c : c.map(x => x.text ?? '').join(''); };
 
-  it('the request situation S1 exports is the measured arm\'s, byte for byte', () => {
+  it('the request situation S1 exports is the measured arm\'s — less the bare [milestone] line, cut since on a measure of its own', () => {
     const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'measures/who-vow-first-milestone/spec.json'), 'utf8'));
     const edit = spec.arms.find(a => a.id === 'decide-line').edits.find(e => e.sample === 'S1-milestone');
     const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'measures/who-vow-first-milestone/samples/S1-milestone.json'), 'utf8')).body;
     const built = JSON.parse(fs.readFileSync(path.join(ROOT, 'situations/requests/S1.json'), 'utf8')).beats.milestone.body;
-    expect(userOf(built)).toBe(userOf(sample).replace(edit.from, edit.to));
+    // measures/milestone-line's "without" arm, where the line was the only thing told: the line and its heading.
+    const BARE = 'TELL — this has happened:\n- [milestone] Tell the headway as the scene has shown it.\n\n';
+    expect(userOf(sample)).toContain(BARE);
+    expect(userOf(built)).toBe(userOf(sample).replace(edit.from, edit.to).replace(BARE, ''));
     expect(built.system).toEqual(sample.system);
   });
 });

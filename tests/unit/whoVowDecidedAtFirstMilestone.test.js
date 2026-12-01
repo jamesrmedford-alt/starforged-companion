@@ -246,7 +246,8 @@ describe('on the table', () => {
       expect(decide).toContain(`what is really behind the vow "${VOW}". Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (${MET}), else a new name;`);
       expect(decide).not.toContain('Foreman');
       expect(decide).toContain('Oracle: What is behind it — Action + Theme: ');
-      expect(asked.userText).toContain('- [milestone] ');
+      // The bare [milestone] line is cut (issue #410 D2; measures/milestone-line): the request tells no line of its own.
+      expect(asked.userText).not.toContain('- [milestone] ');
       expect(asked.userText).not.toContain('[clue]');
       expect(asked.userText).not.toContain('[culprit]');
       // Filed as the reply decided it: about the vow by its id, by this narration, asked for by the milestone.
@@ -366,7 +367,7 @@ describe('on the table', () => {
       table.replies = deciding(tamsinPlan);
       await milestone({ moveTarget: PLAIN_VOW });
       expect(lastCall().system).not.toContain('what is really behind the vow');
-      expect(lastCall().userText).toContain('- [milestone] ');
+      expect(lastCall().userText).toContain('[MOVE: Reach a Milestone]');
       expect(plansOf(table)).toEqual([]);
     }, 60_000);
   });

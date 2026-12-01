@@ -104,7 +104,7 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   carries TELL [vow] "THE VOW IS FULFILLED." (never claim an answer the
   narration does not state — `vow-flow.md` §3); a **progress move's miss**
   with a recommit card (Fulfill Your Vow, Finish an Expedition, Forge a
-  Bond) NOT YET [recommit]; **Reach a Milestone** TELL [milestone]; a roll
+  Bond) NOT YET [recommit]; **Reach a Milestone** TELL [milestone] where the move names its vow (the bare line was measured and cut — issue #410 D2, `measures/milestone-line`); a roll
   **with a match** TELL [match] — tell the twist and never write the word;
   a soft refusal **rolled at the GM's word** TELL [overridden]. Which of
   these a move's result carries beyond the generic ones is its contract

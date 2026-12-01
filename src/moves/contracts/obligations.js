@@ -31,7 +31,8 @@
  *   [vow]        a vow fulfilled says what it asked for (narratorPrompt.js
  *                formatVowFulfilledBlock — VOW-FULFILLED-WITH-NOBODY-NAMED)
  *   [recommit]   a progress miss's recommit is the player's (new)
- *   [milestone]  Reach a Milestone's headway, as the scene showed it (new)
+ *   [milestone]  Reach a Milestone's headway, where the move names its vow
+ *                (the bare line cut on its measure — issue #410 D2)
  *   [clue]       the vow's plan's next clue, shown by its milestone (issue
  *                #402, change 4 — skeletons.js vowPlanOwed)
  *   [culprit]    a who-vow's culprit the story has not met, entering it by
@@ -558,9 +559,17 @@ export const OBLIGATION_KINDS = Object.freeze({
     list: "NOT YET", check: "logged",
     text: () => "The player chooses whether to recommit or give it up; tell neither as done.",
   }),
+  // Sent only where the move names its vow: then the line is the one place
+  // the request says which vow the headway is on. Bare — "Tell the headway as
+  // the scene has shown it." — it stated no fact, no code read a reply against
+  // it and no review labelled a breach of it, so issue #410's D2 applied: asked
+  // with and without it on rounds 11 to 13's milestone requests, fifteen times
+  // an arm, the narration told the headway in 45 of 45 both ways, and wrote the
+  // table's own words ("the milestone settles", "you mark the vow") in 3 and 4
+  // of 45 (measures/milestone-line, read by hand). The bare line is cut.
   milestone: Object.freeze({
     list: "TELL", check: "logged",
-    text: ({ resolution }) => `Tell the headway as the scene has shown it${resolution?.moveTarget ? `: ${String(resolution.moveTarget).trim()}` : ""}.`,
+    text: ({ resolution }) => `Tell the headway as the scene has shown it: ${String(resolution?.moveTarget ?? "").trim()}.`,
   }),
   // A vow's plan played toward (issue #402, change 4; D4): what the vow's
   // hidden plan owes the beat — its next clue on a milestone, a stranger
@@ -1175,7 +1184,8 @@ function resultObligations(resolution, { speaker = null, entry = false } = {}) {
   if (r.outcome) out.push(line("outcome", { resolution: r, entry }));
   if (stakesShown(r.stakes ?? null).length) out.push(line("stakes", { resolution: r }));
   if (obliges.has("vow") && isHit(r.outcome)) out.push(line("vow", { resolution: r }));
-  if (obliges.has("milestone")) out.push(line("milestone", { resolution: r }));
+  // …only where the move names its vow (issue #410 D2: the bare line was measured and cut).
+  if (obliges.has("milestone") && String(r.moveTarget ?? "").trim()) out.push(line("milestone", { resolution: r }));
   if (r.chosen && Array.isArray(r.chosen.labels) && r.chosen.labels.length) out.push(line("chosen", { resolution: r, speaker }));
   if (r.isMatch === true) out.push(line("match", { resolution: r }));
   if (priceChoiceOpen(r.priceChoice)) out.push(line("price", { resolution: r }));

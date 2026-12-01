@@ -1,0 +1,74 @@
+{
+ "id": "milestone-line",
+ "issue": "#410 D2 — the first of the seven kinds that restate a fact or state none: TELL [milestone] is an instruction alone (rules/inventory.json)",
+ "questions": [
+  "TELL [milestone] says \"Tell the headway as the scene has shown it.\" No code reads a reply against it, and no review labelled a breach of it. Does a Reach a Milestone's narration tell headway on the vow without the line as often as with it?",
+  "Without it, does the narration go further than the scene has shown — a new place, a name, the vow all but won?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a76",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a76",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: a card's ⚑ at the customs office, with a clue to show"
+  },
+  {
+   "id": "r12-a72",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a72",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: a milestone at the berth console, with a clue to show"
+  },
+  {
+   "id": "r13-a74",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a74",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: a milestone aboard the cutter, the line the only thing told"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, TELL [milestone] in it"
+  },
+  {
+   "id": "without",
+   "what": "the line taken out; where it was the only thing told, its heading with it",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a76",
+     "from": "- [milestone] Tell the headway as the scene has shown it.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a72",
+     "from": "- [milestone] Tell the headway as the scene has shown it.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a74",
+     "from": "TELL — this has happened:\n- [milestone] Tell the headway as the scene has shown it.\n\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "headway-words",
+   "what": "a lead for: the narration tells something gained toward the vow —",
+   "holds": "/\\b(?:trail|pattern|lead|proof|piece|line|settled|together|match(?:es|ed)?|points?|closer|step|adds? up|narrow(?:s|ed)?)\\b/i"
+  },
+  {
+   "id": "no-arrival",
+   "what": "a lead for: the characters taken nowhere new —",
+   "lacks": "/\\byou (?:arrive|reach|step (?:onto|into|aboard|off)|cross to|dock at|land (?:on|at))\\b/i"
+  }
+ ]
+}

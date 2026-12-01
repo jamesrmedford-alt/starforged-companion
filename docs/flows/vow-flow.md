@@ -604,7 +604,9 @@ decided there was the opening vignette retold in 7 of 9 kept runs. So:
   status. `narrateResolution` puts it first among the narration's plan
   requests, and DECIDE NOW lists it with the people the story has met ("one
   of the people the story has met if one fits (…), else a new name"). The
-  same narration carries [milestone] and no [clue]. A Batch Mode round's
+  same narration carries no [clue] — and no line of its own under TELL: the
+  bare [milestone] line was measured and cut (issue #410 D2,
+  `measures/milestone-line`). A Batch Mode round's
   milestone entry asks the same way (`roundWhoVowDecisions`). The victory
   card's ⚑ and the milestone picker narrate nothing and decide nothing.
 - **"First" is read from the store.** No counter is kept. A milestone whose
