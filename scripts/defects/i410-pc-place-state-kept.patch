@@ -1,0 +1,16 @@
+Defect: issue #397 Code fix 3 (RECAP-TOLD-A-PLACE-SHE-HAD-LEFT) — a fact block's state change that says where a player character in the scene is, is kept, as before the fix: the scene frame's location is no longer that fact's one store, and the recap's WHERE THINGS STAND reads the stale entry. The fix's revert deletes the module it added (placeClaims.js), so its tests only fail to load there; this puts the defect back in the module instead (issue #410 D9, the backlog's triage).
+Tests: tests/unit/charactersPlaceIsTheFrames.test.js
+
+diff --git a/src/factContinuity/placeClaims.js b/src/factContinuity/placeClaims.js
+index 369b2107..8b5390da 100644
+--- a/src/factContinuity/placeClaims.js
++++ b/src/factContinuity/placeClaims.js
+@@ -65,7 +65,7 @@ export function withoutPlaceClaims(sidecar, { pcs = [] } = {}) {
+       return pc ? here(pc) : false;
+     };
+     const keptChanges = changes.filter(c => !(c && typeof c === 'object'
+-      && PLACE_ATTRIBUTES.has(clean(c.attribute)) && typeof c.subject === 'string' && inScene(c.subject)));
++      && PLACE_ATTRIBUTES.has(clean(c.attribute)) && typeof c.subject === 'string' && inScene(c.subject) && false));
+     if (keptChanges.length === changes.length) return sidecar;
+     console.debug?.(`starforged-companion | factContinuity: ${changes.length - keptChanges.length} fact block state change(s) said where a player `
+       + 'character in the scene is — the scene frame\'s location is its only store; not kept (RECAP-TOLD-A-PLACE-SHE-HAD-LEFT).');

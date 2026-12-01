@@ -380,6 +380,11 @@ node scripts/fix-sensitivity.mjs $(for f in scripts/defects/sit-*.patch; do prin
 
 # issue #410 slice 4 — the Repair pilot (a summary's or a recap's sentence that tells unspent work done)
 node scripts/fix-sensitivity.mjs e6f016e4 --md details.md
+
+# issue #410 D9 — the backlog's triage: the fixes of rounds 6 to 8 and of issue #407 whose rows named a test
+# with no entry here (5e456118's revert deletes the module its fix added, so it is shown by injection)
+node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0dc5eb25 49303521 \
+  --inject scripts/defects/i410-pc-place-state-kept.patch --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1828,11 +1833,26 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | --- | --- | --- | --- |
 | REPAIR-TOLD-DONE-BY-THE-SUMMARY (slice 4: a summary's or a recap's sentence that cites a hit still waiting on its spend and tells the work done is sent back once, then replaced by the record's line) | e6f016e4 | revert | 6 — the asking-again and the summary kept, and the record's line in a second "done" reply's place, played on a table (`situationSummaryRepairBegun.test.js`); `citedRecap`'s `toldDone` and the two sources' `unspent` (`spendToldDone.test.js`, whose other 9 tests call the exports the fix added and so fail only to find them — among them the count over the kept runs) |
 
+### Issue #410 D9 — the backlog's triage: rows that named a test with no entry here
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| DICE-LINES-UNBOUNDED, SHIP-LEFT-NEAR-ON-SETTING-OUT, WORLD-TRUTHS-REMINDER-ON-RELOAD (the small open items of live rounds 6 to 8) | 1e6b7312 | revert | 11 — never the table's own side and the per-subject cap (`lineCannotOverruleTheDice.test.js`, 2), setting out moves the ship's record off the place left (`travelIsTheOnlyWayElsewhere.test.js`, 2), the setup card left where it is (`setupCardOneAtATime.test.js`, 2), and five more of that commit's |
+| PEOPLE-WAITING-AT-THE-ARRIVAL (who is elsewhere told to a journey's hit; unconfirmed people tracked) | a34748b9 | revert | 3 — `arrivalHeldToWhoIsWhere.test.js`; `peopleNotYetOnRecord.test.js` fails to load without the module the fix added |
+| PEOPLE-WAITING-AT-THE-ARRIVAL (present lists who is here; the detector knows the pending people) | e88eb272 | revert | 5 — `entityExtractor.test.js` (3), the frame rule (`narratorPrompt.test.js`), `presentHoldsWhoIsHere.test.js` |
+| PEOPLE-WAITING-AT-THE-ARRIVAL (a journey's complication held to the place), RECAP-PLACES-AN-EVENT-BY-THE-NEXT | 49303521 | revert | 22 — `arrivalHeldToThePlace.test.js` (4), `recapLinesSayTheirPlace.test.js` (1), and that commit's other fixes |
+| FULFILMENT-SILENT-ON-A-SPENT-DEEPEN, SHIP-BOUND-FOR-READ-AS-NEAR (the sixth round's six fixes) | db00c92a | revert | 16 — `vowDeepenOnce.test.js` (1), `shipBoundForIsNoPosition.test.js` (3), and that commit's other fixes |
+| SHEET-ROLL-FORSAKEN-VOW-PAID, SHEET-MISS-RECOMMIT-CLOSED-VOW | 95908251 | revert | 5 — the forsaken vow pays nothing and a closed vow's miss offers no recommit (`sheetRollAsksTheGate.test.js`, 4), the gate's `rolledOnSheet` (`moveGate.test.js`) |
+| TABLE-WORDS-IN-THE-FICTION (a stat with its number, time counted in boxes, a track read out) | 0dc5eb25 | revert | 8 — `narrationChecks.test.js`, `roundAndOracleNarrationsChecked.test.js` (2), `fightHeldToItsTrack.test.js`, and four tests re-pinned on the kinds a narration is given |
+| RECAP-TOLD-A-PLACE-SHE-HAD-LEFT (a player character's place in the scene is the frame's alone) | `scripts/defects/i410-pc-place-state-kept.patch` | inject | 5 — `charactersPlaceIsTheFrames.test.js`; under revert (5e456118) the file only fails to load, the fix's module gone |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #410 D9:* 27 new tests pass both ways across the seven commits. Each was read by its name: nineteen are named `control: …` or keep a case that must keep working (a miss, another move, a line that asks for the journey, a game of two characters, a scene with no place); eight are tests of the playthrough harness in commits that also changed it (`burnBeatUnscriptable`, `exploreLongHaul`, `exploreOverhaul2Counts`, `refrainsTheListCannotName`), which no `src/` change touches.
 
 *Issue #410 slice 4:* 1 new test passes both ways, named `control: …` — a hit that waits on no spend (a Face Danger) may be told done, and its summary is asked once.
 
@@ -20912,3 +20932,218 @@ Test files: `tests/unit/situationSummaryRepairBegun.test.js`, `tests/unit/spendT
 | (new) tests/unit/spendToldDone.test.js › the sources say which beats wait on a spend the recap's, by its line's id | AssertionError: expected undefined to deeply equal { 's3-1': { moveId: 'repair', …(1) } } |
 
 - New test passing with and without the fix (a control?): tests/unit/situationSummaryRepairBegun.test.js › S20 — The session summary after a Repair's weak hit (issue #405, depth 1) control: a hit that waits on no spend may be told done — the summary is asked once
+
+### 1e6b7312 — fix: the small open items of live rounds 6-8
+
+Test files: `tests/unit/beginSessionNoQuestVow.test.js`, `tests/unit/combatPositionPerCharacter.test.js`, `tests/unit/lineCannotOverruleTheDice.test.js`, `tests/unit/mischief.test.js`, `tests/unit/peopleNotYetOnRecord.test.js`, `tests/unit/setupCardOneAtATime.test.js`, `tests/unit/travelIsTheOnlyWayElsewhere.test.js`, `tests/unit/upgradeEffects.test.js`. Source restored: 10 file(s).
+
+- With the fix: 107 passed, 0 failed.
+- Without it: 11 failed (6 new; 0 only for a missing export); 96 still pass (0 new).
+- Verdict: **sensitive** — 11 assertion(s) fail without the fix.
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| tests/unit/beginSessionNoQuestVow.test.js › Begin a Session with no vow in play (issue #353 R3) Begin with a vow written: the card says Kira swears it, and the vow goes on Kira's sheet — whose card offers the swear roll | AssertionError: expected '&lt;div class="sf-session-card">&lt;strong>…' to match /…/strong> \(formidable\)\. Its card follows\. |
+| (new) tests/unit/combatPositionPerCharacter.test.js › two PCs in one fight roll by their own positions (booted table) a Strike made in a bad spot is rolled as Clash, and its card says why (the eighth live round's unexplained Clash) | AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string |
+| (new) tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf) never the table's own side — a PC's or the command vehicle's facts are the line's to tell | AssertionError: expected [ 'Kobayashi IV', 'Cinder Wren' ] to deeply equal [ 'Cinder Wren' ] |
+| (new) tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf) not the current scene's — WHAT BINDS holds them — and at most two a subject, the newest | AssertionError: expected [ 'ran dark past the beacon', …(3) ] to deeply equal [ 'ran dark past the beacon', …(1) ] |
+| (new) tests/unit/mischief.test.js › buildMischiefAside — a Set a Course is a known route is never told it went into the unknown; an expedition still may be | AssertionError: expected true to be false // Object.is equality |
+| tests/unit/peopleNotYetOnRecord.test.js › through a paced narration its scene block names the people met, not yet on record, and where they came into the story | AssertionError: expected '## NARRATOR ROLE AND VOICE\n\nYou are…' to contain '    Vance Oduya (he/him) — The Hollow…' |
+| (new) tests/unit/setupCardOneAtATime.test.js › issue #362 AC58 — one Campaign Setup card at a time, and the save removes it three loads before the truths are saved: one card in chat — the first load's, where it was | AssertionError: expected 'smsg000000000004' to be 'smsg000000000002' // Object.is equality |
+| (new) tests/unit/setupCardOneAtATime.test.js › issue #362 AC58 — one Campaign Setup card at a time, and the save removes it once a session has been begun, a load posts no card — the table plays without them | AssertionError: expected [ { …(7) } ] to deeply equal [] |
+| tests/unit/travelIsTheOnlyWayElsewhere.test.js › D1 — a journey that leaves sets out: no place, between places, until an arrival a Set a Course that misses: waylaid, they are no longer at Port Vigil, and its narration is not told they are | AssertionError: expected { sectorId: 'sec-1', …(9) } to match object { nearestSettlementId: null, …(3) } |
+| tests/unit/travelIsTheOnlyWayElsewhere.test.js › D1 — a journey that leaves sets out: no place, between places, until an arrival a22: Undertake an Expedition for the distress call's source — between places, and the scene block says so | AssertionError: expected { sectorId: 'sec-1', …(9) } to match object { nearestSettlementId: null, …(2) } |
+| tests/unit/upgradeEffects.test.js › a combat move upgraded from a miss Strike burned from a miss to a strong hit marks progress twice on its fight and takes control | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Comb…' to contain 'Marked progress 2 times more, for the…' |
+
+### a34748b9 — feat: track unconfirmed people as real, and hold arrivals to who is where
+
+Test files: `tests/unit/arrivalHeldToWhoIsWhere.test.js`, `tests/unit/peopleNotYetOnRecord.test.js`. Source restored: 10 file(s).
+
+- With the fix: 14 passed, 0 failed.
+- Without it: 4 failed (4 new; 1 only for a missing export), 1 file(s) failed to load; 1 still pass (1 new).
+- Verdict: **sensitive** — 3 assertion(s) fail without the fix; 1 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/arrivalHeldToWhoIsWhere.test.js › NOT SO [arrival] — a journey's hit Set a Course's or Finish an Expedition's hit is told who is elsewhere, by name; never [here] | AssertionError: set_a_course strong_hit: expected [ 'outcome', 'sheet', 'apparatus' ] to include 'arrival' |
+| (new) tests/unit/arrivalHeldToWhoIsWhere.test.js › NOT SO [arrival] — a journey's hit the re-records' arrival — the dockmaster on the dock — is asked again; the journey's own words are not | AssertionError: expected [] to deeply equal [ 'arrival' ] |
+| (new) (API) tests/unit/arrivalHeldToWhoIsWhere.test.js › who set out with the characters may have come along the latest frame is the one they left from | TypeError: (0 , departedWith) is not a function |
+| (new) tests/unit/arrivalHeldToWhoIsWhere.test.js › who set out with the characters may have come along left in his office, the dockmaster is held to Hollow Spire; aboard at the departure, he may have come along | AssertionError: expected [ { name: 'Vance Oduya', …(2) } ] to deeply equal [] |
+
+- Failed to load: `tests/unit/peopleNotYetOnRecord.test.js` — Cannot find module '../../src/entities/pendingDrafts.js' imported from '/tmp/claude-0/-home-user-starforged-companion/663c6a67-2c07-5c58-a98e-3db5054b5403/scratchpad/sens-tmp2/fix-sensitivity-a34748b9
+- New test passing with and without the fix (a control?): tests/unit/arrivalHeldToWhoIsWhere.test.js › NOT SO [arrival] — a journey's hit not on a miss, an expedition's leg, another move, or with no one elsewhere
+
+### e88eb272 — fix: present lists who is here; the detector knows the pending people
+
+Test files: `tests/unit/entityExtractor.test.js`, `tests/unit/narratorPrompt.test.js`, `tests/unit/presentHoldsWhoIsHere.test.js`. Source restored: 4 file(s).
+
+- With the fix: 290 passed, 0 failed.
+- Without it: 5 failed (5 new; 0 only for a missing export); 285 still pass (3 new).
+- Verdict: **sensitive** — 5 assertion(s) fail without the fix; 3 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/entityExtractor.test.js › the detector is told who is pending, and who the fact block has here a pending person by name, pronouns and description; a pending ship by name alone | AssertionError: expected 'You are analysing an Ironsworn: Starf…' to contain '- Unknown Hatchway Figure (he/him) — …' |
+| (new) tests/unit/entityExtractor.test.js › the detector is told who is pending, and who the fact block has here the people this narration's fact block has here, when the stored frame is this narration's — not a later one's | AssertionError: expected 'You are analysing an Ironsworn: Starf…' to contain 'WHO THIS NARRATION\'S FACT BLOCK HAS …' |
+| (new) tests/unit/entityExtractor.test.js › a name revealed for a person still pending renames the row the pending "Unknown Suited Figure" becomes "Vex" on its card, and no second card is drafted | AssertionError: expected [ { type: 'connection', …(6) } ] to deeply equal [] |
+| (new) tests/unit/narratorPrompt.test.js › appendSidecarInstruction (narrator-memory contract) the frame rule asks for each player character in the scene, and an unnamed figure by a short handle | AssertionError: expected '## RESPONSE FORMAT — MANDATORY SIDECA…' to contain '"present": everyone here in person — …' |
+| (new) tests/unit/presentHoldsWhoIsHere.test.js › a beat of play's frame holds who is here r8 a72's fact block left Mira out; in a one-character game she is stored present | AssertionError: expected [ 'Tamsin Okoro' ] to deeply equal [ 'Mira Kestrel', 'Tamsin Okoro' ] |
+
+- New test passing with and without the fix (a control?): tests/unit/entityExtractor.test.js › a name revealed for a person still pending renames the row a rename from a name no row or card holds changes nothing
+- New test passing with and without the fix (a control?): tests/unit/presentHoldsWhoIsHere.test.js › a beat of play's frame holds who is here a session opening is left as it came
+- New test passing with and without the fix (a control?): tests/unit/presentHoldsWhoIsHere.test.js › a beat of play's frame holds who is here a game of two player characters is left as it came
+
+### 5e456118 — fix: a player character's place in the scene is the frame's alone
+
+Test files: `tests/unit/charactersPlaceIsTheFrames.test.js`. Source restored: 4 file(s).
+
+- With the fix: 6 passed, 0 failed.
+- Without it: 0 failed (0 new; 0 only for a missing export), 1 file(s) failed to load; 0 still pass (0 new).
+- Verdict: **NOT sensitive** — tests fail without the fix only because an export is missing — no assertion catches the behaviour.
+
+- Failed to load: `tests/unit/charactersPlaceIsTheFrames.test.js` — Cannot find module '../../src/factContinuity/placeClaims.js' imported from '/tmp/claude-0/-home-user-starforged-companion/663c6a67-2c07-5c58-a98e-3db5054b5403/scratchpad/sens-tmp2/fix-sensitivity-5e45
+
+### db00c92a — fix: the sixth round's six enough-data fixes (#391)
+
+Test files: `tests/unit/expeditionLegsOneScene.test.js`, `tests/unit/factContinuity.test.js`, `tests/unit/openingSceneFromMaterial.test.js`, `tests/unit/repairPointsSpentFromTheCard.test.js`, `tests/unit/setPieceToldAsYou.test.js`, `tests/unit/shipBoundForIsNoPosition.test.js`, `tests/unit/sidecarNoteNotProse.test.js`, `tests/unit/spotlightVignetteNarrated.test.js`, `tests/unit/vowDeepenOnce.test.js`. Source restored: 11 file(s).
+
+- With the fix: 118 passed, 0 failed.
+- Without it: 19 failed (16 new; 3 only for a missing export); 99 still pass (8 new).
+- Verdict: **sensitive** — 16 assertion(s) fail without the fix; 8 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/expeditionLegsOneScene.test.js › an expedition's legs are one scene (issue #389 #9) a22 → a23: the expedition's scene does not turn again when its leg moves the ship | AssertionError: expected { cause: 'ship', …(1) } to be null |
+| (new) tests/unit/expeditionLegsOneScene.test.js › an expedition's legs are one scene (issue #389 #9) the first run's a23: the leg that begins the expedition turns the scene for the expedition, not the ship | AssertionError: expected { cause: 'ship', …(1) } to deeply equal { cause: 'expedition', …(1) } |
+| tests/unit/factContinuity.test.js › extractSidecar takes the last fence when the model emits multiple and strips all of them | AssertionError: expected 'Prose chunk one.\n\nProse chunk two.' to be 'Prose chunk one.' // Object.is equality |
+| tests/unit/factContinuity.test.js › extractSidecar — a sidecar fenced without the json tag strips a truncated fence that follows a complete one, so no JSON reaches the prose | AssertionError: expected 'Prose chunk one.\n\nProse chunk two.' to be 'Prose chunk one.' // Object.is equality |
+| tests/unit/openingSceneFromMaterial.test.js › Begin a Session — the opening's dice reach the prompt and the card the player presses Begin; the canonical GM rolls once, and the prompt carries each result | AssertionError: expected 'OPENING VIGNETTE — begin-session.\n\n…' to contain '1. What you (Kira) are doing in this …' |
+| (new) (API) tests/unit/repairPointsSpentFromTheCard.test.js › a Repair hit's points are spent from its card (issue #389 #5) names the points a hit earns, and none for a miss or another move | TypeError: repairPointsOf is not a function |
+| (new) tests/unit/repairPointsSpentFromTheCard.test.js › a Repair hit's points are spent from its card (issue #389 #5) a62 — the strong hit's card offers "🔧 Spend repair points"; the dialog opens on the strong hit, the spend lands, and the card is spent | AssertionError: expected '&lt;div class="sf-move-result sf-strong-…' to contain 'data-action="sf-repair-spend"' |
+| (new) tests/unit/repairPointsSpentFromTheCard.test.js › a Repair hit's points are spent from its card (issue #389 #5) once spent, the button is spent on every client | Error: multiClient: pl-1 sees no "[data-action="sf-repair-spend"]" on message smsg000000000006 (data-actions: none) |
+| (new) tests/unit/setPieceToldAsYou.test.js › the opening's MATERIAL in second person names the one character "you" in second person, and as before otherwise | AssertionError: expected 'What Mira Kestrel is doing in this lu…' to be 'What you (Mira Kestrel) are doing in …' // Object.is equality |
+| (new) tests/unit/setPieceToldAsYou.test.js › [person]: a second-person set-piece never names its character outside speech the sixth live round's third-person openings break it; its second-person ones do not | AssertionError: expected [] to deeply equal [ [ 'person', 'NOT SO' ] ] |
+| (new) (API) tests/unit/setPieceToldAsYou.test.js › [person]: a second-person set-piece never names its character outside speech a name in quoted speech is the speaker's; a possessive outside it is not | TypeError: personViolations is not a function |
+| (new) tests/unit/setPieceToldAsYou.test.js › narrateSessionVignette holds an opening to "you" before it posts an opening in the third person is asked again once, with its draft and the rule, and the second is posted | AssertionError: expected 'Mira is counting the water ration for…' to be 'You count the water ration for the th…' // Object.is equality |
+| (new) (API) tests/unit/shipBoundForIsNoPosition.test.js › a destination is no position (issue #389 #8) the words before a destination's are where she is | TypeError: whereSheIsOf is not a function |
+| (new) tests/unit/shipBoundForIsNoPosition.test.js › a destination is no position (issue #389 #8) a31's phrase is kept as its words, not "near Bleakhold Station"; a place named before it is still the place | AssertionError: expected { sectorId: null, …(9) } to match object { nearestSettlementId: null, …(1) } |
+| (new) tests/unit/shipBoundForIsNoPosition.test.js › an offered journey moves the ship nowhere before its roll (issue #389 #8) a31: Set a Course offered — the line's change is dropped, and her record stays | AssertionError: expected { sectorId: null, …(9) } to match object { nearestSettlementId: null, …(1) } |
+| (new) tests/unit/shipBoundForIsNoPosition.test.js › an offered journey moves the ship nowhere before its roll (issue #389 #8) an offered expedition the same | AssertionError: expected { sectorId: null, …(9) } to match object { nearestSettlementId: null, …(1) } |
+| (new) tests/unit/sidecarNoteNotProse.test.js › the prose ends at the first sidecar block (issue #389 #3) the sixth live run's a17 opening: its note to itself between two blocks is not posted | AssertionError: expected 'Tamsin\'s counter is still between yo…' not to contain 'Hmm' |
+| (new) tests/unit/sidecarNoteNotProse.test.js › the prose ends at the first sidecar block (issue #389 #3) text after the only block is not prose either | AssertionError: expected 'The hatch seals behind you.\n\n\n\nNo…' to be 'The hatch seals behind you.' // Object.is equality |
+| (new) tests/unit/vowDeepenOnce.test.js › a vow deepens its connection once (issue #326 D1) the press says it is the vow's one deepen, and the fulfilment after it says the deepen was spent | AssertionError: expected '&lt;div class="sf-card sf-deepen-bond">&lt;…' to match /This is &ldquo;Free Sable(?:'\|&#39;\|&…/ |
+
+- New test passing with and without the fix (a control?): tests/unit/expeditionLegsOneScene.test.js › an expedition's legs are one scene (issue #389 #9) the arrival turns, as a place
+- New test passing with and without the fix (a control?): tests/unit/expeditionLegsOneScene.test.js › an expedition's legs are one scene (issue #389 #9) control: with no expedition under way, the ship moving still turns the scene
+- New test passing with and without the fix (a control?): tests/unit/repairPointsSpentFromTheCard.test.js › a Repair hit's points are spent from its card (issue #389 #5) control: a miss earns no points and offers no button
+- New test passing with and without the fix (a control?): tests/unit/setPieceToldAsYou.test.js › [person]: a second-person set-piece never names its character outside speech is no obligation without names, and none of any other mode
+- New test passing with and without the fix (a control?): tests/unit/setPieceToldAsYou.test.js › narrateSessionVignette holds an opening to "you" before it posts an opening told as "you" is one call
+- New test passing with and without the fix (a control?): tests/unit/setPieceToldAsYou.test.js › narrateSessionVignette holds an opening to "you" before it posts a closing cuts away from the character, and a third-person table names them: neither is asked again
+- New test passing with and without the fix (a control?): tests/unit/sidecarNoteNotProse.test.js › the prose ends at the first sidecar block (issue #389 #3) control: a reply that opens on its block keeps the prose after it
+- New test passing with and without the fix (a control?): tests/unit/sidecarNoteNotProse.test.js › the prose ends at the first sidecar block (issue #389 #3) control: an unclosed block after the prose is still cut, and a bare one too
+
+### 95908251 — fix: a vow ticked complete by hand is paid by its sheet roll (NATIVE-VOW-TICKED-BEFORE-FULFIL)
+
+Test files: `tests/unit/moveGate.test.js`, `tests/unit/sheetRollAsksTheGate.test.js`. Source restored: 5 file(s).
+
+- With the fix: 42 passed, 0 failed.
+- Without it: 5 failed (5 new; 0 only for a missing export); 37 still pass (1 new).
+- Verdict: **sensitive** — 5 assertion(s) fail without the fix; 1 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/moveGate.test.js › vows a hit rolled on the sheet (`rolledOnSheet`): a vow ticked complete by hand is that roll's to pay — not a forsaken or a paid one | AssertionError: expected { ok: false, …(6) } to match object { ok: true } |
+| (new) tests/unit/sheetRollAsksTheGate.test.js › a progress roll on the sheet: its payoff asks the move gate a vow ticked complete by hand before its roll, no other vow open: the hit pays it, once | AssertionError: no refusal: expected [ { …(7) } ] to deeply equal [] |
+| (new) tests/unit/sheetRollAsksTheGate.test.js › a progress roll on the sheet: its payoff asks the move gate …and a second roll of it is told it is fulfilled: no second payoff | AssertionError: expected [ { …(7) }, { …(7) } ] to have a length of 1 but got 2 |
+| (new) tests/unit/sheetRollAsksTheGate.test.js › a progress roll on the sheet: its payoff asks the move gate a forsaken vow rolled on the sheet while another vow is open pays nothing — the GMs told it was forsaken | AssertionError: expected [] to have a length of 1 but got +0 |
+| (new) tests/unit/sheetRollAsksTheGate.test.js › a progress roll on the sheet: its payoff asks the move gate a miss on a vow ticked by hand, another vow open: no recommit offered — its press refuses a closed vow | AssertionError: expected [ { …(7) } ] to deeply equal [] |
+
+- New test passing with and without the fix (a control?): tests/unit/sheetRollAsksTheGate.test.js › a progress roll on the sheet: its payoff asks the move gate control: an open vow's miss still offers the recommit, and its hit pays it
+
+### 0dc5eb25 — fix: catch a stat, a track's boxes and a possessive foe-down word
+
+Test files: `tests/unit/arrivalHeldToThePlace.test.js`, `tests/unit/fightHeldToItsTrack.test.js`, `tests/unit/narrationChecks.test.js`, `tests/unit/obligationsBlock.test.js`, `tests/unit/oracleAnswerBindsNarration.test.js`, `tests/unit/roundAndOracleNarrationsChecked.test.js`, `tests/unit/setPieceRolledWords.test.js`, `tests/unit/setPieceToldAsYou.test.js`. Source restored: 4 file(s).
+
+- With the fix: 70 passed, 0 failed.
+- Without it: 8 failed (4 new; 0 only for a missing export); 62 still pass (0 new).
+- Verdict: **sensitive** — 8 assertion(s) fail without the fix.
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| tests/unit/arrivalHeldToThePlace.test.js › a journey's complication is held to the place it arrived at the oracle mode carries [here] when given the place — and a plain oracle none | AssertionError: expected [ 'here' ] to deeply equal [ 'here', 'apparatus' ] |
+| (new) tests/unit/fightHeldToItsTrack.test.js › a blow in an open fight does not end it a possessive or another form of a foe-down word trips it too | AssertionError: The hulk's guns are cold.: expected [] to deeply equal [ 'foe' ] |
+| (new) tests/unit/narrationChecks.test.js › the certain checks a stat with its number, time counted in boxes, a track read out — and no ordinary prose with the same words | AssertionError: because Wits 3 is a lot of thinking to do on bland food: expected [] to deeply equal [ 'apparatus' ] |
+| tests/unit/obligationsBlock.test.js › every kind, from what calls for it [oracle] — the answer told, its opposite not so; nothing for a table roll | AssertionError: expected [ [ 'oracle', 'TELL' ], …(1) ] to deeply equal [ [ 'oracle', 'TELL' ], …(2) ] |
+| (new) tests/unit/roundAndOracleNarrationsChecked.test.js › a set-piece and an oracle follow-up are held to the table's words an opening that says a stat with its number is asked once more | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+| (new) tests/unit/roundAndOracleNarrationsChecked.test.js › a set-piece and an oracle follow-up are held to the table's words a follow-up that reads a track out is asked once more | AssertionError: expected [ …(2) ] to deeply equal [ …(2) ] |
+| tests/unit/setPieceRolledWords.test.js › a set-piece's rolled words, as the fifth live long haul wrote them (issue #388 #11) is a certain line of a set-piece's obligations, and of no other narration's | AssertionError: expected [ [ 'material', 'NOT SO' ] ] to deeply equal [ [ 'material', 'NOT SO' ], …(1) ] |
+| tests/unit/setPieceToldAsYou.test.js › [person]: a second-person set-piece never names its character outside speech the sixth live round's third-person openings break it; its second-person ones do not | AssertionError: expected [ [ 'person', 'NOT SO' ] ] to deeply equal [ [ 'person', 'NOT SO' ], …(1) ] |
+
+### 49303521 — fix: hold fights, arrivals, culprits and speech to the record after round 8
+
+Test files: `tests/unit/arrivalHeldToThePlace.test.js`, `tests/unit/burnBeatUnscriptable.test.js`, `tests/unit/complicationToldByItsOwnNarration.test.js`, `tests/unit/exploreLongHaul.test.js`, `tests/unit/exploreOverhaul2Counts.test.js`, `tests/unit/exploreRoundThree.test.js`, `tests/unit/exploreScenarios.test.js`, `tests/unit/fightHeldToItsTrack.test.js`, `tests/unit/narrationHeldToThePlace.test.js`, `tests/unit/quietThreadsComeBack.test.js`, `tests/unit/recapLinesSayTheirPlace.test.js`, `tests/unit/refrainsTheListCannotName.test.js`, `tests/unit/upgradeEffects.test.js`, `tests/unit/whoVowCulpritFromTheStory.test.js`, `tests/unit/whoVowNamesSomeone.test.js`. Source restored: 13 file(s).
+
+- With the fix: 292 passed, 0 failed.
+- Without it: 27 failed (26 new; 5 only for a missing export); 264 still pass (14 new).
+- Verdict: **sensitive** — 22 assertion(s) fail without the fix; 14 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/arrivalHeldToThePlace.test.js › a journey's complication is held to the place it arrived at the oracle mode carries [here] when given the place — and a plain oracle none | AssertionError: expected [] to deeply equal [ 'here' ] |
+| (new) tests/unit/arrivalHeldToThePlace.test.js › a journey's complication is held to the place it arrived at its frame, its present and its prose are read against the record | AssertionError: expected [] to deeply equal [ 'here' ] |
+| (new) tests/unit/arrivalHeldToThePlace.test.js › [journey] — a crossing the line never asked for is said a71's line, rolled as Set a Course, is told to say the crossing | AssertionError: expected undefined to be 'THE JOURNEY WAS NOT ASKED FOR IN WORD…' // Object.is equality |
+| (new) tests/unit/arrivalHeldToThePlace.test.js › a destination's complication is told to come from what is there at the destination: from its people, its trouble, the place itself | AssertionError: expected 'The player chose a complication as th…' to contain 'It comes from what is at the destinat…' |
+| (new) tests/unit/complicationToldByItsOwnNarration.test.js › CHOSEN-COST-TOLD-TWICE — a complication is told by its own narration, once the complication's narration stamps its cost card told: the next narration owes nothing | AssertionError: expected null to be truthy |
+| (new) tests/unit/fightHeldToItsTrack.test.js › a blow in an open fight does not end it Strike, Clash, Gain Ground and React Under Fire carry NOT SO [foe]; Take Decisive Action and Enter the Fray do not | AssertionError: strike: expected null to match object { list: 'NOT SO' } |
+| (new) tests/unit/fightHeldToItsTrack.test.js › a blow in an open fight does not end it on a full track it says the foe is beaten in all but the deciding blow | AssertionError: expected '## WHAT THIS NARRATION MUST TELL, AND…' to contain '- [foe] THE FIGHT\'S TRACK IS FULL (t…' |
+| (new) tests/unit/fightHeldToItsTrack.test.js › a blow in an open fight does not end it round 8's replies trip it where they tell the cutter dead or a hulk — a36's and a37's blows do not | AssertionError: a38: expected [] to deeply equal [ 'foe' ] |
+| (new) tests/unit/fightHeldToItsTrack.test.js › a blow in an open fight does not end it the reader is told the track is full | AssertionError: expected 'SITUATION — no character sheet is kno…' to contain 'its track full: only Take Decisive Ac…' |
+| (new) tests/unit/fightHeldToItsTrack.test.js › the move's narration reads the open fight off its track a Clash on a full track is told the track is full | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Clash +edge…' to contain '- [foe] THE FIGHT\'S TRACK IS FULL (t…' |
+| (new) tests/unit/fightHeldToItsTrack.test.js › the move's narration reads the open fight off its track control: a Strike part-way along its track is told only that the fight is not decided | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Strike +edg…' to contain '- [foe] THE FIGHT IS NOT DECIDED (the…' |
+| (new) tests/unit/narrationHeldToThePlace.test.js › NOT SO [here] — where the record has the characters, on every beat of play a paced line and a typed move are told it; a journey's own move, a round and a set-piece are not — an oracle only when given the place | AssertionError: expected [] to include 'here' |
+| (new) (API) tests/unit/quietThreadsComeBack.test.js › a thread gone quiet a clue shown in the last scene, or a step played in it, is a plan that came up | TypeError: (0 , quietestPlan) is not a function |
+| (new) (API) tests/unit/quietThreadsComeBack.test.js › a thread gone quiet the quietest of several; none quiet long enough is none; and never one revealed, ended, undecided, or with no clue left | TypeError: (0 , quietestPlan) is not a function |
+| (new) tests/unit/quietThreadsComeBack.test.js › a thread gone quiet the plans block names it, with its clue — and only a plan in play, with a fact block to record the reveal | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '### A THREAD GONE QUIET' |
+| (new) tests/unit/quietThreadsComeBack.test.js › a move's narration brings a quiet thread back quiet for three scenes, it is in the narration's plans with its clue to show | AssertionError: expected '## NARRATOR ROLE AND VOICE\n\nYou are…' to contain '### A THREAD GONE QUIET' |
+| (new) tests/unit/recapLinesSayTheirPlace.test.js › the recap's lines say where they happened the burn dressed at Bleakhold, before the journey; then Hollow Spire, once, where the place changes | AssertionError: expected '[s3-1] Mira Kestrel — the player wrot…' to match /^\[s3-\d+\] at Bleakhold Station — Mi…/ |
+| (new) (API) tests/unit/refrainsTheListCannotName.test.js › [quote] — a line of speech is not said again, word for word a92 says a84's line again, and the session's lines hold it | TypeError: (0 , quotedLinesOf) is not a function |
+| (new) (API) tests/unit/refrainsTheListCannotName.test.js › [quote] — a line of speech is not said again, word for word a short line is no repeat, nor one the player's own line holds, nor the fact block's | TypeError: (0 , quotedLinesOf) is not a function |
+| (new) tests/unit/refrainsTheListCannotName.test.js › [quote] — a line of speech is not said again, word for word given on the beats of play, and only with lines to hold | AssertionError: expected [ 'sheet', 'apparatus' ] to include 'quote' |
+| (new) tests/unit/refrainsTheListCannotName.test.js › the worn list leaves out names, filler and the scene's actors round 8's session 3 before a91: no "cinder wren", no "you're" or "stops" | AssertionError: expected true to be false // Object.is equality |
+| (new) tests/unit/refrainsTheListCannotName.test.js › [apparatus] — a meter named as the game names it a71's "and Momentum drains out of you" is caught; a sentence that opens on the word is not | AssertionError: expected [] to include 'apparatus' |
+| (new) tests/unit/upgradeEffects.test.js › a combat move upgraded from a miss a blow that fills the fight's track says so on its card: only Attempt to Finish the Fight decides it (FIGHT-PAST-ITS-END) | AssertionError: expected '&lt;div class="sf-ptp-card">&lt;strong>Comb…' to contain 'The track is full: another blow marks…' |
+| (new) (API) tests/unit/whoVowCulpritFromTheStory.test.js › the one behind a who-vow: one met, or a stranger shown first a3's plan names Dalen Voss, whom the story had not met | TypeError: (0 , strangerNamedIn) is not a function |
+| (new) tests/unit/whoVowCulpritFromTheStory.test.js › the one behind a who-vow: one met, or a stranger shown first DECIDE NOW lists the people met for a who-vow, and prefers them | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one behind it — a…' |
+| (new) tests/unit/whoVowCulpritFromTheStory.test.js › the one behind a who-vow: one met, or a stranger shown first a decided who-plan that names a stranger is told to show them before the reveal; a met one is not | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- Not yet in play: Dalen Voss. Before…' |
+| tests/unit/whoVowNamesSomeone.test.js › DECIDE NOW tells a who-vow's plan to name the one behind it a vow request that asks who is told; one that does not is not | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one behind it — a…' |
+
+- New test passing with and without the fix (a control?): tests/unit/arrivalHeldToThePlace.test.js › [journey] — a crossing the line never asked for is said not for a line that asks for the journey, a button's move, a miss, or another move
+- New test passing with and without the fix (a control?): tests/unit/arrivalHeldToThePlace.test.js › a destination's complication is told to come from what is there control: a scene's cost is told nothing of a destination
+- New test passing with and without the fix (a control?): tests/unit/burnBeatUnscriptable.test.js › a burn the GM could not script is not exercised at once a live roll offering no burn, on a beat the GM could not script: moot
+- New test passing with and without the fix (a control?): tests/unit/burnBeatUnscriptable.test.js › a burn the GM could not script is not exercised at once control: scripted, a roll offering no burn is waited past, as before
+- New test passing with and without the fix (a control?): tests/unit/burnBeatUnscriptable.test.js › a burn the GM could not script is not exercised at once a burn the dice offered anyway is still the beat's to press
+- New test passing with and without the fix (a control?): tests/unit/burnBeatUnscriptable.test.js › a burn the GM could not script is not exercised at once the pointer reads the mark the run put on the beat: not exercised, and the run goes on
+- New test passing with and without the fix (a control?): tests/unit/complicationToldByItsOwnNarration.test.js › CHOSEN-COST-TOLD-TWICE — a complication is told by its own narration, once control: picked after the roll's narration, the cost is owed to the next narration
+- New test passing with and without the fix (a control?): tests/unit/complicationToldByItsOwnNarration.test.js › CHOSEN-COST-TOLD-TWICE — a complication is told by its own narration, once a complication posted with no cost card stamps nothing
+- New test passing with and without the fix (a control?): tests/unit/exploreLongHaul.test.js › the player's bounded memory the player the long haul runs on is the maintainer's choice, and so are its caps
+- New test passing with and without the fix (a control?): tests/unit/exploreOverhaul2Counts.test.js › the long haul's three lines for overhaul 2 (design §14) the caps as the maintainer set them and every beat id as it was; the kept runs carry F8 with the rest of the scoring data
+- New test passing with and without the fix (a control?): tests/unit/quietThreadsComeBack.test.js › a move's narration brings a quiet thread back control: quiet for two, it is left alone
+- New test passing with and without the fix (a control?): tests/unit/recapLinesSayTheirPlace.test.js › the recap's lines say where they happened a line with no scene, or a scene between places, says no place
+- New test passing with and without the fix (a control?): tests/unit/refrainsTheListCannotName.test.js › the worn list leaves out names, filler and the scene's actors the scene's actors, kept, are not listed
+- New test passing with and without the fix (a control?): tests/unit/refrainsTheListCannotName.test.js › the scorecard counts three-letter words apart Tamsin's pen in session 3 of round 8 — and the series above is the one every round was measured by
+
+### `scripts/defects/i410-pc-place-state-kept.patch` — issue #397 Code fix 3 (RECAP-TOLD-A-PLACE-SHE-HAD-LEFT) — a fact block's state change that says where a player character in the scene is, is kept, as before the fix: the scene frame's location is no longer that fact's one store, and the recap's WHERE THINGS STAND reads the stale entry. The fix's revert deletes the module it added (placeClaims.js), so its tests only fail to load there; this puts the defect back in the module instead (issue #410 D9, the backlog's triage).
+
+Test files: `tests/unit/charactersPlaceIsTheFrames.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 5 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 5 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/charactersPlaceIsTheFrames.test.js › the filter: a player character in the scene has no place of her own in the fact block drops her place by her whole name, a word of it, "you" or "the PC"; keeps every other entry | AssertionError: expected [ 'Mira Kestrel — location', …(8) ] to deeply equal [ 'Tamsin Okoro — location', …(3) ] |
+| tests/unit/charactersPlaceIsTheFrames.test.js › the filter: a player character in the scene has no place of her own in the fact block two player characters: the place of one the frame does not have present is kept | AssertionError: expected [ 'Mira Kestrel — location', …(1) ] to deeply equal [ 'Ren Ashe — location' ] |
+| tests/unit/charactersPlaceIsTheFrames.test.js › the filter: a player character in the scene has no place of her own in the fact block one player character is in every scene, whatever the frame's present (round 8 left her out of 40 of 68) | AssertionError: expected [ 'Mira Kestrel — location' ] to deeply equal [] |
+| tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 7: a71 then a72 leave her no place of her own, and the recap is not told one | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
+| tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 8: a87 then a91, the same — and the man at the water tap keeps his | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
