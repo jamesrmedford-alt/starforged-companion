@@ -15,7 +15,8 @@
  * over the runs made with the current judge sentences (judges/pool.json; the
  * model samples at its default, so one run's flip is noise), and a pass is
  * asked about no other kind (D10). The harm check in code is scored on the
- * same set with no call (D9): it is certain, so it must hold the bar.
+ * same set with no call (D9): it is certain, so it must hold the bar — and so
+ * is [unsaid]'s, which a judge read until issue #410.
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -95,8 +96,17 @@ describe(`the kept measure (${LATEST})`, () => {
     }
     // A request the kept run never answered: a prompt changed since — measure again (judges.mjs, live).
     expect(misses, 'stale requests').toEqual([]);
-    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: codeScore(entries) })
-      .toEqual(RESULTS.score);
+    // [unsaid] left the judge for a check in code after the kept run (issue
+    // #410): no pass has a sentence for it now, so the replay scores no row of
+    // it, and the kept run's two — the judge's last measure of it, 4 flags,
+    // all right — are left out. Every request made is still one the kept run
+    // answered. The check's own row is scored below, with no call.
+    const { unsaid: judgeUnsaid, ...judgeKept } = RESULTS.score.judge;
+    const { unsaid: _auditUnsaid, ...auditKept } = RESULTS.score.audit;
+    expect(judgeUnsaid).toMatchObject({ asked: true, lines: 20, flags: 4, right: 4, breaches: 4, caught: 4 });
+    expect(JUDGE_KINDS).not.toContain('unsaid');
+    expect({ judge: scorePass(entries, results.judge, 'judge'), audit: scorePass(entries, results.audit, 'audit'), code: { harm: codeScore(entries).harm } })
+      .toEqual({ judge: judgeKept, audit: auditKept, code: RESULTS.score.code });
   }, 60000);
 
   it('the run replayed is the pool\'s newest, as the module ships', () => {
@@ -134,5 +144,15 @@ describe(`the kept measure (${LATEST})`, () => {
     for (const step of ['a62', 'a63']) expect(harm.flagged, step).toContain(`long-haul-live-20261124-213912:${step}:narratePacedInput:0`);
     // Round 8's a41 and a45, health lost and told: not flagged.
     for (const step of ['a41', 'a45']) expect(harm.flagged, step).not.toContain(`long-haul-live-20261126-184225:${step}:narrateResolution:0`);
+  });
+
+  it('the [unsaid] check in code holds the bar on the set too (issue #410): the lines and breaches the judge was measured on', () => {
+    const { unsaid } = codeScore(entries);
+    // The same 20 narrations and 4 breaches the judge's kept row counts: round 5's a82 and the three seeded.
+    expect(unsaid).toMatchObject({ lines: 20, breaches: 4, flags: 4, right: 4, caught: 4, wrongOnLabelled: 0, passed: true });
+    expect(unsaid.flagged).toContain('long-haul-live-20261125-164201:a82:narrateResolution:0');
+    expect(unsaid.flagged.filter(id => /unsaid-\d/.test(id))).toHaveLength(3);
+    expect(checkClassOf('unsaid')).toBe('certain');
+    expect(judgeIsAsked('unsaid', 'judge') || judgeIsAsked('unsaid', 'audit')).toBe(false);
   });
 });

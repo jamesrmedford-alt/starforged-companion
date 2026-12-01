@@ -1503,6 +1503,34 @@ alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.
 - **"Pass" is not a verdict on the prose.** It says the charter was walked, the arithmetic was
   right and no ledger keyword went missing.
 
+### The rule inventory: what holds each kind of line (issue #410, change 1)
+
+A narration is given lines of 36 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
+16 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
+The inventory is one row a kind (`test/ci/playwright/rules/inventory.json`, read with the code and
+the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-inventory.md`).
+
+- **Write it again whenever a long haul is kept, or a kind is added or changes class:**
+  `node test/ci/playwright/rule-inventory.mjs --write` (no Foundry, no key).
+  `tests/unit/ruleInventory.test.js` fails for a kind with no row, a row the code no longer agrees
+  with, and a stale table.
+- **A new kind of line arrives with its row.** Either a check in code reads it, or the row says
+  which it is: read by another kind's check, the only place its request says a fact, a fact said
+  again with an instruction, or reached by no kept run.
+- **A check may act only once it is measured** (issue #399 D7: ten flags or more, nine in ten
+  right). Count the flags over every kept narration and read each one; say the count in the
+  check's comment and pin it in a test. A word list that cannot clear the bar is not built: its
+  flags go in the row's "a check tried". [unsaid] cleared it as a reader of who speaks (45
+  sentences, all the character's) and none of [foe], [fight], [state] or a Repair's narration did.
+- **A line that restates a fact owes a measure** (issue #410 D2): kept requests asked with and
+  without it, fifteen askings each, the replies read; it is cut if the fault rate does not move.
+  A line that is the only carrier of its fact is not cut: the narrator needs the fact.
+- **A kind that leaves the judge for a check in code** loses its judge sentence and its trip
+  words in the same commit, and is scored on the labelled set by `lib/judges.mjs` `codeScore`
+  with no call. The kept judge run and the kept depth-2 run still hold its verdicts until the
+  next live measure of each; `tests/unit/judgeMeasure.test.js` and `situationsMeasure.test.js`
+  name what is left out of their replays, and why. No run is bought only to drop them.
+
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 
 - **A fix lands with a test over kept-run data that fails without it**, recorded in

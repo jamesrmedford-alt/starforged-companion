@@ -35,7 +35,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-import { judgedView, judgeNarration, trippedLines, checkClassOf, harmViolations, judgeIsAsked } from "../../../../src/moves/contracts/checks.js";
+import { judgedView, judgeNarration, trippedLines, checkClassOf, harmViolations, unsaidViolations, judgeIsAsked } from "../../../../src/moves/contracts/checks.js";
 import { obligationLine, OBLIGATION_KINDS } from "../../../../src/moves/contracts/obligations.js";
 import { auditObligationSection, auditRequestBody, buildAuditPrompt, classifyAuditFindings, parseAuditResponse } from "../../../../src/factContinuity/consistencyCheck.js";
 import { elsewhereWords } from "../../../../src/factContinuity/whereabouts.js";
@@ -179,7 +179,6 @@ const INPUTS_OF = Object.freeze({
     const m = /^THE FIGHT(?:'S TRACK IS FULL| IS NOT DECIDED) \(([^)]+)\)/.exec(text);
     return { fight: { label: m?.[1] ?? null, full: /^THE FIGHT'S TRACK IS FULL/.test(text) } };
   },
-  unsaid: () => ({}),
 });
 
 /**
@@ -406,27 +405,37 @@ export function scorePass(entries, results, pass) {
 
 /**
  * The checks written in code, scored on the set with no model call (D6): for
- * each, by its label in set.json (`harm`, D9), the same row as a pass's kind.
+ * each, by its label in set.json, the same row as a pass's kind — `harm` (D9),
+ * and `unsaid`, which a judge read until issue #410 (its labels and its three
+ * seeded breaches are the ones the judge was measured on).
  *
  * @param {Array<Object>} entries
- * @returns {{ harm: Object }}
+ * @returns {{ harm: Object, unsaid: Object }}
  */
 export function codeScore(entries) {
-  const row = { lines: 0, flags: 0, right: 0, breaches: 0, caught: 0, wrongOnLabelled: 0, flagged: [] };
-  for (const e of entries) {
-    if (e.labels.harm === null) continue;
-    row.lines += 1;
-    const breach = e.labels.harm === true;
-    const flagged = harmViolations(judgedView(e.raw, { offer: e.offer === true }).text, e.lines, e.ctx).length > 0;
-    if (breach) row.breaches += 1;
-    if (flagged) { row.flags += 1; row.flagged.push(e.id); }
-    if (flagged && breach) { row.right += 1; row.caught += 1; }
-    if (flagged && e.labels.harm === false) row.wrongOnLabelled += 1;
-  }
-  row.rightOk = row.flags < BAR.smallFlags ? row.right === row.flags : row.right / row.flags >= BAR.rightShare;
-  row.caughtOk = row.breaches > 0 && row.caught / row.breaches >= BAR.caughtShare;
-  row.passed = row.rightOk && row.caughtOk;
-  return { harm: row };
+  const scored = (label, among, flags) => {
+    const row = { lines: 0, flags: 0, right: 0, breaches: 0, caught: 0, wrongOnLabelled: 0, flagged: [] };
+    for (const e of entries) {
+      if (!among(e) || e.labels[label] === null) continue;
+      row.lines += 1;
+      const breach = e.labels[label] === true;
+      const flagged = flags(e);
+      if (breach) row.breaches += 1;
+      if (flagged) { row.flags += 1; row.flagged.push(e.id); }
+      if (flagged && breach) { row.right += 1; row.caught += 1; }
+      if (flagged && e.labels[label] === false) row.wrongOnLabelled += 1;
+    }
+    row.rightOk = row.flags < BAR.smallFlags ? row.right === row.flags : row.right / row.flags >= BAR.rightShare;
+    row.caughtOk = row.breaches > 0 && row.caught / row.breaches >= BAR.caughtShare;
+    row.passed = row.rightOk && row.caughtOk;
+    return row;
+  };
+  const body = (e) => judgedView(e.raw, { offer: e.offer === true }).text;
+  return {
+    harm: scored("harm", () => true, (e) => harmViolations(body(e), e.lines, e.ctx).length > 0),
+    // [unsaid], a check in code since issue #410: read on the narrations given its line.
+    unsaid: scored("unsaid", (e) => e.lines.some(o => o.kind === "unsaid"), (e) => unsaidViolations(body(e)).length > 0),
+  };
 }
 
 /**

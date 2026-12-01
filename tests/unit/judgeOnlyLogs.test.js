@@ -42,7 +42,7 @@ vi.mock('../../src/factContinuity/consistencyCheck.js', async (importOriginal) =
 });
 
 import { apiPost } from '../../src/api-proxy.js';
-import { narrateKeepingObligations, certainViolations, redraftBlock, judgeMayAct, judgeIsAsked, judgedView, CERTAIN_CHECKS } from '../../src/moves/contracts/checks.js';
+import { narrateKeepingObligations, certainViolations, redraftBlock, judgeMayAct, judgeIsAsked, judgedView, unsaidViolations, CERTAIN_CHECKS } from '../../src/moves/contracts/checks.js';
 import { OBLIGATION_KINDS } from '../../src/moves/contracts/obligations.js';
 import { runConsistencyCheck } from '../../src/factContinuity/consistencyCheck.js';
 import { extractSidecar } from '../../src/factContinuity/sidecarParser.js';
@@ -91,7 +91,10 @@ describe('no judge verdict acts (D5): each pass is asked about the measure\'s ki
       expect(judgeMayAct(kind, 'judge') || judgeMayAct(kind, 'audit'), kind).toBe(false);
       expect(OBLIGATION_KINDS[kind].check === 'judge', kind).toBe(judgeIsAsked(kind, 'judge'));
     }
-    for (const kind of ['unsaid', 'premise']) expect(judgeIsAsked(kind, 'judge'), kind).toBe(true);
+    for (const kind of ['foe', 'premise']) expect(judgeIsAsked(kind, 'judge'), kind).toBe(true);
+    // A check in code since issue #410 (checks.js unsaidViolations): no judge is asked about it.
+    expect(judgeIsAsked('unsaid', 'judge')).toBe(false);
+    expect(OBLIGATION_KINDS.unsaid.check).toBe('certain');
     // Retired by issue #404's re-measure: under the bar over six runs (D10).
     expect(judgeIsAsked('whereabouts', 'judge')).toBe(false);
     // Retired on live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION): tripped on nearly every yes/no follow-up, both its live flags wrong.
@@ -100,22 +103,21 @@ describe('no judge verdict acts (D5): each pass is asked about the measure\'s ki
     for (const kind of ['cost', 'offer', 'state']) expect(judgeIsAsked(kind, 'audit'), kind).toBe(true);
   });
 
-  it('round 10\'s a77: the verdict on Okoro\'s line is logged, and the first draft — which was right — posts', async () => {
+  it('round 10\'s a77: the judge took Okoro\'s line for the character\'s; the check in code reads it right, no judge is asked, and the first draft posts', async () => {
     const [first, second] = of(R10, 'a77', /^callNarratorAPI>narrateResolution$/);
-    const verdict = replyOf(of(R10, 'a77', /^judgeNarration>/)[0]);
-    expect(verdict).toBe('{"violations":[{"line":1,"quote":"\\"Hold the line,\\" she says at last."}]}');
-    apiPost.mockImplementation(async (_url, _headers, _body, opts) => {
-      if (opts?.label === 'obligationJudge') return reply(verdict);
-      throw new Error(`unexpected call ${opts?.label}`);
-    });
+    // What the judge answered live — the verdict that re-asked in round 10, and was logged from issue #402 on.
+    expect(replyOf(of(R10, 'a77', /^judgeNarration>/)[0])).toBe('{"violations":[{"line":1,"quote":"\\"Hold the line,\\" she says at last."}]}');
+    apiPost.mockImplementation(async (_url, _headers, _body, opts) => { throw new Error(`unexpected call ${opts?.label}`); });
     const lines = linesOf(first.user);
     expect(lines.map(o => o.kind)).toEqual(expect.arrayContaining(['unsaid', 'whereabouts']));
     const call = vi.fn(async (addendum) => (addendum ? replyOf(second) : replyOf(first)));
     const kept = await narrateKeepingObligations(call, lines, { apiKey: 'sk-ant-test' });
-    expect(apiPost.mock.calls.filter(c => c[3]?.label === 'obligationJudge')).toHaveLength(1);
+    // [unsaid] is a check in code since issue #410: "she says" is Okoro's, so nothing is broken, and its speech verb asks no judge.
+    expect(unsaidViolations(extractSidecar(replyOf(first)).prose)).toEqual([]);
+    expect(apiPost.mock.calls.filter(c => c[3]?.label === 'obligationJudge')).toHaveLength(0);
     expect(call).toHaveBeenCalledTimes(1);
     expect(kept).toMatchObject({ raw: replyOf(first), reasked: false, stillBroken: [] });
-    expect(kept.verdicts).toContainEqual(expect.objectContaining({ class: 'judge', tag: 'unsaid', quote: '"Hold the line," she says at last.', action: 'logged' }));
+    expect(kept.verdicts.filter(v => v.tag === 'unsaid')).toEqual([]);
     expect(extractSidecar(kept.raw).prose).toMatch(/^Okoro's pen sets down\./);
   });
 });

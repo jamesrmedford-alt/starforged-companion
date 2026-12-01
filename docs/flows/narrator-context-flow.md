@@ -1370,15 +1370,16 @@ lines name no health lost and none of whose moves tells a wound by design —
 Endure Harm, Face Death, Heal, Sojourn; the move narration passes its
 `moveId`, a round its `moveIds` — or any wound on a refused Heal's
 character, "no wound is marked"; round 8's a40, a44, a46 and round 4's
-"starts on the cuts"); **floor** — [vow]
+"starts on the cuts"), and [unsaid] (`unsaidViolations`: the character's
+speech, a quoted line given to "you" or speech told of "you", on a move made
+from a button or the map — its line the table's own, `madeLine`, shown as
+"THE MOVE — made from a button or the map; the player wrote no line"; issue
+#388 #10, a judge's until issue #410); **floor** — [vow]
 (a word of the vow's name, or what is still not known) and [chosen]
 (logged); **tripwire → judge** — a NOT YET / NOT SO line of a kind that
 passed the judge's measure whose words appear in the prose ([premise] by its
 refusal's code — "starts on the cuts" under a refused Heal is caught in code
-first; [fight] — "your first salvo"; [foe]; [cost]; [unsaid] by speech
-words, on a move made from a button or the map — its line the table's own
-(`madeLine`), shown as "THE MOVE — made from a button or the map; the player
-wrote no line", issue #388 #10) sends one judge call (`api-proxy.js`, label
+first; [fight] — "your first salvo"; [foe]; [cost]) sends one judge call (`api-proxy.js`, label
 `obligationJudge`, 4 s, fail-open; only on a GM, with fact continuity's
 consistency check on). [dice], [offer], [place] and [state] failed the
 judge's measure and are **logged** (issue #399 D10): told to the narrator,

@@ -700,13 +700,14 @@ export const OBLIGATION_KINDS = Object.freeze({
   // #388 #10, BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER): the fifth live long
   // haul's a82, a bonded Develop pressed on a card, was told "You tell Tamsin
   // plainly that she is the one person on these docks you would trust", the
-  // Chronicle filed it, and a85's answer quoted it as Mira's words.
+  // Chronicle filed it, and a85's answer quoted it as Mira's words. Held by
+  // its certain check (checks.js unsaidViolations) since issue #410: a judge
+  // read it until then, tripped by any speech verb in the prose.
   unsaid: Object.freeze({
-    list: "NOT SO", check: "judge",
+    list: "NOT SO", check: "certain",
     text: () => "No line of the player's made this move — it was made from a button or the map. The character says, asks, promises " +
       "and confesses nothing in this narration, in quotes or told (\"you tell her that …\"): what they say is the player's. " +
       "Tell what the move does, and what the others do and say.",
-    judge: () => "The player's character (\"you\") speaks — says, asks, promises or confesses something, in quotes or told (\"you tell her that …\").",
   }),
   // What the line names elsewhere (issue #393 D6, overhaul 8 —
   // CHARACTERS-MOVED-BY-THE-NARRATION): the sixth live long haul's a64, "I

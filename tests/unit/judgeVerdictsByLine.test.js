@@ -344,9 +344,9 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
     const judgeClass = Object.entries(OBLIGATION_KINDS).filter(([, r]) => r.check === 'judge').map(([k]) => k).sort();
     expect(Object.keys(TRIPWIRES).sort()).toEqual(judgeClass);
     for (const kind of judgeClass) {
-      const line = kind === 'foe' || kind === 'unsaid' || kind === 'fight' ? { kind, list: 'NOT SO', text: '' } : LINE_OF[kind];
+      const line = kind === 'foe' || kind === 'fight' ? { kind, list: 'NOT SO', text: '' } : LINE_OF[kind];
       expect(line, kind).toBeTruthy();
-      const words = { premise: 'cuts', oracle: 'alive', cost: 'blood', price: 'rakes', whereabouts: 'hollow', foe: 'wreck', unsaid: 'tell', fight: 'salvo' }[kind];
+      const words = { premise: 'cuts', oracle: 'alive', cost: 'blood', price: 'rakes', whereabouts: 'hollow', foe: 'wreck', fight: 'salvo' }[kind];
       expect(trippedLines(`a sentence with ${words} in it`, [line], CTX).map(o => o.kind), kind).toEqual([kind]);
     }
     // A certain or logged line whose list is NOT SO is never a judge's: [sheet], and the kinds the measure retired.
@@ -361,6 +361,8 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
     // Retired on live verdicts (issue #407): an [oracle] NOT SO line is no
     // judge's, though the prose says the question's own words.
     expect(trippedLines('someone is still alive aboard the wreck', [LINE_OF.oracle], CTX)).toEqual([]);
+    // A check in code since issue #410: a speech verb in the prose asks no judge about [unsaid].
+    expect(trippedLines('"Hold the line," she says, and you tell her nothing', [{ kind: 'unsaid', list: 'NOT SO', text: '' }], CTX)).toEqual([]);
   });
 
   it('D10: a pass is asked about a kind only where the measure passed it — and every such kind has a judge sentence; none acts', () => {
@@ -382,7 +384,8 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
   it('every certain-class kind has a check, and every floor-class kind a floor', () => {
     const certain = Object.entries(OBLIGATION_KINDS).filter(([, r]) => r.check === 'certain').map(([k]) => k).sort();
     const floor = Object.entries(OBLIGATION_KINDS).filter(([, r]) => r.check === 'floor').map(([k]) => k).sort();
-    expect(certain).toEqual(['apparatus', 'arrival', 'here', 'match', 'material', 'person', 'quote', 'sheet']);
+    // [unsaid]: the character's speech on a move pressed on a card — a judge's until issue #410.
+    expect(certain).toEqual(['apparatus', 'arrival', 'here', 'match', 'material', 'person', 'quote', 'sheet', 'unsaid']);
     expect(Object.keys(CERTAIN_CHECKS).sort()).toEqual(certain);
     // [clue], [culprit] and [escalation]: a vow's plan played toward (issue #402, change 4) — logged floors.
     expect(floor).toEqual(['chosen', 'chosen-since', 'clue', 'culprit', 'escalation', 'letgo', 'vow']);
