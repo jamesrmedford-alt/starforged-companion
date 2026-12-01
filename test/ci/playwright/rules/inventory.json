@@ -6,6 +6,7 @@
     "held-by": "No check of its own; what it tells is read by another kind's check (`by`).",
     "carrier": "The line is the only place its request says the fact — a choice still open, a fight not decided, what the sheet holds. Cutting it removes what the narrator needs to know, so it stays; its instruction is not held by code.",
     "restated": "The request says the fact elsewhere too, or the line states none (`elsewhere`); what the line adds is an instruction. Issue #410 D2 applies: it stays only if asking kept requests with and without it lowers the fault rate, and is cut otherwise.",
+    "measured": "No check in code reads it, and it is kept because a measure showed it lowers the fault rate: kept requests asked with and without it (`measure`, a folder of test/ci/playwright/measures). Issue #410 D2.",
     "unreached": "Sent in no kept run: the long haul's charter never reaches it, so nothing is known of it."
   },
   "measuredAt": "2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was read on one request a kind from that run",
@@ -41,6 +42,7 @@
     "apparatus":    { "disposition": "check" },
     "unsaid":       { "disposition": "check" },
     "answered":     { "disposition": "check" },
+    "made":         { "disposition": "measured", "measure": "players-shot-made", "seen": "PLAYERS-SHOTS-UNDONE, FIGHT-PREMISE-FORBIDS-THE-SHOT: the shot the player's own line fires before a fight is begun was held back, or denied. Without the line it was told as fired in 25 of 45 kept askings — 1 of 15 on an Enter the Fray whose fight is only offered; with it, in 45 of 45.", "tried": "A word rule for \"the guns fired\": it read 23 of the 45 replies that told it, so it would ask again 22 that were right — not built.", "next": "None while the measure holds. The depth-2 checks S4.prose.fired and S4.prose.frayFired read it each run." },
     "whereabouts":  { "disposition": "held-by", "by": "here", "seen": "5 breaches labelled (rounds 6 to 9: the characters walked to another settlement; a connection present at the wrong station). [here]'s check reads all three ways it was broken: the fact block's location, its present, and the prose taking \"you\" there.", "next": "D2's measure for the line itself: it says again what [here] says, with who is elsewhere. Cut it, or fold the people into [here]'s line, if the fault rate does not move." },
     "arrival":      { "disposition": "check" },
     "here":         { "disposition": "check" },

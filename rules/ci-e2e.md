@@ -1505,8 +1505,8 @@ alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.
 
 ### The rule inventory: what holds each kind of line (issue #410, change 1)
 
-A narration is given lines of 36 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
-16 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
+A narration is given lines of 38 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
+17 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
 The inventory is one row a kind (`test/ci/playwright/rules/inventory.json`, read with the code and
 the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-inventory.md`).
 
@@ -1516,7 +1516,9 @@ the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-invent
   with, and a stale table.
 - **A new kind of line arrives with its row.** Either a check in code reads it, or the row says
   which it is: read by another kind's check, the only place its request says a fact, a fact said
-  again with an instruction, or reached by no kept run.
+  again with an instruction, reached by no kept run, or kept on a measure (`measured`: the row
+  names a folder of `measures/` whose arms ask kept requests with and without the line, and whose
+  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first).
 - **A check may act only once it is measured** (issue #399 D7: ten flags or more, nine in ten
   right). Count the flags over every kept narration and read each one; say the count in the
   check's comment and pin it in a test. A word list that cannot clear the bar is not built: its

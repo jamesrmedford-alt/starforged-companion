@@ -1491,7 +1491,16 @@ foe engaged in a fight" beside [state]'s shot made); NOT YET `[offer]`: the
 move offered is only offered (SUGGESTED MOVE's "It has not been made…" half,
 moved here — an Enter the Fray's adds that the player's own shot or blow is
 made, and that the move decides the fight begun and who has the upper hand,
-`obligations.js` `OFFER_MADE`);
+`obligations.js` `OFFER_MADE`); TELL `[made]` (issue #410): sent when the
+line's own "I", "we" or character fires or strikes and the sheet holds no fight
+(`ownShotIn`, its own reader of the line: [state]'s FIGHTING word rule takes a
+Repair's "the cutter's fire damaged" for fighting) — "A shot or a blow the player's own line makes is
+made, in this narration: narrate it happening — the guns firing, the blow thrown
+— before anything else the line does. What it hits and what it does are not
+decided: leave them open." The three clauses above said it only at the end of
+lines that forbid, and the shot was told in 25 of 45 kept askings; with this
+line, 45 of 45 (`measures/players-shot-made`). A logged kind: no code reads the
+reply, and it is kept on that measure (`rules/inventory.json`, `measured`);
 NOT SO `[sheet]`: no sheet changes in narration (the instruction's "Nor does
 anything…" sentence, moved here — for a refused line with no move offered
 in its place, "No move was rolled for this line, and none will be"; with one

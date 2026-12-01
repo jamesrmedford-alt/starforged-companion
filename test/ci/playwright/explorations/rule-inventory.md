@@ -3,12 +3,13 @@
 Made by `node test/ci/playwright/rule-inventory.mjs --write` from the code, the kept long hauls and the reviews' labels; do not edit it.
 What a reader decided for the kinds no code reads is `test/ci/playwright/rules/inventory.json` (issue #410, change 1).
 
-37 kinds of line. A check in code reads 17. Of the other 20: 1 is read by another kind's check, 9 are the only place their request says a fact, 7 say again what the request says elsewhere, and 3 were sent in no kept run.
+38 kinds of line. A check in code reads 17. Of the other 21: 1 is read by another kind's check, 9 are the only place their request says a fact, 7 say again what the request says elsewhere, 1 is kept on a measure, and 3 were sent in no kept run.
 
 - **check** — A check in code reads the reply and asks again, or logs (class certain or floor).
 - **held-by** — No check of its own; what it tells is read by another kind's check (`by`).
 - **carrier** — The line is the only place its request says the fact — a choice still open, a fight not decided, what the sheet holds. Cutting it removes what the narrator needs to know, so it stays; its instruction is not held by code.
 - **restated** — The request says the fact elsewhere too, or the line states none (`elsewhere`); what the line adds is an instruction. Issue #410 D2 applies: it stays only if asking kept requests with and without it lowers the fault rate, and is cut otherwise.
+- **measured** — No check in code reads it, and it is kept because a measure showed it lowers the fault rate: kept requests asked with and without it (`measure`, a folder of test/ci/playwright/measures). Issue #410 D2.
 - **unreached** — Sent in no kept run: the long haul's charter never reaches it, so nothing is known of it.
 
 Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was read on one request a kind from that run.
@@ -37,6 +38,7 @@ Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was 
 | [state] | logged | audit: logs only | 193 (10) | 0 | carrier | TRACK-TOLD-AS-A-BOND held: none of the 163 narrations sent "… a connection, not a bond" tells a bond forged. | A word check for a bond told: 7 flags on those 163, none right — five are the closing offer of Forge a Bond, two are Tamsin's own "A bond,". | None. |
 | [whereabouts] | logged | nothing | 67 (7) | 5 | held-by: [here] | 5 breaches labelled (rounds 6 to 9: the characters walked to another settlement; a connection present at the wrong station). [here]'s check reads all three ways it was broken: the fact block's location, its present, and the prose taking "you" there. |  | D2's measure for the line itself: it says again what [here] says, with who is elsewhere. Cut it, or fold the people into [here]'s line, if the fault rate does not move. |
 | [dice] | logged | nothing | 148 (7) | 1 | restated — also in ESTABLISHED LORE, in the world snapshot | 1 breach labelled (round 6's a77: the cutter a wreck where the dice had her driven off). The pre-post judge failed its measure on it: 21 flags, 3 right. An oracle's yes filed as the dice's and then never shown again is SURVIVOR-DROPPED. |  | An oracle's answer no longer rides on this line where it put someone at a place (slice 6: TELL [answered]). The line itself: D2's measure on a kept request that carries one. |
+| [made] | logged | nothing | 0 (0) | 0 | measured — `measures/players-shot-made` | PLAYERS-SHOTS-UNDONE, FIGHT-PREMISE-FORBIDS-THE-SHOT: the shot the player's own line fires before a fight is begun was held back, or denied. Without the line it was told as fired in 25 of 45 kept askings — 1 of 15 on an Enter the Fray whose fight is only offered; with it, in 45 of 45. | A word rule for "the guns fired": it read 23 of the 45 replies that told it, so it would ask again 22 that were right — not built. | None while the measure holds. The depth-2 checks S4.prose.fired and S4.prose.frayFired read it each run. |
 
 ## The kinds a check in code reads
 
@@ -99,6 +101,7 @@ Measured 2026-12-01, on the kept long hauls to 20261129-160011; `elsewhere` was 
 | [here] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 51 | 53 | 41 | 43 | 41 | 44 |
 | [dice] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 22 | 28 | 23 | 19 | 22 | 16 | 18 |
 | [answered] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| [made] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [person] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | 58 | 45 | 45 | 44 | 48 |
 | [material] | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 3 |
 

@@ -51,6 +51,7 @@ describe('a hit that waits on a spend', () => {
 describe('the words that tell a Repair done', () => {
   it('a word that says it outright, or a part of the ship said to have held or come back', () => {
     for (const told of [
+      'She welded the seam and the patch took.',
       'Mira repaired the scorched plating and dark amber board of the Kobayashi IV.',
       'She patched the aft hatch seal, though the patch holds only barely.',
       'Mira went over the hull and systems, and the patch held and the amber board came back to light.',
@@ -64,6 +65,7 @@ describe('the words that tell a Repair done', () => {
       'The repair went slowly, and the hull was not yet sound when she stopped.',
       'She spent a morning patching her damaged hull and guns while the clerk pressed her.',
       'Mira set about repairing the hull, which her work on the conduit had begun to restore.',
+      'Mira set about repairing the Kobayashi IV\'s fire-damaged hull and systems, patching the plating and rerouting power where the berth took hits.',
     ]) expect(tellsSpendDone('repair', begun), begun).toBe(false);
   });
 

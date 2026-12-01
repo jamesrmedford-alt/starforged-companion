@@ -12,7 +12,7 @@ import path from "node:path";
 import { OBLIGATION_KINDS } from "../../../../src/moves/contracts/obligations.js";
 import { CERTAIN_CHECKS, FLOOR_CHECKS, judgeIsAsked } from "../../../../src/moves/contracts/checks.js";
 
-export const DISPOSITIONS = Object.freeze(["check", "held-by", "carrier", "restated", "unreached"]);
+export const DISPOSITIONS = Object.freeze(["check", "held-by", "carrier", "restated", "measured", "unreached"]);
 
 /** A kind's class as its row declares it; a row whose class is by part reads "by part". */
 export const classOf = (kind) => (typeof OBLIGATION_KINDS[kind]?.check === "string" ? OBLIGATION_KINDS[kind].check : "by part");
@@ -70,7 +70,7 @@ export function inventoryRows({ inventory, explorations, set }) {
     const row = inventory.kinds?.[kind] ?? {};
     const byRun = runs.map(r => sent[r][kind] ?? 0);
     return { kind, class: classOf(kind), reader: readerOf(kind), sent: byRun.reduce((a, b) => a + b, 0), runsSent: byRun.filter(n => n > 0).length,
-      byRun, breaches: breaches[kind] ?? 0, disposition: row.disposition ?? null, by: row.by ?? null, elsewhere: row.elsewhere ?? null,
+      byRun, breaches: breaches[kind] ?? 0, disposition: row.disposition ?? null, by: row.by ?? null, elsewhere: row.elsewhere ?? null, measure: row.measure ?? null,
       seen: row.seen ?? "", tried: row.tried ?? "", next: row.next ?? "" };
   });
   return { runs, rows };
@@ -91,7 +91,7 @@ export function inventoryDoc({ inventory, runs, rows }) {
     "",
     `${rows.length} kinds of line. A check in code reads ${count("check")}. Of the other ${unread.length}: ${count("held-by")} is read by another kind's check, `
       + `${count("carrier")} are the only place their request says a fact, ${count("restated")} say again what the request says elsewhere, `
-      + `and ${count("unreached")} were sent in no kept run.`,
+      + `${count("measured")} ${count("measured") === 1 ? "is" : "are"} kept on a measure, and ${count("unreached")} were sent in no kept run.`,
     "",
     ...Object.entries(inventory.dispositions ?? {}).map(([k, v]) => `- **${k}** — ${v}`),
     "",
@@ -101,7 +101,7 @@ export function inventoryDoc({ inventory, runs, rows }) {
     "",
     "| Kind | Class | Read by | Sent (runs) | Breaches labelled | What holds it | Seen | A check tried | Next |",
     "|---|---|---|---|---|---|---|---|---|",
-    ...unread.map(r => `| [${r.kind}] | ${r.class} | ${r.reader} | ${r.sent} (${r.runsSent}) | ${r.breaches} | ${cell(r.disposition)}${r.by ? `: [${r.by}]` : ""}${r.elsewhere ? ` — ${cell(r.elsewhere)}` : ""} | ${cell(r.seen)} | ${cell(r.tried)} | ${cell(r.next)} |`),
+    ...unread.map(r => `| [${r.kind}] | ${r.class} | ${r.reader} | ${r.sent} (${r.runsSent}) | ${r.breaches} | ${cell(r.disposition)}${r.by ? `: [${r.by}]` : ""}${r.elsewhere ? ` — ${cell(r.elsewhere)}` : ""}${r.measure ? ` — \`measures/${cell(r.measure)}\`` : ""} | ${cell(r.seen)} | ${cell(r.tried)} | ${cell(r.next)} |`),
     "",
     "## The kinds a check in code reads",
     "",

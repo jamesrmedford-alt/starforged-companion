@@ -100,13 +100,15 @@ export function waitsOnSpend(move) {
  * words flagged 9 of 17 kept Repair narrations with about 4 of them right
  * (issue #410, the Repair pilot). On the kept long hauls' summaries they flag
  * 14 of the 15 sentences that cite a Repair hit, each a telling of the work as
- * done with its points unspent, and none of the 18 at depth 2, which tell it
- * begun (spendToldDone.test.js reads both from the kept runs).
+ * done with its points unspent, and none of those at depth 2, which tell it
+ * begun (spendToldDone.test.js reads both from the kept runs). "Took" is the
+ * patch taking, never the berth that "took hits": the depth-2 run of
+ * 2026-12-01 had "patching the plating … where the berth took hits" flagged.
  */
 const SPEND_TOLD_DONE = Object.freeze({
   repair: [
     /\b(?:repaired|mended|restored|fixed|patched)\b/i,
-    /\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}\b(?:held|holds|took|came back|comes back)\b/i,
+    /\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}\b(?:held|holds|took(?! (?:[\w-]+ ){0,2}(?:hits?|damage|fire|rounds?|shots?|bolts?|beating|brunt)\b)|came back|comes back)\b/i,
   ],
 });
 

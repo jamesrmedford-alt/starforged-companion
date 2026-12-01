@@ -17,6 +17,7 @@
 
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import path from 'node:path';
 import { OBLIGATION_KINDS } from '../../src/moves/contracts/obligations.js';
 import { CERTAIN_CHECKS, FLOOR_CHECKS, checkClassOf } from '../../src/moves/contracts/checks.js';
 import { DISPOSITIONS } from '../../test/ci/playwright/lib/ruleInventory.mjs';
@@ -58,8 +59,18 @@ describe('every kind of line has a row, and the row agrees with the code', () =>
 });
 
 describe('what the kept runs show', () => {
+  it('a kind kept on a measure names a measure that is kept, with its rows', () => {
+    const measured = rows.filter(r => r.disposition === 'measured');
+    expect(measured.map(r => `${r.kind}: ${r.measure}`)).toEqual(['made: players-shot-made']);
+    for (const r of measured) {
+      const dir = path.resolve(__dirname, '../../test/ci/playwright/measures', r.measure);
+      expect(fs.existsSync(path.join(dir, 'spec.json')) && fs.existsSync(path.join(dir, 'rows.jsonl')) && fs.existsSync(path.join(dir, 'reading.md')), `[${r.kind}]: ${r.measure}`).toBe(true);
+    }
+  });
+
   it('"unreached" is exactly the unread kinds sent in no kept run', () => {
-    const never = rows.filter(r => r.disposition !== 'check' && r.sent === 0).map(r => r.kind).sort();
+    // A kind made since the kept runs was sent in none of them, and says what it rests on instead.
+    const never = rows.filter(r => !['check', 'measured'].includes(r.disposition) && r.sent === 0).map(r => r.kind).sort();
     expect(rows.filter(r => r.disposition === 'unreached').map(r => r.kind).sort()).toEqual(never);
     expect(never).toEqual(['journey', 'overridden', 'recommit']);
   });
