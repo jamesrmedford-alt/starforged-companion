@@ -1531,6 +1531,34 @@ the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-invent
   next live measure of each; `tests/unit/judgeMeasure.test.js` and `situationsMeasure.test.js`
   name what is left out of their replays, and why. No run is bought only to drop them.
 
+### A measure: kept requests asked with and without a change (issue #410, change 3, D5)
+
+A fix to what the narrator writes is proved before it is built. `test/ci/playwright/measure.mjs`
+asks kept requests again under arms — as sent, and with an edit — with no Foundry
+(`lib/measure.mjs` is its pure half; `tests/unit/measureArms.test.js` holds it and every kept
+measure).
+
+- **A spec is `measures/<id>/spec.json`:** the questions it is to answer (a spec with none is
+  refused, by the spending rules), the askings an arm, the samples, the arms and the readings.
+- **A sample is a request as the module sent it:** an exported situation's beat
+  (`{ situation, beat }`, exact) or a kept run's recorded call (`{ run, step, kind }`, its system
+  prompt put back together — a run kept before issue #402's change 6 holds none).
+- **An arm is a list of edits**, each replacing words that are in the request exactly once; one
+  arm asks the request as sent. An edit that does not apply stops the measure before a call.
+- **D5's floor:** at least three kept samples from rounds the fix was not written from, fifteen
+  askings an arm. A report short of it says so.
+- `node test/ci/playwright/measure.mjs <id>` prints the plan and its worst cost;
+  `MEASURE_MODE=live ANTHROPIC_API_KEY=… node test/ci/playwright/measure.mjs <id>` asks, each
+  reply written as it comes (`rows.jsonl`), so a run started again asks only what is missing;
+  `--report` writes the report again from the kept rows. `MEASURE_CAP_USD` (default 5) stops it.
+- **A reading is a word rule, and a lead.** The rate a decision rests on is a reader's, from the
+  kept replies: write it beside the report (`reading.md`), with what was read for. In the first
+  measure the word rule put the arm that worked at 33 of 45 and the request as sent at 22; read,
+  they were 44 and 15.
+- **Ask a few before asking all.** Five askings an arm prunes nothing by itself — the first
+  measure's pilot had one arm at 3 of 5 that ended at 4 of 15 — but it shows whether the edits
+  apply and what the replies look like, for a dollar.
+
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 
 - **A fix lands with a test over kept-run data that fails without it**, recorded in
