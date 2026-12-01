@@ -377,6 +377,9 @@ node scripts/fix-sensitivity.mjs fef7d370 c4424152 7f126d97 8ffa6929 22347f3b --
 
 # issue #405 — each situation's fix put back into HEAD, one defect patch a fix
 node scripts/fix-sensitivity.mjs $(for f in scripts/defects/sit-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
+
+# issue #410 slice 4 — the Repair pilot (a summary's or a recap's sentence that tells unspent work done)
+node scripts/fix-sensitivity.mjs e6f016e4 --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1819,11 +1822,19 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | RESULT-FLOOR-BY-SHARED-WORD (D1: a `result` tag binds nothing; the code files the delivered stakes line) | 8ffa6929 | revert | 11 — the delivered stakes line filed on the table, a round's and a reply with no block (`rolledMoveResultBinds.test.js`), the parser's tag, the ground's shape, the ship fixtures re-based on the line |
 | PLANS-NOT-PLAYED-TOWARD, VOW-WON-BY-A-STRANGER (change 4: a milestone's clue, a missed fulfilment's step, the oath asked again, no drawn name) | 22347f3b | revert | 12 — a72's [clue] and its mark, the X-Card taking it back, the [culprit], the [escalation] (`plansPlayedToward.test.js`), no name drawn (`whoVowNamesSomeone`) and the retried narration's dice facts |
 
+### Issue #410 — a rule enforced in code: the Repair pilot
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| REPAIR-TOLD-DONE-BY-THE-SUMMARY (slice 4: a summary's or a recap's sentence that cites a hit still waiting on its spend and tells the work done is sent back once, then replaced by the record's line) | e6f016e4 | revert | 6 — the asking-again and the summary kept, and the record's line in a second "done" reply's place, played on a table (`situationSummaryRepairBegun.test.js`); `citedRecap`'s `toldDone` and the two sources' `unspent` (`spendToldDone.test.js`, whose other 9 tests call the exports the fix added and so fail only to find them — among them the count over the kept runs) |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #410 slice 4:* 1 new test passes both ways, named `control: …` — a hit that waits on no spend (a Face Danger) may be told done, and its summary is asked once.
 
 *Issue #402:* 23 new tests pass both ways. Four read a kept run as setup (round 10's a26 and a53 prose, its a75 reply, its oath's plan, its a49 answer); two pin the labelled tag read's data, which no `src/` change touches (`tagReadCounts`); nine are named `control: …` or keep a case that must keep working (a met culprit is handed over with no note, a beat that fulfils no vow reads no plan, the next session's first scene at another place is given no one, the X-Card's undo of a reveal, a revealed truth filed once and a GM's confirm making it canon, another move telling no clue, a plan that names someone asked once, a named truth filed as it is, colour staying colour on the ship). The other eight are D1's rules that held before it in another form — a `line` tag binding by its words, `rolledMove`, a hit's stakes line, a Repair hit and a move with no roll deciding nothing — and two that passed only because their grounds claimed no roll: those two were strengthened after the run to the rolled ground #388 #5 built (`rolledMoveResultBinds` a71/a37/a11, `provenanceFloor`'s Compel), and fail on the old code.
 
@@ -20874,3 +20885,30 @@ Test files: `tests/unit/situationXCardBeatAfter.test.js`.
 | --- | --- |
 | tests/unit/situationXCardBeatAfter.test.js › S18 — An X-Card played on a narration, and the beat after it (issue #405, depth 1) played through the pipeline, its contract holds: the beat is taken back, and the next narration is told to redirect, and how | AssertionError: S18.request.saidNotShown — the oracle's follow-up under the redirect is asked to say its answer, not picture it (#407: round 11's a46 brought ba |
 
+### e6f016e4 — fix: a summary or recap no longer tells a Repair done while its points are unspent (issue #410, slice 4)
+
+Test files: `tests/unit/situationSummaryRepairBegun.test.js`, `tests/unit/spendToldDone.test.js`. Source restored: 5 file(s).
+
+- With the fix: 19 passed, 0 failed.
+- Without it: 15 failed (15 new; 9 only for a missing export); 4 still pass (1 new).
+- Verdict: **sensitive** — 6 assertion(s) fail without the fix; 1 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/situationSummaryRepairBegun.test.js › S20 — The session summary after a Repair's weak hit (issue #405, depth 1) a summary that tells the Repair done is sent back once, with the record's line, and the summary kept is the one that tells it begun (issue #410) | AssertionError: the first asking, and one sent back: expected 1 to be 2 // Object.is equality |
+| (new) tests/unit/situationSummaryRepairBegun.test.js › S20 — The session summary after a Repair's weak hit (issue #405, depth 1) …and a summary that tells it done again is kept with the record's own line in that sentence's place | AssertionError: asked again once, never a third time: expected 1 to be 2 // Object.is equality |
+| (new) (API) tests/unit/spendToldDone.test.js › a hit that waits on a spend is a hit of a spend move with no spend on record | TypeError: (0 , waitsOnSpend) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › a hit that waits on a spend has the record's own line, which a view falls back to | TypeError: (0 , spendOwedOf) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › the words that tell a Repair done a word that says it outright, or a part of the ship said to have held or come back | TypeError: (0 , tellsSpendDone) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › the words that tell a Repair done work begun, unfinished or under way is not flagged | TypeError: (0 , tellsSpendDone) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › the words that tell a Repair done a move with no such words flags nothing | TypeError: (0 , tellsSpendDone) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags 14 of the 15 long-haul summary sentences that cite a Repair hit, each a telling of the work done with its points unspent | TypeError: (0 , tellsSpendDone) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | TypeError: (0 , tellsSpendDone) is not a function |
+| (new) tests/unit/spendToldDone.test.js › a cited reply that tells unspent work done is read sentence by sentence: only one that cites the beat and tells it done | AssertionError: expected undefined to deeply equal [ { id: '4', …(1) } ] |
+| (new) (API) tests/unit/spendToldDone.test.js › a cited reply that tells unspent work done is sent back with the sentence and the record's line | TypeError: (0 , spendToldDoneNote) is not a function |
+| (new) (API) tests/unit/spendToldDone.test.js › a cited reply that tells unspent work done and a sentence that tells it done still is the record's own line; the others are kept | TypeError: (0 , spendAsRecorded) is not a function |
+| (new) tests/unit/spendToldDone.test.js › a cited reply that tells unspent work done a reply with nothing to mend, or none at all, is left as it is | AssertionError: expected undefined to deeply equal [] |
+| (new) tests/unit/spendToldDone.test.js › the sources say which beats wait on a spend the session summary's, by the number a sentence cites | AssertionError: expected undefined to deeply equal { '1': { moveId: 'repair', …(1) } } |
+| (new) tests/unit/spendToldDone.test.js › the sources say which beats wait on a spend the recap's, by its line's id | AssertionError: expected undefined to deeply equal { 's3-1': { moveId: 'repair', …(1) } } |
+
+- New test passing with and without the fix (a control?): tests/unit/situationSummaryRepairBegun.test.js › S20 — The session summary after a Repair's weak hit (issue #405, depth 1) control: a hit that waits on no spend may be told done — the summary is asked once
