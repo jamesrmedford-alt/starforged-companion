@@ -97,9 +97,17 @@ describe('no judge verdict acts (D5): each pass is asked about the measure\'s ki
     expect(OBLIGATION_KINDS.unsaid.check).toBe('certain');
     // Retired by issue #404's re-measure: under the bar over six runs (D10).
     expect(judgeIsAsked('whereabouts', 'judge')).toBe(false);
-    // Retired on live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION): tripped on nearly every yes/no follow-up, both its live flags wrong.
-    expect(judgeIsAsked('oracle', 'judge')).toBe(false);
-    expect(OBLIGATION_KINDS.oracle.check).toBe('logged');
+    // [oracle] was retired from the judge on live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION: tripped on
+    // nearly every yes/no follow-up, both its live flags wrong) and stayed a "logged" row, told to the narrator. Issue
+    // #410 D2 then measured its two lines and cut the kind: the answer was told as the oracle gave it in 45 of 45
+    // replies with them and without (test/ci/playwright/measures/oracle-line, oracle-against-scene). No row, and no
+    // pass asked — as for the other kinds cut on their measures: [dice] (measures/dice-line, dice-contradicted),
+    // [place] (measures/place-line) and [scene] (measures/scene-line).
+    for (const kind of ['oracle', 'dice', 'place', 'scene']) {
+      expect(OBLIGATION_KINDS[kind], kind).toBeUndefined();
+      expect(judgeIsAsked(kind, 'judge') || judgeIsAsked(kind, 'audit'), kind).toBe(false);
+      expect(judgeMayAct(kind, 'judge') || judgeMayAct(kind, 'audit'), kind).toBe(false);
+    }
     for (const kind of ['cost', 'offer', 'state']) expect(judgeIsAsked(kind, 'audit'), kind).toBe(true);
   });
 

@@ -1845,12 +1845,15 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | SHEET-ROLL-FORSAKEN-VOW-PAID, SHEET-MISS-RECOMMIT-CLOSED-VOW | 95908251 | revert | 5 — the forsaken vow pays nothing and a closed vow's miss offers no recommit (`sheetRollAsksTheGate.test.js`, 4), the gate's `rolledOnSheet` (`moveGate.test.js`) |
 | TABLE-WORDS-IN-THE-FICTION (a stat with its number, time counted in boxes, a track read out) | 0dc5eb25 | revert | 8 — `narrationChecks.test.js`, `roundAndOracleNarrationsChecked.test.js` (2), `fightHeldToItsTrack.test.js`, and four tests re-pinned on the kinds a narration is given |
 | RECAP-TOLD-A-PLACE-SHE-HAD-LEFT (a player character's place in the scene is the frame's alone) | `scripts/defects/i410-pc-place-state-kept.patch` | inject | 5 — `charactersPlaceIsTheFrames.test.js`; under revert (5e456118) the file only fails to load, the fix's module gone |
+| BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER ([unsaid] read in code: a button-made move's narration gives the character no words) | 794bc1f6 | revert | 10 — the draft that speaks for the character is asked again once and a82's narration is read by the check (`buttonMoveGivesNoWords.test.js`, 2), the check's score on the labelled set and the kinds each pass is asked about (`judgeMeasure.test.js`, 2; `judgeOnlyLogs.test.js`, 1; `judgeVerdictsByLine.test.js`, 2), the inventory's coded kinds and kept table (`ruleInventory.test.js`, 2), and the kept depth-2 run's judge calls (`situationsMeasure.test.js`, 1); `unsaidCheckMeasured.test.js` fails to load without the function the fix added |
 
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #410 slice 5 (794bc1f6):* 5 new tests pass both ways, all in `ruleInventory.test.js`: they hold the inventory's rows to the kinds the code has, which that commit's `src/` change did not alter but for the one kind's class.
 
 *Issue #410 D9:* 27 new tests pass both ways across the seven commits. Each was read by its name: nineteen are named `control: …` or keep a case that must keep working (a miss, another move, a line that asks for the journey, a game of two characters, a scene with no place); eight are tests of the playthrough harness in commits that also changed it (`burnBeatUnscriptable`, `exploreLongHaul`, `exploreOverhaul2Counts`, `refrainsTheListCannotName`), which no `src/` change touches.
 

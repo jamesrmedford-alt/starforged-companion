@@ -76,7 +76,9 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     });
     expect(sit.state().sessionNumber, 'session 2 is begun').toBe(2);
     expect(sit.state().clocks ?? [], 'no clock to advance: the opening is the session\'s first narration').toEqual([]);
-    expect(sectionOf(sit.views().request.opening, 'THE SCENE'), 'the opening opens the session\'s scene').toMatch(/^THE SCENE — began when the session begins\./);
+    // The opening is the scene's first narration, and its head says so. It read "THE SCENE — began when the session
+    // begins.": a scene's first beat was read as a scene with no beat count (SCENE-FIRST-BEAT-UNCOUNTED, issue #410).
+    expect(sectionOf(sit.views().request.opening, 'THE SCENE'), 'the opening opens the session\'s scene').toMatch(/^THE SCENE — begins with this beat: the session begins\./);
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
   }, 60_000);

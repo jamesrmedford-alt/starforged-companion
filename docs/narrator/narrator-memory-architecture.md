@@ -462,10 +462,16 @@ session's (D16, amending #362 D4): the unanswered mysteries go on in the new
 scene (`secrets.js carrySceneMysteries`) and the `!pace` override stands. The
 frame's cast and let-go questions and the spotlight's last actor are carried
 into the new scene's first frame; no world snapshot is taken; the session
-summary is made. The beat that opens a scene is told so in overhaul 4's
-obligations block (WHAT THIS NARRATION MUST TELL, AND MUST NOT — "[scene] This
-beat opens a new scene: ‹what›…", TELL; each question play let go, NOT SO
-[letgo]; `sceneTurns.js sceneObligations`), and the record's
+summary is made. The beat that opens a scene is told so by RECENT SCENE's
+"THE SCENE BEFORE — it ended when …" and by the scene block's head, "THE
+SCENE — begins with this beat: ‹what›" (`narrator.js sceneNarrationsOf`
+counts a scene with no stamped card that this beat opens as `beats: 0` —
+`sceneTurns.js sceneOpeningOf`). Overhaul 4's obligations block said it a
+third time — "[scene] This beat opens a new scene: ‹what›…", TELL — until
+that line was cut on its measure (issue #410 D2,
+`test/ci/playwright/measures/scene-line`); what `sceneTurns.js
+sceneObligations` gives the block now is each question play let go, NOT SO
+[letgo]. The record's
 `scene.started` carries the cause in words, which the Session Log heads the
 scene with ("A new scene — ‹what›"). A slot the scene began without (no
 place, no ship position — the inciting incident sets the first) is filled
@@ -551,8 +557,8 @@ stands, changed without argument when the table changes it — while one of
 the scene's latest `COLOUR_BEATS` (6) narrations wrote or restated it: its
 `said` list (at most three narration ids, newest first); the scene's
 narrations are its stamped cards (`sceneId`, invariant 1;
-`sceneNarrationsOf`), and with none stamped (a scene from before) it all
-stands. A restatement the dedup meets refreshes `said`; one the table's words
+`sceneNarrationsOf`), and with none stamped it all stands — a scene from
+before the stamp (`beats: null`), or one this beat opens (`beats: 0`). A restatement the dedup meets refreshes `said`; one the table's words
 bear out raises the basis (`raisedBasis` — never lowered) — a state value's
 too, said again as it stands or cut to two or more of its own first words,
 which keeps the basis it holds (`ledgers.js restatesStateValue`; a value that
@@ -677,7 +683,14 @@ THE SCENE — began 3 beats ago, when the characters are at Lyra Station.
 
 (An answered question reads `Turns on (answered): … — the scene has moved
 past it; set what it turns on now.`; a frame with none, `Turns on: none
-stands — …` as above.)
+stands — …` as above. On the beat that opens the scene the head reads `THE
+SCENE — begins with this beat: ‹what›.`, and for a scene from before the
+stamp, with no beat count, `THE SCENE — began when ‹what›.` Issue #404 added
+a sentence to the first beat of a scene begun by time passing — "Whatever
+the story set to happen by a time before now — a promise, a deadline — may
+have come and gone." — which reached no live request and was taken out on
+its measure, issue #410 D5, `test/ci/playwright/measures/deadline-line`,
+`deadline-answer`.)
 
 Each person is shown with their pronouns (issue #402, change 2): a recorded
 person's card's set, else the first set the scene's fact blocks gave for them
@@ -730,7 +743,10 @@ ship/position when the player's line or the prose puts the ship somewhere
 its position does not say. Only a beat of play moves the ship (a bookend's,
 a clock vignette's and the oath scene's ship/position are dropped; the
 inciting incident's starting position stands). A fight begun while docked
-tells its opening beat NOT SO [place]. No line walks the characters to
+told its opening beat NOT SO [place] until that line was cut on its measure
+(issue #410 D2, `test/ci/playwright/measures/place-line`): the narration
+kept the ship at her berth in 45 of 45 replies with it and without, and
+THE SCENE's Ship line says where she is. No line walks the characters to
 another place (issue #393 D3), and the frame's `where` is a spot within
 their place: one naming another recorded place keeps the scene's last
 `where` (D4, `sceneLifecycle.js framedAtThePlace`). A journey that leaves —

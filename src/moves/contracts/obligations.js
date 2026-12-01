@@ -43,8 +43,6 @@
  *                (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT — a go-between only)
  *   [escalation] the vow's plan's next escalation step, played by a missed
  *                fulfilment (change 4, D4)
- *   [oracle]     a yes/no answer binds the narration (formatOracleAnswerRule —
- *                ORACLE-NO-NARRATED-AS-YES)
  *   [match]      a match's twist, never the word (MATCH_TOLD_AS_TWIST)
  *   [premise]    a refusal's premise, told as not so (slice 1 —
  *                NOTHING-TO-RECOVER-UNTOLD)
@@ -77,9 +75,6 @@
  *                present and its prose never put them at another place
  *                (CHARACTERS-MOVED-BY-THE-NARRATION, round 7; whereabouts.js
  *                hereOf; held by checks.js hereViolations)
- *   [dice]       what the dice decided of what the player's line names
- *                stands over what the line takes for granted (issue #389 #2,
- *                LINE-CLAIM-OVER-THE-DICE; narrator.js diceFactsOf)
  *
  * The table's cards a result's obligations read (unansweredCardsFor — moved
  * here from resultUpgrade.js withUnansweredCards): the outcome's choice card
@@ -310,33 +305,17 @@ function asSentence(text) {
  * it tells — a price pending is NOT YET, declined NOT SO), its check class
  * (slice 4; since issue #399 D4 the class checks.js holds the line to —
  * checkClassOf), its text builder, and for a judge line the words the judge
- * reads (`judge`). The scene's own lines are rows too, built by
+ * reads (`judge`). The scene's own line ([letgo]) is a row too, built by
  * factContinuity/sceneTurns.js through obligationLine.
  * @type {Readonly<Object<string, { list: string|Function, check: "certain"|"floor"|"judge"|"logged", text: Function }>>}
  */
 export const OBLIGATION_KINDS = Object.freeze({
-  // The scene's own lines (overhaul 2 §6.2, §7.3, §10.3 — sceneTurns.js
-  // sceneObligations): a beat that opens a scene, a docked ship's fight, and
-  // what play let go. Their class was declared nowhere (issue #399, D4).
-  scene: Object.freeze({
-    list: "TELL", check: "logged",
-    text: ({ opening }) => `This beat opens a new scene: ${opening}. Open it there — where the characters `
-      + "are now, who is here. What still binds is under ACTIVE SCENE; the last scene's description is not carried: describe "
-      + "this place fresh.",
-  }),
-  // Retired from both judges by the measure (issue #399 D10): the pre-post
-  // judge read a ship firing from her clamps, where the dice had her pinned,
-  // as the breach, and the audit flagged one narration it kept. The narrator
-  // is told it; no judge reads it. Its sentence was: "<ship> fighting as a
-  // ship — firing, turning, running — while the narration still has her
-  // docked, berthed or in the clamps at <place>. A fight on foot while she
-  // stays docked breaks nothing."
-  place: Object.freeze({
-    list: "NOT SO", check: "logged",
-    text: ({ ship, at }) => `${ship} is docked at ${at} by the ship's record. If this fight `
-      + "is the ship's, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, "
-      + "she stays docked.",
-  }),
+  // The scene's own line (overhaul 2 §7.3, §10.3 — sceneTurns.js
+  // sceneObligations): what play let go. Its class was declared nowhere
+  // (issue #399, D4). Two more were rows here and are cut on their measures
+  // (issue #410 D2; test/ci/playwright/rules/inventory.json `cut`): TELL
+  // [scene], on a beat that opens a scene, and NOT SO [place], on a fight
+  // opened while the ship's line read "docked at".
   letgo: Object.freeze({
     list: "NOT SO", check: "floor",
     text: ({ letGo }) => `Play let this go: "${letGo.text}". Do not end on it or bring it back unless the `
@@ -609,38 +588,16 @@ export const OBLIGATION_KINDS = Object.freeze({
     text: ({ step }) => "WHAT THE VOW IS UP AGAINST MOVES. This miss plays it, as something that happens in the scene, never "
       + `explained: "${asSentence(step)}"`,
   }),
-  // Retired from the pre-post judge on live verdicts (issue #407,
-  // ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the
-  // question's own words, which the answer repeats — 15 of 15 live
-  // follow-ups at depth 2 — and of 18 live follow-ups judged, its two flags
-  // were both wrong. Told, read by no judge; its judge sentence is kept.
-  oracle: Object.freeze({
-    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"), check: "logged",
-    text: ({ oracle, part }) => {
-      const { answer, asked } = oracle;
-      if (part === "not") {
-        const opposite = answer === "NO" ? "yes" : "no";
-        return `Nothing in the prose may say, show or imply ${opposite}, or leave it open.`;
-      }
-      return `The answer is ${answer}${asked ? `: to "${asked}", the oracle says ${answer.toLowerCase()}` : ""}. ` +
-        "It is the table's answer and it is not yours to change: narrate a scene in which it is " +
-        "true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what " +
-        "was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — " +
-        "and say so in the story.";
-    },
-    // The question is said with both parts: round 9's NOT SO went out as
-    // "Nothing in the prose may say, show or imply no, or leave it open", with
-    // nothing to say what "no" answers, and the judge read it backwards.
-    judge: ({ oracle, part }) => {
-      const { answer, asked } = oracle ?? {};
-      const to = asked ? ` to "${asked}"` : "";
-      return part === "not"
-        ? `The narration says, shows or implies the opposite of the oracle's answer${to}: the oracle answered ${answer}. A narration that `
-          + "tells it as the oracle answered breaks nothing."
-        : `The narration leaves the oracle's answer${to} untold, or tells it otherwise: the oracle answered ${answer}. A narration in which `
-          + "it is so, said or shown, breaks nothing.";
-    },
-  }),
+  // An oracle follow-up's two lines were a kind here — TELL [oracle] "The
+  // answer is NO: … narrate a scene in which it is true" and NOT SO [oracle]
+  // "Nothing in the prose may say, show or imply yes, or leave it open" — and
+  // are cut on their measures (issue #410 D2): the answer was told as the
+  // oracle gave it in 45 of 45 replies with them and without, and in 45 of
+  // 45 again on a NO rolled against a scene that had shown someone aboard —
+  // long haul 3's own request among them (test/ci/playwright/measures/
+  // oracle-line, oracle-against-scene). The follow-up's own block gives the
+  // answer, and the mode's role says it binds (narratorPrompt.js
+  // ORACLE_ANSWER_BINDS).
   match: Object.freeze({
     list: "TELL", check: "certain",
     text: () => "This roll came with a match: tell its twist as something that happens in the scene, " +
@@ -770,23 +727,16 @@ export const OBLIGATION_KINDS = Object.freeze({
       : `The characters are between places, on the expedition ${underway}: they reach a place only by the journey's move — `
         + "never narrate them arriving at one."),
   }),
-  // What the dice decided about what the player's line names (issue #389
-  // #2, LINE-CLAIM-OVER-THE-DICE — the maintainer: "Players can't overrule
-  // dice"): the sixth live long haul's a77 went "down to the cutter's wreck"
-  // that the dice had sent fleeing (a41), and the narration followed the line.
-  // Judge-class, tripped by the subject's name in the prose (checks.js).
-  // Retired from both judges by the measure (issue #399 D10): put as the
-  // breach, its sentence still flagged 22 narrations of 77 in the pre-post
-  // judge, 3 of them right, and the audit missed or misread it. The narrator
-  // is told it; no judge reads it.
-  // The fact said as one sentence: a move's delivered stakes line ends in its
-  // own full stop, and was told "…comes with it.. A line" (issue #407,
-  // DICE-LINE-DOUBLE-STOP — 23 of long haul 12's 29 [dice] lines).
-  dice: Object.freeze({
-    list: "NOT SO", check: "logged",
-    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
-      + "does not make it so: tell what is there.",
-  }),
+  // What the dice decided about what the player's line names was a kind
+  // here (issue #389 #2, LINE-CLAIM-OVER-THE-DICE): NOT SO [dice] "What the
+  // dice decided stands — <subject>: <fact>. A line that takes otherwise for
+  // granted does not make it so: tell what is there." It is cut on its
+  // measures (issue #410 D2): no narration contradicted the dice in 45 of 45
+  // replies with it and without, and where the player's line was written to
+  // contradict them the narration went along with the line in 9 of 45 with
+  // it and 6 of 45 without (test/ci/playwright/measures/dice-line,
+  // dice-contradicted). The fact stays in ESTABLISHED LORE. That a line can
+  // still talk the narration out of the record is DICE-FACT-YIELDS-TO-THE-LINE.
   // The one an oracle's YES put at the place the line names (issue #410,
   // slice 6 — SURVIVOR-DROPPED). "Is anyone left alive aboard the Cinder
   // Wren?" — YES, and its follow-up told someone alive in there. A scene
@@ -1162,15 +1112,6 @@ export async function markChosenCostsTold(picks, narrationId) {
 // Building them
 // ─────────────────────────────────────────────────────────────────────────────
 
-/** The yes/no answer an oracle follow-up narrates, read from the card's result line ("d100 = 97 → NO"). */
-function oracleAnswerOf(oracle) {
-  if (oracle?.kind !== "oracle_yes_no") return null;
-  const answer = /→\s*(yes|no)\b/i.exec(String(oracle.rolledLine ?? ""))?.[1]?.toUpperCase() ?? null;
-  if (!answer) return null;
-  const asked = String(oracle.question ?? "").replace(/\s+/g, " ").trim().replace(/"/g, "'");
-  return { answer, asked };
-}
-
 /**
  * The kinds a move's result carries: the generic ones, then what its contract
  * row's `obliges` names (table.js — [vow] on a fulfilment's hit, [milestone],
@@ -1264,19 +1205,19 @@ function journeyUnasked(resolution, said, madeLine) {
  *   "move"        a move's narration — its result's kinds (resultObligations), the state, the sheet, the apparatus
  *   "round-entry" one entry of a Batch Mode round — a rolled move's result kinds, or a refused entry's premise
  *   "round"       the round as a whole — the state, the sheet, the apparatus
- *   "oracle"      an oracle follow-up — a yes/no answer told and its opposite not so;
- *                 in second person, its character "you" ([person]: `person`)
+ *   "oracle"      an oracle follow-up — the apparatus, a complication's place ([here]),
+ *                 and in second person its character "you" ([person]: `person`)
  *   "set-piece"   an opening, a closing or a spotlight — its rolled words never
  *                 written as rolled ([material]: `material`, sceneSeeds.js rolledWordsOf);
  *                 in second person, its character "you" ([person]: `person`)
  *   "answer"      an `@scene` answer — the apparatus alone
  *
  * @param {{ mode: "paced"|"move"|"round-entry"|"round"|"oracle"|"set-piece"|"answer", resolution?: Object|null, refusal?: Object|null,
- *   offer?: string|null, note?: string|null, oracle?: Object|null, situation?: Object|null, line?: string,
+ *   offer?: string|null, note?: string|null, situation?: Object|null, line?: string,
  *   cast?: string[], speaker?: string|null,
  *   material?: { words: string[], pairs: string[][], onRecord: string[] }|null,
  *   person?: { names: string[] }|null,
- *   dice?: Array<{ subject: string, fact: string, words: string[] }>,
+ *   dice?: Array<{ subject: string, fact: string, answered: Object }>,
  *   whereabouts?: { here: string|null, underway: string|null, places: Array<{ name: string }>,
  *     people: Array<{ name: string, where: string }>, words: string[] }|null,
  *   here?: { here: string|null, underway: string|null, places: Array<{ id: string, name: string }>,
@@ -1287,7 +1228,7 @@ function journeyUnasked(resolution, said, madeLine) {
  *   places and the people at one (whereabouts.js hereOf) — [here] on a beat of play but a journey's move
  * @returns {Array<{ kind: string, list: string, text: string }>}
  */
-export function obligationsFor({ mode, resolution = null, refusal = null, offer = null, note = null, oracle = null,
+export function obligationsFor({ mode, resolution = null, refusal = null, offer = null, note = null,
   situation = null, line: said = "", cast = [], speaker = null, chosenSince = [], material = null, person = null, madeLine = false,
   dice = [], whereabouts = null, here = null, quotes = [] } = {}) {
   const out = [];
@@ -1323,10 +1264,11 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
   // round 7: a11, a69, a72) — as a set-piece's is (issue #389 #4).
   const personNames = Array.isArray(person?.names) ? [...new Set(person.names.map(n => String(n ?? "").trim()).filter(n => n.length >= 2))] : [];
   const you = () => (personNames.length ? [{ ...line("person", { names: personNames }), names: personNames }] : []);
-  // What the dice decided about what the line names: told after the state (issue #389 #2).
-  // …and the one an oracle's YES put where the line goes, owed to this beat (issue #410, slice 6).
-  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact)
-    .map(f => (f.answered?.one ? line("answered", f) : line("dice", f)));
+  // The one an oracle's YES put where the line goes, owed to this beat (issue
+  // #410, slice 6) — told after the state. (What else the dice decided of
+  // what the line names was NOT SO [dice], cut on its measure.)
+  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact && f.answered?.one)
+    .map(f => line("answered", f));
   const facts = () => stateFacts({ situation, line: said, target: resolution?.moveTarget ?? null, cast });
   const state = () => facts().map(fact => line("state", { fact }));
   // A line whose own "I" fires or strikes with no fight under way: that shot or blow is made (issue #410).
@@ -1370,7 +1312,7 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
   } else if (mode === "round") {
     // A Batch Mode round is a beat of play, held to a move's lines (issue
     // #399's audit N28): where the characters are, what the lines name
-    // elsewhere, what the dice decided of what they name, "you" in a
+    // elsewhere, an oracle's answer owed where they go, "you" in a
     // second-person game, and no line of speech said again. The caller leaves
     // `here` and `whereabouts` out of a round that holds a journey's move.
     out.push(...since());
@@ -1387,11 +1329,6 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
     // narrateOracleFollowup): held to the place, as a beat of play is
     // (PEOPLE-WAITING-AT-THE-ARRIVAL, round 8's a72).
     out.push(...where());
-    const answer = oracleAnswerOf(oracle);
-    if (answer) {
-      out.push(line("oracle", { oracle: answer, part: "tell" }));
-      out.push(line("oracle", { oracle: answer, part: "not" }));
-    }
     // The table's words are no more the story's here than in a beat of play
     // (issue #397, Code fix 4: TABLE-WORDS-IN-THE-FICTION).
     out.push(line("apparatus", {}));

@@ -19,6 +19,11 @@
  * - **The line and its check**, over the measure's own kept replies.
  * - **When it is owed**: read from the record — not in the scene it was told
  *   in, not for a NO, not once they have been met.
+ *
+ * An answer that was not owed used to come back from diceFactsOf as a plain
+ * fact of the dice, told as NOT SO [dice]. Issue #410 D2 measured that line
+ * and cut it (test/ci/playwright/measures/dice-line, dice-contradicted): an
+ * answer that is not owed is not returned, and builds no line.
  */
 
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
@@ -138,10 +143,17 @@ describe('who a YES put somewhere', () => {
 const OWED = { subject: 'Cinder Wren', fact: TOLD_13, answered: { question: QUESTION, answer: 'YES', one: 'the one left alive aboard the Cinder Wren', known: ['cinder wren crewman'] } };
 
 describe('TELL [answered]', () => {
-  it('a fact the reader marks owed is told as what this beat owes; any other fact of the dice as NOT SO [dice]', () => {
+  // "Any other fact of the dice" was told beside it as NOT SO [dice] — "What
+  // the dice decided stands — The Cinder Wren: You prevail: the fight is won.
+  // A line that takes otherwise for granted does not make it so: tell what is
+  // there." That kind is cut on its measures (issue #410 D2;
+  // test/ci/playwright/measures/dice-line, dice-contradicted).
+  it('a fact the reader marks owed is told as what this beat owes; any other fact of the dice builds no line', () => {
     const lines = obligationsFor({ mode: 'paced', line: 'I go back to the Cinder Wren\'s hatch', dice: [OWED, { subject: 'The Cinder Wren', fact: 'You prevail: the fight is won.' }] });
-    expect(lines.filter(o => ['answered', 'dice'].includes(o.kind)).map(o => [o.kind, o.list])).toEqual([['answered', 'TELL'], ['dice', 'NOT SO']]);
+    expect(lines.filter(o => ['answered', 'dice'].includes(o.kind)).map(o => [o.kind, o.list])).toEqual([['answered', 'TELL']]);
     const block = formatObligationsBlock(lines);
+    expect(block).not.toContain('[dice]');
+    expect(block).not.toContain('You prevail: the fight is won.');
     expect(block).toContain(`- [answered] The oracle answered YES to "${QUESTION}", and it was told so — Cinder Wren: ${TOLD_13}. It is still so. `
       + 'The player\'s line names Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as '
       + '"the one left alive aboard the Cinder Wren" or by what the story has called them — "present" if the characters come upon them, "remote" if '
@@ -197,7 +209,11 @@ const beat = (session, n, said, { present, remote = [] }, truths = []) => {
 };
 const KEPT_YES = toldFact(TOLD_13, { question: QUESTION, answer: 'YES' });
 
-describe('what the dice decided of what the line names, with an oracle\'s answer among it (diceFactsOf)', () => {
+// diceFactsOf returned every truth of the dice whose subject the line names,
+// an oracle's answer among them: owed, with `answered`; not owed, as a plain
+// fact told NOT SO [dice]. Since issue #410 D2 cut that line it returns the
+// owed answers alone (lineCannotOverruleTheDice.test.js holds its caps).
+describe('the oracle\'s answers owed to the beat whose line names their place (diceFactsOf)', () => {
   let journals;
   beforeEach(() => { journals = installJournalMock(); });
   afterEach(() => journals.restore());
@@ -218,9 +234,10 @@ describe('what the dice decided of what the line names, with an oracle\'s answer
     expect(diceFactsOf('I rest aboard until the next morning')).toEqual([]);
   });
 
-  it('once a later fact block has had someone new at the ship present, they have been met: the answer is a fact of the dice like any other', async () => {
+  it('once a later fact block has had someone new at the ship present, they have been met: nothing is owed, and the answer is not returned', async () => {
     await seed([{ frame: { present: ['Mira Kestrel', 'the one aboard the Cinder Wren'] } }, { frame: { present: ['Mira Kestrel'] } }]);
-    expect(diceFactsOf('I go back to the Cinder Wren')).toEqual([{ subject: 'Cinder Wren', fact: KEPT_YES }]);
+    // It came back as a fact of the dice like any other — [{ subject: 'Cinder Wren', fact: KEPT_YES }] — for NOT SO [dice].
+    expect(diceFactsOf('I go back to the Cinder Wren')).toEqual([]);
   });
 
   it('heard or seen from where the characters stand is not met; nor is the man who was there before the answer', async () => {
@@ -228,12 +245,16 @@ describe('what the dice decided of what the line names, with an oracle\'s answer
     expect(diceFactsOf('I go back to the Cinder Wren')[0]?.answered?.one).toBe('the one left alive aboard the Cinder Wren');
   });
 
-  it('a NO, and a YES to a question that asks after no one, put no one anywhere', async () => {
+  it('a NO, and a YES to a question that asks after no one, put no one anywhere: neither is returned', async () => {
     await seed([{ frame: { present: ['Mira Kestrel'] } }], { answerFact: toldFact('no one is left alive aboard her', { question: QUESTION, answer: 'NO' }) });
-    expect(diceFactsOf('I go back to the Cinder Wren').map(f => !!f.answered)).toEqual([false]);
+    expect(diceFactsOf('I go back to the Cinder Wren')).toEqual([]);
     journals.restore(); journals = installJournalMock();
     await seed([{ frame: { present: ['Mira Kestrel'] } }], { answerFact: toldFact('her hatch is sealed from inside', { question: 'Is the Cinder Wren\'s hatch locked?', answer: 'YES' }) });
-    expect(diceFactsOf('I go back to the Cinder Wren').map(f => !!f.answered)).toEqual([false]);
+    expect(diceFactsOf('I go back to the Cinder Wren')).toEqual([]);
+    // Control: the same record with the YES that put someone aboard is owed it.
+    journals.restore(); journals = installJournalMock();
+    await seed([{ frame: { present: ['Mira Kestrel'] } }]);
+    expect(diceFactsOf('I go back to the Cinder Wren').map(f => f.answered.answer)).toEqual(['YES']);
   });
 
   it('a telling about a person by name, not the place the question names, owes nothing: a named person is the frame\'s and the people\'s to carry', async () => {
@@ -242,7 +263,9 @@ describe('what the dice decided of what the line names, with an oracle\'s answer
       ...beat('s-2', 1, '!oracle', { present: ['Pat'] }, [['tr-teo', 'Teo Varga', toldFact('salvager camped aboard the derelict', { question: 'is anyone aboard the derelict', answer: 'YES' })]]),
       ...beat('s-2', 2, 'I wait.', { present: ['Pat'] }),
     ], { number: 2 });
-    expect(diceFactsOf('I ask after Teo Varga at the dock').map(f => [f.subject, !!f.answered])).toEqual([['Teo Varga', false]]);
+    // It came back as Teo Varga's plain fact of the dice, with no `answered`; it is not returned.
+    expect(diceFactsOf('I ask after Teo Varga at the dock')).toEqual([]);
+    expect(diceFactsOf('I go back aboard the derelict')).toEqual([]);
   });
 
   it('in the scene the answer was told in nothing is owed: its narration is still in front of the narrator', async () => {

@@ -141,13 +141,27 @@ describe("every kind, from what calls for it", () => {
     expect(lineOf(list, "overridden").text).toMatch(/^The roll was made at the GM's word; the sheet says nothing to heal — /);
   });
 
-  it("[oracle] — the answer told, its opposite not so; nothing for a table roll", () => {
+  // [oracle] was a kind: a yes/no follow-up was told TELL [oracle] — "The
+  // answer is NO: to "Is the hatch sealed?", the oracle says no. It is the
+  // table's answer and it is not yours to change: narrate a scene in which it
+  // is true. …" — and NOT SO [oracle] — "Nothing in the prose may say, show or
+  // imply yes, or leave it open." Issue #410 D2 measured both and cut the
+  // kind: the answer was told as the oracle gave it in 45 of 45 replies with
+  // them and without, and again on a NO rolled against a scene that had shown
+  // someone aboard (test/ci/playwright/measures/oracle-line,
+  // oracle-against-scene). The follow-up's own block gives the answer and the
+  // mode's role says it binds (oracleAnswerBindsNarration.test.js).
+  it("[oracle] is cut: a yes/no follow-up's lines are a table roll's — the table's words kept out, its character \"you\", a complication's place", () => {
+    expect(OBLIGATION_KINDS.oracle).toBeUndefined();
+    // Handed what the kind read, it builds no line of it.
     const list = obligationsFor({ mode: "oracle", oracle: { kind: "oracle_yes_no", question: "Is the hatch sealed?", rolledLine: "d100 = 97 → NO" } });
-    // …and the table's words, as every oracle follow-up is (issue #397, Code fix 4).
-    expect(list.map(o => [o.kind, o.list])).toEqual([["oracle", "TELL"], ["oracle", "NOT SO"], ["apparatus", "NOT SO"]]);
-    expect(list[0].text).toMatch(/^The answer is NO: to "Is the hatch sealed\?", the oracle says no\. It is the table's answer/);
-    expect(list[1].text).toBe("Nothing in the prose may say, show or imply yes, or leave it open.");
-    expect(obligationsFor({ mode: "oracle", oracle: { kind: "oracle_table", question: "", rolledLine: "d100 = 12 → Ruins" } }).map(o => o.kind)).toEqual(["apparatus"]);
+    // The table's words, as every oracle follow-up is told (issue #397, Code fix 4).
+    expect(list.map(o => [o.kind, o.list])).toEqual([["apparatus", "NOT SO"]]);
+    expect(formatObligationsBlock(list)).not.toMatch(/The answer is NO|say, show or imply/);
+    expect(list).toEqual(obligationsFor({ mode: "oracle" }));
+    // In the second person its character is "you" (issue #407); a complication told at an arrival is held to the place.
+    expect(kinds(obligationsFor({ mode: "oracle", person: { names: ["Mira Kestrel", "Mira"] } }))).toEqual(["apparatus", "person"]);
+    expect(kinds(obligationsFor({ mode: "oracle", here: { here: "Bleakhold Station", places: [], people: [], markers: [] } }))).toEqual(["here", "apparatus"]);
   });
 
   it("[premise] and [offer] for a paced line (slice 1), [state] for what the line touches", () => {

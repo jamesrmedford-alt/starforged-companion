@@ -88,13 +88,19 @@ describe('D3 — verdicts by line', () => {
   });
 
   it('N1: a judge sentence is put as the breach itself, never under its NOT SO — a line with none keeps its list', async () => {
-    // [dice] has no judge sentence since the measure retired it (D10): no pass is sent it.
-    const dice = obligationsFor({ mode: 'paced', line: 'I hold the berth', dice: [{ subject: 'Ashen Wake', fact: 'has the better angle' }] }).find(o => o.kind === 'dice');
-    expect(dice.judge).toBeUndefined();
-    await judgeNarration('Her guns are open.', [TWO_PREMISES[0], dice], { apiKey: 'sk-test' });
+    // The line with no judge sentence was NOT SO [dice] — "What the dice decided stands — Ashen Wake: has the
+    // better angle. …" — which the measure had retired from both passes (D10). Issue #410 D2 cut the kind on its
+    // narrator-side measures (test/ci/playwright/measures/dice-line, dice-contradicted): a fact of the dice builds
+    // no line now, so the line with none here is the beat's own [sheet].
+    const built = obligationsFor({ mode: 'paced', line: 'I hold the berth', dice: [{ subject: 'Ashen Wake', fact: 'has the better angle' }] });
+    expect(built.map(o => o.kind)).not.toContain('dice');
+    const sheet = built.find(o => o.kind === 'sheet');
+    expect(sheet.list).toBe('NOT SO');
+    expect(sheet.judge).toBeUndefined();
+    await judgeNarration('Her guns are open.', [TWO_PREMISES[0], sheet], { apiKey: 'sk-test' });
     expect(sentTo()).not.toContain('(NOT SO)');
     expect(sentTo()).toContain('1. [premise] BREACH: ');
-    expect(sentTo()).toContain(`2. [dice] NOT SO: ${dice.text}`);
+    expect(sentTo()).toContain(`2. [sheet] NOT SO: ${sheet.text}`);
     expect(apiPost.mock.calls.at(-1)[2].system).toContain('A BREACH line describes a breach: the narration breaks it when it does what the line says.');
     expect(apiPost.mock.calls.at(-1)[2].system).toContain('a thing about to happen, feared, offered or merely possible breaks nothing');
   });
@@ -328,16 +334,22 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
   };
   const CTX = { refusalCode: 'recoverable-health', question: 'Is anyone left alive aboard?' };
 
-  it('every kind the code holds to a line is declared on a row, scene lines with them', () => {
-    const scene = sceneObligations({ sceneBegan: { cause: 'fight', what: 'the raiders struck', sceneId: 'sc' }, currentSceneId: 'sc', sceneFrame: { sceneId: 'sc', letGo: [{ text: 'the amber light', stems: ['amber'] }] } },
-      { ship: 'Kobayashi IV docked at Bleakhold Station' });
-    expect(scene.map(o => o.kind).sort()).toEqual(['letgo', 'place', 'scene']);
+  it('every kind the code holds to a line is declared on a row, the scene\'s line with them — [scene] and [place] are cut, and no row (issue #410 D2)', () => {
+    // A fight's scene, opened, with a question let go. This state gave three lines: TELL [scene] ("This beat
+    // opens a new scene: …"), NOT SO [place] with the ship's line reading "docked at" ("Kobayashi IV is docked at
+    // Bleakhold Station by the ship's record. …") and NOT SO [letgo]. Issue #410 D2 measured the first two and cut
+    // them — the narration opened the new scene and kept the ship at her berth as often without
+    // (test/ci/playwright/measures/scene-line, place-line) — and sceneObligations takes no ship's line now.
+    const scene = sceneObligations({ sceneBegan: { cause: 'fight', what: 'the raiders struck', sceneId: 'sc' }, currentSceneId: 'sc', sceneFrame: { sceneId: 'sc', letGo: [{ text: 'the amber light', stems: ['amber'] }] } });
+    expect(scene.map(o => o.kind)).toEqual(['letgo']);
     for (const o of scene) expect(OBLIGATION_KINDS[o.kind], o.kind).toBeTruthy();
-    // [place] was retired from both judges by the measure (D10): told to the narrator, read by no judge.
-    expect(checkClassOf('place')).toBe('logged');
-    expect(judgeMayAct('place', 'audit')).toBe(false);
     expect(checkClassOf('letgo')).toBe('floor');
-    expect(checkClassOf('scene')).toBe('logged');
+    // [place] had been retired from both judges by the measure (D10), and [scene] was logged: neither is a row now.
+    for (const kind of ['place', 'scene']) {
+      expect(OBLIGATION_KINDS[kind], kind).toBeUndefined();
+      expect(checkClassOf(kind), kind).toBeNull();
+      expect(judgeMayAct(kind, 'judge') || judgeMayAct(kind, 'audit'), kind).toBe(false);
+    }
   });
 
   it('every judge-class kind trips on words, and has trip words of its own; no other class is sent to the judge', () => {
@@ -352,14 +364,18 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
     // A certain or logged line whose list is NOT SO is never a judge's: [sheet], and the kinds the measure retired.
     expect(trippedLines('the antiseptic stings on the cuts', [{ kind: 'sheet', list: 'NOT SO', text: 'nothing heals' }], CTX)).toEqual([]);
     expect(trippedLines('the Ashen Wake fires from the clamps; no fight', [
+      // [dice] and [place]: retired by the measure (D10), then cut as kinds (issue #410 D2) — no code builds
+      // them; a line of one read back from a kept request is still no judge's.
       { kind: 'dice', list: 'NOT SO', text: 'What the dice decided stands — Ashen Wake: has the better angle.', words: ['ashen', 'wake'] },
       { kind: 'place', list: 'NOT SO', text: 'Kobayashi IV is docked at Bleakhold Station by the ship\'s record.' },
       { kind: 'state', list: 'NOT SO', text: 'No fight is under way.' },
       // Retired by issue #404's re-measure.
       { kind: 'whereabouts', list: 'NOT SO', text: 'Hollow Spire is another place.', words: ['ashen', 'wake'] },
     ], CTX)).toEqual([]);
-    // Retired on live verdicts (issue #407): an [oracle] NOT SO line is no
-    // judge's, though the prose says the question's own words.
+    // Retired on live verdicts (issue #407), then cut as a kind (issue #410 D2;
+    // test/ci/playwright/measures/oracle-line, oracle-against-scene): an [oracle]
+    // NOT SO line, as a kept request holds it, is no judge's, though the prose
+    // says the question's own words.
     expect(trippedLines('someone is still alive aboard the wreck', [LINE_OF.oracle], CTX)).toEqual([]);
     // A check in code since issue #410: a speech verb in the prose asks no judge about [unsaid].
     expect(trippedLines('"Hold the line," she says, and you tell her nothing', [{ kind: 'unsaid', list: 'NOT SO', text: '' }], CTX)).toEqual([]);
@@ -374,10 +390,13 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
       // Issue #402, change 5: no verdict re-asks, and no obligation finding posts a card.
       expect(judgeMayAct(kind, 'judge') || judgeMayAct(kind, 'audit'), `${kind} acts`).toBe(false);
     }
-    // [dice] and [place] passed neither: no judge reads them, so they have no judge sentence.
-    for (const kind of ['dice', 'place']) {
+    // [dice] and [place] passed neither, and were rows with no judge sentence, told to the narrator alone; [oracle]
+    // was retired from the judge on live verdicts (issue #407). Issue #410 D2 measured the narrator's lines and cut
+    // all three kinds (test/ci/playwright/measures/dice-line, dice-contradicted, place-line, oracle-line,
+    // oracle-against-scene), with TELL [scene] (measures/scene-line): no row, so no sentence, and no pass asked.
+    for (const kind of ['dice', 'place', 'oracle', 'scene']) {
+      expect(OBLIGATION_KINDS[kind], kind).toBeUndefined();
       expect(judgeIsAsked(kind, 'judge') || judgeIsAsked(kind, 'audit'), kind).toBe(false);
-      expect(OBLIGATION_KINDS[kind].judge, kind).toBeUndefined();
     }
   });
 

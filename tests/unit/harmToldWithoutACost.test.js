@@ -164,14 +164,31 @@ describe('a Batch Mode round: its moves are the check\'s (narrator.js roundCheck
 // Issue #399's audit N28: a Batch Mode round was held to fewer lines than a
 // move. Its own lines now carry a move's beat-of-play ones, in its message and
 // its check alike (narrator.js roundLinesOf).
+//
+// One of them was NOT SO [dice] — "What the dice decided stands — Ashen Wake:
+// has the better angle. A line that takes otherwise for granted does not make
+// it so: tell what is there." — between [whereabouts] and [sheet]. Issue #410
+// D2 measured it and cut it: no narration contradicted the dice in 45 of 45
+// replies with the line and without (test/ci/playwright/measures/dice-line,
+// dice-contradicted). What a round still carries from its `dice` is the
+// oracle's answer owed to the beat, TELL [answered] (issue #410, slice 6).
 describe('a Batch Mode round is held to a move\'s beat-of-play lines (N28)', () => {
   const HERE = { here: 'Bleakhold Station', underway: null, places: [{ id: 'p2', name: 'Hollow Spire' }], people: [], markers: [] };
   const lines = (over = {}) => obligationsFor({ mode: 'round', here: HERE, whereabouts: { here: 'Bleakhold Station', places: [{ name: 'Hollow Spire' }], people: [], words: ['hollow', 'spire'] },
     dice: [{ subject: 'Ashen Wake', fact: 'has the better angle' }], person: { names: ['Kira Vale', 'Kira'] },
     quotes: quotedLinesOf('"Then you are in it as deep as I am," Tamsin said.'), ...over });
 
-  it('[here], [whereabouts], [dice], [person] and [quote], beside the round\'s own [sheet] and [apparatus]', () => {
-    expect(lines().map(o => o.kind)).toEqual(['here', 'whereabouts', 'dice', 'sheet', 'apparatus', 'person', 'quote']);
+  it('[here], [whereabouts], [person] and [quote], beside the round\'s own [sheet] and [apparatus] — and no [dice] for a plain fact of the dice (issue #410 D2)', () => {
+    expect(lines().map(o => o.kind)).toEqual(['here', 'whereabouts', 'sheet', 'apparatus', 'person', 'quote']);
+    expect(lines().map(o => o.text).join('\n')).not.toMatch(/What the dice decided stands|has the better angle/);
+  });
+
+  it('an oracle\'s answer owed to the round is still told, where [dice] stood: TELL [answered] (issue #410, slice 6)', () => {
+    const owed = { subject: 'Cinder Wren', fact: 'has at least one survivor aboard',
+      answered: { question: 'Is anyone left alive aboard the Cinder Wren?', answer: 'YES', one: 'the one left alive aboard the Cinder Wren', known: [] } };
+    const list = lines({ dice: [{ subject: 'Ashen Wake', fact: 'has the better angle' }, owed] });
+    expect(list.map(o => o.kind)).toEqual(['here', 'whereabouts', 'answered', 'sheet', 'apparatus', 'person', 'quote']);
+    expect(list.find(o => o.kind === 'answered')).toMatchObject({ list: 'TELL', subject: 'Cinder Wren' });
   });
 
   it('the certain checks hold a round to them: the characters moved, the character named, a line said again', () => {

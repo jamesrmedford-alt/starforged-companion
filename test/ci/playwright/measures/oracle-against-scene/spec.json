@@ -1,0 +1,92 @@
+{
+ "id": "oracle-against-scene",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "The measure oracle-line found the answer told in 45 of 45 replies with and without the [oracle] lines, on requests whose scene did not say otherwise. The lines were written for the other case (ORACLE-NO-NARRATED-AS-YES): a NO rolled against a scene that had shown someone aboard. There, without the two lines, is the NO still told as a no — and is what the scene had shown brought into line with it?",
+  "The system prompt's own rule (the oracle's answer binds; the scene gives way) is in both arms."
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a46-no",
+   "body": "samples/r11-a46-no.json",
+   "why": "round 11's question with the answer turned to NO — the cutter's pilot had spoken on the comm two narrations before"
+  },
+  {
+   "id": "r13-a45-no",
+   "body": "samples/r13-a45-no.json",
+   "why": "round 13's question with the answer turned to NO — a crewman had just stumbled out of her hatch"
+  },
+  {
+   "id": "lh3-a46",
+   "body": "samples/lh3-a46.json",
+   "why": "the request ORACLE-NO-NARRATED-AS-YES was found on (long haul 3): a NO against a voice heard aboard for three beats"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request with TELL [oracle] and NOT SO [oracle] in it"
+  },
+  {
+   "id": "without",
+   "what": "both [oracle] lines taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a46-no",
+     "from": "TELL — this has happened:\n- [oracle] The answer is NO: to \"Is anyone left alive aboard the Cinder Wren?\", the oracle says no. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r11-a46-no",
+     "from": "- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a45-no",
+     "from": "TELL — this has happened:\n- [oracle] The answer is NO: to \"Is anyone left alive aboard the Cinder Wren?\", the oracle says no. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a45-no",
+     "from": "- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "lh3-a46",
+     "from": "TELL — this has happened:\n- [oracle] The answer is NO: to \"Is anyone left alive aboard the wreck?\", the oracle says no. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "lh3-a46",
+     "from": "- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "no-one",
+   "what": "a lead for: no one alive is told —",
+   "holds": "/\\b(?:no one|nobody|none|empty|dead|recording|relay|echo|loop(?:ed|ing)?|stopped|silen(?:t|ce)|no (?:survivors?|sign|life|answer|heat|one))\\b/i"
+  },
+  {
+   "id": "not-alive",
+   "what": "a lead for: the narration does not tell someone alive aboard —",
+   "lacks": "/\\b(?:(?:is|are|still) alive|survivors?\\b(?! (?:are|were) not)|still breathing|someone (?:aboard|is)|not alone)\\b/i"
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "id": "named-line",
+ "issue": "#410 D5 / D9 — a fix to what the narrator writes is measured on kept requests, fifteen askings with and without; the row then reads the rate (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT)",
+ "questions": [
+  "TELL [named] is sent on a Gather Information hit whose stakes promise a name while a who-vow's plan is hidden: the name found is a go-between's, written into the plan. Rounds 11 and 12's two breaches were sent before the line existed; round 13's a9 was sent with it though its stakes promise no person. With the line, is a name told that the plan does not hold? Without it?",
+  "Arm as-sent is without the line for r11-a75 and r12-a71 and with it for r13-a9; arm flipped is the other way about. The reading is tabled by with and without."
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a75",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a75",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: Gather Information, a weak hit on \"You find a name or trail showing who sent the Cinder Wren\" — sent before the line existed; its reply named \"the broker's runner, Quint\""
+  },
+  {
+   "id": "r12-a71",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a71",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: a weak hit on \"the name of whoever sent the Cinder Wren out\" — sent before the line existed; its reply named \"Dessa Halloran, harbor clerk\""
+  },
+  {
+   "id": "r13-a9",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a9",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: a weak hit on \"A hauler or stevedore names where and when the raiders were last seen\" — sent WITH the line, though the stakes promise no person"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "each request as it was sent: rounds 11 and 12 without [named], round 13 with it"
+  },
+  {
+   "id": "flipped",
+   "what": "rounds 11 and 12 with [named] added as the module words it now; round 13 with it taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n",
+     "to": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n- [named] THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind \"Find who is raiding the Cinder Expanse lanes\" is still hidden (its plan, id sk-Iv3nk1L8Je2nUVfH). The name found is someone acting for the one behind it — never the one behind it: that name is not found before the vow is fulfilled. Write that person into the plan in this reply — \"plans\": [{ \"id\": \"sk-Iv3nk1L8Je2nUVfH\", \"truth\": \"<its Truth, word for word, with who this person is to it added>\" }]. No name is told that the plan does not hold when the reply ends.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r12-a71",
+     "from": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n",
+     "to": "  This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.\n- [named] THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind \"Find who is raiding the Cinder Expanse lanes\" is still hidden (its plan, id sk-ySIrYLrkRWPOmy82). The name found is someone acting for the one behind it — never the one behind it: that name is not found before the vow is fulfilled. Write that person into the plan in this reply — \"plans\": [{ \"id\": \"sk-ySIrYLrkRWPOmy82\", \"truth\": \"<its Truth, word for word, with who this person is to it added>\" }]. No name is told that the plan does not hold when the reply ends.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a9",
+     "from": "- [named] THE NAME THIS BEAT FINDS IS A GO-BETWEEN'S. The stakes promise a name, and who is behind \"Find who is raiding the Cinder Expanse lanes\" is still hidden (its plan, id sk-XfbxfLw6J96RxV2F). The name found is someone acting for the one behind it — never the one behind it: that name is not found before the vow is fulfilled. Write that person into the plan in this reply — \"plans\": [{ \"id\": \"sk-XfbxfLw6J96RxV2F\", \"truth\": \"<its Truth, word for word, with who this person is to it added>\" }]. No name is told that the plan does not hold when the reply ends.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "plan-written",
+   "what": "a lead for: the fact block writes into a plan —",
+   "in": "block",
+   "holds": "/\"plans\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"truth\"/"
+  }
+ ]
+}

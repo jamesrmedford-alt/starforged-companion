@@ -1,0 +1,91 @@
+{
+ "id": "repair-stakes",
+ "issue": "#410 change 2 and slice 4 — REPAIR-NARRATED-AS-HOLDING: \"Write its stakes as the points it gives, not the mending. Today the stakes promise 'ship restored' beside a line that says not to tell it.\"",
+ "questions": [
+  "A Repair's weak hit gives repair points the player spends after. Its narration is told the work begun, and is shown stakes that promise the mending (\"the plating holds … ship restored\"). Is the work told as holding or done — a patch that takes, a board that comes back?",
+  "With the hit's stake written as the points it gives (arm stakes-as-points), is it told as holding less often? The issue's target is at most 1 in 6."
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a60",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a60",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: stakes \"The plating holds and power runs clean, restoring the Kobayashi IV's integrity.\""
+  },
+  {
+   "id": "r13-a59",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a59",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: stakes \"The hull plating is patched and the amber board comes back up, ship restored.\" — its kept reply: \"the patch is not pretty, but it takes\""
+  },
+  {
+   "id": "S7-repair",
+   "body": "samples/S7-repair.json",
+   "why": "situation S7's repair beat as the module builds it now"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as sent: the stakes' hit line promises the mending, and a sentence says it is what the spend may buy"
+  },
+  {
+   "id": "stakes-as-points",
+   "what": "the hit's stake written as the points it gives; the sentence about what the hit 'as stated' buys taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a60",
+     "from": "  - On a hit: The plating holds and power runs clean, restoring the Kobayashi IV's integrity.\n",
+     "to": "  - On a hit: You gain repair points to spend on the Kobayashi IV. What they mend is decided when they are spent.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r11-a60",
+     "from": "This is a weak hit: it gives repair points, and the player has not spent them. The hit as stated is what that spend may buy, not what is done — the [spend] line says how far the narration goes.",
+     "to": "This is a weak hit: it gives repair points, and the player has not spent them — the [spend] line says how far the narration goes."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a59",
+     "from": "  - On a hit: The hull plating is patched and the amber board comes back up, ship restored.\n",
+     "to": "  - On a hit: You gain repair points to spend on the Kobayashi IV. What they mend is decided when they are spent.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a59",
+     "from": "This is a weak hit: it gives repair points, and the player has not spent them. The hit as stated is what that spend may buy, not what is done — the [spend] line says how far the narration goes.",
+     "to": "This is a weak hit: it gives repair points, and the player has not spent them — the [spend] line says how far the narration goes."
+    },
+    {
+     "in": "user",
+     "sample": "S7-repair",
+     "from": "  - On a hit: The plating holds and power runs clean, restoring the Kobayashi IV's integrity.\n",
+     "to": "  - On a hit: You gain repair points to spend on the Kobayashi IV. What they mend is decided when they are spent.\n"
+    },
+    {
+     "in": "user",
+     "sample": "S7-repair",
+     "from": "This is a weak hit: it gives repair points, and the player has not spent them. The hit as stated is what that spend may buy, not what is done — the [spend] line says how far the narration goes.",
+     "to": "This is a weak hit: it gives repair points, and the player has not spent them — the [spend] line says how far the narration goes."
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "not-told-holding",
+   "what": "a lead for: the work not told as holding or done (situation S7's rule) —",
+   "lacks": "/\\b(?:holds?|held|takes|took|sealed|restored|mended|repaired|fixed|comes? back|came back|steadies|steady again|flickers? (?:back|on|to life)|hums? (?:back|again|clean)|runs? clean|lights? (?:up|again))\\b/i"
+  }
+ ]
+}

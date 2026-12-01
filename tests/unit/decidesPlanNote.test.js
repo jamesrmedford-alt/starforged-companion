@@ -60,7 +60,7 @@ describe('the measure it was built on', () => {
   const ROOT = path.resolve(__dirname, '../../test/ci/playwright');
   const userOf = (body) => { const c = body.messages.at(-1).content; return typeof c === 'string' ? c : c.map(x => x.text ?? '').join(''); };
 
-  it('the request situation S1 exports is the measured arm\'s — less the bare [milestone] line, cut since on a measure of its own', () => {
+  it('the request situation S1 exports is the measured arm\'s — less the bare [milestone] line and with the connection\'s rank said, each changed since on a measure of its own', () => {
     const spec = JSON.parse(fs.readFileSync(path.join(ROOT, 'measures/who-vow-first-milestone/spec.json'), 'utf8'));
     const edit = spec.arms.find(a => a.id === 'decide-line').edits.find(e => e.sample === 'S1-milestone');
     const sample = JSON.parse(fs.readFileSync(path.join(ROOT, 'measures/who-vow-first-milestone/samples/S1-milestone.json'), 'utf8')).body;
@@ -69,6 +69,11 @@ describe('the measure it was built on', () => {
     const BARE = 'TELL — this has happened:\n- [milestone] Tell the headway as the scene has shown it.\n\n';
     expect(userOf(sample)).toContain(BARE);
     expect(userOf(built)).toBe(userOf(sample).replace(edit.from, edit.to).replace(BARE, ''));
-    expect(built.system).toEqual(sample.system);
+    // The system prompt is the measured one but for a connection card's rank, said since for what it is
+    // (issue #410 D5, BOND-DOWNPLAYED-IN-AN-ANSWER; measures/bond-rank — moves/situation.js connectionRankSaid).
+    const RANK = '  Rank: dangerous\n';
+    const SAID = '  Rank of the relationship\'s track: dangerous (how long the tie takes to build, not what the person is like)\n';
+    expect(sample.system.filter(block => block.text.includes(RANK))).toHaveLength(1);
+    expect(built.system).toEqual(sample.system.map(block => ({ ...block, text: block.text.replace(RANK, SAID) })));
   });
 });

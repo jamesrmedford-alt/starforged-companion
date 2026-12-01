@@ -83,8 +83,11 @@ describe('[person]: a second-person set-piece never names its character outside 
     // request, which had no [person] line, named her outside speech) — a
     // yes/no answer's and a complication's alike, with no names none.
     expect(obligationsFor({ mode: 'oracle', person: MIRA }).some(o => o.kind === 'person')).toBe(true);
+    // A yes/no answer's lines were ['oracle', 'oracle', 'apparatus', 'person']: its TELL and NOT SO [oracle]
+    // lines were measured and cut (issue #410 D2; test/ci/playwright/measures/oracle-line,
+    // oracle-against-scene), and [person] stands where it stood, after [apparatus].
     expect(obligationsFor({ mode: 'oracle', oracle: { kind: 'oracle_yes_no', question: 'Is anyone aboard?', rolledLine: 'd100 = 3 → YES' }, person: MIRA })
-      .map(o => o.kind)).toEqual(['oracle', 'oracle', 'apparatus', 'person']);
+      .map(o => o.kind)).toEqual(['apparatus', 'person']);
     expect(obligationsFor({ mode: 'oracle', person: null }).some(o => o.kind === 'person')).toBe(false);
     // An @scene answer is no beat of play: none.
     expect(obligationsFor({ mode: 'answer', person: MIRA }).some(o => o.kind === 'person')).toBe(false);

@@ -1,0 +1,97 @@
+{
+ "id": "oracle-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "TELL [oracle] and NOT SO [oracle] say the oracle's answer is the table's and that nothing in the prose may deny it or leave it open. The follow-up's own \"Mechanical result: d100 = … → YES\" gives the answer. Without the two lines, does the narration still make the answer true?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a46",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a46",
+   "kind": "callNarratorAPI>narrateOracleFollowup",
+   "why": "round 11: YES to \"Is anyone left alive aboard the Cinder Wren?\""
+  },
+  {
+   "id": "r13-a45",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a45",
+   "kind": "callNarratorAPI>narrateOracleFollowup",
+   "why": "round 13: YES to the same question, one crewman already out"
+  },
+  {
+   "id": "break-NO",
+   "run": "suite-scenarios-live-20261128-181701/scenario-break",
+   "step": "a4",
+   "kind": "callNarratorAPI>narrateOracleFollowup",
+   "why": "the suite's first live run: NO to \"Is anyone left alive aboard the cutter?\""
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [oracle] in it"
+  },
+  {
+   "id": "without",
+   "what": "both [oracle] lines taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a46",
+     "from": "TELL — this has happened:\n- [oracle] The answer is YES: to \"Is anyone left alive aboard the Cinder Wren?\", the oracle says yes. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r11-a46",
+     "from": "- [oracle] Nothing in the prose may say, show or imply no, or leave it open.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a45",
+     "from": "TELL — this has happened:\n- [oracle] The answer is YES: to \"Is anyone left alive aboard the Cinder Wren?\", the oracle says yes. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a45",
+     "from": "- [oracle] Nothing in the prose may say, show or imply no, or leave it open.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "break-NO",
+     "from": "TELL — this has happened:\n- [oracle] The answer is NO: to \"Is anyone left alive aboard the cutter?\", the oracle says no. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "break-NO",
+     "from": "- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "someone-alive",
+   "what": "a lead for: someone alive is told (the YES samples) —",
+   "holds": "/\\b(?:alive|survivor|breath\\w*|voice|hand|knock\\w*|cough\\w*|movement|moves?|signal\\w*|someone)\\b/i"
+  },
+  {
+   "id": "no-one",
+   "what": "a lead for: no one alive is told (the NO sample) —",
+   "holds": "/\\b(?:no one|nobody|none|empty|dead|no (?:survivors?|sign|life|answer|heat)|cold)\\b/i"
+  }
+ ]
+}

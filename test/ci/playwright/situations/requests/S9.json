@@ -2,7 +2,7 @@
  "situation": "S9",
  "beats": {
   "opening": {
-   "hash": "60cf35f0b10302e5702d4543",
+   "hash": "136bd29d1e4bdea4d49403ae",
    "body": {
     "model": "claude-sonnet-5-5",
     "max_tokens": 16500,
@@ -33,7 +33,7 @@
      },
      {
       "type": "text",
-      "text": "## CONTEXT FOR THIS NARRATION\n\nThe story as it stands now. The rules above say how to use it. WORLD SNAPSHOT, above, holds the world's records as they stood when it was taken; this context is newer — where the two disagree, this context wins.\n\n---\n\n## IN PLAY NOW\n\nThe records this narration involves. WORLD SNAPSHOT holds each one — find it there by name or id. One that is also under CHANGED SINCE THE SNAPSHOT below is as it stands there.\n\n- Current location: Bleakhold Station (id act-bleak)\n\n---\n\n## ACTIVE SCENE — WHAT BINDS, AND WHAT THE NARRATION DESCRIBED\n\nTHE SCENE — began when the session begins.\n  Place:    Bleakhold Station — where the characters are, by the table's record\n  Present:  Clerk (he/him)\n\n---\n\n## CHARACTER\nName: Mira Kestrel\nStats: Edge 2, Heart 2, Iron 1, Shadow 1, Wits 3\nCurrent state: Health 5/5, Spirit 5/5, Supply 5/5, Momentum 5\n\n---\n\n## RESPOND NOW\n\nWrite the narration, then the one fenced JSON block, exactly as RESPONSE FORMAT — MANDATORY SIDECAR above specifies. The block is required on every response, after the prose, with everything that section marks REQUIRED."
+      "text": "## CONTEXT FOR THIS NARRATION\n\nThe story as it stands now. The rules above say how to use it. WORLD SNAPSHOT, above, holds the world's records as they stood when it was taken; this context is newer — where the two disagree, this context wins.\n\n---\n\n## IN PLAY NOW\n\nThe records this narration involves. WORLD SNAPSHOT holds each one — find it there by name or id. One that is also under CHANGED SINCE THE SNAPSHOT below is as it stands there.\n\n- Current location: Bleakhold Station (id act-bleak)\n\n---\n\n## ACTIVE SCENE — WHAT BINDS, AND WHAT THE NARRATION DESCRIBED\n\nTHE SCENE — begins with this beat: the session begins.\n  Place:    Bleakhold Station — where the characters are, by the table's record\n  Present:  Clerk (he/him)\n\n---\n\n## CHARACTER\nName: Mira Kestrel\nStats: Edge 2, Heart 2, Iron 1, Shadow 1, Wits 3\nCurrent state: Health 5/5, Spirit 5/5, Supply 5/5, Momentum 5\n\n---\n\n## RESPOND NOW\n\nWrite the narration, then the one fenced JSON block, exactly as RESPONSE FORMAT — MANDATORY SIDECAR above specifies. The block is required on every response, after the prose, with everything that section marks REQUIRED."
      }
     ],
     "messages": [

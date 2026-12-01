@@ -9,10 +9,15 @@
  * On the simulated table, the real narrations and stores:
  *
  *   - the fourth live run's a34→a41: the ship docked at Bleakhold Station, a
- *     fight begun — the beat that opens the fight's scene is told NOT SO
+ *     fight begun — the narration's frame says "the cockpit", the Ship line
+ *     is the store's. The beat that opens the fight's scene was told NOT SO
  *     [place] (if the fight is the ship's, she is no longer docked: say where
- *     she is); the narration's frame says "the cockpit", the Ship line is the
- *     store's;
+ *     she is) and TELL [scene]; issue #410 D2 measured both and cut them —
+ *     the ship stayed at her berth in 45 of 45 replies with [place] and
+ *     without, and the new scene was opened as often without [scene]
+ *     (test/ci/playwright/measures/place-line, scene-line). The scene block
+ *     still says both: its head "THE SCENE — begins with this beat: a fight
+ *     has begun", and its Ship line;
  *   - only a beat of play moves the ship: a bookend's, a clock vignette's and
  *     the oath scene's ship/position are dropped; the inciting incident's
  *     starting position stands;
@@ -92,7 +97,7 @@ describe('overhaul 2 §6 — one place, on the table', () => {
   const shipTo = (value) => ({ newTruths: [], stateChanges: [{ subject: 'ship', attribute: 'position', value }] });
   const shipLine = (value) => ({ newTruths: [], stateChanges: [{ subject: 'ship', attribute: 'position', value, from: 'line' }] });
 
-  it('a34→a41: docked, then a fight begun — [place] is told; the frame says the cockpit, the Ship line is the store\'s', async () => {
+  it('a34→a41: docked, then a fight begun — no [place] line is sent any more (issue #410 D2): the scene block says the fight opens the scene and where the ship is; the frame says the cockpit, the Ship line is the store\'s', async () => {
     table.replies = reply({ location: 'Bleakhold Station docking ring, at the Kobayashi IV\'s lock' });
     await narrateLine('I wait at the lock for Tamsin.');
     expect(lastSystem()).toContain('  Ship:     Kobayashi IV docked at Bleakhold Station');
@@ -101,10 +106,18 @@ describe('overhaul 2 §6 — one place, on the table', () => {
     table.replies = reply({ location: 'the cockpit', situation: 'The Ashen Wake has the initiative' });
     await narrateLine('I spin the Kobayashi IV to face her.');
     expect(stored().sceneBegan).toMatchObject({ cause: 'fight' });
-    expect(lastUser()).toContain('- [place] Kobayashi IV is docked at Bleakhold Station by the ship\'s record. If this fight is the '
-      + 'ship\'s, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, she stays docked.');
+    // This beat was sent "- [place] Kobayashi IV is docked at Bleakhold Station by the ship's record. If this fight
+    // is the ship's, she is no longer docked: say where she is in your fact block (ship/position). If it is fought
+    // on foot, she stays docked." and "- [scene] This beat opens a new scene: …". Both are cut on their measures
+    // (measures/place-line, scene-line): the block holds neither, and the scene block carries what they restated.
+    expect(lastUser()).toContain('## WHAT THIS NARRATION MUST TELL, AND MUST NOT');
+    expect(lastUser()).not.toContain('[place]');
+    expect(lastUser()).not.toContain('by the ship\'s record');
+    expect(lastUser()).not.toContain('[scene]');
+    expect(lastSystem()).toContain('THE SCENE — begins with this beat: a fight has begun: The Ashen Wake.');
+    expect(lastSystem()).toContain('  Ship:     Kobayashi IV docked at Bleakhold Station');
 
-    // The next beat: the frame's Where is the narration's, the Ship line the record's; no [place] again.
+    // The next beat: the frame's Where is the narration's, the Ship line the record's; no [place] here either.
     table.replies = reply({ location: 'the cockpit', situation: 'The Ashen Wake rakes the hull' });
     await narrateLine('I return fire.');
     expect(lastSystem()).toContain('  Where:    the cockpit — as the narration has it');
@@ -112,15 +125,20 @@ describe('overhaul 2 §6 — one place, on the table', () => {
     expect(lastUser()).not.toContain('[place]');
   }, 90_000);
 
-  it('control: a fight begun while the ship is under way is told no [place]', async () => {
+  // The control once set a fight begun under way (told [scene], no [place]) against one begun docked (told
+  // both). With both lines cut (issue #410 D2) the two beats are told alike: the head, and the store's Ship line.
+  it('a fight begun while the ship is under way is told the same way: no [place], no [scene] — the head says the fight opens the scene, and the Ship line is not "docked at"', async () => {
     ship.flags[MODULE_ID].ship.position = { freeText: 'under way off Bleakhold\'s ring', updatedBy: 'narrator', sectorId: 'sec-1' };
     table.replies = reply();
     await narrateLine('I wait at the lock for Tamsin.');
     await addTrack({ label: 'The Ashen Wake', type: 'combat' });
     await narrateLine('I spin the Kobayashi IV to face her.');
     expect(stored().sceneBegan).toMatchObject({ cause: 'fight' });
-    expect(lastUser()).toContain('[scene]');
+    expect(lastUser()).not.toContain('[scene]');
     expect(lastUser()).not.toContain('[place]');
+    expect(lastSystem()).toContain('THE SCENE — begins with this beat: a fight has begun: The Ashen Wake.');
+    expect(lastSystem()).toContain('  Ship:     Kobayashi IV under way off Bleakhold\'s ring');
+    expect(lastSystem()).not.toContain('Kobayashi IV docked at');
   }, 60_000);
 
   it('only a beat of play moves the ship: a bookend\'s, a clock vignette\'s and the oath scene\'s ship/position are dropped', async () => {

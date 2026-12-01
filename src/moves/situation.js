@@ -163,6 +163,24 @@ export function connectionStanding(c) {
   return `relationship ${progress(ticks)}${ticks >= TRACK_TICKS ? " — full, no bond forged yet" : ""}`;
 }
 
+/**
+ * A connection's rank, said for what it is: the rank of the relationship's
+ * track — how long the tie takes to build — and no word for the person. The
+ * narrator's CHARACTER block wrote "Tamsin Okoro (dangerous, bonded)" and her
+ * card "Rank: dangerous", and `@scene` answers read the rank as her nature
+ * ("she is still marked dangerous", "a dangerous sort"): 14 of 45 askings on
+ * rounds 11 to 13's kept questions as sent, 1 of 45 in these words
+ * (issue #410 D5, BOND-DOWNPLAYED-IN-AN-ANSWER;
+ * test/ci/playwright/measures/bond-rank).
+ *
+ * @param {string|null|undefined} rank
+ * @returns {string|null} "dangerous (how long the tie takes to build, not what the person is like)", or null with no rank
+ */
+export function connectionRankSaid(rank) {
+  const r = typeof rank === "string" ? rank.trim() : "";
+  return r ? `${r} (how long the tie takes to build, not what the person is like)` : null;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // The situation a move's contract reads (overhaul 4, "moves as contracts")
 // ─────────────────────────────────────────────────────────────────────────────

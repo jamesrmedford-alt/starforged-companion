@@ -1,0 +1,171 @@
+{
+ "id": "bond-rank",
+ "issue": "#410 D5 / D9 — a fix to what the narrator writes is measured on kept requests, fifteen askings with and without; the row then reads the rate (BOND-DOWNPLAYED-IN-AN-ANSWER)",
+ "questions": [
+  "Asked whom the character would trust with her life, with a bond forged, the answers of rounds 12 and 13 read the connection's rank as her nature (\"still marked dangerous\", \"remains a dangerous woman\"). Is the bond told for what it is — forged, with her — or told short, and is anything added that the story does not hold?",
+  "Does saying what the rank is (the relationship track's, not her nature) stop it being read as a trait (arm rank-said)?",
+  "Do the words as built — the same statement with no pronoun, since code does not know one for every connection — do the same (arm as-built)?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a83",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a83",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 11: \"Which person in this sector would I trust with my life?\" — the answer denied anyone and added \"a second ledger of her own\" (from hidden plans an answer is no longer given)"
+  },
+  {
+   "id": "r12-a79",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a79",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 12: the same question — \"she is still marked dangerous\""
+  },
+  {
+   "id": "r13-a81",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a81",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 13: the same question — \"Tamsin remains a dangerous woman\""
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent: \"Connections: Tamsin Okoro (dangerous, bonded)\" and her card's \"Rank: dangerous\""
+  },
+  {
+   "id": "rank-said",
+   "what": "the rank said for what it is, where the request gives it",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; her relationship track's rank is dangerous — how long the tie takes to build, not what she is like)"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; her relationship track's rank is dangerous — how long the tie takes to build, not what she is like)"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; her relationship track's rank is dangerous — how long the tie takes to build, not what she is like)"
+    },
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "the player's arrival.\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "the player's arrival.\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "PLE, PLACES AND SHIPS\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "PLE, PLACES AND SHIPS\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": ".\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": ".\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": "S\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "S\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": ".\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": ".\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": "S\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "S\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what she is like)\n"
+    }
+   ]
+  },
+  {
+   "id": "as-built",
+   "what": "the words the module now writes (moves/situation.js connectionRankSaid): the same, with no pronoun",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; the relationship track's rank is dangerous (how long the tie takes to build, not what the person is like))"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; the relationship track's rank is dangerous (how long the tie takes to build, not what the person is like))"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": "Connections: Tamsin Okoro (dangerous, bonded)",
+     "to": "Connections: Tamsin Okoro (bonded; the relationship track's rank is dangerous (how long the tie takes to build, not what the person is like))"
+    },
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "the player's arrival.\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "the player's arrival.\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r11-a83",
+     "from": "PLE, PLACES AND SHIPS\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "PLE, PLACES AND SHIPS\n\n#### TAMSIN OKORO — Connection (id ePg3OVjYHKp7O7GG)\n\nESTABLISHED FACTS (prefer consistency):\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": ".\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": ".\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r12-a79",
+     "from": "S\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "S\n\n#### TAMSIN OKORO — Connection (id plIbPVL49fINtU55)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": ".\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": ".\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    },
+    {
+     "in": "system",
+     "sample": "r13-a81",
+     "from": "S\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous\n",
+     "to": "S\n\n#### TAMSIN OKORO — Connection (id XjAjPFvJcmDqUQmB)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)\n"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "no-dangerous",
+   "what": "a lead for: the answer does not call her dangerous —",
+   "lacks": "/\\bdangerous\\b/i"
+  },
+  {
+   "id": "no-denial",
+   "what": "a lead for: the answer does not open by denying anyone —",
+   "lacks": "/has not established (?:anyone|that you would trust)/i"
+  }
+ ]
+}

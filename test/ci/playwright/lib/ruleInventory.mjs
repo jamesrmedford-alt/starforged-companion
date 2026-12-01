@@ -76,6 +76,20 @@ export function inventoryRows({ inventory, explorations, set }) {
   return { runs, rows };
 }
 
+/**
+ * The kinds cut on a measure (issue #410 D2): the inventory's `cut`, a kind
+ * a row — what list it was on, how often the kept runs sent it, the measures
+ * that decided it and what they showed. A cut kind has no row among the
+ * kinds: the code no longer has it.
+ *
+ * @param {Object} inventory
+ * @returns {Array<{ kind: string, was: string, sent: string, breaches: number, measures: string[], when: string, showed: string }>}
+ */
+export function cutRows(inventory) {
+  return Object.entries(inventory?.cut ?? {}).map(([kind, c]) => ({ kind, was: c.was ?? "", sent: c.sent ?? "", breaches: c.breaches ?? 0,
+    measures: Array.isArray(c.measures) ? c.measures : [], when: c.when ?? "", showed: c.showed ?? "" }));
+}
+
 const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 /** The kept table (explorations/rule-inventory.md). */
@@ -91,7 +105,8 @@ export function inventoryDoc({ inventory, runs, rows }) {
     "",
     `${rows.length} kinds of line. A check in code reads ${count("check")}. Of the other ${unread.length}: ${count("held-by")} is read by another kind's check, `
       + `${count("carrier")} are the only place their request says a fact, ${count("restated")} say again what the request says elsewhere, `
-      + `${count("measured")} ${count("measured") === 1 ? "is" : "are"} kept on a measure, and ${count("unreached")} were sent in no kept run.`,
+      + `${count("measured")} ${count("measured") === 1 ? "is" : "are"} kept on a measure, and ${count("unreached")} were sent in no kept run.`
+      + (cutRows(inventory).length ? ` ${cutRows(inventory).length} more were cut on a measure and are listed below.` : ""),
     "",
     ...Object.entries(inventory.dispositions ?? {}).map(([k, v]) => `- **${k}** — ${v}`),
     "",
@@ -103,6 +118,16 @@ export function inventoryDoc({ inventory, runs, rows }) {
     "|---|---|---|---|---|---|---|---|---|",
     ...unread.map(r => `| [${r.kind}] | ${r.class} | ${r.reader} | ${r.sent} (${r.runsSent}) | ${r.breaches} | ${cell(r.disposition)}${r.by ? `: [${r.by}]` : ""}${r.elsewhere ? ` — ${cell(r.elsewhere)}` : ""}${r.measure ? ` — \`measures/${cell(r.measure)}\`` : ""} | ${cell(r.seen)} | ${cell(r.tried)} | ${cell(r.next)} |`),
     "",
+    ...(cutRows(inventory).length ? [
+      "## Kinds cut on a measure",
+      "",
+      "Each was asked live, fifteen times an arm on at least three kept requests, with its line and without, and every reply kept (`test/ci/playwright/measures/<measure>`); the decision rests on the measure's `reading.md`. The code no longer has these kinds.",
+      "",
+      "| Kind | Was | Sent | Breaches labelled | Measures | Cut | What the measures showed |",
+      "|---|---|---|---|---|---|---|",
+      ...cutRows(inventory).map(c => `| [${c.kind}] | ${cell(c.was)} | ${cell(c.sent)} | ${c.breaches} | ${c.measures.map(m => `\`${m}\``).join(", ")} | ${cell(c.when)} | ${cell(c.showed)} |`),
+      "",
+    ] : []),
     "## The kinds a check in code reads",
     "",
     "| Kind | Class | Read by | Sent (runs) | Breaches labelled |",

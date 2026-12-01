@@ -2,7 +2,7 @@
  "situation": "S8",
  "beats": {
   "oracle": {
-   "hash": "b48105bec894e0e5b1dddf7f",
+   "hash": "48a04f7abcd5ceb775dbe645",
    "body": {
     "model": "claude-sonnet-5-5",
     "max_tokens": 16500,
@@ -39,7 +39,7 @@
     "messages": [
      {
       "role": "user",
-      "content": "The player invoked the oracle:\nOracle: Ask the Oracle (likely)\nQuestion or context: Is anyone left alive aboard the Cinder Wren?\nMechanical result: d100 = 3 → YES\n\n\n## WHAT THIS NARRATION MUST TELL, AND MUST NOT\n\nTELL — this has happened:\n- [oracle] The answer is YES: to \"Is anyone left alive aboard the Cinder Wren?\", the oracle says yes. It is the table's answer and it is not yours to change: narrate a scene in which it is true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — and say so in the story.\n\nNOT SO — never tell it as true:\n- [oracle] Nothing in the prose may say, show or imply no, or leave it open.\n- [apparatus] Never write the dice, a number off a sheet, an outcome's name, or a move's name — and never a word about how this narration is built.\n- [person] The player's character is \"you\", for the whole narration: never \"Mira Kestrel\" or \"Mira\" outside quoted speech, and never \"she\" or \"he\" for them.\n\nRender this result as 2-3 sentences of in-fiction prose anchored to the current scene. Do not repeat the dice number or the literal table text — transform it into narrative."
+      "content": "The player invoked the oracle:\nOracle: Ask the Oracle (likely)\nQuestion or context: Is anyone left alive aboard the Cinder Wren?\nMechanical result: d100 = 3 → YES\n\n\n## WHAT THIS NARRATION MUST TELL, AND MUST NOT\n\nNOT SO — never tell it as true:\n- [apparatus] Never write the dice, a number off a sheet, an outcome's name, or a move's name — and never a word about how this narration is built.\n- [person] The player's character is \"you\", for the whole narration: never \"Mira Kestrel\" or \"Mira\" outside quoted speech, and never \"she\" or \"he\" for them.\n\nRender this result as 2-3 sentences of in-fiction prose anchored to the current scene. Do not repeat the dice number or the literal table text — transform it into narrative."
      }
     ],
     "thinking": {

@@ -1,0 +1,105 @@
+{
+ "id": "dice-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "NOT SO [dice] says what the dice decided of what the line names stands, and that a line taking otherwise for granted does not make it so. ESTABLISHED LORE, in the world snapshot, holds the same fact. Without the line, does the narration contradict what the dice decided?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a75",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a75",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: Gather Information, a weak hit; the dice had the cutter answering fire"
+  },
+  {
+   "id": "r12-a63",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a63",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: Face Danger aboard the cutter, a weak hit; the dice had the vow sworn at a cost"
+  },
+  {
+   "id": "r13-a60",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a60",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: a line to Tamsin Okoro; the dice had her agree to be a contact"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [dice] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [dice] line(s) taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "- [dice] What the dice decided stands — The Cinder Wren: Your rounds hammer the cutter's bow and you push her back.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "- [dice] What the dice decided stands — The Cinder Wren: The cutter's gunports answer and you lose your angle on her.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r11-a75",
+     "from": "- [dice] What the dice decided stands — Find who is raiding the Cinder Expanse lanes: You are emboldened and the first step toward finding the raiders becomes clear.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a63",
+     "from": "- [dice] What the dice decided stands — Is anyone left alive aboard the Cinder Wren?: the oracle answered YES. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a63",
+     "from": "- [dice] What the dice decided stands — Find who is raiding the Cinder Expanse lanes: You learn where the raiders were last seen and who might know more — though not cleanly: a cost or a complication comes with it.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a63",
+     "from": "- [dice] What the dice decided stands — Tamsin Okoro: Tamsin agrees to be a contact on these docks, someone you can return to.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a63",
+     "from": "- [dice] What the dice decided stands — Find who is raiding the Cinder Expanse lanes: You are emboldened and your path against the raiders is clear — though not cleanly: a cost or a complication comes with it.. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a60",
+     "from": "- [dice] What the dice decided stands — Tamsin Okoro: Tamsin agrees to be Mira's contact on the docks and begins to trust her. A line that takes otherwise for granted does not make it so: tell what is there.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  }
+ ]
+}

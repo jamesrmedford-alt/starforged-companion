@@ -6,12 +6,17 @@
  * obligations are checked before the narration posts, in overhaul 4's
  * classes (moves/contracts/checks.js):
  *
- *   NOT SO [place]  told to the narrator on the beat that opens a fight's
- *                   scene while the ship's record has her docked. It was a
- *                   judge tripwire ("docked", "berth", "clamps") until issue
- *                   #399's measure retired it from both judges (D10: the
+ *   NOT SO [place]  was told to the narrator on the beat that opens a
+ *                   fight's scene while the ship's record has her docked. It
+ *                   was a judge tripwire ("docked", "berth", "clamps") until
+ *                   issue #399's measure retired it from both judges (D10: the
  *                   pre-post judge read a ship firing from her clamps, where
- *                   the dice had her pinned, as the breach)
+ *                   the dice had her pinned, as the breach). Issue #410 D2
+ *                   then measured the narrator's line and cut it: the ship
+ *                   stayed at her berth in 45 of 45 replies with it and
+ *                   without (test/ci/playwright/measures/place-line). No row,
+ *                   no line, no judge; the scene block's Ship line holds the
+ *                   record (onePlace.test.js)
  *   NOT SO [letgo]  a floor, logged — the fourth live run's session 3 ended
  *                   beat after beat on "the second amber light" play had let
  *                   go: a stem of the let-go question in the prose's last two
@@ -41,7 +46,8 @@ vi.mock('../../src/api-proxy.js', async (importOriginal) => ({
 }));
 
 import { apiPost } from '../../src/api-proxy.js';
-import { floorViolations, trippedLines, narrateKeepingObligations, redraftBlock, checkClassOf, judgeMayAct } from '../../src/moves/contracts/checks.js';
+import { floorViolations, trippedLines, narrateKeepingObligations, checkClassOf, judgeMayAct, judgeIsAsked } from '../../src/moves/contracts/checks.js';
+import { OBLIGATION_KINDS } from '../../src/moves/contracts/obligations.js';
 import { auditObligationSection } from '../../src/factContinuity/consistencyCheck.js';
 import { sceneObligations } from '../../src/factContinuity/sceneTurns.js';
 import { letGoEntry } from '../../src/factContinuity/provenance.js';
@@ -49,15 +55,20 @@ import { narratePacedInput } from '../../src/narration/narrator.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 
 const MODULE_ID = 'starforged-companion';
-const DOCKED = 'Kobayashi IV docked at Bleakhold Station';
 const userOf = (call) => String(call?.[2]?.messages?.[0]?.content ?? '');
 
-/** The beat that opens a fight's scene while the ship's record has her docked. */
+/**
+ * The beat that opens a fight's scene. With the ship's line reading
+ * "Kobayashi IV docked at Bleakhold Station" it gave NOT SO [place] beside
+ * TELL [scene]; sceneObligations takes no ship's line now, and gives neither.
+ */
 const fightOpens = () => sceneObligations({
   currentSceneId: 'sc-2', sceneTruths: [], sceneFrame: null,
   sceneBegan: { sceneId: 'sc-2', cause: 'fight', what: 'a fight began with the cutter' },
-}, { ship: DOCKED });
-const placeOf = (list) => list.filter(o => o.kind === 'place');
+});
+/** The line as kept requests hold it (rounds 9 to 13): read back, it is still no judge's. */
+const KEPT_PLACE = { kind: 'place', list: 'NOT SO', text: 'Kobayashi IV is docked at Bleakhold Station by the ship\'s record. If this fight '
+  + 'is the ship\'s, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, she stays docked.' };
 
 const LIGHT = 'What is the second amber light above the stall?';
 const letGoLines = () => sceneObligations({
@@ -72,29 +83,31 @@ beforeEach(() => {
   apiPost.mockClear();
 });
 
-describe('NOT SO [place] — the narrator\'s alone (overhaul 2 §6.2; issue #399 D10)', () => {
-  it('the line is told to the narrator; no judge reads it — the measure retired it from both passes', () => {
-    const [place] = placeOf(fightOpens());
-    expect(place).toMatchObject({ kind: 'place', list: 'NOT SO' });
-    expect(place.text).toContain('If this fight is the ship\'s, she is no longer docked: say where she is in your fact block');
-    expect(place.judge).toBeUndefined();
-    expect(checkClassOf('place')).toBe('logged');
-    expect(judgeMayAct('place', 'audit')).toBe(false);
-    expect(trippedLines('Still in the clamps at the lock, the Kobayashi IV swings her guns onto the cutter.', [place])).toEqual([]);
-    expect(auditObligationSection([place]).lines).toEqual([]);
+describe('NOT SO [place] — cut on its measure (overhaul 2 §6.2; issue #399 D10; issue #410 D2)', () => {
+  it('the beat that opens a docked ship\'s fight builds no [place] line, nor [scene]: no row declares either, and no judge is asked', () => {
+    expect(fightOpens()).toEqual([]);
+    for (const kind of ['place', 'scene']) {
+      expect(OBLIGATION_KINDS[kind], kind).toBeUndefined();
+      expect(checkClassOf(kind), kind).toBeNull();
+      for (const pass of ['judge', 'audit']) {
+        expect(judgeIsAsked(kind, pass), `${kind} ${pass}`).toBe(false);
+        expect(judgeMayAct(kind, pass), `${kind} ${pass}`).toBe(false);
+      }
+    }
+    // A kept request's [place] line, read back: it trips no judge and is sent to no audit.
+    expect(trippedLines('Still in the clamps at the lock, the Kobayashi IV swings her guns onto the cutter.', [KEPT_PLACE])).toEqual([]);
+    expect(auditObligationSection([KEPT_PLACE]).lines).toEqual([]);
   });
 
-  it('a ship\'s fight told in the clamps: no judge call, and the draft posts as written', async () => {
-    const place = placeOf(fightOpens());
+  it('a ship\'s fight told in the clamps: no judge call, no re-ask, and the draft posts as written', async () => {
     const DRAFT = `Still in the clamps at the lock, the Kobayashi IV swings her guns onto the cutter.${SIDECAR}`;
-    const call = vi.fn(async () => DRAFT);
-    const kept = await narrateKeepingObligations(call, place, { apiKey: 'sk-test' });
-    expect(apiPost).not.toHaveBeenCalled();
-    expect(call).toHaveBeenCalledTimes(1);
-    expect(kept).toMatchObject({ raw: DRAFT, reasked: false });
-    // A re-ask's block names a line in the narrator's words, never a judge's.
-    expect(redraftBlock(DRAFT, [{ tag: 'place', quote: 'Still in the clamps at the lock' }], place))
-      .toContain('- [place] Kobayashi IV is docked at Bleakhold Station by the ship\'s record.');
+    for (const lines of [fightOpens(), [KEPT_PLACE]]) {
+      const call = vi.fn(async () => DRAFT);
+      const kept = await narrateKeepingObligations(call, lines, { apiKey: 'sk-test' });
+      expect(apiPost).not.toHaveBeenCalled();
+      expect(call).toHaveBeenCalledTimes(1);
+      expect(kept).toMatchObject({ raw: DRAFT, reasked: false });
+    }
   });
 });
 

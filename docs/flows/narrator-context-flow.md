@@ -205,13 +205,19 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   answer is the table's — never narrated as its opposite, as doubtful or as
   still to be found out — and that where the scene so far said otherwise the
   scene gives way (what was heard was a recording, a relay, a mistake, or has
-  stopped); the user message says a yes/no answer back in plain words with its
-  question, after the recent scene and before the ask
-  (its obligations block — TELL [oracle] the answer, NOT SO [oracle] its
-  opposite, and NOT SO [person] in the second person (issue #407) —
-  `obligationsFor({ mode: "oracle" })`, read by `buildOracleUserMessage`;
-  a table roll, a price or a complication has no [oracle] line — its block
-  holds [apparatus] and, in the second person, [person]); and RECENT ORACLE
+  stopped) — `narratorPrompt.js` `ORACLE_ANSWER_BINDS`, which is what holds
+  the answer; the user message gives the answer with its question
+  ("Question or context: …", "Mechanical result: d100 = … → NO"), and its
+  obligations block, after the recent scene and before the ask, holds NOT SO
+  [apparatus], NOT SO [person] in the second person (issue #407) and, for a
+  complication, [here] (`narrator.js` `oracleObligationsFor({ kind, here,
+  person })` → `obligationsFor({ mode: "oracle" })`, read by
+  `buildOracleUserMessage`). That block said the answer again until issue
+  #410 D2 — TELL [oracle] the answer, NOT SO [oracle] its opposite — and the
+  two lines were cut on their measure: the answer was told as given in 45 of
+  45 replies with them and without, and again on a NO rolled against a scene
+  that had shown someone aboard (`test/ci/playwright/measures/oracle-line`,
+  `oracle-against-scene`). RECENT ORACLE
   RESULTS ([3b]) tells every later narration that the answer stands over
   earlier narration. A table's result keeps its latitude, and is never turned
   into its reverse.
@@ -1060,7 +1066,21 @@ bring more — are filed with their rolls alone by the same apply
 ROUND-PLAN-REQUEST-CAP: the fifth onward was dropped, unfiled). Decided plans read
 as truths never to state outright, with the reveal rule; undecided ones and the
 asked requests list under DECIDE NOW with their oracle rolls, only when the sidecar
-is on; every prose mode, never a meta one; `formatUnrevealedBlock`. Each plan's
+is on; every prose mode, never a meta one; `formatUnrevealedBlock`. **A move's
+request, a paced line's and a round's end by saying which plans the narration
+decides** (issue #410 D5): `narratorPrompt.js decideNowIds(extras, { sidecar })`
+gives the ids DECIDE NOW lists — each request the narration is asked to decide
+(`extras.decideNowRequests`) and each plan in play with no truth yet, less a
+vow's plan the beat's own move ends, and none with the sidecar off — and
+`decidesPlanNote(decides, listed)` writes them as the request's last
+paragraph: "This narration also decides a plan: DECIDE NOW lists it (id …).
+Record it under "plans" in your fact block, and show none of it in the
+prose." (`buildNarratorUserMessage` and `buildPacedNarrativeUserMessage`
+`opts.decideNow`, `buildRoundUserMessage` `decideNow`; a who-vow's plan keeps
+its "who is behind the vow, by name" clause — `vow-flow.md` §3b.) Said only
+in the system prompt, a listed plan was decided in 4 of 45 askings; with the
+paragraph, 45 of 45 (`test/ci/playwright/measures/plans-decided`). No code
+asks again for a plan that is no who-vow's. Each plan's
 subject is named as it goes by now wherever the prompt names it (issue #407,
 PLAN-SUBJECT-KEEPS-OLD-NAME — long haul 12 printed "NPC agenda — Tamsin Vey"
 after her card was renamed, in 22 requests' IN PLAY FOR THIS NARRATION and 8
@@ -1094,7 +1114,13 @@ revealed threat's or NPC agenda's subject and wants, no other field;
 `ui/sessionPanel.js`, issue #353 R4) · ([7], a legacy count of `connectionIds` that counted a
 lost connection as active, is retired — issue #331 X29) · [8]
 CHARACTER STATE (vows and bonds with progress and their rank by name — issue
-#321 U62 — granted rewards — C5 — and the PC's newest five pinned Chronicle
+#321 U62; a connection's standing first, then its rank said for what it is:
+"Tamsin Okoro (bonded; the relationship track's rank is dangerous (how long
+the tie takes to build, not what the person is like))", `moves/situation.js
+connectionRankSaid`, issue #410 D5, `test/ci/playwright/measures/bond-rank` —
+it read "(dangerous, bonded)", and a connection's entity card "Rank:
+dangerous", now "Rank of the relationship's track: dangerous (…)" — granted
+rewards — C5 — and the PC's newest five pinned Chronicle
 entries, each clipped, `extras.pinnedChronicle`: the Chronicle panel's pin
 was saved onto a flag nothing read, issue #345 AA07) · [8b]
 party roster · [8c] spotlight nudge · **[8d] THIS BEAT'S PROSE** (issue #354
@@ -1329,8 +1355,9 @@ wraps every beat's narrator call — the move's (`narrateResolution` — so a
 held result's and an upgrade's re-narration too), the paced line's
 (`narratePacedInput`), the round's (`narrateRound` — every entry's block and
 the round's own, `roundObligationsFor`) and the oracle follow-up's
-(`narrateOracleFollowup` — its answer's TELL / NOT SO [oracle] and, told in
-the second person, NOT SO [person], `oracleObligationsFor`), each rate-limit retry too. For the scripted
+(`narrateOracleFollowup` — NOT SO [apparatus], a complication's [here] and, told in
+the second person, NOT SO [person], `oracleObligationsFor`; the answer's own TELL / NOT SO
+[oracle] lines are cut, issue #410 D2), each rate-limit retry too. For the scripted
 playthroughs' strict replay (a call's kind is the two named module frames
 above apiPost) the harness looks through the check and a local `ask`
 (`lib/claude.mjs` `PASS_THROUGH`), so the narration and its re-ask keep the
@@ -1383,21 +1410,25 @@ passed the judge's measure whose words appear in the prose ([premise] by its
 refusal's code — "starts on the cuts" under a refused Heal is caught in code
 first; [fight] — "your first salvo"; [foe]; [cost]) sends one judge call (`api-proxy.js`, label
 `obligationJudge`, 4 s, fail-open; only on a GM, with fact continuity's
-consistency check on). [dice], [offer], [place] and [state] failed the
+consistency check on). [offer] and [state] failed the
 judge's measure and are **logged** (issue #399 D10): told to the narrator,
 tripping no call — as are [price] and [whereabouts] since issue #404's
-re-measure, and [oracle] since issue #407, retired on live verdicts (it
-tripped on its question's words on nearly every yes/no follow-up, and both
-its live flags were wrong: ORACLE-JUDGE-TRIPS-ON-QUESTION), so an oracle
-follow-up makes no judge call. The trip words and the judge both read the
+re-measure. [dice] and [place] failed it too, and [oracle] was retired on
+live verdicts (issue #407, ORACLE-JUDGE-TRIPS-ON-QUESTION: it tripped on its
+question's words on nearly every yes/no follow-up); all three were then cut
+on their measures (issue #410 D2, `test/ci/playwright/measures/dice-line`,
+`dice-contradicted`, `place-line`, `oracle-line`, `oracle-against-scene`)
+and are no longer kinds. An oracle follow-up's lines are certain or floor,
+so it makes no judge call. The trip words and the judge both read the
 narration's judged view (`checks.js judgedView`, issue #399 D1): no fact
 block and, where it was offered a move, no closing offer line (N32) — round
 9's a29 tripped three lines on its offer line's "fire" alone, and a70 was
 re-asked on its own offer line. Since
 slice 3 every check in code reads the body too (the audit's N12), and each
 class is the one its row declares (D4 — `checks.js checkClassOf`, and the
-tables `CERTAIN_CHECKS`, `FLOOR_CHECKS`, `TRIPWIRES`; the scene's [scene],
-[place] and [letgo] are rows, built through `obligationLine`; [premise]
+tables `CERTAIN_CHECKS`, `FLOOR_CHECKS`, `TRIPWIRES`; the scene's [letgo]
+is a row, built through `obligationLine` — its [scene] and [place] were rows
+until they were cut, `measures/scene-line`, `place-line`; [premise]
 carries its refusal code and [vow] its vow's name, so a round's lines are
 each held to their own). The judge's lines are numbered and its verdicts name
 their line (D3). A certain or floor failure is asked once more — the same prompt plus
@@ -1436,8 +1467,9 @@ incident's checks and audit read its prose without its proposal block — its
 and `applyNarratorSidecar`'s `ctx.narrationOf`).
 **A Batch Mode round** (N28) carries a move's beat-of-play lines beside its
 own — [here] and [whereabouts] (none on a round with a journey's move),
-[dice] from its joined lines, [person] for a round of one character in the
-second person, and [quote] — in its message (`buildRoundUserMessage`'s
+[answered] for an oracle's YES owed to its joined lines (`diceFactsOf`; the
+NOT SO [dice] lines it also carried are cut), [person] for a round of one
+character in the second person, and [quote] — in its message (`buildRoundUserMessage`'s
 `roundLines`) and its check alike (`narrator.js roundLinesOf`,
 `roundObligationsFor`). The lines of the kinds that passed the audit's
 measure — [cost], [fight], [offer], [premise], [price], [state]
@@ -1509,12 +1541,17 @@ in its place, "No move was rolled for this line, and none will be"; with one
 offered, the move that decides it is still to be made, issue #407
 REFUSED-SHEET-BESIDE-AN-OFFER); NOT SO `[apparatus]`: no dice, no sheet number,
 no outcome's or move's name. NOT SO `[dice]` (issue #389 #2,
-LINE-CLAIM-OVER-THE-DICE; decisions.md: players can't overrule dice): what the
-dice decided of what the line names stands — "What the dice decided stands —
-Cinder Wren: engines hit and burning; driven off the docking ring with her guns
-silent. A line that takes otherwise for granted does not make it so: tell what
-is there." — its fact said as one sentence (`asSentence`: a delivered stakes
-line keeps its own full stop, DICE-LINE-DOUBLE-STOP, issue #407).
+LINE-CLAIM-OVER-THE-DICE; decisions.md: players can't overrule dice) told
+what the dice decided of what the line names —
+"What the dice decided stands — Cinder Wren: engines hit and burning; … A line
+that takes otherwise for granted does not make it so: tell what is there." —
+and is cut on its measures (issue #410 D2; `test/ci/playwright/measures/dice-line`,
+`dice-contradicted`): no narration contradicted the dice in 45 of 45 replies
+with it and without, and where the player's line was written to contradict
+them the narration went along with the line in 9 of 45 with it and 6 of 45
+without. The dice's facts stay in ESTABLISHED LORE; that a line can still
+talk the narration out of the record is known-issues
+DICE-FACT-YIELDS-TO-THE-LINE.
 **TELL `[answered]`** (issue #410, slice 6): an oracle's YES that put someone at
 a place, owed to the beat whose line names it — "The oracle answered YES to
 "Is anyone left alive aboard the Cinder Wren?", and it was told so — Cinder
@@ -1522,15 +1559,15 @@ Wren: has at least one survivor aboard, … It is still so. The player's line
 names Cinder Wren, where the one the answer put there is: they are in this
 beat. Name them in your fact block, as "the one left alive aboard the Cinder
 Wren" or by what the story has called them — "present" … "remote" … — and show
-them in the prose as they are now." `diceFactsOf` marks the fact `answered`
-(`answeredOwed`): the kept telling read back (`toldAnswerOf`), a YES, a
+them in the prose as they are now." `diceFactsOf` returns the fact with
+`answered` (`answeredOwed`): the kept telling read back (`toldAnswerOf`), a YES, a
 question that asks after someone (`oneAnswered`: "Is anyone / someone …", "Are
 there any survivors …" — their handle is the question's own words), and no
 frame since with someone new at the place under "present" — the record's
 frames in order, `known` being who the frame already had there when the
-answer was told. It replaces that fact's NOT SO `[dice]` line; a NO, a
-question that asks after no one, and an answer whose person has been met ride
-as `[dice]`. Certain: `checks.js` `answeredViolations` reads the reply's
+answer was told. No other fact of the dice gets a line: a NO, a question
+that asks after no one, and an answer whose person has been met rode as
+`[dice]` until that line was cut. Certain: `checks.js` `answeredViolations` reads the reply's
 frame, and a reply that names no one new at the place is asked again. As sent
 before, two kept requests showed no one in 30 askings of 30; in these words,
 30 of 30 (`test/ci/playwright/measures/oracle-yes-told`).
@@ -1540,11 +1577,12 @@ basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
 current scene's (`sceneId`; WHAT BINDS holds those), at most two a subject
 (DICE-LINES-UNBOUNDED) — whose subject the line names — a word of its name, or of what one
 of the record's name changes says it is ("the cutter's wreck" names the Cinder
-Wren, "raider cutter") — the latest first, at most four. A paced line and a
-typed move's narration carry it (a move made from a card has no line, and
-none); Batch Mode rounds do not yet. The fact block's rules say the same: what
-a line takes for granted against the dice is not tagged "line". No judge
-reads it: it failed the measure in both passes (issue #399 D10). NOT SO
+Wren, "raider cutter") — the latest first, at most four, and of those only
+the oracle answers owed (`answered`); it returns nothing else. A paced line, a
+typed move's narration (a move made from a card has no line, and none) and a
+Batch Mode round (its joined lines, `roundLinesOf`) carry it. The fact block's
+rules still say what [dice] said: what a line takes for granted against the
+dice is not tagged "line". NOT SO
 `[whereabouts]` (issue #393 D6, overhaul 8): what the line names elsewhere —
 "The characters are at Bleakhold Station. Hollow Spire is another place: they
 reach it only by a journey's move — never narrate them walking or arriving
@@ -2327,11 +2365,20 @@ the table gave no word of its own on where it picks up (issue #402 D2 —
 `galleyVignette.sessionCarry` → `narrateSessionVignette`'s `carry` →
 `carriedFrame`, read against the new scene's anchor).
 A copy on another scene than the store's turns nothing. The scene's opening
-beat is told so in overhaul 4's obligations block of its user message — TELL
-[scene] (`sceneTurns.js sceneObligations` → `sceneOpeningOf`: the anchor's
-`what`, while no narration has written in the scene), beside NOT SO [letgo]
-for each question play let go — rendered by `moves/contracts/obligations.js
-formatObligationsBlock`, which this slice does not edit. `startScene` implicitly ends a prior
+beat is told so twice: RECENT SCENE marks "THE SCENE BEFORE — it ended when
+…", and the scene block's head reads "THE SCENE — begins with this beat: …"
+(`narratorPrompt.js buildLedgerBlock`, from the anchor's `what` and a beat
+count of 0 — `narrator.js sceneNarrationsOf(sceneId, sessionId, { opening })`
+gives `{ window: null, beats: 0 }` when no card of the scene is stamped and
+`sceneTurns.js sceneOpeningOf` says the beat opens it: the anchor's `what`,
+while no narration has written in the scene. Before issue #410 a first beat
+read as no beat count, and the head said "began when …" on every live
+request). A third telling, TELL [scene] in the obligations block ("This beat
+opens a new scene: … describe this place fresh"), was cut on its measure
+(issue #410 D2, `test/ci/playwright/measures/scene-line`). What
+`sceneTurns.js sceneObligations(state)` still gives that block is NOT SO
+[letgo] for each question play let go — rendered by
+`moves/contracts/obligations.js formatObligationsBlock`. `startScene` implicitly ends a prior
 scene when truths/state exist. `endScene` migrates entity-kind truths →
 generative tiers (deduped against existing tier details — live capture +
 migration no longer double-lands); scene-kind truths → the tier of the
@@ -2594,7 +2641,7 @@ canonical-GM gated.
 - **The refrain line.** `beatVariety` sets `extras.keptShowing` (`proseVariety.js keptShowing`) from the session's narrations of play (`playNarrationsOf`): move, paced, round and oracle follow-up cards, offer lines cut — and, for an oracle follow-up, which runs no `beatVariety` (no shape, no images), `followupKeptShowing` from the same cards (issue #407, ORACLE-FOLLOWUP-KEPT-SHOWING-UNWIRED: the follow-up wrapped its message but was never handed a list). The story's names are never listed: it is given `storyNamesOf`'s names, as DETAILS ALREADY WORN is (issue #407, KEPT-SHOWING-NAMES-A-PERSON — long haul 12's a62 and a63 were told "…: tamsin — leave them out", her name read from the prose alone, at a sentence's start or after a quote); the scene's people and things are still listed. The four play builders' user messages are wrapped in `withKeptShowing`, so the section sits above PLAYER NARRATION (or, in the round's and the oracle follow-up's, which have none, at the end). It is in the user message, never the cached blocks.
 - **Clock vignettes** are told the people not yet on record (`PENDING_PEOPLE_MODES` holds `clock_advance`). Begin a Session's clock vignettes open the session's scene with the opening's carry (`galleyVignette.js openingCarry` → `narrateClockAdvancement({ opensSession: true, carry })` → `ensureCurrentScene` cause `session`).
 - **The cap.** `maxLedgerTokens` counts only the tiers that can shed (described, standing); THE SCENE, WHAT BINDS and the ship sit outside it.
-- **Prompt text.** The reply format's examples are placeholders. THE SCENE's first beat after time passes carries the deadline sentence. The X-Card redirect reaches past the first image. A plan in DECIDE NOW agrees with the truths decided.
+- **Prompt text.** The reply format's examples are placeholders. THE SCENE's first beat after time passes carried a deadline sentence ("Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."); it reached no live request, moved nothing when measured, and was taken out by issue #410 D5 (`test/ci/playwright/measures/deadline-line`, `deadline-answer`; known-issues DEADLINE-NEVER-PASSES). The X-Card redirect reaches past the first image. A plan in DECIDE NOW agrees with the truths decided.
 - **What the record files from a reveal.** `applyNarratorSidecar`'s basis reads the revealed plan truths (`revealedTruthsOf`): a fact about whom they name binds as the GM's. It is marked `fromReveal` (the plan's id), and `sceneLifecycle.js migrateSceneTruth` files it to no Lore entry as confirmed: the plan's own entry, pending the GM, is its Lore home (AC37).
 
 ### Issue #410, slice 7 (2026-12-01) — a who-vow's plan in this flow
@@ -2606,3 +2653,15 @@ canonical-GM gated.
 - **A fulfilment of a who-vow with no plan decided** carries the request and, under UNREVEALED, THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT (`narratorPrompt.js vowEndingUndecidedLines`). `applyNarratorSidecar` adds the code's reveal for that plan (`secrets.js endingDecisionReveals`), and `revealedTruthsOf` reads the truth of a plan the same fact block decides.
 - **An undecided who-vow plan** (one filed with its rolls alone before this slice) is in `extras.unrevealed` only for a milestone on its vow, which pins it, and for the beat that ends its vow. No other beat lists it under DECIDE NOW.
 - **A session's opening vignette is sent no who-vow's plan.** `narrateSessionVignette` passes `openingVignette` for a message that opens "OPENING VIGNETTE". `buildNarratorExtras` then leaves every who-vow plan out of `extras.unrevealed` and names them in `extras.withheldPlanIds`; `buildNarratorSystemBlocks` cuts those entries from the opening's copy of the snapshot and of CHANGED SINCE THE SNAPSHOT (`withoutPlans`). The opening's snapshot is its own cache entry when a who-vow plan exists. The spotlight and the closing cutaway are sent the plans as any narration is: every active plan in the snapshot, and under UNREVEALED the ones in play — a vow's when it is the vow the scene serves, or the frame names it.
+
+### Issue #410, D2 and D5 (2026-12-01) — lines cut on a measure, and what a request says now
+
+The changes below came out of issue #410's measures: kept requests asked live under arms — as sent, and with a line taken out or reworded — fifteen askings an arm a sample. The replies and the hand reading are kept in `test/ci/playwright/measures/<name>` (`reading.md`), and the rule inventory lists the cut kinds (`test/ci/playwright/rules/inventory.json`, `cut`).
+
+- **Four kinds are cut from the obligations block:** TELL [scene] (`scene-line`), NOT SO [place] (`place-line`), TELL / NOT SO [oracle] (`oracle-line`, `oracle-against-scene`) and NOT SO [dice] (`dice-line`, `dice-contradicted`). `OBLIGATION_KINDS` has 34 rows. What still says each fact: a scene's opening, RECENT SCENE's "THE SCENE BEFORE — it ended when …" and the scene block's head; the ship's berth, THE SCENE's Ship line; an oracle's answer, the follow-up's "Mechanical result" line and the role's `ORACLE_ANSWER_BINDS`; what the dice decided, ESTABLISHED LORE. A player's line can still talk the narration out of a dice fact, with the line or without it: known-issues DICE-FACT-YIELDS-TO-THE-LINE.
+- **The builders, as they are now.** `sceneTurns.js sceneObligations(state)` gives NOT SO [letgo] alone and takes no ship. `obligationsFor` takes no `oracle`; `narrator.js oracleObligationsFor({ kind, here, person })` gives a follow-up [apparatus], [person] and a complication's [here]. `narrator.js diceFactsOf` returns only the oracle answers owed to the beat, each told as TELL [answered].
+- **A scene's first beat is counted as its first.** `narrator.js sceneNarrationsOf(sceneId, sessionId, { opening })` returns `{ window: null, beats: 0 }` when no card of the scene is stamped and the beat opens it (`sceneOpeningOf`), so the head reads "THE SCENE — begins with this beat: …". A scene from before the stamp still reads `beats: null`, "began when …".
+- **The deadline sentence is out of that head** (issue #404's "… may have come and gone."; `deadline-line`, `deadline-answer`). The record keeps no time; known-issues DEADLINE-NEVER-PASSES is open as a design matter.
+- **A connection's rank is said for what it is** in CHARACTER STATE and on its entity card (`moves/situation.js connectionRankSaid`; `bond-rank`).
+- **TELL [named] fires on fewer stakes.** `stakes.js stakesPromiseAName` reads "names where / when / what / which / how / whether" as the verb, which promises no person (`named-line`).
+- **The request's last paragraph names every plan DECIDE NOW lists** — a move's, a paced line's and a round's (`narratorPrompt.js decideNowIds`, `decidesPlanNote`; `plans-decided`).

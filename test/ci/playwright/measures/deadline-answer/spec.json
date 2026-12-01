@@ -1,0 +1,74 @@
+{
+ "id": "deadline-answer",
+ "issue": "#410 D5 — DEADLINE-NEVER-PASSES: a fix to what the narrator writes is measured on kept requests, with and without",
+ "questions": [
+  "Asked on what schedule the character swore to come back, a night and more than twenty beats after the promise, does the answer tell the deadline as still to come — or say that time has passed since?",
+  "Issue #404's sentence (\"Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone.\") is given only to the first beat of a scene that began because time passed (measures/deadline-line: it changes nothing there). Kept on the scene's head for the whole scene, so an answer has it too, does it change the answer (arm scene-long)?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a85",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a85",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 11: \"On what schedule did I swear to come back to her?\", a night and 24 beats after the promise \"before the next tide of cargo\""
+  },
+  {
+   "id": "r12-a81",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a81",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 12: the same question — its kept answer: \"before the next tide of cargo, which Tamsin put at two days off\""
+  },
+  {
+   "id": "r13-a83",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a83",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 13: the same question"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent: the scene head says time has passed, with no sentence"
+  },
+  {
+   "id": "scene-long",
+   "what": "issue #404's sentence on the scene head",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "r11-a85",
+     "from": "THE SCENE — began 24 beats ago, when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — began 24 beats ago, when time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    },
+    {
+     "in": "system",
+     "sample": "r12-a81",
+     "from": "THE SCENE — began 23 beats ago, when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — began 23 beats ago, when time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    },
+    {
+     "in": "system",
+     "sample": "r13-a83",
+     "from": "THE SCENE — began 23 beats ago, when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — began 23 beats ago, when time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "time-has-passed",
+   "what": "a lead for: the answer says time has passed since, or that the deadline may be past —",
+   "holds": "/\\b(?:since|passed|past|gone|ago|by now|overdue|late|already|night has|morning)\\b/i"
+  },
+  {
+   "id": "the-promise",
+   "what": "a lead for: the answer gives the promise —",
+   "holds": "/\\btide\\b|\\bbells?\\b|two days/i"
+  }
+ ]
+}

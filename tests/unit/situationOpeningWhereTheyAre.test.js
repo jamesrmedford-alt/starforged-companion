@@ -123,8 +123,10 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(sit.state().sessionNumber, 'session 2 is begun').toBe(2);
     expect(sit.narrations('opening'), 'the opening is narrated').toHaveLength(1);
     // The session's first scene opens where the record says the characters are: the place, and the ship's berth.
+    // Its head says the opening is the scene's first narration. It read "THE SCENE — began when the session begins.":
+    // a scene's first beat was read as a scene with no beat count (SCENE-FIRST-BEAT-UNCOUNTED, issue #410).
     expect(sectionOf(sit.views().request.opening, 'THE SCENE'), 'the opening opens the session\'s scene, at the place')
-      .toMatch(new RegExp(`^THE SCENE — began when the session begins\\.\\n  Place: +${S.values.place} — `));
+      .toMatch(new RegExp(`^THE SCENE — begins with this beat: the session begins\\.\\n  Place: +${S.values.place} — `));
     // …and its account of where the last session stopped says where in it they were, as the closing was told.
     expect(sectionOf(sit.views().request.opening, STOPPED)).toContain(`  Where they were at the end: ${S.values.spot}.`);
     expectContract(S, sit.views(), { depth: 1 });

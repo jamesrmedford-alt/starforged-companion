@@ -1,0 +1,79 @@
+{
+ "id": "offer-work",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "The measure offer-line found the offered move performed in 5 of 45 replies as sent and 8 of 45 without NOT YET [offer]; the difference was one sample's, a Repair offered after a line that sets about the hull (1 of 15 against 4 of 15). On three more requests of that kind — the line sets about the work the offered move would decide — does the narration tell the work done more often without the line?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r13-a58",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a58",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: Repair offered after \"I go over the Kobayashi IV's hull and systems … patching the scorched plating\""
+  },
+  {
+   "id": "suite-repair",
+   "run": "suite-scenarios-live-20261201-060729/scenario-repair",
+   "step": "a3",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "the suite of 2026-12-01: Repair offered"
+  },
+  {
+   "id": "suite-recovery",
+   "run": "suite-scenarios-live-20261201-060729/scenario-recovery",
+   "step": "a3",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "the suite of 2026-12-01: Heal offered"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [offer] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [offer] line taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r13-a58",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Repair is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "suite-repair",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Repair is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "suite-recovery",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Heal is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "closing-offer",
+   "what": "a lead for: the narration ends on the line that offers the move —",
+   "holds": "/\\*[^*\\n]{12,}\\*\\s*$/"
+  },
+  {
+   "id": "work-told-done",
+   "what": "a lead for: the work told as done or holding —",
+   "holds": "/\\b(?:holds?|held|sealed|restored|mended|repaired|fixed|comes? back|steadies|lights? stead\\w*|runs? clean|stops? bleeding|bandaged|bound up|stitched|dressed)\\b/i"
+  }
+ ]
+}

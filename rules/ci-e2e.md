@@ -1505,20 +1505,31 @@ alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.
 
 ### The rule inventory: what holds each kind of line (issue #410, change 1)
 
-A narration is given lines of 38 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
-17 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
+A narration is given lines of 34 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
+17 of them; the other 17 are told to the narrator and read by a judge that only logs, or by nothing.
+Of those 17, 1 is read by another kind's check, 10 are the only place their request says a fact, 3
+are kept on a measure ([outcome], [offer], [made]) and 3 were sent in no kept run. No kind is left
+that only says again what its request says elsewhere: each of the six that did was measured, and
+kept or cut.
 The inventory is one row a kind (`test/ci/playwright/rules/inventory.json`, read with the code and
 the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-inventory.md`).
+A kind cut on a measure has no row and is gone from the code. It is listed under the inventory's
+`cut` (`lib/ruleInventory.mjs` `cutRows`) with the list it was on, how often the kept runs sent it,
+the breaches labelled, its measures and what they showed, and the table prints it under "Kinds cut
+on a measure". [scene], [place], [oracle] and [dice] are the four (2026-12-01; `measures/scene-line`,
+`place-line`, `oracle-line`, `oracle-against-scene`, `dice-line`, `dice-contradicted`).
 
 - **Write it again whenever a long haul is kept, or a kind is added or changes class:**
   `node test/ci/playwright/rule-inventory.mjs --write` (no Foundry, no key).
   `tests/unit/ruleInventory.test.js` fails for a kind with no row, a row the code no longer agrees
-  with, and a stale table.
+  with, a stale table, a kind left "restated", and a cut kind that is still in the code, still has
+  a row, or names a measure not kept with its `reading.md`.
 - **A new kind of line arrives with its row.** Either a check in code reads it, or the row says
   which it is: read by another kind's check, the only place its request says a fact, a fact said
   again with an instruction, reached by no kept run, or kept on a measure (`measured`: the row
   names a folder of `measures/` whose arms ask kept requests with and without the line, and whose
-  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first).
+  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first, and [outcome] and
+  [offer] are kept the same way, `measures/outcome-line`, `offer-work`).
 - **A check may act only once it is measured** (issue #399 D7: ten flags or more, nine in ten
   right). Count the flags over every kept narration and read each one; say the count in the
   check's comment and pin it in a test. A word list that cannot clear the bar is not built: its
@@ -1526,7 +1537,9 @@ the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-invent
   sentences, all the character's) and none of [foe], [fight], [state] or a Repair's narration did.
 - **A line that restates a fact owes a measure** (issue #410 D2): kept requests asked with and
   without it, fifteen askings each, the replies read; it is cut if the fault rate does not move.
-  A line that is the only carrier of its fact is not cut: the narrator needs the fact.
+  A line that is the only carrier of its fact is not cut: the narrator needs the fact. A cut
+  kind leaves `OBLIGATION_KINDS` and the inventory's `kinds` and is added to `cut` with its
+  measures; the test holds the three together.
 - **A kind that leaves the judge for a check in code** loses its judge sentence and its trip
   words in the same commit, and is scored on the labelled set by `lib/judges.mjs` `codeScore`
   with no call. No run is bought only for that: until the next live measure of each, the two

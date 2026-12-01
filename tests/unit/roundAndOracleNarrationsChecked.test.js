@@ -6,10 +6,14 @@
  * against their obligations block before they post, as the move's and the
  * paced line's are (moves/contracts/checks.js narrateKeepingObligations). A
  * round told with an outcome's name is asked once more ([apparatus],
- * certain). An oracle's answer is told ([oracle]) and read by no judge since
+ * certain). An oracle's answer was told ([oracle]) and read by no judge since
  * issue #407 (ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the
  * question's own words on nearly every yes/no follow-up, for a verdict that
- * acted on nothing.
+ * acted on nothing. Issue #410 D2 then measured the narrator's two [oracle]
+ * lines and cut them (test/ci/playwright/measures/oracle-line,
+ * oracle-against-scene): the follow-up's own block gives the answer and the
+ * mode's role says it binds; its narration is still checked against the
+ * lines it has ([apparatus], [person]).
  *
  * Each call's kind, as the scripted playthroughs' strict replay files it
  * (test/ci/playwright/lib/claude.mjs callerKind — the two named module frames
@@ -35,6 +39,7 @@ const SIDECAR = '\n```json\n{"newTruths":[],"stateChanges":[]}\n```';
 const ROOT = path.resolve(__dirname, '../..');
 const reply = (text) => ({ content: [{ type: 'text', text }], usage: { input_tokens: 1, output_tokens: 1 }, stop_reason: 'end_turn' });
 const userOf = (call) => String(call[2]?.messages?.[0]?.content ?? '');
+const systemOf = (call) => (Array.isArray(call[2]?.system) ? call[2].system.map(b => b?.text ?? '').join('\n') : String(call[2]?.system ?? ''));
 const labelOf = (call) => call[3]?.label ?? null;
 
 /** The stack as the browser has it: the module's files under /modules/starforged-companion/. */
@@ -72,17 +77,28 @@ describe("the oracle follow-up's narration is checked", () => {
   // set (issue #399 D7), but live it tripped on the question's own words on
   // nearly every yes/no follow-up — 15 of 15 at depth 2 — and of the 18 live
   // follow-ups judged, its two flags were both wrong. No verdict acted (issue
-  // #402, change 5): each was a call for a log line. Retired from the judge.
-  it('a NO told as a yes, in the question\'s own words: told to the narrator, read by no judge — one call, and the narration posts as written', async () => {
+  // #402, change 5): each was a call for a log line. Retired from the judge,
+  // and still told to the narrator: "- [oracle] The answer is NO: to "Is anyone
+  // left alive aboard the wreck?", the oracle says no. …" and "- [oracle]
+  // Nothing in the prose may say, show or imply yes, or leave it open."
+  // Issue #410 D2 measured those two lines and cut them: the answer was told
+  // as given in 45 of 45 replies with them and without, and again on a NO
+  // rolled against a scene that had shown someone aboard
+  // (test/ci/playwright/measures/oracle-line, oracle-against-scene).
+  it('a NO told as a yes, in the question\'s own words: no [oracle] line is sent and no judge reads it — one call, and the narration posts as written', async () => {
     answer('A thin voice answers — someone is left alive aboard the wreck.' + SIDECAR);
     const text = await narrateOracleFollowup({
       kind: 'oracle_yes_no', oracleName: 'Ask the Oracle (likely)', question: 'Is anyone left alive aboard the wreck?',
       rolledLine: 'd100 = 97 → NO', campaignState: game.settings.get(MODULE_ID, 'campaignState'),
     });
     expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup']);
-    // The narrator is still told the answer and its opposite, with the question.
-    expect(userOf(apiPost.mock.calls[0])).toContain('- [oracle] The answer is NO: to "Is anyone left alive aboard the wreck?", the oracle says no.');
-    expect(userOf(apiPost.mock.calls[0])).toContain('- [oracle] Nothing in the prose may say, show or imply yes, or leave it open.');
+    // The narrator is given the answer by the follow-up's own block, with the question, and the mode's role says it binds…
+    expect(userOf(apiPost.mock.calls[0])).toContain('Question or context: Is anyone left alive aboard the wreck?\nMechanical result: d100 = 97 → NO\n');
+    expect(systemOf(apiPost.mock.calls[0])).toMatch(/The oracle's answer is the table's, not yours, and it binds the story from here/);
+    // …and is no longer told it again as TELL [oracle], nor its opposite as NOT SO [oracle].
+    expect(userOf(apiPost.mock.calls[0])).not.toContain('[oracle]');
+    expect(userOf(apiPost.mock.calls[0])).not.toMatch(/The answer is NO|say, show or imply yes/);
+    expect(userOf(apiPost.mock.calls[0])).toContain('- [apparatus] ');
     expect(text).toBe('A thin voice answers — someone is left alive aboard the wreck.');
     expect(kinds).toEqual(['callNarratorAPI>narrateOracleFollowup']);
   });
@@ -171,7 +187,8 @@ describe('a set-piece and an oracle follow-up are held to the table\'s words', (
       rolledLine: 'd100 = 12 → YES', campaignState: game.settings.get(MODULE_ID, 'campaignState'),
     });
     // A certain check: asked again. The draft that posts says the question's
-    // "voice", and no judge reads it — [oracle] trips nothing since issue #407.
+    // "voice", and no judge reads it — [oracle] tripped nothing since issue
+    // #407, and is no line at all since issue #410 D2.
     expect(apiPost.mock.calls.map(labelOf)).toEqual(['narrator:narrateOracleFollowup', 'narrator:narrateOracleFollowup:reask']);
     expect(kinds).toEqual(['callNarratorAPI>narrateOracleFollowup', 'callNarratorAPI>narrateOracleFollowup']);
     expect(text).toBe('The voice laughs once, and the channel dies.');

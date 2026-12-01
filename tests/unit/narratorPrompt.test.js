@@ -1706,8 +1706,15 @@ describe('clocks, vow progress, rewards, connection standing and the session foc
     });
     expect(prompt).toContain('Background vow: Avenge my sister (extreme, progress 3/10, clock 2/6)');
     expect(prompt).toContain('Other vows: Find the relay (dangerous, progress 8/10)');
-    // In the situation's words (moves/situation.js connectionStanding — overhaul 4, TRACK-TOLD-AS-A-BOND).
-    expect(prompt).toContain('Connections: Dr Chen (dangerous, relationship 4 of 10 boxes)');
+    // In the situation's words (moves/situation.js connectionStanding — overhaul 4, TRACK-TOLD-AS-A-BOND),
+    // the standing first and the rank said for what it is. The line read
+    // "Connections: Dr Chen (dangerous, relationship 4 of 10 boxes)", and the
+    // rank was read as a word for the person (issue #410 D5,
+    // BOND-DOWNPLAYED-IN-AN-ANSWER; test/ci/playwright/measures/bond-rank;
+    // situation.js connectionRankSaid).
+    expect(prompt).toContain("Connections: Dr Chen (relationship 4 of 10 boxes; the relationship track's rank is dangerous "
+      + '(how long the tie takes to build, not what the person is like))');
+    expect(prompt).not.toContain('Dr Chen (dangerous,');
     expect(prompt).toContain('Rewards received: a Hegemony access key (gear); the dockmaster owes us (contact)');
   });
 

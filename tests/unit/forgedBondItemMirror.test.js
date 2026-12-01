@@ -144,7 +144,14 @@ describe('a Forge a Bond hit through the pipeline', () => {
       { narrationTone: 'wry', narrationLevity: 'default', narrationPerspective: 'auto', narrationLength: 3, narrationInstructions: '' },
       readCharacterSnapshot(game.actors.get('pc-kira')), '', { mode: 'paced_narrative' }));
     // In the situation's words (moves/situation.js connectionStanding — overhaul 4, TRACK-TOLD-AS-A-BOND).
-    expect(prompt).toContain('Connections: Sable (dangerous, bonded)');
+    // The standing first, then the rank said for what it is: the line read
+    // "Connections: Sable (dangerous, bonded)", and `@scene` answers took the
+    // rank for a word about the person — 14 of 45 askings as sent, 1 of 45
+    // in these words (issue #410 D5, BOND-DOWNPLAYED-IN-AN-ANSWER;
+    // test/ci/playwright/measures/bond-rank; situation.js connectionRankSaid).
+    expect(prompt).toContain("Connections: Sable (bonded; the relationship track's rank is dangerous "
+      + '(how long the tie takes to build, not what the person is like))');
+    expect(prompt).not.toContain('(dangerous, bonded)');
     expect(prompt).not.toMatch(/Sable \([^)]*fulfilled/);
   }, 30_000);
 });

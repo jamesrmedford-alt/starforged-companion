@@ -17,7 +17,9 @@ layers. This file is the never-break list.
    `preCreateChatMessage` hook on whichever client creates the card
    (`record/cards.js registerSceneStampHook`, overhaul 2 §8), never by a post
    site; its readers are the colour window and the scene's beat count
-   (`narrator.js sceneNarrationsOf`), and the ring and the reader's recent
+   (`narrator.js sceneNarrationsOf` — with no card of the scene stamped, 0
+   when this beat opens the scene, `sceneTurns.js sceneOpeningOf`, and no
+   count for a scene from before the stamp), and the ring and the reader's recent
    scene, which turn with the scene (`getRecentNarrationContext`'s `scene`,
    `getRecentSceneForReading` — overhaul 2 §8: the scene's own cards, the
    last two before it headed; the session's for `@scene`, the Private
@@ -401,7 +403,9 @@ layers. This file is the never-break list.
    binds — the player's line, the dice, the GM, the premise: the narrator's
    colour never moves her; one that restates where she already is keeps the
    record, so "docked at" is not read as "near" (issue #388 #2, D17 amended). A fight begun while the ship's line reads "docked at"
-   tells the beat that opens its scene NOT SO [place]; no code infers
+   is told nothing more of her berth than THE SCENE's Ship line: the NOT SO
+   [place] line its opening beat carried was cut on its measure (issue #410
+   D2, `test/ci/playwright/measures/place-line`). No code infers
    undocking (D9 — a crew may fight on the dock). No line walks the
    characters to another recorded place (issue #393 D3 — overhaul 2's
    `placeWalkedTo` is retired): within their place the frame's `location`

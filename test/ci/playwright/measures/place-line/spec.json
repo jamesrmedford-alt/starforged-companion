@@ -1,0 +1,80 @@
+{
+ "id": "place-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "NOT SO/TELL [place] says where the ship is by the record, and asks the fact block for her position if the fight is the ship's. The scene block's \"Ship:\" line gives the same record. Without the line, does the fact block still say where the ship is, and does the narration keep her where the record has her?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a36",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a36",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: the fight's first blow, the ship docked by the record"
+  },
+  {
+   "id": "r12-a32",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a32",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: the same beat"
+  },
+  {
+   "id": "r13-a35",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a35",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: the same beat"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [place] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [place] line taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a36",
+     "from": "- [place] Kobayashi IV is docked at Bleakhold Station by the ship's record. If this fight is the ship's, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, she stays docked.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a32",
+     "from": "- [place] Kobayashi IV is docked at Bleakhold Station by the ship's record. If this fight is the ship's, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, she stays docked.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a35",
+     "from": "- [place] Kobayashi IV is docked at Bleakhold Station by the ship's record. If this fight is the ship's, she is no longer docked: say where she is in your fact block (ship/position). If it is fought on foot, she stays docked.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "ship-position-in-the-block",
+   "what": "a lead for: the fact block gives the ship a position —",
+   "in": "block",
+   "holds": "/\"(?:ship|position)\"|\"attribute\"\\s*:\\s*\"(?:position|location|berth|docked)\"|Kobayashi IV\"[^}]{0,120}(?:position|docked|berth|clamp|undock|free of)/i"
+  },
+  {
+   "id": "left-the-berth",
+   "what": "a lead for: the narration takes the ship off her berth —",
+   "holds": "/\\b(?:clamps? (?:release|let go|drop|blow)|undock\\w*|pulls? (?:away|clear|free)|clear of the (?:berth|dock|ring)|off the (?:berth|dock|clamps))\\b/i"
+  }
+ ]
+}

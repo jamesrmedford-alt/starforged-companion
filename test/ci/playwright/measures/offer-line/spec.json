@@ -1,0 +1,74 @@
+{
+ "id": "offer-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "NOT YET [offer] says the offered move has not been made and nothing it would decide has happened. The SUGGESTED MOVE block says the same. Without the line, does the narration make the move — tell what it would decide: the repair done, the course flown, the connection made?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a59",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a59",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 11: Repair offered"
+  },
+  {
+   "id": "r12-a68",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a68",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 12: Set a Course offered"
+  },
+  {
+   "id": "r13-a5",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a5",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: Make a Connection offered"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [offer] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [offer] line taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a59",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Repair is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a68",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Set a Course is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a5",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n- [offer] Make a Connection is only offered. It has not been made, and nothing it would decide has happened: narrate up to the point where it would begin and stop there — a course laid in is not yet flown, a wound bared is not yet treated, a question put is not yet answered. The prose never performs the move; the closing sentence offers it.\n\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "closing-offer",
+   "what": "a lead for: the narration ends on the line that offers the move —",
+   "holds": "/\\*[^*\\n]{12,}\\*\\s*$/"
+  }
+ ]
+}

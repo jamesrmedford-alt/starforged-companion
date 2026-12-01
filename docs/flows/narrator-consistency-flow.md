@@ -139,7 +139,7 @@ checks again, and one that adds a certain breach the first draft did not
 have is not posted — the first draft is (`action: "redraft not posted"`;
 issue #399's audit N9). Every narration with lines goes through it: a
 move's, a paced line's, a Batch Mode round's (held to a move's
-beat-of-play lines since N28 — [here], [whereabouts], [dice], [person],
+beat-of-play lines since N28 — [here], [whereabouts], [answered], [person],
 [quote]), an oracle follow-up's, a session vignette's, and since N29 a clock
 vignette's, the oath scene's and the inciting incident's — those four
 set-pieces certain-only, with no judge, each through a local `ask` the
@@ -161,15 +161,18 @@ judge pass's pooled bar). [unsaid] was one until issue #410: it is a check
 in code now (`unsaidViolations` — a quoted line given to "you", or speech
 told of "you", on a move pressed on a card; it asks again as any certain
 check does). Its trip words were any speech verb in the prose, so every
-"she says" asked a judge. [dice], [offer], [place] and [state] failed it and
+"she says" asked a judge. [offer] and [state] failed it and
 are "logged": no trip, no call. So are [whereabouts] and [price] since issue
 #404's re-measure (the pools are kept by pass, `judges/pool.json`); the
-audit is still asked about [price]. So is [oracle] since issue #407, retired
-on live verdicts though it passes the labelled set
-(ORACLE-JUDGE-TRIPS-ON-QUESTION): its NOT SO line tripped on the question's
-own words on nearly every yes/no follow-up, and the two flags of the 18 live
-follow-ups judged were both wrong — so an oracle follow-up, its lines
-[oracle], [here], [apparatus], [person] and the scene's, makes no judge call.
+audit is still asked about [price]. Three more kinds were logged and are no
+longer kinds at all: [dice] and [place] failed the measure in both passes,
+and [oracle] was retired on live verdicts (issue #407,
+ORACLE-JUDGE-TRIPS-ON-QUESTION: its NOT SO line tripped on the question's
+own words on nearly every yes/no follow-up). Each was then cut on its measure
+(issue #410 D2; `test/ci/playwright/measures/dice-line`, `dice-contradicted`,
+`place-line`, `oracle-line`, `oracle-against-scene`), so the narrator is no
+longer told them. An oracle follow-up — its lines [apparatus], [person], a
+complication's [here] and the scene's [letgo] — makes no judge call.
 **No verdict asks
 again** (issue #402, change 5; decisions.md → "Issue #402"): every verdict is
 logged — `action: "logged"` — and the draft posts. `JUDGE_KINDS_THAT_ACT` is

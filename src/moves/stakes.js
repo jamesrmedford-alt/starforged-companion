@@ -274,18 +274,26 @@ export function statedTargetLands(stakes, move = null) {
   return !(s.move === "companion_takes_a_hit" && move?.moveId === "heal");
 }
 
+/** "names where …", "names when …": the verb, telling a place, a time or a thing — no person promised. */
+const NAMES_NO_PERSON = /\bnames?\s+(?:where|when|what|which|how|whether)\b/gi;
+
 /**
  * Whether the stated hit promises a name — "You find a name or trail showing
  * who sent the Cinder Wren." (CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT): a
  * search's hit on such stakes, while a who-vow's plan is hidden, owes that
  * plan the name it finds (narrator.js vowPlanOwedFor → [named]). The word
- * "name" or "names", whole, in the hit line. Pure.
+ * "name" or "names", whole, in the hit line — but not the verb telling a
+ * place or a time: round 13's a9 was sent [named] on "A hauler or stevedore
+ * names where and when the raiders were last seen", and asked again fifteen
+ * times its narration made up a go-between and filed them in the plan in
+ * fifteen; without the line it named no one in fifteen (issue #410 D5;
+ * test/ci/playwright/measures/named-line). Pure.
  *
  * @param {Object|null} stakes — the interpretation's (normaliseStakes')
  * @returns {boolean}
  */
 export function stakesPromiseAName(stakes) {
-  return /\bnames?\b/i.test(String(stakes?.hit ?? ""));
+  return /\bnames?\b/i.test(String(stakes?.hit ?? "").replace(NAMES_NO_PERSON, ""));
 }
 
 /** The lines a dialog shows: the hit, and the miss when it is the price. Empty for no stakes. */

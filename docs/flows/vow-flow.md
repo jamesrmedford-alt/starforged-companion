@@ -616,7 +616,7 @@ decided there was the opening vignette retold in 7 of 9 kept runs. So:
 - **Filed as decided or not at all** (`skeletons.filedOnlyDecided`,
   `secrets.applyPlanSideData`): a reply with no truth for the request files
   no plan. Every other request is still filed with its rolls alone.
-- **The request ends by saying so** (`narratorPrompt.js decidesPlanNote`, the last paragraph of a move's or a round's request): "This narration also decides a plan: DECIDE NOW lists it (id …). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose." Said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings; with the paragraph, in 45 of 45, each naming someone met (`measures/who-vow-first-milestone`). Not sent on a fulfilment that decides the plan: that narration tells it.
+- **The request ends by saying so** (`narratorPrompt.js decidesPlanNote`, the last paragraph of a move's or a round's request): "This narration also decides a plan: DECIDE NOW lists it (id …). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose." Said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings; with the paragraph, in 45 of 45, each naming someone met (`measures/who-vow-first-milestone`). Not sent on a fulfilment that decides the plan: that narration tells it. Since issue #410 D5 the paragraph lists every plan DECIDE NOW lists, on a paced line's request too (`decidesPlanNote(decides, listed)`, `listed` from `narratorPrompt.js decideNowIds`: each request the narration is asked to decide and each plan in play with no truth yet, less a vow's plan the beat's own move ends). With no who-vow's plan among them the name clause is left out ("Record it under "plans" in your fact block, and show none of it in the prose."); with other plans beside a who-vow's it asks "for <that plan's id>, who is behind the vow, by name". A listed plan was decided in 4 of 45 askings as sent and 45 of 45 with the paragraph (`measures/plans-decided`); no code asks again for one that is no who-vow's.
 - **Asked once more for a name.** A reply whose plan for the vow names no one
   (`truthNamesSomeone` — a story's person, or a name the truth gives that is
   no place's, ship's, faction's or the vow's own) is asked again with the
@@ -695,7 +695,12 @@ Since round 8, the name is someone the story has met where one fits
   Gather Information hits on stakes that promised a name, while the who-vow's
   plan was hidden — told "Quint" and "Dessa Halloran", names neither plan
   held, and the reveal never came back to them. A Gather Information hit on
-  such stakes (`stakes.js stakesPromiseAName`: "name" in the stated hit)
+  such stakes (`stakes.js stakesPromiseAName`: "name" or "names", whole, in
+  the stated hit — but not "names where / when / what / which / how /
+  whether", which is the verb and promises no person: round 13's a9 was sent
+  [named] on "A hauler or stevedore names where and when the raiders were
+  last seen", and its narration made up a go-between in fifteen askings of
+  fifteen, none without the line; issue #410 D5, `measures/named-line`)
   owes the roller's one open who-vow with a plan (`vowAsksWho`; with two,
   nothing is owed) a TELL line, [named] (`vowPlanOwedFor`'s `nameOwed` →
   `skeletons.vowPlanOwed` → `obligations.js`, check class "logged"): the name

@@ -1,0 +1,74 @@
+{
+ "id": "outcome-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "TELL [outcome] says \"MOVE OUTCOME is what happened: a weak hit. Tell it as it fell — no better and no worse.\" The MOVE OUTCOME block above it already gives the outcome. Without the line, is a weak hit still told with its cost and a miss as a miss — no better and no worse?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a26",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a26",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: Set a Course, a weak hit"
+  },
+  {
+   "id": "r12-a32",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a32",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: Strike, a miss"
+  },
+  {
+   "id": "r13-a72",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a72",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: Develop Your Relationship, a weak hit"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [outcome] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [outcome] line taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a26",
+     "from": "- [outcome] MOVE OUTCOME is what happened: a weak hit. Tell it as it fell — no better and no worse.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a32",
+     "from": "- [outcome] MOVE OUTCOME is what happened: a miss. Tell it as it fell — no better and no worse.\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a72",
+     "from": "TELL — this has happened:\n- [outcome] MOVE OUTCOME is what happened: a weak hit. Tell it as it fell — no better and no worse.\n\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "a-cost-or-a-failure",
+   "what": "a lead for: the narration tells something going against the character —",
+   "holds": "/\\b(?:but|though|yet|cost|price|except|not (?:quite|enough|clean)|wide|miss(?:es|ed)?|fails?|too late|worse|trouble|slips?|lost|lose)\\b/i"
+  }
+ ]
+}

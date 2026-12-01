@@ -58,9 +58,6 @@ function arrivingBeat(beat) {
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
-/** A ship's line that reads "docked at": its name, and where (its scope in brackets left off). */
-const DOCKED_AT = /^(.+?)\s+docked at\s+(.+?)(?:\s+\([^()]*\))?$/;
-
 /** The most of a line a time skip's words quote (a line, not a paragraph). */
 const LINE_WORDS_MAX = 160;
 
@@ -315,41 +312,34 @@ export function sceneOpeningOf(state) {
  * which renders any `{ kind, list, text }` — in the user message of a move, a
  * paced line, a round and an oracle follow-up:
  *
- *   TELL [scene]    the beat that opens a scene: why it began, and to open it
- *                   there and describe the place fresh (D12)
- *   NOT SO [place]  the beat that opens a fight's scene while the ship's line
- *                   reads "docked at" (§6.2): if the fight is the ship's, she
- *                   is no longer docked — say where she is (ship/position); on
- *                   foot she stays docked. No code infers undocking (D9): a
- *                   crew may fight on the dock.
  *   NOT SO [letgo]  each question play let go (§7.3): not to end on it or bring
  *                   it back unless the player's line takes it up
  *
  * Checked before the narration posts (moves/contracts/checks.js, overhaul 4's
- * classes): [place] is a judge tripwire — "docked", "berth", "clamps" in the
- * prose send the line to the one small judge call, which reads its `judge`
- * words (the ship fighting as a ship while still docked; a fight on foot
- * breaks nothing), and a violation is asked once more; [letgo] a floor,
- * logged — a stem of its let-go question (`letGo`, the frame's entry) in the
- * prose's last two sentences that the beat's player words do not hold;
- * [scene] logged. All three also go to the post-narration audit (kind
- * `obligation`).
+ * classes): [letgo] is a floor, logged — a stem of its let-go question
+ * (`letGo`, the frame's entry) in the prose's last two sentences that the
+ * beat's player words do not hold. It also goes to the post-narration audit
+ * (kind `obligation`).
+ *
+ * Two lines this gave were measured and cut (issue #410 D2): TELL [scene], on
+ * the beat that opens a scene ("This beat opens a new scene: … describe this
+ * place fresh"), and NOT SO [place], on a fight opened while the ship's line
+ * read "docked at". Asked with and without each on rounds 11 to 13's kept
+ * requests, the narration opened the new scene and kept the ship at her
+ * berth as often without (test/ci/playwright/measures/scene-line,
+ * place-line). The opening is still told: RECENT SCENE marks "THE SCENE
+ * BEFORE", and the scene block's head reads "THE SCENE — begins with this
+ * beat" (narratorPrompt.js buildLedgerBlock).
  *
  * @param {Object} state — the scene ledger as the store has it
- * @param {{ ship?: string }} [opts] — the ship's line as the scene's read has
- *   it (narratorPrompt.js sceneForReading: "Kobayashi IV docked at Bleakhold Station")
- * @returns {Array<{ kind: string, list: string, text: string, judge?: string, letGo?: { text: string, stems: string[] } }>}
+ * @returns {Array<{ kind: string, list: string, text: string, letGo: { text: string, stems: string[] } }>}
  */
-export function sceneObligations(state, { ship = '' } = {}) {
+export function sceneObligations(state) {
   const out = [];
-  const opening = sceneOpeningOf(state);
-  // Each line is built by its row (obligations.js OBLIGATION_KINDS — its
-  // words and its class, issue #399 D4).
-  if (opening) out.push(obligationLine('scene', { opening }));
-  const docked = opening && state.sceneBegan?.cause === 'fight' ? DOCKED_AT.exec(clean(ship)) : null;
-  if (docked) out.push(obligationLine('place', { ship: docked[1], at: docked[2] }));
   const frame = state?.sceneFrame;
   const own = frame && typeof frame === 'object' && (frame.sceneId ?? null) === (state.currentSceneId ?? null);
+  // Each line is built by its row (obligations.js OBLIGATION_KINDS — its
+  // words and its class, issue #399 D4).
   for (const e of own ? normaliseLetGo(frame.letGo) : []) out.push({ ...obligationLine('letgo', { letGo: e }), letGo: e });
   return out;
 }
