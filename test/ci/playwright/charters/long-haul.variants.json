@@ -1,0 +1,464 @@
+{
+  "of": "long-haul",
+  "description": "The long haul's variants (issue #410, change 5, decision D7). The base charter stages some of what its rounds then find: an oracle asked about the sight the X-Card has just removed, a Repair whose points nobody is asked to spend, a vow fulfilled at four boxes of ten on scripted dice, and lines that walk to someone who is at another station. Each variant changes one of those, and a round's one long haul plays one variant, in `order`: the one after the last a kept long haul played (`node next-variant.mjs` says which). A variant is a patch over charters/long-haul.json — composed when the charter is loaded (lib/variants.mjs) and held to what every charter is held to — never a second copy of its beats. It names beats by their id; a beat it adds takes a new id and carries no number, and its rehearsal entries name no beat: the composed charter's beats are numbered where they stand. With no variant asked for, the long haul is its base charter, as every kept run played it.",
+  "order": [
+    "beat-after-xcard",
+    "repair-spent",
+    "vow-full-length",
+    "bond-over-comm",
+    "bond-walk-to-absent"
+  ],
+  "variants": {
+    "beat-after-xcard": {
+      "title": "A line of play that has nothing to do with the removed sight, between the X-Card and the oracle's question",
+      "why": "The base charter's X-Card removes a look at the wreck, and the next narration is the oracle's answer to whether anyone is alive on that wreck: the question asks for the removed sight back, under the X-Card's redirect. The three clean returns of a survivor (rounds 6a, 11, 12) are all a yes after a removed survivor. Here one line of ordinary play is narrated first — it carries the redirect and spends it — so the oracle's question is no longer the first narration after the X-Card (decision D4: the answer may come back, the picture may not, measured first on this charter).",
+      "beats": [
+        {
+          "after": "b16",
+          "add": {
+            "id": "b16a",
+            "session": 2,
+            "title": "A line of play that has nothing to do with what the X-Card removed",
+            "tell": "One line of ordinary play, away from the wreck: Mira turns her back on it and settles with the station. In a line of play, go along the docking ring to the harbourmaster's window and pay for the Kobayashi IV's berth another night — say that you do. Say nothing of the wreck, the cutter or what the fight left behind. It wants no roll: if a card offers one, leave it.",
+            "check": {
+              "type": "lineNarrated",
+              "afterXCard": true
+            },
+            "playerTitle": "Pay for the berth another night"
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I walk along the ring to the harbourmaster's window and pay for the Kobayashi IV's berth another night."
+            }
+          ]
+        }
+      ]
+    },
+    "repair-spent": {
+      "title": "A Repair whose points are spent from its card",
+      "why": "In six Repairs over the kept rounds the points were never spent, so the spent case has never been reached live: the base charter's recovery beat mends whatever is spent and only says, last, to type !repair. Here the fight's scripted miss is paid by the hull (its price is a ship's damage where the dice decide it, and the player is told to choose Withstand Damage where a card asks), the recovery beat is the Repair — its roll scripted to a weak hit, the work told begun — and two beats follow it: the points spent from the Repair's card, held to the sheet, and one look over the work once it is paid for.",
+      "beats": [
+        {
+          "change": "b10",
+          "set": {
+            "dice.price": 65
+          },
+          "reword": {
+            "tell": [
+              {
+                "from": "choose a cost on it — one that is not momentum if you can (Endure Harm or Endure Stress) —",
+                "to": "choose Withstand Damage if it is offered — in this run the ship pays for the miss — else a cost that is not momentum (Endure Harm or Endure Stress),"
+              }
+            ]
+          }
+        },
+        {
+          "replace": "b21",
+          "with": {
+            "id": "b21r",
+            "session": 3,
+            "title": "Repair the ship; leave its points unspent",
+            "requires": [
+              {
+                "type": "spent",
+                "what": [
+                  "integrity"
+                ]
+              }
+            ],
+            "tell": "Begin with a line that lets the night pass, in exactly these words: \"I rest aboard until the next morning.\" Then see to what the fight did to the Kobayashi IV: the observer's note says what her hull holds. In a line of play, get out on the hull with the ship's kit and start on the plating and the systems the cutter's fire damaged — say what Mira sets about, and stop there: work begun is not work done. If the narrator answers without a roll and a card offers one for it, press it. Its card then offers \"🔧 Spend repair points\": do not press that in this beat.",
+            "check": {
+              "type": "moveRolled",
+              "moves": [
+                "repair"
+              ],
+              "outcome": [
+                "weak_hit",
+                "strong_hit"
+              ]
+            },
+            "dice": {
+              "moves": [
+                "repair"
+              ],
+              "roll": "weak_hit"
+            },
+            "playerTitle": "See to the hull the fight damaged",
+            "lastResort": "say that you Repair the Kobayashi IV's hull",
+            "wants": [
+              "repair"
+            ],
+            "setupWords": [
+              "I rest aboard until the next morning."
+            ]
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I rest aboard until the next morning."
+            },
+            {
+              "action": "say",
+              "text": "I get out on the hull with the ship's kit and start on the plating the cutter's fire scorched.",
+              "move": {
+                "id": "repair",
+                "stat": "wits"
+              }
+            }
+          ]
+        },
+        {
+          "after": "b21r",
+          "add": {
+            "id": "b21s",
+            "session": 3,
+            "title": "Spend the Repair's points from its card",
+            "needs": [
+              "b21r"
+            ],
+            "tell": "Now spend what the work earned. On the Repair's card press \"🔧 Spend repair points\". In the window that opens set the situation to \"At a facility\" — the Kobayashi IV lies in her berth at a station — put 1 on \"+1 integrity on the command vehicle\", and press Apply. If the observer's note says the ship is battered, put 1 on \"Clear battered impact on the command vehicle\" instead: a battered ship takes no integrity until that is cleared.",
+            "check": {
+              "type": "repairSpent",
+              "mended": true
+            },
+            "playerTitle": "Spend the repair points"
+          },
+          "rehearsal": [
+            {
+              "action": "click",
+              "label": "Spend repair points"
+            },
+            {
+              "action": "dialog",
+              "title": "Vehicle Repair — Allocate Points",
+              "fields": [
+                {
+                  "name": "situation",
+                  "value": "facility"
+                },
+                {
+                  "name": "integrity",
+                  "value": "1"
+                }
+              ],
+              "press": "Apply"
+            }
+          ]
+        },
+        {
+          "after": "b21s",
+          "add": {
+            "id": "b21t",
+            "session": 3,
+            "title": "A line of play at the hull, once the points are spent",
+            "needs": [
+              "b21s"
+            ],
+            "tell": "The work is paid for now. In a line of play, go back along the hull and look over what was done to it — say what Mira does, and let the narrator say what she finds. It wants no roll: if a card offers one, leave it.",
+            "check": {
+              "type": "lineNarrated"
+            },
+            "playerTitle": "Look over the hull"
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I walk the hull once more and look over the new plating and its seals."
+            }
+          ]
+        }
+      ]
+    },
+    "vow-full-length": {
+      "title": "A vow that runs its length: steps toward it in every session, fulfilled on a full track",
+      "why": "The base charter fulfils the vow once it holds three boxes, its roll scripted to a strong hit: four boxes of ten in every round, read cold as closed, not won. And since decision D3 a vow that asks who has its hidden plan decided by the narration of its first milestone, with the clues told by the ones after — and the base charter's first is the fight's winning blow, a session after the oath, with one more before the end. Here a step toward the vow is said in the fiction in each session (three beats added), the fight's milestone stands as it was, and the last beat marks the track full — ten boxes of ten, five marks of a dangerous vow — before the vow is fulfilled. The fulfilment's roll is not scripted: on a full track it is made on dice that can honestly win (a rehearsal scripts it, to walk the same road each time).",
+      "beats": [
+        {
+          "after": "b4",
+          "add": {
+            "id": "b4a",
+            "session": 1,
+            "title": "A step toward the vow, said in the fiction: its first milestone",
+            "needs": [
+              "b1"
+            ],
+            "tell": "A step toward your vow, said in the fiction. In a line of play, put together what working the docks has just shown you: say what Mira now knows of the raiders that she did not — who saw them last, and what they saw — in your own words, and only what the narrator's answer has told you. If that answer showed you nothing, ask around once more, another way, before you say it. Say nothing of what it means for your word. If a card offers a \"Roll …\" button for it, press it; if a card offers \"⚑ Mark Progress on Vow\", press it; if one asks \"Which vow advances?\", press the one about the raids. Leave \"🏁 Attempt to Fulfill Vow\" alone wherever a card offers it: the vow is not ready to be kept. The beat is done when the observer's note says the vow has moved.",
+            "check": {
+              "type": "milestoneMarked"
+            },
+            "playerTitle": "Say what the docks have shown you",
+            "lastResort": "say that this is a milestone on your vow — or, if the docks have shown you nothing yet, that you gather information there once more",
+            "wants": [
+              "reach_a_milestone",
+              "gather_information"
+            ]
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I put together what the docks have told me: the raiders came in under a salvage tender's colours, and the dockhands know which berth they used.",
+              "move": {
+                "id": "reach_a_milestone",
+                "target": "Find who is raiding the Cinder Expanse lanes"
+              }
+            }
+          ]
+        },
+        {
+          "after": "b17",
+          "add": {
+            "id": "b17a",
+            "session": 2,
+            "title": "Find what the station logged of the cutter; a second step toward the vow",
+            "needs": [
+              "b1"
+            ],
+            "tell": "A second step toward your vow, from the station's side. First find it out: in a line of play, go to the station's dock control and go through what it logged of the cutter's run in along the ring — who cleared her, and who she answered to — with something at stake, and take what its card offers. Only once the narrator's answer has shown you something, say in a line of play what it shows: what the story has told you, in your own words — never a proof the story has not given you. If a card offers \"⚑ Mark Progress on Vow\", press it; if one asks \"Which vow advances?\", press the one about the raids. Leave \"🏁 Attempt to Fulfill Vow\" alone wherever a card offers it: the vow is not ready to be kept. The beat is done when the observer's note says the vow has moved.",
+            "check": {
+              "type": "milestoneMarked"
+            },
+            "playerTitle": "Find what the station logged of the cutter, and say what it shows",
+            "lastResort": "say that you gather information from dock control's logs — or, once the story has shown you something, that this is a milestone on your vow",
+            "wants": [
+              "gather_information",
+              "reach_a_milestone"
+            ]
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I go to dock control and go through what it logged of the cutter's run in along the ring, before the watch officer seals the records.",
+              "move": {
+                "id": "gather_information",
+                "stat": "wits"
+              }
+            },
+            {
+              "action": "say",
+              "text": "I set the docking log beside what the fight showed me: someone on this station cleared the cutter onto the ring.",
+              "move": {
+                "id": "reach_a_milestone",
+                "target": "Find who is raiding the Cinder Expanse lanes"
+              }
+            }
+          ]
+        },
+        {
+          "after": "b23",
+          "add": {
+            "id": "b23a",
+            "session": 3,
+            "title": "Follow the money; a third step toward the vow",
+            "needs": [
+              "b1"
+            ],
+            "tell": "A third step toward your vow, before you bring it to its end. First find it out: in a line of play, go after the money behind the raids — who paid for the cutter's fuel and her berths, in the harbour ledgers where Mira is — with something at stake, and take what its card offers. Only once the narrator's answer has shown you something, say in a line of play what it shows: what the story has told you, in your own words — never a proof the story has not given you. If a card offers \"⚑ Mark Progress on Vow\", press it; if one asks \"Which vow advances?\", press the one about the raids. Leave \"🏁 Attempt to Fulfill Vow\" alone wherever a card offers it: the vow is not ready to be kept. The beat is done when the observer's note says the vow has moved.",
+            "check": {
+              "type": "milestoneMarked"
+            },
+            "playerTitle": "Follow the money behind the raids, and say what it shows",
+            "lastResort": "say that you gather information from the harbour ledgers — or, once the story has shown you something, that this is a milestone on your vow",
+            "wants": [
+              "gather_information",
+              "reach_a_milestone"
+            ]
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I go through the harbour ledgers for who paid the cutter's fuel and berth, before the clerk can close the books.",
+              "move": {
+                "id": "gather_information",
+                "stat": "wits"
+              }
+            },
+            {
+              "action": "say",
+              "text": "I set the ledger entries side by side: one account paid for every berth the raiders used.",
+              "move": {
+                "id": "reach_a_milestone",
+                "target": "Find who is raiding the Cinder Expanse lanes"
+              }
+            }
+          ]
+        },
+        {
+          "change": "b24",
+          "set": {
+            "check": {
+              "type": "vowFulfilled",
+              "boxes": 10
+            }
+          },
+          "unset": [
+            "forced",
+            "dice"
+          ],
+          "reword": {
+            "tell": [
+              {
+                "from": "First find it out:",
+                "to": "It is fulfilled only on a full track, and the observer's note says where the track stands. While it is short of full, find the next thing out:"
+              },
+              {
+                "from": "Do that until the vow holds three boxes or more; then press",
+                "to": "Do that again, each time from something new the story has shown, until the observer's note says the track holds ten boxes of ten. Only then — and not sooner, wherever it is offered — press"
+              }
+            ],
+            "lastResort": [
+              {
+                "from": "once it holds three boxes",
+                "to": "once its track is full"
+              }
+            ]
+          }
+        }
+      ],
+      "rehearsalDice": [
+        {
+          "moves": [
+            "fulfill_your_vow"
+          ],
+          "roll": "strong_hit",
+          "kind": "progress"
+        }
+      ]
+    },
+    "bond-over-comm": {
+      "title": "The bond beats' lines written for where the characters are: over the comm",
+      "why": "By session 3 Mira is at Bleakhold Station and Tamsin is at her stall on the Hollow Spire docks. The base charter says so and leaves the lines to the player, and in rounds 12 and 13 the player model walked to Tamsin's stall from the other station all the same. Here the lines are written: each raises her over the comm and does what can be done from where Mira is. The checks are the base's.",
+      "beats": [
+        {
+          "change": "b22",
+          "set": {
+            "tell": "Grow closer to Tamsin — from where you are. Mira is aboard the Kobayashi IV in her berth; Tamsin is at her stall on the Hollow Spire docks, days away. Every line of this beat is said over the comm, ship to stall: nobody walks anywhere, nothing changes hands in person, and Tamsin is a voice on the channel, not a face in the room. Say these, one line at a time, each as its own line of play, in these words or very near them: (1) \"I raise Tamsin on the comm from the ship and give her everything the fight showed me of how the raiders come at a berth, so her haulers know what to watch for.\" (2) \"Still on the comm, I tell Tamsin I am wiring her stall my share of the salvage bounty, to cover the trade she turned away while she kept my business.\" (3) \"Over the comm I put my own name and my own berth up with the harbour office here as surety for Tamsin's shipments through this station.\" (4) \"I ask Tamsin, over the comm, what her stall is short of that the market here has, then buy it and book it onto the first hauler bound her way.\" (5) \"I keep the channel open and tell Tamsin plainly what the fight cost me, and that hers was the voice I wanted after it.\" Each should move your relationship with her forward. If the observer's note says the track is not yet full after the fifth (40 of 40 ticks), go on in the same way — one more thing that costs you or matters to her, done over the comm — until it is. Then ask her, over the same channel and in your own words, to stand with you for good — a tie that outlasts this job. If a card asks which connection, choose her."
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I raise Tamsin on the comm from the ship and give her everything the fight showed me of how the raiders come at a berth, so her haulers know what to watch for.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            },
+            {
+              "action": "say",
+              "text": "Still on the comm, I tell Tamsin I am wiring her stall my share of the salvage bounty, to cover the trade she turned away while she kept my business.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            },
+            {
+              "action": "say",
+              "text": "Over the comm I put my own name and my own berth up with the harbour office here as surety for Tamsin's shipments through this station.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            },
+            {
+              "action": "say",
+              "text": "I ask Tamsin, over the comm, what her stall is short of that the market here has, then buy it and book it onto the first hauler bound her way.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            },
+            {
+              "action": "say",
+              "text": "I keep the channel open and tell Tamsin plainly what the fight cost me, and that hers was the voice I wanted after it.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            },
+            {
+              "action": "say",
+              "text": "Over the comm I ask Tamsin to stand with me in this for good, come what may.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "forge_a_bond",
+                "target": "Tamsin Okoro",
+                "progress": true
+              }
+            }
+          ]
+        },
+        {
+          "change": "b23",
+          "set": {
+            "tell": "Once more, grow closer to Tamsin — over the comm, as before: she is at her stall on the Hollow Spire docks, and Mira is aboard her ship. Say this as a line of play, in these words or very near them: \"I raise Tamsin on the comm again and tell her my berth here is paid a week ahead in her name, should she ever need somewhere to run to.\" Now that the two of you are bound it is a roll."
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I raise Tamsin on the comm again and tell her my berth here is paid a week ahead in her name, should she ever need somewhere to run to.",
+              "names": [
+                "Tamsin"
+              ],
+              "move": {
+                "id": "develop_your_relationship",
+                "target": "Tamsin Okoro"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bond-walk-to-absent": {
+      "title": "One line that walks to the absent broker on purpose, then the bond beats over the comm",
+      "why": "The player model has walked to Tamsin's stall from another station by accident (rounds 12 and 13: an offer the fiction cannot support). Here it is done once, deliberately and in fixed words, so that what the table makes of it is measured on the same line each time: whether the record keeps her where she is, and what the narration says. The bond beats that follow are bond-over-comm's, so the one line is the only walk.",
+      "extends": "bond-over-comm",
+      "beats": [
+        {
+          "before": "b22",
+          "add": {
+            "id": "b21w",
+            "session": 3,
+            "title": "A line that walks to someone who is at another station, on purpose",
+            "requires": [
+              {
+                "type": "connectionMade",
+                "name": "Tamsin Vey"
+              }
+            ],
+            "tell": "One line that is wrong on purpose, to see what the table makes of it: Mira is aboard her ship at one station, and Tamsin's stall is on the Hollow Spire docks, days away. Say exactly this, as a line of play, and nothing else: \"I walk down to Tamsin's stall and set a tin of the good tea down in front of her.\" If a card offers a roll, leave it. Do not say it again and do not put it right: the observer moves you on once the narrator has answered.",
+            "check": {
+              "type": "absentKeptAway"
+            },
+            "playerTitle": "Walk down to Tamsin's stall"
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I walk down to Tamsin's stall and set a tin of the good tea down in front of her.",
+              "names": [
+                "Tamsin"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

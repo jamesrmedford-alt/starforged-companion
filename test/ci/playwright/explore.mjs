@@ -32,6 +32,11 @@
 //               scores it again. A failure a live run found reproduces this
 //               way.
 // EXPLORE_CHARTER=<name> picks the charter (default: memory).
+// EXPLORE_VARIANT=<name> plays one of that charter's variants — a named patch
+// over it, composed when it is loaded (lib/variants.mjs; the long haul's are
+// charters/long-haul.variants.json, one a round in rotation: issue #410 D7).
+// Unset, the charter is its file as it stands. A replay plays the charter its
+// run kept, variant and all.
 //
 // Evidence lands in artifacts/explore/<charter>-<mode>-<time>/ — and is
 // written as the run goes, so a run a cap or a crash stops still leaves it:
@@ -73,10 +78,12 @@ import { createBudget } from "./lib/budget.mjs";
 import {
   snapshotScreen, describeScreen, executeAction, chooseAction, summariseAction, scriptedForm, resolveScripted, keepNote,
 } from "./lib/player.mjs";
-import { createObserver, scoreMemory, healthOf, classifyRun, costsOwedText } from "./lib/observer.mjs";
+import { createObserver, scoreMemory, healthOf, classifyRun, costsOwedText, replayReproduced } from "./lib/observer.mjs";
+import { expectedNow, isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
 import { installRehearsal } from "./lib/rehearsal.mjs";
 import { castCardId, createPointer, classifyLongRun } from "./lib/beats.mjs";
 import { charterProblem } from "./lib/charter.mjs";
+import { loadCharter, variantLine } from "./lib/variants.mjs";
 import { scoreLongRun } from "./lib/longrun.mjs";
 import { GM_ANSWERS, draftHolderFor, startGmRules, reloadGm, cancelEndSession, playXCard, renameConnection } from "./lib/gm.mjs";
 import {
@@ -88,6 +95,7 @@ const MODE        = ["rehearsal", "replay"].includes(process.env.EXPLORE_MODE) ?
 const CALLS       = MODE !== "replay";
 const FORGETFUL   = process.env.EXPLORE_REHEARSAL_FORGET === "1";
 const CHARTER     = process.env.EXPLORE_CHARTER || "memory";
+const VARIANT     = process.env.EXPLORE_VARIANT || null;
 const REPLAY_FROM = process.env.EXPLORE_REPLAY ? path.resolve(process.env.EXPLORE_REPLAY) : null;
 const API_KEY     = MODE === "live" ? process.env.ANTHROPIC_API_KEY || null : MODE === "rehearsal" ? "rehearsal-not-a-key" : null;
 const SETTLE_MS   = MODE === "live" ? 180_000 : 60_000;
@@ -276,7 +284,7 @@ const versions = (gm, browser) => gm.page.evaluate((id) => ({
 }), MODULE_ID).then(v => ({ ...v, browser: `chromium ${browser.version()}` }));
 
 function transcriptMarkdown(charter, messages) {
-  const lines = [`# ${charter.name} — transcript`, ""];
+  const lines = [`# ${charter.name} — transcript`, "", ...(variantLine(charter) ? [`Played the ${variantLine(charter)}.`, ""] : [])];
   let step = null;
   for (const m of messages) {
     if (m.step !== step) { step = m.step; lines.push(`---`, `*${step} · ${m.phase}*`, ""); }
@@ -295,7 +303,10 @@ async function main() {
     assert(REPLAY_FROM, "replay mode needs EXPLORE_REPLAY=<the folder of the run to replay>");
     return readJson(path.join(REPLAY_FROM, "replay.json"));
   })() : null;
-  const charter = earlier ? earlier.charter : { name: CHARTER, ...readJson(path.resolve("charters", `${CHARTER}.json`)) };
+  // The charter: its file under its name — with a variant, that patch composed
+  // over it — or, in a replay, the charter the run kept (its variant with it).
+  const charter = earlier ? earlier.charter : loadCharter({ dir: path.resolve("charters"), name: CHARTER, variant: VARIANT });
+  if (earlier && VARIANT) assert(VARIANT === (earlier.charter?.variant?.name ?? null), `a replay plays the charter its run kept (${variantLine(earlier.charter) || "the base charter, no variant"}): unset EXPLORE_VARIANT`);
   const problem = charterProblem(charter);
   assert(!problem, `the ${charter.name} charter can't run: ${problem}`);
   if (MODE === "live") assert(API_KEY, "a live run needs ANTHROPIC_API_KEY (EXPLORE_MODE=rehearsal runs without one)");
@@ -360,6 +371,7 @@ async function main() {
   hardStop.unref();
 
   log(`${charter.name} charter, ${MODE} mode — evidence in ${path.relative(process.cwd(), dir)}`);
+  if (variantLine(charter)) log(`its ${variantLine(charter)}`);
   if (MODE === "rehearsal") log(`a rehearsal: the model API is stood in for${FORGETFUL ? " — by a narrator that keeps nothing" : ""}`);
   if (draftHolder !== "none") log(`the GM's rules confirm a cast member's draft with the player character's button where the card offers one (${MODE === "replay" ? "the replayed run's rule" : "EXPLORE_DRAFT_HOLDER"}): the draft makes the connection, and Make a Connection cannot`);
   if (CALLS) log(`caps: ${caps.actions} actions, ${caps.calls} model calls, ${caps.minutes} minutes, $${caps.usd} — player ${config.player.model}`);
@@ -651,20 +663,17 @@ async function main() {
     const verdict = LONG
       ? classifyLongRun({ infrastructure, budgetStop: spend.stopped, health, beats: long.beats, mechanics: long.mechanics, ledger: long.ledger })
       : classifyRun({ infrastructure, budgetStop: spend.stopped, outcome, health });
-    const expected = earlier?.expected ?? null;
+    // What the kept run expects, its class by the name it has now: a run kept
+    // as "pass" is shown, and written to this replay's run.json, as `walked`.
+    const expected = expectedNow(earlier?.expected);
     // A replay re-makes the observer's finding — the goal's score and the
     // health checks; for a long run, each beat's status and the checks
-    // violated — and that is what is compared, not the run's class: a run
-    // kept from when an API reviewer's flags could colour the class (the
-    // first, 2026-11-22) still reproduces.
+    // violated — and that is what is compared, not the run's class
+    // (lib/observer.mjs replayReproduced).
     const found = LONG
       ? { beats: Object.fromEntries(long.beats.map(b => [b.id, b.status])), violations: long.mechanics.violations.map(v => v.check).sort(), healthFailed: health.failures.length > 0 }
       : { status: outcome.status, failingLayer: outcome.failingLayer, healthFailed: health.failures.length > 0 };
-    const reproduced = expected
-      ? !diverged && (LONG
-        ? JSON.stringify(expected.beats) === JSON.stringify(found.beats) && JSON.stringify(expected.violations) === JSON.stringify(found.violations) && expected.healthFailed === found.healthFailed
-        : expected.status === found.status && expected.failingLayer === found.failingLayer && expected.healthFailed === found.healthFailed)
-      : null;
+    const reproduced = replayReproduced({ expected, found, long: LONG, diverged });
 
     out.json("observer.json", { outcome, health, marks, autopilot: accepted, messages });
     out.json("requests.json", { module: moduleRequests, runner: runnerRequests });
@@ -717,6 +726,8 @@ async function main() {
     out.json("run.json", {
       schema: 1,
       charter: charter.name, mode: MODE,
+      // The variant played, where one was (lib/variants.mjs): what the rotation reads from a kept run.
+      variant: charter.variant ?? undefined,
       questions: QUESTIONS.length ? QUESTIONS : undefined,
       startedAt: startedAt.toISOString(), finishedAt: new Date().toISOString(),
       commit: process.env.EXPLORE_COMMIT || null,
@@ -757,14 +768,16 @@ async function main() {
       log(`mechanics: ${long.mechanics.checks} checks, ${long.mechanics.violations.length} violated`);
       for (const v of long.mechanics.violations) log(`  ${v.step} ${v.check}: ${v.detail}`);
       const t = long.ledger.totals;
-      log(`ledger: ${t.recalled} recalled, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
-      for (const f of long.ledger.facts) log(`  ${f.id} ${f.verdict}${f.failingLayer ? ` (${f.failingLayer})` : ""} — planted ${f.plantedAt ?? "never"}; probes ${f.probes.filter(p => p.asked).map(p => `${p.id}@${p.step}:${p.notPlanted ? "asked" : p.inAnswer ? "answered" : p.failingLayer}${p.counted ? "" : "(not counted)"}`).join(" ") || "none"}`);
+      log(`ledger: ${t.recalled} recalled, ${t.inPart} in part, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
+      for (const f of long.ledger.facts) log(`  ${f.id} ${f.verdict}${f.failingLayer ? ` (${f.failingLayer})` : ""} — planted ${f.plantedAt ?? "never"}; probes ${f.probes.filter(p => p.asked).map(p => `${p.id}@${p.step}:${p.notPlanted ? "asked" : p.inAnswer ? "answered" : p.answerHolds === "part" ? `in part, without ${p.partsMissing.join("+")}` : p.failingLayer}${p.counted ? "" : "(not counted)"}`).join(" ") || "none"}`);
     }
     for (const failure of health.failures) log(`health: ${failure}`);
     if (health.costsOwed.length) log(`left owed: ${health.costsOwed.length} cost card(s) nobody answered — ${costsOwedText(health.costsOwed)}`);
     if (health.waitingOnGm.length) log(`the GM's screen was left waiting on: ${health.waitingOnGm.join(", ")}`);
     if (CALLS) log(`${MODE === "live" ? "spent" : "priced at"} $${spend.usd.toFixed(4)} of $${caps.usd} — ${spend.calls} model calls, ${spend.actions} actions, ${spend.minutes} minutes`);
     log(`RESULT ${verdict.classification} — ${verdict.because}`);
+    // What `walked` says and does not, once, where the class is given.
+    if (isWalked(verdict.classification)) log(`  ${WALKED_MEANS}`);
     if (expected) log(reproduced ? "REPRODUCED the run it replays" : `DIVERGED from the run it replays (that run: ${JSON.stringify(expected)}${diverged ? `; ${diverged.step}: ${diverged.problem}` : ""})`);
     if (verdict.classification === "infrastructure-error" || health.failures.length) logConsoleErrors([gm, player].filter(Boolean), log);
     process.exitCode = verdict.classification === "infrastructure-error" || reproduced === false ? 1 : 0;

@@ -65,7 +65,17 @@ describe("one wording for a connection's standing", () => {
     const { pc } = mira();
     const prompt = buildNarratorSystemPrompt({ safety: { lines: [], veils: [], privateLines: [] }, worldTruths: {}, connectionIds: [] },
       { narrationTone: "wry", narrationLength: 3, narrationInstructions: "" }, readCharacterSnapshot(pc), "", { mode: "paced_narrative" });
-    expect(prompt).toContain("Connections: Tamsin Vey (dangerous, relationship 10 of 10 boxes — full, no bond forged yet); Juro (dangerous, relationship 3 of 10 boxes)");
+    // The standing first, then the rank said for what it is — the rank of the
+    // relationship's track, no word for the person. The line read "Tamsin Vey
+    // (dangerous, relationship 10 of 10 boxes — full, no bond forged yet);
+    // Juro (dangerous, relationship 3 of 10 boxes)", and `@scene` answers
+    // called the connection dangerous: 14 of 45 askings as sent, 1 of 45 in
+    // these words (issue #410 D5, BOND-DOWNPLAYED-IN-AN-ANSWER;
+    // test/ci/playwright/measures/bond-rank; situation.js connectionRankSaid).
+    const rank = "the relationship track's rank is dangerous (how long the tie takes to build, not what the person is like)";
+    expect(prompt).toContain(`Connections: Tamsin Vey (relationship 10 of 10 boxes — full, no bond forged yet; ${rank}); `
+      + `Juro (relationship 3 of 10 boxes; ${rank})`);
+    expect(prompt).not.toMatch(/Connections: [^\n]*\(dangerous, /);
   });
 
   it("the recap's WHERE THINGS STAND: each PC's connections in the sheet's words, the other cards as people met", async () => {

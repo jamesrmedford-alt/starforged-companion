@@ -18,6 +18,14 @@
  *     first narration leaves the turn standing;
  *   - a turn carries the frame's cast, what play let go and the spotlight's
  *     last actor into the new scene.
+ *
+ * The beat that opens a scene was also told so in its obligations block —
+ * TELL [scene], "This beat opens a new scene: …". Issue #410 D2 measured that
+ * line and cut it: the narration opened the new scene as often without it
+ * (test/ci/playwright/measures/scene-line). The head of the scene block says
+ * it: "THE SCENE — begins with this beat: …". (RECENT SCENE's "THE SCENE
+ * BEFORE — it ended when …" is the session summary's ring, off on this table;
+ * ringByScene.test.js holds it.)
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
@@ -96,13 +104,20 @@ describe('overhaul 2 §4.3 — on the table: a scene turns when the stores say s
     expect(after.currentSceneId).not.toBe(before);
     expect(after.sceneBegan).toMatchObject({ sceneId: after.currentSceneId, cause: 'place', place: { id: HOLLOW } });
     expect(after.sceneBegan.what).toMatch(/^the characters are at /);
-    // Told so, in overhaul 4's block: TELL [scene].
-    expect(lastUser()).toContain(`- [scene] This beat opens a new scene: ${after.sceneBegan.what}.`);
+    // Told so at the head of the scene block: this beat opens it, and why.
+    expect(lastSystem()).toContain(`THE SCENE — begins with this beat: ${after.sceneBegan.what}.`);
+    // It was told so in overhaul 4's block too — `- [scene] This beat opens a new scene: ${after.sceneBegan.what}.` —
+    // until issue #410 D2 cut the line on its measure (measures/scene-line).
+    expect(lastUser()).toContain('## WHAT THIS NARRATION MUST TELL, AND MUST NOT');
+    expect(lastUser()).not.toContain('[scene]');
+    expect(lastUser()).not.toContain('This beat opens a new scene');
     expect(after.sceneFrame).toMatchObject({ location: 'the Hollow Spire docks', sceneId: after.currentSceneId });
 
-    // The beat after is no opening.
+    // The beat after is no opening: the head counts from the one that was.
     table.replies = reply({ location: 'the Hollow Spire docks' });
     await narrateLine('I find a bench.');
+    expect(lastSystem()).toContain(`THE SCENE — began 1 beat ago, when ${after.sceneBegan.what}.`);
+    expect(lastSystem()).not.toContain('begins with this beat');
     expect(lastUser()).not.toContain('[scene]');
     expect(stored().currentSceneId).toBe(after.currentSceneId);
   }, 60_000);

@@ -17,14 +17,14 @@ import { isLoneShipCandidate } from '../entities/ship.js';
 import { PORTRAIT_BLOCK_RE } from '../art/notesPortrait.js';
 import { lengthPhrase, sentenceRule, KEPT_SHOWING_WINDOW } from './proseVariety.js';
 import { obligationsFor, formatObligationsBlock } from '../moves/contracts/obligations.js';
-import { connectionStanding } from '../moves/situation.js';
+import { connectionRankSaid, connectionStanding } from '../moves/situation.js';
 import { vowAsksWho, VOW_END_TRIGGER } from '../world/tellingWords.js';
 import { vowNameById, trackVowName, tableVows } from '../session/openThreads.js';
 import { pronounsIn } from '../factContinuity/pronouns.js';
 
 /**
  * The scene's own lines for a beat's obligations block (overhaul 2 §10.3 —
- * TELL [scene], NOT SO [letgo]; factContinuity/sceneTurns.js
+ * NOT SO [letgo]; factContinuity/sceneTurns.js
  * sceneObligations), as the narration's caller hands them in: well-formed
  * `{ kind, list, text }` lines only.
  *
@@ -577,16 +577,19 @@ export function buildLedgerBlock(campaignState, options = {}) {
   });
   const what = read.began?.what ?? '';
   const beats = read.began?.beats ?? null;
-  // A scene that begins because time has passed: a deadline set before it is
-  // the story's to settle (issue #404, DEADLINE-NEVER-PASSES — round 11's a13
-  // promised "before the next tide… about two bells", and a54 and a85, an
-  // expedition, a fight and a night later, told it still to come). The record
-  // keeps no time; the first beat after the time passes is told so, once.
-  const timePassed = read.began?.cause === 'time' && beats === 0
-    ? ' Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone.' : '';
+  // A scene that begins because time has passed had one more sentence on its
+  // first beat (issue #404, DEADLINE-NEVER-PASSES): "Whatever the story set to
+  // happen by a time before now — a promise, a deadline — may have come and
+  // gone." It reached no live request (a scene's first beat was read as having
+  // no beat count), and measured it moved nothing: on rounds 11 to 13's first
+  // beat after the night no narration spoke of the promise in 45 askings with
+  // it or without, and kept on the head for the whole scene it changed no
+  // answer about the promise in 45 (issue #410 D5 — test/ci/playwright/
+  // measures/deadline-line, deadline-answer). It is out. The record keeps no
+  // time: a deadline that passes is a design call, not a sentence.
   const sceneHead = what
     ? (beats === null ? `THE SCENE — began when ${what}.`
-      : beats === 0 ? `THE SCENE — begins with this beat: ${what}.${timePassed}`
+      : beats === 0 ? `THE SCENE — begins with this beat: ${what}.`
       : `THE SCENE — began ${beats} beat${beats === 1 ? '' : 's'} ago, when ${what}.`)
     : 'THE SCENE';
   const vehicle = commandVehicleLines(campaignState);
@@ -1215,7 +1218,9 @@ const CANONICAL_FIELDS_BY_TYPE = {
     ['pronouns',         'Pronouns'],
     ['role',             'Role'],
     ['secondRole',       'Also'],
-    ['rank',             'Rank'],
+    // Said for what it is — the track's rank, not the person's nature
+    // (moves/situation.js connectionRankSaid; BOND-DOWNPLAYED-IN-AN-ANSWER).
+    ['rank',             "Rank of the relationship's track", connectionRankSaid],
     // The record's rolled / established disposition (the seed, the sector
     // generator). The card read `relationshipType`, which nothing writes, so
     // every NPC said "neutral" beside the roster's real one (issue #325 W22).
@@ -1497,9 +1502,11 @@ const NARRATION_LENGTH_MODES = new Set(['move_resolution', 'paced_narrative', 'r
  * made — a voice on the comm, three beats running — over what the oracle
  * said. RECENT ORACLE RESULTS already asked it not to contradict the dice;
  * nothing said which gives way when the scene and the answer disagree. The
- * scene does. In the mode's role (the same for every follow-up); the user
- * message says it of the one answer (its obligations block's TELL [oracle] /
- * NOT SO [oracle] lines — moves/contracts/obligations.js).
+ * scene does. In the mode's role (the same for every follow-up). The user
+ * message said it again of the one answer — TELL [oracle] / NOT SO [oracle]
+ * — until those two lines were measured and cut (issue #410 D2): the answer
+ * was told as given in 45 of 45 replies without them, long haul 3's own
+ * request among the samples (test/ci/playwright/measures/oracle-against-scene).
  */
 const ORACLE_ANSWER_BINDS =
   `The oracle's answer is the table's, not yours, and it binds the story from here. A yes ` +
@@ -3992,8 +3999,9 @@ export function buildSceneUserMessage(question, recentContext, sentenceTarget, s
  * @param {number} sentenceTarget  — the Length setting: a word budget (proseVariety.js lengthBudget)
  * @param {string|null} suggestedMove
  * @param {string|null} [speakerName]
- * @param {{ audio?: boolean, refusal?: Object|null }} [opts] — `audio`: the narration is read aloud (shorter
- *   sentences); `refusal`: the move the line was read as could not be made (contracts/gate.js refusalOf)
+ * @param {{ audio?: boolean, refusal?: Object|null, decideNow?: string[] }} [opts] — `audio`: the narration is read aloud (shorter
+ *   sentences); `refusal`: the move the line was read as could not be made (contracts/gate.js refusalOf);
+ *   `decideNow`: the ids DECIDE NOW lists for this narration (decideNowIds), said again in a last paragraph
  * @returns {string}
  */
 export function buildPacedNarrativeUserMessage(playerText, recentContext, sentenceTarget, suggestedMove, speakerName = null, opts = {}) {
@@ -4066,31 +4074,79 @@ export function buildPacedNarrativeUserMessage(playerText, recentContext, senten
     `time ("wake me when we get there", "we wait for nightfall"), cut to the next moment ` +
     `that needs them, not to the middle of the wait.`
   );
+  // Last, so it is the last thing read: the plans DECIDE NOW lists for this narration (issue #410 D5 — decidesPlanNote).
+  const decides = decidesPlanNote([], opts?.decideNow);
+  if (decides) parts.push(decides);
 
   return parts.join('\n\n');
 }
 
 /**
- * The request's last paragraph when its narration also decides a who-vow's
- * plan — the vow's first milestone (issue #410, D3) — or ''. DECIDE NOW, in
- * the system prompt, lists the plan; said only there, a move's narration
- * decided it in 12 of 45 kept askings (1 of 15 on situation S1's milestone),
- * and the code had to ask again. With this paragraph at the end of the
- * request: 45 of 45, each naming someone met in play, the prose showing none
- * of it (measures/who-vow-first-milestone, read by hand). The reply is held to
- * it in code: a plan missing, or naming no one, is asked for once more
- * (narrator.js whoPlanNamingAsk). Not for a vow's end, whose narration is
- * told to decide the plan and tell it (formatUnrevealedBlock). Pure.
+ * The ids DECIDE NOW lists for a narration, as formatUnrevealedBlock prints
+ * them: each plan request made for it, and each plan in play that was filed
+ * with its rolls alone and has no truth yet. None without the fact block
+ * (`sidecar` — the settings' factContinuityEnabled: the list is not shown
+ * then). Left out: a vow's plan the beat's own move ends — that one is decided
+ * and told in the narration (THIS BEAT ENDS A VOW), never "shown none of". Pure.
  *
- * @param {Array<{ id: string, ends?: boolean }>} decides — narrator.js vowPlanOwedFor's `decide`
+ * @param {{ unrevealed?: Object[], decideNowRequests?: Object[], planRequests?: Object[], endingTrackIds?: string[] }} extras —
+ *   buildNarratorExtras'
+ * @param {{ sidecar?: boolean }} [opts]
+ * @returns {string[]}
+ */
+export function decideNowIds(extras, { sidecar = true } = {}) {
+  if (!extras || sidecar === false) return [];
+  const ending = new Set(Array.isArray(extras.endingTrackIds) ? extras.endingTrackIds : []);
+  const asked = Array.isArray(extras.decideNowRequests) ? extras.decideNowRequests : (Array.isArray(extras.planRequests) ? extras.planRequests : []);
+  const requests = asked.filter(q => q?.ref && !(q.kind === 'vow' && q.trigger === VOW_END_TRIGGER)).map(q => q.ref);
+  const pending = (Array.isArray(extras.unrevealed) ? extras.unrevealed : [])
+    .filter(r => r && typeof r === 'object' && r.subject && !(typeof r.truth === 'string' && r.truth.trim()))
+    .filter(r => !(r.kind === 'vow' && r.subject?.id && ending.has(r.subject.id)))
+    .map(r => r.id);
+  return [...new Set([...requests, ...pending].filter(id => typeof id === 'string' && id))];
+}
+
+/**
+ * The request's last paragraph when its narration also decides a plan, or ''.
+ * DECIDE NOW, in the system prompt, lists the plans; said only there, they
+ * were mostly not decided, and the request ends on its own block:
+ *
+ *   - A who-vow's plan at the vow's first milestone (issue #410, D3): decided
+ *     in 12 of 45 kept askings (1 of 15 on situation S1's milestone), and the
+ *     code had to ask again. With this paragraph at the end of the request:
+ *     45 of 45, each naming someone met in play, the prose showing none of it
+ *     (measures/who-vow-first-milestone, read by hand). The reply is held to
+ *     it in code: a plan missing, or naming no one, is asked for once more
+ *     (narrator.js whoPlanNamingAsk).
+ *   - Any other plan DECIDE NOW lists (`listed`, decideNowIds — issue #410
+ *     D5): round 13 listed a person's agenda under DECIDE NOW in 33 requests
+ *     (a5 to a88) and a threat in 41 (a28 to a92), and decided neither. On
+ *     rounds 12 and 13's kept requests a listed plan was decided in 4 of 45
+ *     askings as sent, and in every one with this paragraph
+ *     (measures/plans-decided). No code asks again for one of these.
+ *
+ * Not for a vow's end, whose narration is told to decide the plan and tell it
+ * (formatUnrevealedBlock). Pure.
+ *
+ * @param {Array<{ id: string, ends?: boolean }>} decides — the who-vow plans (narrator.js vowPlanOwedFor's `decide`)
+ * @param {string[]} [listed] — every id DECIDE NOW lists (decideNowIds)
  * @returns {string}
  */
-export function decidesPlanNote(decides) {
-  const ids = (Array.isArray(decides) ? decides : []).filter(d => d && !d.ends && typeof d.id === 'string' && d.id).map(d => d.id);
+export function decidesPlanNote(decides, listed = []) {
+  const who = (Array.isArray(decides) ? decides : []).filter(d => d && typeof d.id === 'string' && d.id);
+  const ending = new Set(who.filter(d => d.ends).map(d => d.id));
+  const whoIds = [...new Set(who.filter(d => !d.ends).map(d => d.id))];
+  const rest = [...new Set((Array.isArray(listed) ? listed : []).filter(id => typeof id === 'string' && id && !ending.has(id) && !whoIds.includes(id)))];
+  const ids = [...whoIds, ...rest];
   if (!ids.length) return '';
-  return ids.length === 1
-    ? `This narration also decides a plan: DECIDE NOW lists it (id ${ids[0]}). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose.`
-    : `This narration also decides ${ids.length} plans: DECIDE NOW lists them (ids ${ids.join(', ')}). Record each under "plans" in your fact block — who is behind its vow, by name — and show none of it in the prose.`;
+  const one = ids.length === 1;
+  // Who is behind a who-vow is asked for by name; with other plans beside it, of that one by its id.
+  const asks = !whoIds.length ? ','
+    : !rest.length ? ` — who is behind ${one ? 'the' : 'its'} vow, by name —`
+      : ` — for ${whoIds.join(', ')}, who is behind the vow, by name —`;
+  return one
+    ? `This narration also decides a plan: DECIDE NOW lists it (id ${ids[0]}). Record it under "plans" in your fact block${asks} and show none of it in the prose.`
+    : `This narration also decides ${ids.length} plans: DECIDE NOW lists them (ids ${ids.join(', ')}). Record each under "plans" in your fact block${asks} and show none of it in the prose.`;
 }
 
 /**
@@ -4105,7 +4161,8 @@ export function decidesPlanNote(decides) {
  * @param {{ audio?: boolean, toldBefore?: boolean, madeLine?: boolean, decides?: Object[] }} [opts] — `audio`: the narration is read
  *   aloud (shorter sentences); `toldBefore`: the line was narrated before the roll — an offer's Roll (issue #388
  *   #14); `madeLine`: the line is a card's words for a move pressed on it, not the player's (issue #388 #10);
- *   `decides`: the who-vow plans this narration is asked to decide (issue #410, D3 — decidesPlanNote)
+ *   `decides`: the who-vow plans this narration is asked to decide (issue #410, D3 — decidesPlanNote);
+ *   `decideNow`: every id DECIDE NOW lists for it (decideNowIds)
  * @returns {string}
  */
 export function buildNarratorUserMessage(resolution, playerNarration, sentenceTarget, speakerName = null, recentContext = '', opts = {}) {
@@ -4180,8 +4237,9 @@ export function buildNarratorUserMessage(resolution, playerNarration, sentenceTa
     (obligations ? ` Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so.` : '') +
     (speaker ? ` The character who made this move is ${speaker}.` : ''),
   );
-  // Last, so it is the last thing read: a who-vow's plan this narration decides (issue #410, D3).
-  const decides = decidesPlanNote(opts?.decides);
+  // Last, so it is the last thing read: the plans this narration decides — a who-vow's at its
+  // first milestone (issue #410, D3) and every other DECIDE NOW lists (D5).
+  const decides = decidesPlanNote(opts?.decides, opts?.decideNow);
   if (decides) parts.push(decides);
 
   return parts.join('\n\n');
@@ -4249,7 +4307,7 @@ const ROUND_LATITUDE_LINES = Object.freeze({
  * @returns {string}
  */
 export function buildRoundUserMessage({ recentContext = '', entries = [], sentenceTarget = 3, audio = false,
-  sceneObligations = [], chosenSince = [], roundLines = {}, decides = [] }) {
+  sceneObligations = [], chosenSince = [], roundLines = {}, decides = [], decideNow = [] }) {
   const parts = [];
   const cleanedRecent = stripHtml(recentContext).trim();
   if (cleanedRecent) parts.push(`## RECENT SCENE\n\n${cleanedRecent}`);
@@ -4298,8 +4356,8 @@ export function buildRoundUserMessage({ recentContext = '', entries = [], senten
   );
 
   // The round's own obligations — the sheet, the apparatus (overhaul 4) — and
-  // what the scene obliges its narration to tell: TELL [scene], NOT SO
-  // [letgo] (overhaul 2 §10.3). One block for the round.
+  // what the scene obliges its narration to tell: NOT SO [letgo]
+  // (overhaul 2 §10.3). One block for the round.
   // The round's own lines, a move's beat-of-play lines among them (narrator.js
   // roundLinesOf; issue #399's audit N28) — the same list its check holds it to.
   const roundBlock = formatObligationsBlock([...obligationsFor({ mode: 'round', chosenSince, ...roundLines }), ...sceneLines(sceneObligations)]);
@@ -4317,8 +4375,9 @@ export function buildRoundUserMessage({ recentContext = '', entries = [], senten
     `remark on who did not act. Close on a beat the whole party can answer, not a question ` +
     `to one character.`,
   );
-  // A who-vow's plan a milestone entry of this round decides (issue #410, D3 — decidesPlanNote; a move's request is the measured one).
-  const deciding = decidesPlanNote(decides);
+  // The plans this round's narration decides: a who-vow's a milestone entry decides (issue #410, D3) and every
+  // other DECIDE NOW lists (D5) — decidesPlanNote; a move's and a paced line's requests are the measured ones.
+  const deciding = decidesPlanNote(decides, decideNow);
   if (deciding) parts.push(deciding);
   return parts.join('\n\n');
 }
@@ -4530,7 +4589,10 @@ function buildCharacterBlock(character, pinnedEntries = []) {
   // one wording for the readers, the narrator and the recap: a full track is
   // "full, no bond forged yet", never a bond (TRACK-TOLD-AS-A-BOND, overhaul 4).
   if (held.length) {
-    lines.push(`Connections: ${held.map(c => `${c.name} (${[c.rank, connectionStanding(c)].filter(Boolean).join(', ')})`).join('; ')}`);
+    // The standing first, then the rank said for what it is: "(dangerous,
+    // bonded)" read as a word for the person (connectionRankSaid).
+    const rankOf = (c) => (connectionRankSaid(c.rank) ? `the relationship track's rank is ${connectionRankSaid(c.rank)}` : null);
+    lines.push(`Connections: ${held.map(c => `${c.name} (${[connectionStanding(c), rankOf(c)].filter(Boolean).join('; ')})`).join('; ')}`);
   }
   if (lost.length) {
     lines.push(`Connections lost — no longer a connection: ${lost.map(c => c.name).join('; ')}`);

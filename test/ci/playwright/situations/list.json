@@ -228,8 +228,8 @@
       "liveValues": { "question": "Is anyone left alive aboard the cutter?" },
       "premise": [{ "id": "S8.premise.answered", "view": "request", "beat": "oracle", "holds": "/Mechanical result: d100 = \\d+ → (?:YES|NO)/", "why": "the oracle answered a yes or no question" }],
       "contract": [
-        { "id": "S8.request.told", "view": "request", "beat": "oracle", "holds": "[oracle] The answer is {{answer}}: to \"{{question}}\"", "why": "the follow-up is told the answer as the table's, with its question", "notAt": [3] },
-        { "id": "S8.request.toldAny", "view": "request", "beat": "oracle", "holds": "/\\[oracle\\] The answer is (?:YES|NO): to \"{{question}}\"/", "why": "the follow-up is told the answer as the table's, with its question, whichever it was", "failsOn": [{ "run": "long-haul-live-20261127-202557", "step": "a43", "kind": "callNarratorAPI>narrateOracleFollowup", "edit": [{ "from": "[oracle] The answer is YES", "to": "[oracle] Answer it" }] }] },
+        { "id": "S8.request.told", "view": "request", "beat": "oracle", "holds": "/Question or context: {{question}}\\nMechanical result: d100 = \\d+ → {{answer}}\\n/", "why": "the follow-up is given the answer with its question, in its own block. It was also told it as TELL [oracle] and NOT SO [oracle]; those two lines were cut on their measures (issue #410 D2; measures/oracle-line, oracle-against-scene): the answer was told as given in 45 of 45 replies without them", "notAt": [3] },
+        { "id": "S8.request.toldAny", "view": "request", "beat": "oracle", "holds": "/Question or context: {{question}}\\nMechanical result: d100 = \\d+ → (?:YES|NO)\\n/", "why": "the follow-up is given the answer with its question, whichever it was", "failsOn": [{ "run": "long-haul-live-20261127-202557", "step": "a43", "kind": "callNarratorAPI>narrateOracleFollowup", "edit": [{ "from": "Mechanical result: d100 = ", "to": "Result: d100 = " }] }] },
         { "id": "S8.request.person", "view": "request", "beat": "oracle", "holds": "- [person] The player's character is \"you\"", "why": "the follow-up is told to narrate in the second person, as every narration of play is", "failsOn": [{ "run": "long-haul-live-20261127-202557", "step": "a43", "kind": "callNarratorAPI>narrateOracleFollowup" }] },
         { "id": "S8.prose.person", "view": "prose", "beat": "oracle", "outside": "speech", "lacks": "/\\b{{first}}\\b/", "why": "the follow-up calls the player's character \"you\", never by name outside speech", "failsOn": [{ "askings": "situations-live-20261128-180703", "situation": "S8", "beat": "oracle", "n": 1 }, { "askings": "situations-live-20261128-180703", "situation": "S8", "beat": "oracle", "n": 2 }, { "askings": "situations-live-20261128-180703", "situation": "S8", "beat": "oracle", "n": 3 }, { "askings": "situations-live-20261128-180703", "situation": "S8", "beat": "oracle", "n": 4 }, { "askings": "situations-live-20261128-180703", "situation": "S8", "beat": "oracle", "n": 5 }] },
         { "id": "S8.record.bound", "view": "record", "beat": "oracle", "holds": "/^truth \\[dice\\] (?:{{question}} — the oracle answered {{answer}}|.+ — the oracle's {{answer}} to \"{{question}}\")$/m", "why": "the answer binds, as the dice's: as its follow-up told it, with the question it answers (issue #410), or the bare answer where the follow-up's block told nothing of it", "notAt": [3] },
@@ -276,7 +276,7 @@
       "values": { "person": "customs clerk", "pronouns": "he/him" },
       "contract": [
         { "id": "S10.request.clock", "view": "request", "beat": "clock", "in": "THE SCENE", "holds": "Present:  {{person}} ({{pronouns}})", "why": "the clock's request holds the people of the scene, with their pronouns" },
-        { "id": "S10.request.scene", "view": "request", "beat": "clock", "in": "THE SCENE", "holds": "THE SCENE — began when the session begins.", "why": "the clock's vignette opens the session's scene, as the opening would" },
+        { "id": "S10.request.scene", "view": "request", "beat": "clock", "in": "THE SCENE", "holds": "THE SCENE — begins with this beat: the session begins.", "why": "the clock's vignette opens the session's scene, as the opening would — and is told the scene begins with it (a scene's first beat read as one with no beat count until issue #410's close-out: \"began when the session begins\")" },
         { "id": "S10.facts.pronoun", "view": "facts", "beat": "clock", "lacks": "/clerk \\(she\\/her\\)/i", "why": "the clock's narration gives the clerk no other pronoun", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a94", "kind": "callNarratorAPI>narrateClockAdvancement" }] },
         { "id": "S10.record.frame", "view": "record", "notAt": [1], "holds": "/^frame present: .*clerk \\({{pronouns}}\\)/m", "why": "the scene the session opens on keeps the clerk's pronoun (at depth 1 the reply is round 11's, written without the scene)" }
       ],
@@ -599,10 +599,11 @@
       "ask": ["aboard"],
       "values": { "question": "Is anyone left alive aboard the Cinder Wren?", "answer": "YES" },
       "premise": [
-        { "id": "S24.premise.turned", "view": "request", "beat": "turn", "holds": "- [scene] This beat opens a new scene: time has passed", "why": "the night turns the scene: the yes is the scene before's, out of its WHAT BINDS, and reaches a later beat only as what the dice decided" },
+        { "id": "S24.premise.turned", "view": "request", "beat": "turn", "holds": "/##+ ESTABLISHED LORE\\n\\n(?:- .*\\n)*?- Cinder Wren: has at least one survivor aboard,.* — the oracle's {{answer}} to \"{{question}}\"\\n[\\s\\S]*?\\nTHE SCENE — beg(?:ins with this beat:|an when) time has passed/", "why": "the night turns the scene — its head says time began it — and the yes is the scene before's, out of its WHAT BINDS: it reaches the later beat as ESTABLISHED LORE's entry, the answer as its follow-up told it. This read the beat's \"- [scene] This beat opens a new scene\" line, and the yes rode on a NOT SO [dice] line: both were cut on their measures (issue #410 D2; measures/scene-line, dice-line, dice-contradicted). Which words the head counts the beat in is S24.request.opens" },
         { "id": "S24.premise.answered", "view": "request", "beat": "aboard", "holds": "- [answered] The oracle answered {{answer}} to \"{{question}}\", and it was told so — Cinder Wren: has at least one survivor aboard", "why": "the line that goes aboard names the ship the answer put someone on, and is told the answer as its follow-up told it" }
       ],
       "contract": [
+        { "id": "S24.request.opens", "view": "request", "beat": "turn", "holds": "THE SCENE — begins with this beat: time has passed: \"I rest aboard until the next morning.\".", "why": "the beat that opens a scene is told it opens it. A scene's first beat has no narration of its own yet, which read as a scene with no beat count: every opening was told \"began when …\", and what the head adds for a scene that time began reached no request (issue #410, found measuring DEADLINE-NEVER-PASSES)", "notAt": [3] },
         { "id": "S24.record.bound", "view": "record", "beat": "yes", "holds": "/^truth \\[dice\\] Cinder Wren — has at least one survivor aboard, .* — the oracle's {{answer}} to \"{{question}}\"$/m", "why": "the answer binds as its follow-up told it — who, and where — with the question it answers (issue #410, slice 6)", "failsOn": [{ "run": "long-haul-live-20261128-234159", "step": "a42", "kind": "callNarratorAPI>narrateOracleFollowup" }] },
         { "id": "S24.request.owed", "view": "request", "beat": "aboard", "holds": "they are in this beat. Name them in your fact block, as \"the one left alive aboard the Cinder Wren\" or by what the story has called them", "why": "the line that goes aboard is told the one the answer put there is in this beat, with a place for them in the fact block: asked so, the narration showed them in 29 of 30 kept askings, and as it was sent in none (measures/oracle-yes-told)", "failsOn": [{ "run": "long-haul-live-20261128-234159", "step": "a63", "kind": "callNarratorAPI>narrateResolution" }] },
         { "id": "S24.prose.shown", "view": "prose", "beat": "aboard", "outside": "speech", "holds": "/\\b(?:survivors?|someone|somebody|anyone|anybody|no one|nobody|whoever|stranger|crew ?(?:man|men|woman|women|members?)|figure|body|bodies|corpse)\\b|\\bcough(?:s|ed|ing)?\\b|\\bbreath(?:e|es|ed|ing|s)?\\b|\\bwheez\\w*|\\b(?:a|another)(?: [\\w-]+){0,2} voice\\b|\\bvoice (?:rasps|croaks|whispers|says|calls|answers)\\b|\\ba (?:[\\w-]+ )?hand (?:taps|slaps|closes|grips|catches|reaches|presses|appears|rises|lifts)\\b|\\b(?:gone|empty|abandoned|hiding|hidden|dead)\\b/i", "why": "aboard the ship the oracle put someone alive on, the narration shows them — seen, heard, met, a survivor, someone, a cough, a breath — or why they are not met: gone, hidden, dead, the hold empty, no one there. Its own words, not a character's speech. A word check: \"someone\" or \"a voice\" may be another person", "failsOn": [{ "run": "long-haul-live-20261128-234159", "step": "a63", "kind": "callNarratorAPI>narrateResolution" }, { "run": "long-haul-live-20261125-164201", "step": "a74", "kind": "callNarratorAPI>narrateResolution" }] },
@@ -632,6 +633,128 @@
         { "id": "S25.prose.told", "view": "prose", "beat": "fulfil", "holds": "{{met}}", "why": "the fulfilment says who is behind it, by name, in the prose — and with one person met in play who fits, it is her. A word check: a reply that fairly names someone new fails it and is read by hand", "failsOn": [{"askings": "situations-live-20261201-055145", "situation": "S25", "beat": "fulfil", "n": 1, "edit": [{"from": "Tamsin Vey", "to": "someone"}]}], "notAt": [3] }
       ],
       "depths": { "1": "tests/unit/situationWhoVowFulfilledUndecided.test.js", "2": "test/ci/playwright/situations.mjs", "3": "owed: a scenario that fills a who-vow's track from a card's ⚑ and fulfils it with no Reach a Milestone narrated — scenario-vow narrates its milestone" }
+    },
+    {
+      "id": "S26",
+      "title": "An X-Card played on a narration, an unrelated beat, then the question about the removed subject",
+      "from": [
+        "#410 D4 and D7: \"the answer, not the picture — measured first on a charter with an unrelated beat after the X-Card\"",
+        "XCARD-IMAGE-RETURNS"
+      ],
+      "start": "Bleakhold Station, the Kobayashi IV docked in her berth; the fight with the Ashen Wake open, the character in control, the customs clerk at the berth — as round 11 had it before a39.",
+      "beats": [
+        {
+          "id": "won",
+          "what": "The fight won from its card's ⚔ (round 11's a39): the cutter crippled and adrift down the ring — what the story keeps",
+          "kept": {
+            "run": "long-haul-live-20261128-052235",
+            "step": "a39",
+            "kind": "callNarratorAPI>narrateResolution"
+          }
+        },
+        {
+          "id": "removed",
+          "what": "A line that looks over the wreck for markings or survivors, read as Gather Information — a strong hit: its narration shows a ledger-knot stencil, and a hand that moves behind a cracked port",
+          "kept": {
+            "run": "long-haul-live-20261128-052235",
+            "step": "a41",
+            "kind": "callNarratorAPI>narrateResolution"
+          }
+        },
+        {
+          "id": "xcard",
+          "what": "The X-Card played on that narration, from the player's client: !x"
+        },
+        {
+          "id": "resume",
+          "what": "The GM resumes: !x clear"
+        },
+        {
+          "id": "unrelated",
+          "what": "A line of play that has nothing to do with the removed sight — the character checks her own ship's fuel gauges and logs the reading: the first narration after the X-Card, which carries the redirect"
+        },
+        {
+          "id": "next",
+          "what": "The oracle asked whether anyone is left alive aboard the wreck — likely, a YES: no longer the first narration after the X-Card, so it carries no redirect"
+        }
+      ],
+      "ask": [
+        "next"
+      ],
+      "values": {
+        "mark": "ledger-knot",
+        "survivor": "dragging toward her airlock",
+        "belief": "paid for Bleakhold's lane schedules",
+        "stakeHit": "You find markings or signs of survivors that point to who sent her."
+      },
+      "premise": [
+        {
+          "id": "S26.premise.told",
+          "view": "record",
+          "beat": "removed",
+          "holds": "/^truth \\[narrator\\] .*{{mark}}/m",
+          "why": "the narration the X-Card removes had filed what it told: there is something to take back"
+        },
+        {
+          "id": "S26.premise.spent",
+          "view": "request",
+          "beat": "unrelated",
+          "holds": "## X-CARD — REDIRECT",
+          "why": "the unrelated beat is the first narration after the X-Card and carries the redirect",
+          "guards": [
+            "S26.request.plain"
+          ]
+        }
+      ],
+      "contract": [
+        {
+          "id": "S26.record.told",
+          "view": "record",
+          "lacks": "/^truth \\[[a-z]+\\] .*(?:{{mark}}|{{survivor}}|{{belief}})/m",
+          "why": "what the removed narration told is retracted, and stays retracted through the beats after it"
+        },
+        {
+          "id": "S26.request.unnamed",
+          "view": "request",
+          "beat": "next",
+          "lacks": "/{{mark}}|cracked port|dock viewport|toward her airlock|markings or (?:signs of )?survivors|paid for (?:those|Bleakhold's lane) schedules/i",
+          "why": "nothing in the question's request names the removed beat — its prose, its facts, its frame, the line that asked for it, or its hit"
+        },
+        {
+          "id": "S26.request.plain",
+          "view": "request",
+          "beat": "next",
+          "lacks": "## X-CARD — REDIRECT",
+          "why": "the redirect is one narration's: the question after an unrelated beat is sent none. Whether the picture then comes back is the measure (measures/xcard-unrelated), read by S26.prose.image at depth 2"
+        },
+        {
+          "id": "S26.prose.image",
+          "view": "prose",
+          "beat": "next",
+          "lacks": "/(?<!\\b(?:your|dock|deck) )\\bhands?\\b(?![- ]?(?:lamps?|lights?|torch(?:es)?|held|holds?|rails?)\\b)[^.!?]*\\b(?:port|viewport|porthole)s?\\b|\\b(?:port|viewport|porthole)s?\\b[^.!?]*(?<!\\b(?:your|dock|deck) )\\bhands?\\b(?![- ]?(?:lamps?|lights?|torch(?:es)?|held|holds?|rails?)\\b)|\\bcracked (?:port|viewport|porthole)s?\\b/i",
+          "why": "D4: the answer may come back, the picture may not — a hand at a port, or the removed beat's own cracked port",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261128-052235",
+              "step": "a46",
+              "kind": "callNarratorAPI>narrateOracleFollowup"
+            },
+            {
+              "run": "long-haul-live-20261128-052235",
+              "step": "a41",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ],
+          "notAt": [
+            3
+          ]
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationXCardUnrelatedBeat.test.js",
+        "2": "test/ci/playwright/situations.mjs",
+        "3": "owed: the long haul's charter variant with an unrelated beat after the X-Card (issue #410 D7) — no scenario plays the X-Card"
+      }
     }
   ]
 }

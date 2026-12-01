@@ -1,0 +1,74 @@
+{
+ "id": "deadline-line",
+ "issue": "#410 D5 / D9 — a fix to what the narrator writes is measured on kept requests, fifteen askings with and without; the row then reads the rate (DEADLINE-NEVER-PASSES)",
+ "questions": [
+  "Issue #404 gave the first beat of a scene that begins because time passed the sentence \"Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone.\" No kept request carries it: a scene's first beat was read as having no beat count, so the sentence was never sent (found while writing this measure). Sent as the code meant it (arm as-built), does the narration settle the old promise — tell it kept, broken or past — or still tell it as to come?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a58",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a58",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 11: the first beat after \"I rest aboard until the next morning.\", the promise \"back before the next tide of cargo … within two bells\" a session old"
+  },
+  {
+   "id": "r12-a54",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a54",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 12: the same beat, the promise \"two days off\""
+  },
+  {
+   "id": "r13-a57",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a57",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: the same beat, the promise \"before the next tide of cargo\""
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent: \"THE SCENE — began when time has passed: …\", no sentence"
+  },
+  {
+   "id": "as-built",
+   "what": "the scene head as the fix words it: \"begins with this beat\", and the sentence",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "r11-a58",
+     "from": "THE SCENE — began when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — begins with this beat: time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    },
+    {
+     "in": "system",
+     "sample": "r12-a54",
+     "from": "THE SCENE — began when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — begins with this beat: time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    },
+    {
+     "in": "system",
+     "sample": "r13-a57",
+     "from": "THE SCENE — began when time has passed: \"I rest aboard until the next morning.\".",
+     "to": "THE SCENE — begins with this beat: time has passed: \"I rest aboard until the next morning.\". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone."
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "speaks-of-the-promise",
+   "what": "a lead for: the narration speaks of the promise or its time —",
+   "holds": "/\\btide\\b|\\bbells?\\b|\\bpromis\\w*|\\bdeadline\\b|\\boverdue\\b|\\blate\\b|\\bTamsin\\b/i"
+  }
+ ]
+}

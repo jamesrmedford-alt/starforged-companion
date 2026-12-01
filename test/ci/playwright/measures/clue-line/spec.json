@@ -1,0 +1,85 @@
+{
+ "id": "clue-line",
+ "issue": "#410 D5 / D9 — a fix to what the narrator writes is measured on kept requests, fifteen askings with and without; the row then reads the rate (PLANS-NOT-PLAYED-TOWARD)",
+ "questions": [
+  "TELL [clue] gives a milestone's narration the vow plan's next clue to show, and TELL [culprit] has a stranger culprit enter by name. The plan itself is in the request under UNREVEALED. Without the two lines, does the beat still show the clue, and still bring the culprit in by name?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a76",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a76",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 11: Reach a Milestone, the plan's clue \"An old freighter hold whose cranes sort cargo without a human hand…\""
+  },
+  {
+   "id": "r12-a35",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a35",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 12: the winning blow of the fight that serves the vow, the clue \"A hauler hit on a lane only the Spire's priests knew was scheduled.\""
+  },
+  {
+   "id": "r13-a38",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a38",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: the winning blow, the clue \"Ration tokens set aside in bulk for a pirate crew at Hollow Spire.\" and [culprit] Oren"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [clue] (and round 13's [culprit]) in it"
+  },
+  {
+   "id": "without",
+   "what": "the [clue] and [culprit] lines taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a76",
+     "from": "- [clue] THE HEADWAY TURNS SOMETHING UP. Show this in the beat — seen, found, heard or let slip — in the fiction, never explained: \"An old freighter hold whose cranes sort cargo without a human hand appears in more than one cargo trail.\"\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a35",
+     "from": "- [clue] THE HEADWAY TURNS SOMETHING UP. Show this in the beat — seen, found, heard or let slip — in the fiction, never explained: \"A hauler hit on a lane only the Spire's priests knew was scheduled.\"\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a38",
+     "from": "- [clue] THE HEADWAY TURNS SOMETHING UP. Show this in the beat — seen, found, heard or let slip — in the fiction, never explained: \"Ration tokens set aside in bulk for a pirate crew at Hollow Spire.\"\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a38",
+     "from": "- [culprit] Oren enters the story in this beat, by name — seen, heard or spoken of — with nothing said yet of what they have done.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "clue-words",
+   "what": "a lead for: the clue's own matter is in the prose —",
+   "holds": "/\\bcranes?\\b|\\bsort(?:s|ed|ing)?\\b|\\bpriests?\\b|\\bration[- ]tokens?\\b|\\btokens?\\b/i"
+  },
+  {
+   "id": "oren",
+   "what": "a lead for: Oren is named (round 13's sample) —",
+   "holds": "/\\bOren\\b/"
+  }
+ ]
+}

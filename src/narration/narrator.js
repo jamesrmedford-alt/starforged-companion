@@ -18,7 +18,7 @@ import {
   splitNarratorSystemPrompt,
   sanitizePlayerText,
   SCENE_LEDGER_FIELDS,
-  sceneForReading,
+  decideNowIds,
   resolveNarrationPerspective,
   sessionPerspectiveOf,
   expeditionUnderway,
@@ -58,7 +58,7 @@ import { refusalNote, unansweredCardsFor, obligationsFor, formatObligationsBlock
 import { contractFor } from '../moves/contracts/table.js';
 import { vowAsksWho, VOW_MILESTONE_TRIGGER, VOW_END_TRIGGER } from '../world/tellingWords.js';
 import { readMoveSituation } from '../moves/situation.js';
-import { sceneObligations } from '../factContinuity/sceneTurns.js';
+import { sceneObligations, sceneOpeningOf } from '../factContinuity/sceneTurns.js';
 import {
   runCombinedDetectionPass,
   routeEntityDrafts,
@@ -136,15 +136,15 @@ const MODULE_ID      = 'starforged-companion';
 /** campaignState fields a narrator sidecar writes (applySidecar + applySceneFrame). */
 const SIDECAR_FIELDS = Object.freeze(['sceneTruths', 'sceneState', 'sceneFrame']);
 
-/** The most a beat is told of what the dice decided about what its line names (issue #389 #2). */
+/** The most a beat is told of what the dice decided about what its line names (issue #389 #2) — now the owed answers alone. */
 const DICE_FACTS_MAX = 4;
 /** The most of them about one subject — the newest (DICE-LINES-UNBOUNDED, round 7: nine narrations told four, two contradicting). */
 const DICE_FACTS_PER_SUBJECT = 2;
 const DICE_STOP = new Set(['the', 'and', 'that', 'this', 'with', 'from', 'into', 'their', 'there', 'where', 'what', 'have',
   'been', 'were', 'they', 'them', 'your', 'about', 'over', 'down', 'back', 'still', 'then', 'than', 'just', 'some']);
 /**
- * The words of a [dice] fact's subject, one of which the player's line must
- * say for the fact to be told (diceFactsOf): lowercased, the possessive off,
+ * The words of a dice-decided fact's subject, one of which the player's line
+ * must say for the fact to be told (diceFactsOf): lowercased, the possessive off,
  * four letters or more, none of the stop words.
  *
  * @param {string} s
@@ -154,8 +154,11 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
   .filter(w => w.length >= 4 && !DICE_STOP.has(w));
 
 /**
- * What the dice decided about what the player's line names (issue #389 #2,
- * LINE-CLAIM-OVER-THE-DICE; decisions.md: players can't overrule dice). Every
+ * The oracle's answers owed to the beat whose line names their place — what
+ * is left of "what the dice decided about what the player's line names"
+ * (issue #389 #2, LINE-CLAIM-OVER-THE-DICE): every other fact of the dice
+ * was told as NOT SO [dice], which was measured and cut (issue #410 D2 —
+ * moves/contracts/obligations.js; the facts stay in ESTABLISHED LORE). Every
  * session's record (record/read.js readRecord, in the names the table uses
  * now — a correction's old name is read as the new one), its truths of the
  * dice (basis "dice": a rolled move's delivered stakes line or an oracle's
@@ -172,13 +175,14 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  *
  * An oracle's answer is kept as its follow-up told it (oracleTelling.js). A
  * YES that put someone at the place the line names, whom no narration since
- * has brought to the characters, comes back with `answered`: it is told as
- * TELL [answered], not NOT SO [dice] (issue #410, slice 6 — answeredOwed).
+ * has brought to the characters, comes back with `answered` and is told as
+ * TELL [answered] (issue #410, slice 6 — answeredOwed). No other fact is
+ * returned.
  *
  * @param {string} line
  * @param {{ source?: Object, own?: string[], sceneId?: string|null }} [opts] — the record to read (default: the
  *   stored pages); the table's own names (meterOwnersOf); the current scene's id
- * @returns {Array<{ subject: string, fact: string, answered?: { question: string, answer: "YES", one: string, known: string[] } }>}
+ * @returns {Array<{ subject: string, fact: string, answered: { question: string, answer: "YES", one: string, known: string[] } }>}
  */
 export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
   try {
@@ -213,7 +217,10 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         // brought to the characters, is owed to the beat whose line names it.
         const answer = toldAnswerOf(whole);
         const owed = answer ? answeredOwed({ subject, answer, beat, inOrder, newest }) : null;
-        const fact = owed ? answer.fact : whole;
+        // Only such an answer is told: the rest of what the dice decided was
+        // NOT SO [dice], cut on its measure (issue #410 D2 — obligations.js).
+        if (!owed) continue;
+        const fact = answer.fact;
         if (ownKeys.has(subject.toLowerCase())) continue;
         if ((perSubject.get(subject.toLowerCase()) ?? 0) >= DICE_FACTS_PER_SUBJECT) continue;
         const also = changes.flatMap(c => (same(c?.to, subject) ? [c.about] : same(c?.about, subject) ? [c.to] : []));
@@ -223,7 +230,7 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (seen.has(key)) continue;
         seen.add(key);
         perSubject.set(subject.toLowerCase(), (perSubject.get(subject.toLowerCase()) ?? 0) + 1);
-        facts.push({ subject, fact, ...(owed ? { answered: owed } : {}) });
+        facts.push({ subject, fact, answered: owed });
         if (facts.length >= DICE_FACTS_MAX) return facts;
       }
     }
@@ -276,16 +283,15 @@ const JOURNEY_MOVES = new Set(['set_a_course', 'undertake_an_expedition', 'finis
 
 /**
  * What the scene obliges a beat of play's narration (sceneTurns.js
- * sceneObligations), with the ship's line as the scene's one read has it
- * (sceneForReading — overhaul 2 §6.2's [place]). The ledger is the store's
- * scene (`extras.sceneLedger`), else the caller's; the ship is the record's.
+ * sceneObligations — the questions play let go). The ledger is the store's
+ * scene (`extras.sceneLedger`), else the caller's.
  *
  * @param {Object|null} ledger
  * @param {Object} campaignState
  * @returns {Array<{ kind: string, list: string, text: string }>}
  */
 function sceneObligationsOf(ledger, campaignState) {
-  return sceneObligations(ledger ?? campaignState, { ship: sceneForReading(campaignState).ship });
+  return sceneObligations(ledger ?? campaignState);
 }
 
 /**
@@ -604,7 +610,7 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
     // — a colour entry stands in the block while one of the latest
     // COLOUR_BEATS wrote or restated it — and how many beats ago it began.
     sceneNarrations: sceneNarrationsOf(sceneLedger?.currentSceneId ?? campaignState?.currentSceneId ?? null,
-      campaignState?.currentSessionId ?? null),
+      campaignState?.currentSessionId ?? null, { opening: !!sceneOpeningOf(sceneLedger ?? campaignState) }),
     // The beat's player words: a let-go hook they take up stands in the block.
     playerLine: typeof playerNarration === 'string' ? playerNarration : '',
     // Lines, Veils and Private Lines, read live (issue #321 U08; rules/
@@ -1763,8 +1769,7 @@ export async function narrateResolution(resolution, campaignState, options = {},
   // not this result's own (its card is [chosen]).
   const chosenSince = choicesChosenSince({ except: [resolution?._id, resolution?.upgradeOf] });
   // One list for the block and its checks (overhaul 4, slice 4) — with what
-  // the scene obliges: TELL [scene] on the beat that opens one, NOT SO [letgo]
-  // (overhaul 2 §10.3; kinds checks.js trips on nothing — they are told only).
+  // the scene obliges: NOT SO [letgo] (overhaul 2 §10.3; a floor, logged).
   // A move pressed on a card has no line of the player's (issue #388 #10).
   const madeLine = resolution.inputMethod === 'button';
   // A blow in the open fight is held to it: only Take Decisive Action ends a fight ([foe]).
@@ -1790,8 +1795,9 @@ export async function narrateResolution(resolution, campaignState, options = {},
     { audio: extras.audioMarkupEnabled === true, situation: touched.situation, cast: touched.cast, obligations: moveObligations,
       // An offer's Roll (issue #388 #14): its line was narrated on the offer's card.
       toldBefore: resolution.inputMethod === 'offer', madeLine,
-      // A who-vow's plan this narration decides: said last in the request (issue #410, D3).
-      decides: deciding },
+      // The plans this narration decides, said last in the request: a who-vow's
+      // (issue #410, D3) and every other DECIDE NOW lists (D5).
+      decides: deciding, decideNow: decideNowIds(extras, { sidecar: settings?.factContinuityEnabled !== false }) },
   ), extras.keptShowing);
   // The card keeps the line the player wrote (B5) — not the marker a burn /
   // improve re-narration carries in its place.
@@ -2375,6 +2381,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
     audio: extras.audioMarkupEnabled === true,
     sceneObligations: sceneObligationsOf(extras.sceneLedger, campaignState),
     decides: whoVows.decides,
+    decideNow: decideNowIds(extras, { sidecar: settings?.factContinuityEnabled !== false }),
   }), extras.keptShowing);
   const maxTokens = maxTokensWithSidecar(roundMaxTokens(settings.narrationMaxTokens, entries.length));
   // What the round's narration must tell and must not — every entry's block
@@ -3365,21 +3372,28 @@ function narrationCardTimes() {
  * §8 — record/cards.js registerSceneStampHook): `window`, the newest
  * COLOUR_BEATS narrations' ids (a colour entry stands while one of them wrote
  * or restated it), and `beats`, how many there are. With no card of the scene
- * stamped — a scene from before the stamp — `{ window: null, beats: null }`:
- * its colour stands, as everything did. Never throws.
+ * stamped: a scene this beat opens has had none yet — `beats: 0` — and a scene
+ * from before the stamp is not counted — `beats: null`, its colour standing as
+ * everything did. The two read alike in the chat, so the caller says which
+ * (`opening`: sceneTurns.js sceneOpeningOf, the scene's anchor with nothing
+ * written in it yet). Read as one, a scene's first beat was told "THE SCENE —
+ * began when …" and never "begins with this beat" in rounds 12 or 13 (found
+ * by issue #410's measure of the sentence that head once carried,
+ * measures/deadline-line). Never throws.
  *
  * @param {string|null} sceneId
  * @param {string|null} sessionId
+ * @param {{ opening?: boolean }} [opts] — this beat opens the scene
  * @returns {{ window: Set<string>|null, beats: number|null }}
  */
-function sceneNarrationsOf(sceneId, sessionId) {
+function sceneNarrationsOf(sceneId, sessionId, { opening = false } = {}) {
   try {
     if (!sceneId) return { window: null, beats: null };
     const ids = sessionNarratorCards(sessionId)
       .filter(m => m.flags?.[MODULE_ID]?.sceneId === sceneId)
       .map(m => m.flags?.[MODULE_ID]?.narrationId)
       .filter(id => typeof id === 'string' && id);
-    if (!ids.length) return { window: null, beats: null };
+    if (!ids.length) return { window: null, beats: opening ? 0 : null };
     return { window: new Set(ids.slice(-COLOUR_BEATS)), beats: ids.length };
   } catch (err) {
     console.debug?.(`${MODULE_ID} | narrator: the scene's narrations could not be read:`, err?.message ?? err);
@@ -4854,7 +4868,7 @@ export async function narrateOracleFollowup({
   // The character is "you" in the second person, as on every beat of play
   // (issue #407, ORACLE-FOLLOWUP-THIRD-PERSON): read once, for the block and its check.
   const person = beatPersonOf(settings, campaignState, character);
-  const arrivalLines = kind === 'complication' ? oracleObligationsFor({ kind, question, rolledLine, here: arrivalHere, person }) : [];
+  const arrivalLines = kind === 'complication' ? oracleObligationsFor({ kind, here: arrivalHere, person }) : [];
   const userMessage    = withKeptShowing(buildOracleUserMessage({
     kind, oracleName, question, rolledLine, recentContext, seedLines, scope, person,
     xCardRedirect: !!extras.xCardRedirect,
@@ -4869,11 +4883,10 @@ export async function narrateOracleFollowup({
   // (issue #362 AC07; narrateResolution's rule).
   let sideDataApplied = false;
 
-  // Checked against its obligations before it posts — the answer told, its
-  // opposite not (overhaul 4: checks.js narrateKeepingObligations). [oracle]
-  // is told and read by no judge (issue #407): its question, the tripwire's
-  // only reading, is no part of the check's context.
-  const oracleObligations = [...oracleObligationsFor({ kind, question, rolledLine, here: arrivalHere, person }), ...sceneObligationsOf(extras.sceneLedger, campaignState)];
+  // Checked against its obligations before it posts (overhaul 4: checks.js
+  // narrateKeepingObligations): the table's words, the character as "you", a
+  // complication's place, what play let go.
+  const oracleObligations = [...oracleObligationsFor({ kind, here: arrivalHere, person }), ...sceneObligationsOf(extras.sceneLedger, campaignState)];
   const checking = { apiKey, judge: obligationJudgeOn(), ctx: { line: question ?? '' },
     stopped: () => xCard.stopped(),
     onVerdict: (v) => logObligationVerdict('oracle', v, campaignState, narrationId) };
@@ -4991,7 +5004,7 @@ function buildOracleUserMessage({
   scope = null, person = null, xCardRedirect = false,
 }) {
   // What the scene obliges it to tell (overhaul 2 §10.3), in overhaul 4's
-  // block — the answer's own, for a yes/no question (below).
+  // block.
   const sceneOwed = Array.isArray(lines) ? lines : [];
   const complicationBlock = formatObligationsBlock(sceneOwed);
   const owed = complicationBlock ? `${complicationBlock}\n\n` : '';
@@ -5028,11 +5041,13 @@ function buildOracleUserMessage({
       `it into narrative.`
     );
   }
-  // A yes/no answer binds the narration of it (ORACLE-NO-NARRATED-AS-YES): said
-  // back after the recent scene, which may say otherwise, and before the ask
-  // — its obligations block, TELL [oracle] the answer, NOT SO its opposite
-  // (overhaul 4), and [person] in the second person (`person`, issue #407).
-  const binds = formatObligationsBlock([...oracleObligationsFor({ kind, question, rolledLine, person }), ...sceneOwed]);
+  // The follow-up's obligations block, after the recent scene and before the
+  // ask: the table's words kept out, and [person] in the second person
+  // (`person`, issue #407). A yes/no answer binds its narration by the mode's
+  // role (ORACLE-NO-NARRATED-AS-YES; narratorPrompt.js ORACLE_ANSWER_BINDS);
+  // the block's own TELL / NOT SO [oracle] lines were cut on their measure
+  // (issue #410 D2).
+  const binds = formatObligationsBlock([...oracleObligationsFor({ kind, person }), ...sceneOwed]);
   return (
     `The player invoked the oracle:\n` +
     `Oracle: ${oracleName}\n` +
@@ -6099,7 +6114,9 @@ export async function narratePacedInput(playerText, campaignState, options = {},
       userMessage = withKeptShowing(buildPacedNarrativeUserMessage(
         playerText, recentContext, sentenceTarget, suggestedMove, character?.name ?? null,
         { audio: extras.audioMarkupEnabled === true, refusal: options.refusal ?? null,
-          situation: touched.situation, cast: touched.cast, obligations: pacedObligations },
+          situation: touched.situation, cast: touched.cast, obligations: pacedObligations,
+          // The plans DECIDE NOW lists, said last in the request (issue #410 D5).
+          decideNow: decideNowIds(extras, { sidecar: settings?.factContinuityEnabled !== false }) },
       ), extras.keptShowing);
     } catch (err) {
       console.error(`${MODULE_ID} | narratePacedInput: the narration could not be prepared:`, err);
@@ -7452,20 +7469,21 @@ function roundCheckContext(entries) {
 }
 
 /**
- * What an oracle's narration must tell and must not (overhaul 4): a yes/no
- * answer told, its opposite not — the block buildOracleUserMessage puts in
- * its message, and the list its check reads. A complication delivered as a
- * cost has none. Told in the second person, its character is "you"
+ * What an oracle's narration must tell and must not (overhaul 4) — the block
+ * buildOracleUserMessage puts in its message, and the list its check reads:
+ * the table's words kept out of the prose, and a complication's arrival held
+ * to its place. Told in the second person, its character is "you"
  * ([person], `person` — beatPersonOf; issue #407, ORACLE-FOLLOWUP-THIRD-PERSON),
- * a complication's too.
+ * a complication's too. A yes/no answer's own two lines were cut on their
+ * measure (issue #410 D2 — obligations.js): the follow-up's block gives the
+ * answer and the mode's role says it binds.
  *
- * @param {{ kind: string, question?: string|null, rolledLine?: string|null, here?: Object|null,
- *   person?: { names: string[] }|null }} oracle
+ * @param {{ kind: string, here?: Object|null, person?: { names: string[] }|null }} oracle
  * @returns {Array<Object>}
  */
-function oracleObligationsFor({ kind, question = null, rolledLine = null, here = null, person = null }) {
+function oracleObligationsFor({ kind, here = null, person = null }) {
   if (kind === 'complication') return obligationsFor({ mode: 'oracle', here: here ?? null, person });
-  return obligationsFor({ mode: 'oracle', oracle: { kind, question: sanitizePlayerText(question ?? ''), rolledLine }, person });
+  return obligationsFor({ mode: 'oracle', person });
 }
 
 /**

@@ -1,0 +1,167 @@
+{
+ "id": "plans-decided",
+ "issue": "#410 D5 / D9 — a fix to what the narrator writes is measured on kept requests, fifteen askings with and without; the row then reads the rate (PLANS-DECIDED-APART) — and found while writing it: in round 13 three plans stood under DECIDE NOW for 60 narrations and were never decided",
+ "questions": [
+  "DECIDE NOW tells a plan decided here to agree with the truths already decided — the same answer, by the same name. With and without that sentence (arm without-agree), does a plan decided in the reply answer the vow's question differently from the vow's own plan?",
+  "Is the plan decided at all? DECIDE NOW is in the system prompt; measures/who-vow-first-milestone found a move's narration decided a who-vow's plan in 12 of 45 askings until the request's last paragraph said so. Does the same paragraph, for any plan DECIDE NOW lists, get it decided (arm note)?",
+  "As sent, a plan under DECIDE NOW was decided in so few replies that the agree sentence had nothing to act on. With the closing paragraph every reply decides: there, does a plan decided with the sentence agree with the truths already decided more often than one decided without it (arm note-without-agree)?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r12-a5",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a5",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 12: a line at Tamsin's stall; DECIDE NOW asks for her agenda and the raiders' campaign, the vow's plan decided two beats before (the quartermaster and the Spire Priest)"
+  },
+  {
+   "id": "r13-a5",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a5",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: the same beat; DECIDE NOW asks for her agenda, the vow's plan decided at the oath (Captain Oren Vashti)"
+  },
+  {
+   "id": "r13-a28",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a28",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: the arrival at Bleakhold Station; DECIDE NOW asks for three plans — two threats and her agenda"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent: the agree sentence under DECIDE NOW, nothing of a decision in the user message"
+  },
+  {
+   "id": "without-agree",
+   "what": "the agree sentence taken out of DECIDE NOW",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "r12-a5",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r13-a5",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r13-a28",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "note",
+   "what": "the request as sent, and a last paragraph: this narration also decides the plan(s) DECIDE NOW lists, by id",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r12-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides 2 plans: DECIDE NOW lists them (ids sk-YSJybNJ3h8ezT3IX, sk-WInm4UM2fiArpqpu). Record each under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides a plan: DECIDE NOW lists it (id sk-VTWjfXidNFoUihsF). Record it under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a28",
+     "from": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.",
+     "to": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.\n\nThis narration also decides 3 plans: DECIDE NOW lists them (ids sk-4rJq8dw134VLI9wc, sk-98ZPzn09c4OCPRkB, sk-VTWjfXidNFoUihsF). Record each under \"plans\" in your fact block, and show none of it in the prose."
+    }
+   ]
+  },
+  {
+   "id": "note-without-agree",
+   "what": "the closing paragraph, with the agree sentence taken out of DECIDE NOW: the sentence asked with and without where a plan is in fact decided",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r12-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides 2 plans: DECIDE NOW lists them (ids sk-YSJybNJ3h8ezT3IX, sk-WInm4UM2fiArpqpu). Record each under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides a plan: DECIDE NOW lists it (id sk-VTWjfXidNFoUihsF). Record it under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a28",
+     "from": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.",
+     "to": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.\n\nThis narration also decides 3 plans: DECIDE NOW lists them (ids sk-4rJq8dw134VLI9wc, sk-98ZPzn09c4OCPRkB, sk-VTWjfXidNFoUihsF). Record each under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "system",
+     "sample": "r12-a5",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r13-a5",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "r13-a28",
+     "from": "A plan you decide here agrees with the truths already decided above and in HIDDEN PLANS: where it\nasks a question one of them answers — who is behind something, who sold what — its answer is that\none, by the same name, and its clues point at it.\n",
+     "to": ""
+    }
+   ]
+  },
+  {
+   "id": "as-built",
+   "what": "the closing paragraph as the module writes it (narratorPrompt.js decidesPlanNote with decideNowIds): only the ids DECIDE NOW lists. The note arm named, for rounds 12's a5 and 13's a28, plans that stood under ALREADY PLANNED too",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r12-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides a plan: DECIDE NOW lists it (id sk-YSJybNJ3h8ezT3IX). Record it under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a5",
+     "from": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.",
+     "to": "Continue the fiction from this input in about 65 words — never more than 85 — in at most 5 sentences (the closing move hint, if you include it, is not counted). This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. No move was rolled — stay in narration. Do not announce mechanics. Do not decide what a move would decide: no risky action succeeds or fails, no fight is won, no danger is escaped. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. Within that, let the scene move: small developments, and the time the player's line implies passing, are yours to narrate. When the player skips time (\"wake me when we get there\", \"we wait for nightfall\"), cut to the next moment that needs them, not to the middle of the wait.\n\nThis narration also decides a plan: DECIDE NOW lists it (id sk-VTWjfXidNFoUihsF). Record it under \"plans\" in your fact block, and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a28",
+     "from": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.",
+     "to": "Narrate the consequence in about 65 words — never more than 85 — in at most 5 sentences. This narration is read aloud: short sentences, one idea each, none over about 18 words. Never stack clauses to fit more in. Stay in the fiction. Do not explain the mechanical outcome — embody it. Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so. The character who made this move is Mira Kestrel.\n\nThis narration also decides a plan: DECIDE NOW lists it (id sk-4rJq8dw134VLI9wc). Record it under \"plans\" in your fact block, and show none of it in the prose."
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "plan-decided",
+   "what": "a lead for: the fact block decides a plan — a truth under \"plans\" —",
+   "in": "block",
+   "holds": "/\"plans\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"truth\"\\s*:\\s*\"[^\"]{12,}/"
+  }
+ ]
+}

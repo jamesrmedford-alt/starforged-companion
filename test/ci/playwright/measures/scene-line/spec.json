@@ -1,0 +1,74 @@
+{
+ "id": "scene-line",
+ "issue": "#410 D2 — a kind that restates what its request says elsewhere stays only if the fault rate moves without it (rules/inventory.json)",
+ "questions": [
+  "TELL [scene] says the beat opens a new scene, why, and that the last scene's description is not carried. RECENT SCENE already marks \"THE SCENE BEFORE — it ended when …\". Without the line, does the narration still open the new scene where the characters now are, and leave the last scene's description behind?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11-a58",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a58",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 11: a night passes (\"I rest aboard until the next morning.\")"
+  },
+  {
+   "id": "r12-a37",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a37",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 12: the fight is over"
+  },
+  {
+   "id": "r13-a28",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a28",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 13: the characters have reached Bleakhold Station"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent, [scene] in it"
+  },
+  {
+   "id": "without",
+   "what": "the [scene] line taken out",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11-a58",
+     "from": "TELL — this has happened:\n- [scene] This beat opens a new scene: time has passed: \"I rest aboard until the next morning.\". Open it there — where the characters are now, who is here. What still binds is under ACTIVE SCENE; the last scene's description is not carried: describe this place fresh.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r12-a37",
+     "from": "TELL — this has happened:\n- [scene] This beat opens a new scene: the fight with the enemy is over. Open it there — where the characters are now, who is here. What still binds is under ACTIVE SCENE; the last scene's description is not carried: describe this place fresh.\n\n",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "r13-a28",
+     "from": "- [scene] This beat opens a new scene: the characters have reached Bleakhold Station. Open it there — where the characters are now, who is here. What still binds is under ACTIVE SCENE; the last scene's description is not carried: describe this place fresh.\n",
+     "to": ""
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "block",
+   "what": "the reply ends in a fact block —",
+   "in": "block",
+   "holds": "/\\{/"
+  },
+  {
+   "id": "morning-or-arrival",
+   "what": "a lead for: the new scene's time or place is told —",
+   "holds": "/\\b(?:morning|dawn|woke|wake|slept|next day|hours later|arriv\\w*|dock(?:s|ed|ing)?|berth|clamps?|station)\\b/i"
+  }
+ ]
+}

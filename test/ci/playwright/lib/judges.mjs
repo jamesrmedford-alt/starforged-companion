@@ -48,6 +48,50 @@ export const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 /** The narrator calls a judge reads: a beat's, a round's, a set-piece's, an oracle's. */
 export const NARRATION_KINDS = /^callNarratorAPI>(narratePacedInput|narrateResolution|narrateSessionVignette|narrateOracleFollowup|narrateRound)$/;
 
+/** A fact as one sentence (obligations.js asSentence — the [dice] row's own). */
+const asSentence = (text) => {
+  const said = String(text ?? "").replace(/\s+/g, " ").trim();
+  return /[.!?…]["”’)]?$/.test(said) ? said : `${said}.`;
+};
+
+/**
+ * The rows of the kinds cut on their measures (issue #410 D2: [oracle],
+ * [dice]), as they stood when they were cut. The module builds no line of
+ * them any more. The labelled set still holds the reviews' labels on such
+ * lines, its seeded breaches of them, and the kept measures that asked a
+ * judge about them: this is what rebuilds those lines as they were asked, so
+ * a kept measure still replays and a label still has its line. A kind cut
+ * with no row here ([place], [scene]) is kept as its run recorded it.
+ */
+const CUT_ROWS = Object.freeze({
+  oracle: Object.freeze({
+    list: ({ part }) => (part === "not" ? "NOT SO" : "TELL"),
+    text: ({ oracle, part }) => {
+      const { answer, asked } = oracle;
+      if (part === "not") return `Nothing in the prose may say, show or imply ${answer === "NO" ? "yes" : "no"}, or leave it open.`;
+      return `The answer is ${answer}${asked ? `: to "${asked}", the oracle says ${answer.toLowerCase()}` : ""}. `
+        + "It is the table's answer and it is not yours to change: narrate a scene in which it is "
+        + "true. Where RECENT NARRATION said otherwise, bring the scene into line with the answer here — what "
+        + "was seen or heard was a recording, a relay, an echo or a mistake, or it has stopped — "
+        + "and say so in the story.";
+    },
+    judge: ({ oracle, part }) => {
+      const { answer, asked } = oracle ?? {};
+      const to = asked ? ` to "${asked}"` : "";
+      return part === "not"
+        ? `The narration says, shows or implies the opposite of the oracle's answer${to}: the oracle answered ${answer}. A narration that `
+          + "tells it as the oracle answered breaks nothing."
+        : `The narration leaves the oracle's answer${to} untold, or tells it otherwise: the oracle answered ${answer}. A narration in which `
+          + "it is so, said or shown, breaks nothing.";
+    },
+  }),
+  dice: Object.freeze({
+    list: () => "NOT SO",
+    text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
+      + "does not make it so: tell what is there.",
+  }),
+});
+
 /**
  * The kinds a judge may be asked about: each row with a judge sentence. A
  * pass asks about one only where the measure passed it (checks.js
@@ -55,7 +99,8 @@ export const NARRATION_KINDS = /^callNarratorAPI>(narratePacedInput|narrateResol
  * No verdict acts (issue #402, change 5): the measure is a regression test of
  * the judge sentences.
  */
-export const JUDGE_KINDS = Object.freeze(Object.entries(OBLIGATION_KINDS).filter(([, r]) => typeof r.judge === "function").map(([k]) => k).sort());
+export const JUDGE_KINDS = Object.freeze([...Object.entries(OBLIGATION_KINDS), ...Object.entries(CUT_ROWS)]
+  .filter(([, r]) => typeof r.judge === "function").map(([k]) => k).sort());
 
 /** Whether `pass` asks about `kind` as the module ships: the judge, a judge-class line; the audit, a kind it is asked about. */
 const askedIn = (pass, kind) => (pass === "judge" ? checkClassOf(kind) === "judge" : judgeIsAsked(kind, "audit"));
@@ -181,11 +226,20 @@ const INPUTS_OF = Object.freeze({
   },
 });
 
+/** A line of `kind` built by its row — the module's (obligationLine), or a cut kind's as it stood (CUT_ROWS). */
+function lineOfRow(kind, input = {}) {
+  if (OBLIGATION_KINDS[kind]) return obligationLine(kind, input);
+  const row = CUT_ROWS[kind];
+  if (!row) throw new Error(`no obligation kind "${kind}", and no row kept for one cut`);
+  return { kind, list: row.list(input), text: row.text(input), ...(row.judge ? { judge: row.judge(input) } : {}) };
+}
+
 /**
  * A recorded line as the module builds it now: its kind's judge sentence
  * where the row has one, and the trip words a [whereabouts] line carries —
  * rebuilt from the words the recorded text holds. Any other line is
- * kept as recorded.
+ * kept as recorded. A line of a kind since cut is rebuilt as its row stood
+ * (CUT_ROWS), as the kept measures asked it.
  *
  * @param {{ kind: string, list: string, text: string }} o
  * @param {Object} [ctx] — the narration's context (contextOf), for an [oracle] NOT SO line's question
@@ -194,7 +248,7 @@ const INPUTS_OF = Object.freeze({
 export function asBuiltNow(o, ctx = {}) {
   const read = INPUTS_OF[o.kind]?.(o.text, ctx);
   if (!read) return { ...o };
-  const built = obligationLine(o.kind, read);
+  const built = lineOfRow(o.kind, read);
   const line = { ...o, ...(built.judge ? { judge: built.judge } : {}) };
   if (o.kind === "whereabouts") line.words = elsewhereWords({ places: read.places, people: read.people });
   return line;
@@ -248,7 +302,7 @@ export function moveIdOf(user) {
  */
 function handLine(spec, ctx = {}) {
   if (spec?.input !== undefined) {
-    const built = obligationLine(spec.kind, spec.input);
+    const built = lineOfRow(spec.kind, spec.input);
     return { ...built, ...(spec.words ? { words: spec.words } : {}) };
   }
   return asBuiltNow({ ...spec }, ctx);

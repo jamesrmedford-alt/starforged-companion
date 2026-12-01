@@ -210,23 +210,34 @@ describe('the pre-post judge is sent the judged view (D1)', () => {
   });
 });
 
-describe('D2, then D10 — the [dice] sentence, written for the judge, and retired by the measure', () => {
+describe('D2, then D10, then issue #410 D2 — the [dice] line: written for the judge, retired by the measure, and cut', () => {
   // Slice 3 put it as the breach (the audit's N1). Measured twice, it still flagged 21 and 22 narrations
-  // of 77, 3 of them right, and the audit missed or misread it: retired from both passes.
-  it('a34\'s line: round 9 sent it reading backwards; no judge reads it now, and the narrator is still told it', async () => {
+  // of 77, 3 of them right, and the audit missed or misread it: retired from both passes (D10), the
+  // narrator still told it — "What the dice decided stands — Ashen Wake: has the better angle on the
+  // Kobayashi IV, which is pinned by the docking clamps. A line that takes otherwise for granted does not
+  // make it so: tell what is there." Issue #410 D2 then measured the narrator's line too: no narration
+  // contradicted the dice in 45 of 45 replies with it and without, and where the player's line was written
+  // to contradict them the narration went along with the line in 9 of 45 with it and 6 of 45 without
+  // (test/ci/playwright/measures/dice-line, dice-contradicted). The kind is cut: no row, no line, no judge.
+  it('a34\'s line: round 9 sent it reading backwards; the kind is cut now — no row declares it, no line of it is built, and no judge is asked', async () => {
     const a34 = JUDGED.find(j => j.step === 'a34');
     const recorded = a34.lines.find(o => o.kind === 'dice').text;
     // As round 9 sent it — the fact after the dash read as the thing denied (a34, a36, a54).
     const [, subject, fact] = /^The narration tells as true something this result of the dice denies — ([^:]+): (.+)\.$/.exec(recorded);
     expect([subject, fact]).toEqual(['Ashen Wake', 'has the better angle on the Kobayashi IV, which is pinned by the docking clamps']);
-    const lines = obligationsFor({ mode: 'paced', line: 'I hold the line', dice: [{ subject, fact }] });
-    const dice = lines.find(o => o.kind === 'dice');
-    expect(dice.judge).toBeUndefined();
-    expect(checkClassOf('dice')).toBe('logged');
-    expect(judgeMayAct('dice', 'audit')).toBe(false);
-    expect(trippedLines(judgedView(a34.narration).text, lines, {}).map(o => o.kind)).not.toContain('dice');
-    expect(dice.text).toBe('What the dice decided stands — Ashen Wake: has the better angle on the Kobayashi IV, which is pinned by the '
-      + 'docking clamps. A line that takes otherwise for granted does not make it so: tell what is there.');
+    expect(OBLIGATION_KINDS.dice).toBeUndefined();
+    expect(checkClassOf('dice')).toBeNull();
+    // The same fact of the dice, handed to a paced line, a move and a round: no [dice] line, and nothing of it told.
+    for (const mode of ['paced', 'move', 'round']) {
+      const lines = obligationsFor({ mode, line: 'I hold the line', dice: [{ subject, fact }] });
+      expect(lines.map(o => o.kind), mode).not.toContain('dice');
+      expect(lines.map(o => o.text).join('\n'), mode).not.toMatch(/What the dice decided stands|has the better angle/);
+      expect(trippedLines(judgedView(a34.narration).text, lines, {}).map(o => o.kind), mode).not.toContain('dice');
+    }
+    for (const pass of ['judge', 'audit']) {
+      expect(judgeIsAsked('dice', pass), pass).toBe(false);
+      expect(judgeMayAct('dice', pass), pass).toBe(false);
+    }
   });
 });
 

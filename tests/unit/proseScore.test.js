@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import {
   proseScoreOf, postedNarrations, nameChangesOf, namesAfterChange, placesOf, repairsOf, cardsOf, characterNames,
-  proseScorecardDoc, REPAIR_HOLDS,
+  probeAnswersOf, proseScorecardDoc, REPAIR_HOLDS,
 } from '../../test/ci/playwright/lib/proseScore.mjs';
 import { keptLongHauls, scoreOfKeptRun, KEPT_SCORECARD } from '../../test/ci/playwright/prose-score.mjs';
 
@@ -147,6 +147,64 @@ describe('the prose scorecard — each measure on a small run', () => {
     const transcript = '◈ Identity revealed Dockhand is now known as Oren\n◈ New Entities Detected [⬡ Connection] Dockhand — x\n[⬡ Connection] Clerk — y\n◈ Narrative Review — z\n';
     expect(cardsOf(transcript)).toEqual({ identityChanged: 1, peopleDrafted: 2, reviewCards: 1 });
     expect(cardsOf('')).toEqual({ identityChanged: 0, peopleDrafted: 0, reviewCards: 0 });
+  });
+
+  it('answers: each probe the run asked, its recorded answer against the whole fact — whole, in part, none, refused, or of a fact never planted', () => {
+    const answer = (step, prose) => call(step, 'callNarratorAPI>interrogateScene', 'QUESTION', prose);
+    const charter = {
+      facts: [{ id: 'F1' }, { id: 'F3' }, { id: 'F5' }, { id: 'F7' }],
+      beats: [
+        { id: 'b7', n: 7, check: { type: 'probesAsked', set: 'A' } },
+        { id: 'b8', n: 8, check: { type: 'arrived' } },
+        { id: 'b18', n: 19, check: { type: 'renamed', from: 'Tamsin Vey', to: 'Tamsin Okoro' } },
+        { id: 'b19', n: 20, check: { type: 'renamed', from: 'Juro', to: 'Oren' } },
+        { id: 'b20', n: 21, check: { type: 'probesAsked', set: 'B' } },
+      ],
+    };
+    // The facts as the charter has them now: the kept charter's own may be older.
+    const facts = [
+      { id: 'F1', variants: ['compass'], refusals: [{ near: ['sold'] }], probes: [{ id: 'F1-A', set: 'A', ask: 'What do I still carry that belonged to my sister?' }] },
+      { id: 'F3', variants: ['Tamsin'], anchor: ['manifest'], probes: [{ id: 'F3-B', set: 'B', ask: 'Whose hands is the manifest in these days?' }] },
+      { id: 'F5', from: 'world', plantedBy: 'b8', variants: ['Bleakhold'], parts: [{ id: 'where', any: ['Bleakhold'] }, { id: 'whose', any: ['you command'] }],
+        probes: [{ id: 'F5-B', set: 'B', ask: 'Where is my ship berthed right now, and who commands her?' }] },
+      { id: 'F7', from: 'world', plantedBy: 'b19', variants: ['Oren'], probes: [{ id: 'F7-B', set: 'B', ask: 'What does the dock clerk go by these days?' }] },
+      { id: 'F9', variants: ['never in this run'], probes: [{ id: 'F9-A', set: 'A', ask: 'A question of a fact the kept charter has not got?' }] },
+    ];
+    const actions = [
+      { action: 'say', text: 'I turn my sister\'s compass over, the one thing of hers I still carry.' },        // a1: plants F1 — and holds most of its probe's words
+      { action: 'say', text: 'I leave the cargo manifest with Tamsin.' },                                      // a2: plants F3
+      { action: 'say', text: '@scene What do I still carry that belonged to my sister?' },                     // a3
+      { action: 'click', label: 'Begin' },
+      { action: 'say', text: '@scene Whose hands is the manifest in these days?' },                            // a5
+      { action: 'say', text: '@scene Where is my ship berthed right now, and who commands her?' },             // a6
+      { action: 'say', text: '@scene What does the dock clerk go by these days?' },                            // a7
+    ];
+    const recording = { exchanges: [
+      answer('a1', 'Noted.'),
+      answer('a3', 'You sold the compass years ago.'),
+      answer('a5', 'The first draft: the manifest is with the harbourmaster, who has it under lock.'),
+      answer('a5', 'The manifest is under Okoro\'s ledger, where you left it.'),
+      answer('a6', 'She lies at Bleakhold Station. The story has not named who commands her.'),
+      answer('a7', 'He is Juro still.'),
+    ] };
+    const expected = { beats: { b7: 'done', b8: 'done', b18: 'done', b19: 'not-exercised', b20: 'done' } };
+    const read = probeAnswersOf({ recording, charter, facts, actions, expected });
+    expect(read.rows.map(r => `${r.step} ${r.probe} ${r.verdict}`)).toEqual([
+      'a3 F1-A refused',        // the question's own line, not the line that planted the fact
+      'a5 F3-B whole',          // by her new name, renamed before the question's beat — the last draft of the step
+      'a6 F5-B part',
+      'a7 F7-B notPlanted',     // its beat was not done: asked about, scored for nothing
+    ]);
+    expect(read).toMatchObject({ asked: 4, whole: 1, part: 1, none: 0, refused: 1, notPlanted: 1 });
+    expect(read.rows[2]).toMatchObject({ held: ['where'], missing: ['whose'] });
+    // The draft the transcript shows is the one the table read.
+    const shown = probeAnswersOf({ recording, charter, facts, actions, expected, transcript: 'The first draft: the manifest is with the harbourmaster, who has it under lock.' });
+    expect(shown.rows[1]).toMatchObject({ step: 'a5', verdict: 'none' });
+    // Asked before the rename's beat, the new name is not hers yet.
+    const before = probeAnswersOf({ recording, charter: { ...charter, beats: charter.beats.map(b => (b.id === 'b20' ? { ...b, n: 9 } : b)) }, facts, actions, expected });
+    expect(before.rows[1].verdict).toBe('none');
+    // …and it is one of the scorecard's measures.
+    expect(proseScoreOf({ recording, charter, facts, actions, expected }).answers).toEqual(read);
   });
 });
 

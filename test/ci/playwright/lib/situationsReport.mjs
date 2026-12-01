@@ -106,7 +106,8 @@ export function longHaulRow({ run = null, faults = null, name = null, rows = nul
   const showed = new Set((Array.isArray(rows) ? rows : [])
     .filter(r => ["depth1", "depth2", "depth3"].some(d => r?.[d]?.status === "broke" || r?.[d]?.status === "known")).map(r => r.id));
   return {
-    name, ledger: ledger ? { facts: ledger.facts ?? 0, recalled: ledger.recalled ?? 0, lost: ledger.lost ?? 0 } : null,
+    // `inPart`: facts answered with some of what was asked (lib/ledger.mjs); a run scored before that verdict has none.
+    name, ledger: ledger ? { facts: ledger.facts ?? 0, recalled: ledger.recalled ?? 0, inPart: ledger.inPart ?? 0, lost: ledger.lost ?? 0 } : null,
     faults: list ? list.length : null, hadASituation: caught,
     unlisted: list ? list.filter(f => !named(f)).map(f => f.id) : null,
     flagged: list && Array.isArray(rows) ? list.filter(f => named(f) && showed.has(String(f.situation))).map(f => f.id) : null,
@@ -130,7 +131,7 @@ export function renderSituationsReport(rows, { longHaul = null, meta = {} } = {}
   ];
   if (longHaul) {
     out.push("## The long haul", "");
-    out.push(`${longHaul.name ?? "The run"}: ${longHaul.ledger ? `${longHaul.ledger.recalled} of ${longHaul.ledger.facts} facts recalled, ${longHaul.ledger.lost} lost` : "no ledger"}; `
+    out.push(`${longHaul.name ?? "The run"}: ${longHaul.ledger ? `${longHaul.ledger.recalled} of ${longHaul.ledger.facts} facts recalled, ${longHaul.ledger.inPart ? `${longHaul.ledger.inPart} in part, ` : ""}${longHaul.ledger.lost} lost` : "no ledger"}; `
       + (longHaul.faults === null ? "its new faults not yet listed (new-faults.json)." : `${longHaul.faults} new fault(s), ${longHaul.hadASituation} with a situation that should have caught it${longHaul.unlisted?.length ? `; none for ${longHaul.unlisted.join(", ")} — add one each` : ""}.`)
       // The depth tests' hit rate (issue #410, change 4).
       + (Array.isArray(longHaul.flagged) && longHaul.faults ? ` The depth tests' hit rate: ${longHaul.flagged.length} of ${longHaul.faults} flagged beforehand by a situation that broke or showed a known fault${longHaul.flagged.length ? ` (${longHaul.flagged.join(", ")})` : ""}.` : ""), "");

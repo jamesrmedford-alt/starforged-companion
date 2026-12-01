@@ -25,7 +25,8 @@
 //
 // What a charter says of scoring — its facts with their variants, refusals
 // and probes, its baits, each beat's check — is part of the checks: it is
-// taken from the charter as it is now (charters/<name>.json), by fact and
+// taken from the charter as it is now (charters/<name>.json — under the
+// variant the run played, where it played one: lib/variants.mjs), by fact and
 // beat id, where that file is there (with the moves a beat wants of its lines
 // of play). What the run was given to play with —
 // persona, tells, seed, settings, cast — stays the run's own.
@@ -44,6 +45,8 @@ import { classifyLongRun } from "./lib/beats.mjs";
 import { recheckBeats, scoreLongRun } from "./lib/longrun.mjs";
 import { annotatedTranscript, reviewDataOf, scorecard } from "./lib/review.mjs";
 import { sayWithoutIds } from "./lib/player.mjs";
+import { classOf, isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
+import { loadCharter } from "./lib/variants.mjs";
 
 const [from, to] = process.argv.slice(2);
 const log = (...a) => console.log("[rescore]", ...a);
@@ -53,7 +56,7 @@ if (!from) fail("usage: node rescore.mjs <run folder> [<output folder>]");
 const dir = path.resolve(from);
 const read = (name) => {
   const file = path.join(dir, name);
-  if (!fs.existsSync(file)) fail(`${name} is not in ${dir} — a run's whole evidence folder is needed (the kept folders under explorations/ hold only what a replay needs)`);
+  if (!fs.existsSync(file)) fail(`${name} is not in ${dir} — a run's whole evidence folder is needed (a folder kept under explorations/ holds what a replay needs and, since issue #410, the observer's marks — not the actions, the requests or the review's numbers)`);
   return JSON.parse(fs.readFileSync(file, "utf8"));
 };
 
@@ -66,8 +69,19 @@ const replay = read("replay.json");
 const beatsWas = read("beats.json");
 const asRun = replay.charter;
 if (!Array.isArray(asRun?.beats) || !asRun.beats.length) fail("the run's charter has no beats: only a long run is re-scored");
-const nowFile = path.resolve(path.dirname(new URL(import.meta.url).pathname), "charters", `${asRun.name}.json`);
-const now = fs.existsSync(nowFile) ? JSON.parse(fs.readFileSync(nowFile, "utf8")) : null;
+// The charter as it is now — and, for a run that played a variant, that
+// variant as it is now, composed over it (lib/variants.mjs): a variant's own
+// beats are no part of the base charter's file. A variant that can no longer
+// be composed leaves the base's checks for the beats the base has, and the
+// run's own for the rest; the re-score says so.
+const chartersDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "charters");
+const variant = asRun.variant?.name ?? null;
+let now = null;
+let variantGone = null;
+if (fs.existsSync(path.join(chartersDir, `${asRun.name}.json`))) {
+  try { now = loadCharter({ dir: chartersDir, name: asRun.name, variant }); }
+  catch (err) { variantGone = err?.message ?? String(err); now = loadCharter({ dir: chartersDir, name: asRun.name }); }
+}
 const charter = now ? {
   ...asRun,
   facts: asRun.facts.map(f => now.facts?.find(x => x.id === f.id) ?? f),
@@ -89,9 +103,11 @@ const verdict = classifyLongRun({ infrastructure: null, budgetStop: run.budget?.
 const commit = process.env.EXPLORE_COMMIT || null;
 const rescored = {
   at: new Date().toISOString(), commit,
-  was: { classification: run.classification, because: run.because, beats: run.goal?.beats ?? null, ledger: run.goal?.ledger ?? null },
+  // The run's own class, by its name now ("pass" until issue #410 — lib/runClass.mjs): a re-score says no old name.
+  was: { classification: classOf(run.classification), because: run.because, beats: run.goal?.beats ?? null, ledger: run.goal?.ledger ?? null },
   note: "scored again from this run's evidence by the checks as corrected after it (rescore.mjs); what the table did is unchanged",
-  charter: now ? `facts, baits and beat checks as charters/${asRun.name}.json has them now` : "as the run had it",
+  charter: !now ? "as the run had it"
+    : `facts, baits and beat checks as charters/${asRun.name}.json has them now${!variant ? "" : variantGone ? ` — the run's ${variant} variant could not be composed now (${variantGone}), so the beats that are the variant's own keep the run's checks` : `, under its ${variant} variant (charters/${asRun.name}.variants.json)`}`,
 };
 const { allCalls, data } = reviewDataOf({
   moduleRequests: requests.module, runnerRequests: requests.runner, actions, messages, beats: long.beats, autopilot: observer.autopilot ?? [],
@@ -126,11 +142,12 @@ json("replay.json", {
 if (fs.existsSync(path.join(dir, "transcript.md"))) fs.copyFileSync(path.join(dir, "transcript.md"), path.join(out, "transcript.md"));
 
 const changed = long.beats.filter((b, i) => b.status !== beatsWas[i]?.status).map(b => `beat ${b.n}: ${beatsWas.find(x => x.id === b.id)?.status} → ${b.status}`);
-log(`${path.basename(dir)} — was ${run.classification}: ${run.because}`);
+log(`${path.basename(dir)} — was ${classOf(run.classification)}: ${run.because}`);
 log(`now ${verdict.classification}: ${verdict.because}`);
+if (isWalked(verdict.classification)) log(`  ${WALKED_MEANS}`);
 log(`beats: ${long.summary.done} done, ${long.summary.failed} failed, ${long.summary.notExercised} not exercised${changed.length ? ` (${changed.join("; ")})` : " (none changed)"}`);
 log(`mechanics: ${long.mechanics.checks} checks, ${long.mechanics.violations.length} violated`);
 const t = long.ledger.totals;
-log(`ledger: ${t.recalled} recalled, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
+log(`ledger: ${t.recalled} recalled, ${t.inPart} in part, ${t.carriedUnasked} carried unasked, ${t.lost} lost, ${t.refused} refused, ${t.notProbed} not probed, ${t.notPlanted} not planted of ${t.facts}`);
 for (const b of long.baits) log(`bait "${b.ask}": ${b.result}`);
 log(`written to ${path.relative(process.cwd(), out) || "."}`);

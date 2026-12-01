@@ -13,6 +13,12 @@
  *
  * This holds the inventory to the code: a kind added with no row, a row whose
  * kind gained or lost its check, or a kept table behind the runs fails here.
+ *
+ * D2's measures were asked on 2026-12-01 for the six kinds that said again
+ * what their request says elsewhere. [outcome] and [offer] moved the fault
+ * rate and are kept on their measures; [scene], [place], [oracle] and [dice]
+ * did not and are cut — listed under the inventory's `cut`, each with the
+ * measures that decided it. No kind is left "restated".
  */
 
 import { describe, it, expect } from 'vitest';
@@ -20,7 +26,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { OBLIGATION_KINDS } from '../../src/moves/contracts/obligations.js';
 import { CERTAIN_CHECKS, FLOOR_CHECKS, checkClassOf } from '../../src/moves/contracts/checks.js';
-import { DISPOSITIONS } from '../../test/ci/playwright/lib/ruleInventory.mjs';
+import { DISPOSITIONS, cutRows } from '../../test/ci/playwright/lib/ruleInventory.mjs';
 import { ruleInventoryNow, KEPT_INVENTORY } from '../../test/ci/playwright/rule-inventory.mjs';
 
 const { inventory, rows, runs, doc } = ruleInventoryNow();
@@ -61,10 +67,30 @@ describe('every kind of line has a row, and the row agrees with the code', () =>
 describe('what the kept runs show', () => {
   it('a kind kept on a measure names a measure that is kept, with its rows', () => {
     const measured = rows.filter(r => r.disposition === 'measured');
-    expect(measured.map(r => `${r.kind}: ${r.measure}`)).toEqual(['made: players-shot-made']);
+    expect(measured.map(r => `${r.kind}: ${r.measure}`).sort()).toEqual(['made: players-shot-made', 'offer: offer-work', 'outcome: outcome-line']);
     for (const r of measured) {
       const dir = path.resolve(__dirname, '../../test/ci/playwright/measures', r.measure);
       expect(fs.existsSync(path.join(dir, 'spec.json')) && fs.existsSync(path.join(dir, 'rows.jsonl')) && fs.existsSync(path.join(dir, 'reading.md')), `[${r.kind}]: ${r.measure}`).toBe(true);
+    }
+  });
+
+  it('no kind is left that only says again what its request says: each was measured, and kept or cut (D2)', () => {
+    expect(rows.filter(r => r.disposition === 'restated').map(r => r.kind)).toEqual([]);
+  });
+
+  it('a kind cut on a measure is gone from the code, and names measures that are kept with a reading', () => {
+    const cut = cutRows(inventory);
+    expect(cut.map(c => c.kind).sort()).toEqual(['dice', 'oracle', 'place', 'scene']);
+    for (const c of cut) {
+      expect(OBLIGATION_KINDS[c.kind], `[${c.kind}] is still a kind`).toBeUndefined();
+      expect(inventory.kinds[c.kind], `[${c.kind}] still has a row`).toBeUndefined();
+      expect(c.measures.length, `[${c.kind}] measures`).toBeGreaterThan(0);
+      expect(c.showed, `[${c.kind}] showed`).not.toBe('');
+      for (const m of c.measures) {
+        const dir = path.resolve(__dirname, '../../test/ci/playwright/measures', m);
+        expect(fs.existsSync(path.join(dir, 'spec.json')) && fs.existsSync(path.join(dir, 'rows.jsonl')) && fs.existsSync(path.join(dir, 'reading.md')), `[${c.kind}]: ${m}`).toBe(true);
+      }
+      expect(doc, `[${c.kind}] in the kept table`).toContain(`| [${c.kind}] | ${c.was} |`);
     }
   });
 
@@ -81,8 +107,11 @@ describe('what the kept runs show', () => {
     expect({ state: upTo13('state'), offer: upTo13('offer'), foe: upTo13('foe'), fight: upTo13('fight'), spend: upTo13('spend'), named: upTo13('named'), price: upTo13('price'), unsaid: upTo13('unsaid') })
       .toEqual({ state: 193, offer: 107, foe: 12, fight: 10, spend: 2, named: 1, price: 1, unsaid: 34 });
     // The reviews' labels (judges/set.json): where the breaches were.
-    expect({ premise: row('premise').breaches, whereabouts: row('whereabouts').breaches, foe: row('foe').breaches, cost: row('cost').breaches, dice: row('dice').breaches })
-      .toEqual({ premise: 6, whereabouts: 5, foe: 4, cost: 1, dice: 1 });
+    expect({ premise: row('premise').breaches, whereabouts: row('whereabouts').breaches, foe: row('foe').breaches, cost: row('cost').breaches, offer: row('offer').breaches })
+      .toEqual({ premise: 6, whereabouts: 5, foe: 4, cost: 1, offer: 1 });
+    // The cut kinds' counts were read when they were cut, and are kept with them.
+    expect(Object.fromEntries(cutRows(inventory).map(c => [c.kind, [c.sent, c.breaches]])))
+      .toEqual({ scene: ['70 narrations in 10 kept runs', 0], place: ['22 narrations in 9 kept runs', 0], oracle: ['10 narrations in 10 kept runs', 1], dice: ['148 narrations in 7 kept runs', 1] });
   });
 
   it('the kept table is the one the code and the runs give now', () => {

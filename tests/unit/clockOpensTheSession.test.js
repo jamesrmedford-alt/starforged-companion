@@ -164,7 +164,11 @@ describe('CLOCK-VIGNETTE-NOT-GIVEN-THE-SCENE — the session\'s clock vignette o
     await vi.waitFor(() => expect(stored().currentSceneId).toBeTruthy());
     const scene = stored().currentSceneId;
     const clockCall = systems.find(c => /^The clock "/.test(c.user));
-    expect(sceneOf(clockCall.system)).toMatch(/^THE SCENE — began when the session begins\./);
+    // The session's first narration opens its scene, and its head says so. It read "THE SCENE — began when the
+    // session begins.": a scene's first beat has no narration of its own yet, and was read as a scene with no
+    // beat count (SCENE-FIRST-BEAT-UNCOUNTED, found by issue #410's measure of the deadline sentence —
+    // test/ci/playwright/measures/deadline-line; narrator.js sceneNarrationsOf).
+    expect(sceneOf(clockCall.system)).toMatch(/^THE SCENE — begins with this beat: the session begins\./);
     expect(sceneOf(clockCall.system)).toContain('  Present:  customs clerk (she/her)');
     expect(stored().sceneFrame).toMatchObject({ present: ['customs clerk'], pronouns: CLERK });
     // The opening, after it: the same scene, the clerk still in it.

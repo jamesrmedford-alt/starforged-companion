@@ -121,17 +121,25 @@ describe('STRAY-REPEAT-IN-A-NARRATION — a closing line said again on its own i
   });
 });
 
-describe('DEADLINE-NEVER-PASSES — the first beat after time passes is told a deadline may be gone (issue #404)', () => {
+// Issue #404 gave the first beat after time passes one more sentence: "Whatever
+// the story set to happen by a time before now — a promise, a deadline — may
+// have come and gone." It never reached a live request, and measured it moved
+// nothing (issue #410 D5: measures/deadline-line — no narration spoke of the
+// promise in 45 askings with it or without; measures/deadline-answer — kept on
+// the head for the whole scene, no answer about the promise changed in 45).
+// The sentence is out; the head still says the scene begins with this beat.
+describe('DEADLINE-NEVER-PASSES — the first beat after time passes is told the scene begins, and no more (issues #404, #410 D5)', () => {
   const state = (cause) => ({
     currentSessionId: 's-1', currentSceneId: 'sc-2', sceneTruths: [], sceneState: { bySubject: {}, sceneId: 'sc-2' }, sceneFrame: null,
     sceneBegan: { sceneId: 'sc-2', cause, what: cause === 'time' ? 'time has passed: "I rest aboard until the next morning."' : 'the characters have reached Hollow Spire' },
   });
   const sceneLine = (cause, beats) => buildLedgerBlock(state(cause), { sceneBeats: beats, maxTokens: 400 }).scene.split('\n')[0];
 
-  it('on its first beat, once', () => {
-    expect(sceneLine('time', 0)).toBe('THE SCENE — begins with this beat: time has passed: "I rest aboard until the next morning.". Whatever the story set to happen by a time before now — a promise, a deadline — may have come and gone.');
-    expect(sceneLine('time', 1)).not.toContain('deadline');
-    expect(sceneLine('place', 0)).not.toContain('deadline');
+  it('the head names the turn on its first beat; no sentence about a deadline rides on it', () => {
+    expect(sceneLine('time', 0)).toBe('THE SCENE — begins with this beat: time has passed: "I rest aboard until the next morning.".');
+    expect(sceneLine('time', 1)).toBe('THE SCENE — began 1 beat ago, when time has passed: "I rest aboard until the next morning.".');
+    expect(sceneLine('place', 0)).toBe('THE SCENE — begins with this beat: the characters have reached Hollow Spire.');
+    for (const line of [sceneLine('time', 0), sceneLine('time', 1), sceneLine('place', 0)]) expect(line).not.toMatch(/deadline|come and gone/);
   });
 });
 

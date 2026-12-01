@@ -176,12 +176,20 @@ describe('overhaul 2 §4.5, §10.3 — what the scene obliges the narration to t
     place: null, ship: null, tracks: { combat: [], expedition: [], scene_challenge: [] }, ...over });
   const state = (over = {}) => ({ currentSceneId: 'sc-2', sceneBegan: began(), sceneFrame: null, sceneTruths: [], ...over });
 
-  it('TELL [scene] on the beat that opens a scene — while no narration has written in it', () => {
+  // The beat that opens a scene was told TELL [scene]: "This beat opens a new
+  // scene: the characters are at Hollow Spire. Open it there — where the
+  // characters are now, who is here. What still binds is under ACTIVE SCENE;
+  // the last scene's description is not carried: describe this place fresh."
+  // Issue #410 D2 measured it and cut it: the narration opened the new scene
+  // as often without it (test/ci/playwright/measures/scene-line). The opening
+  // is still read here — sceneOpeningOf — and told by the scene block's head,
+  // "THE SCENE — begins with this beat: …", and RECENT SCENE's "THE SCENE
+  // BEFORE — it ended when …" (sceneTurnsInPlay.test.js, on the table).
+  it('no TELL [scene] on the beat that opens a scene (issue #410 D2) — the opening is still read, while no narration has written in it', () => {
     expect(sceneOpeningOf(state())).toBe('the characters are at Hollow Spire');
-    const [scene] = sceneObligations(state());
-    expect(scene).toMatchObject({ kind: 'scene', list: 'TELL' });
-    expect(scene.text).toBe('This beat opens a new scene: the characters are at Hollow Spire. Open it there — where the characters '
-      + "are now, who is here. What still binds is under ACTIVE SCENE; the last scene's description is not carried: describe this place fresh.");
+    expect(sceneObligations(state())).toEqual([]);
+    // A fight's scene opened while the ship's line read "docked at" gave NOT SO [place] too (measures/place-line): no line.
+    expect(sceneObligations(state({ sceneBegan: began({ cause: 'fight', what: 'a fight has begun: The Cinder Wren' }) }))).toEqual([]);
     // The cast a turn carried in is no narration's frame.
     expect(sceneOpeningOf(state({ sceneFrame: { location: '', present: ['Tamsin Vey'], situation: '', sceneId: 'sc-2' } }))).not.toBe('');
     // Once a narration has written in it — its frame, or a truth — the scene is open.
@@ -203,11 +211,16 @@ describe('overhaul 2 §4.5, §10.3 — what the scene obliges the narration to t
     expect(sceneObligations(state({ sceneFrame: { sceneId: 'sc-1', narrationId: 'n1', letGo: [{ text: 'x', stems: [] }] } }))).toEqual([]);
   });
 
-  it('they render in the one block, under its lists', () => {
-    const block = formatObligationsBlock(sceneObligations(state({ sceneFrame: { location: '', present: [], situation: '', sceneId: 'sc-2',
-      letGo: [{ text: 'Who is hailing the ship?', stems: ['hail', 'ship'] }] } })));
+  it('it renders in the one block, under its list — on a beat that opens a scene too, with no [scene] line above it', () => {
+    const opening = state({ sceneFrame: { location: '', present: [], situation: '', sceneId: 'sc-2',
+      letGo: [{ text: 'Who is hailing the ship?', stems: ['hail', 'ship'] }] } });
+    expect(sceneOpeningOf(opening)).toBe('the characters are at Hollow Spire');
+    const block = formatObligationsBlock(sceneObligations(opening));
     expect(block).toContain('## WHAT THIS NARRATION MUST TELL, AND MUST NOT');
-    expect(block).toContain('TELL — this has happened:\n- [scene] This beat opens a new scene: the characters are at Hollow Spire.');
     expect(block).toContain('NOT SO — never tell it as true:\n- [letgo] Play let this go: "Who is hailing the ship?".');
+    // It was headed 'TELL — this has happened:\n- [scene] This beat opens a new scene: the characters are at Hollow Spire. …'.
+    expect(block).not.toContain('[scene]');
+    expect(block).not.toContain('This beat opens a new scene');
+    expect(block).not.toContain('TELL — this has happened:');
   });
 });

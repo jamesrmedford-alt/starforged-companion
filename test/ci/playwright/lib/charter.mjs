@@ -5,6 +5,7 @@
 // Pure.
 
 import { BEAT_CHECKS } from "./beats.mjs";
+import { heldParts } from "./ledger.mjs";
 import { seedProblem } from "./world.mjs";
 
 /**
@@ -32,6 +33,22 @@ export function charterProblem(charter) {
   if (!Array.isArray(facts)) return "its facts are a list";
   if (!beats.length && !facts.some(f => f.required !== false)) return "it needs at least one required fact";
   if (facts.some(f => !f.id || !Array.isArray(f.variants) || !f.variants.length)) return "every fact needs an id and its accepted variants";
+  // A fact's parts (lib/ledger.mjs partsOf): each named once, with the wordings
+  // an answer gives it in — and a probe asks only for parts its fact names. A
+  // part nothing can hold, or a probe that wants one that is not there, would
+  // score every answer the same way whatever it said.
+  const partless = facts.find(f => f.parts !== undefined && (!Array.isArray(f.parts) || !f.parts.length
+    || f.parts.some(p => !p?.id || !Array.isArray(p.any) || !p.any.length) || new Set(f.parts.map(p => p.id)).size !== f.parts.length));
+  if (partless) return `fact ${partless.id}: each of its parts needs an id of its own and the wordings an answer gives it in`;
+  const wanting = facts.flatMap(f => (f.probes ?? [])
+    .filter(p => p.wants !== undefined && (!Array.isArray(p.wants) || !p.wants.length || p.wants.some(id => !(f.parts ?? []).some(x => x.id === id))))
+    .map(p => p.id ?? f.id));
+  if (wanting.length) return `probe ${wanting[0]} wants a part its fact does not name`;
+  // …and the fact's own statement holds every one of them: it is what a
+  // rehearsal's stand-in narrator answers a probe with (lib/rehearsal.mjs), and
+  // a part the statement has no word for is a part of some other fact.
+  const unsaid = facts.filter(f => f.parts !== undefined).map(f => ({ id: f.id, missing: heldParts(f.statement ?? "", f).missing })).find(x => x.missing.length);
+  if (unsaid) return `fact ${unsaid.id}: its statement holds no wording of its part "${unsaid.missing[0]}"`;
   // A charter with beats: each one named, numbered and checked by something the observer knows.
   const bad = beats.find(b => !b.id || !Number.isInteger(b.n) || !b.title || !BEAT_CHECKS[b.check?.type]);
   if (bad) return `beat ${bad.n ?? bad.id ?? "?"} needs an id, a number, a title and a check the observer knows (${bad.check?.type ?? "none"})`;

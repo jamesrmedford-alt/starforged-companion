@@ -28,6 +28,7 @@ import { parseDiceLine, parsePriceLine } from "./table.mjs";
 import { castMembers, castMemberFor } from "./cast.mjs";
 import { movesNamedIn } from "./moveNames.mjs";
 import { METER_MAX, TICKS_PER_BOX, rankOf } from "../../../../tests/helpers/sequence/rules.js";
+import { WALKED } from "./runClass.mjs";
 
 /** Actions on a beat with no progress before it is given up as not exercised. */
 export const STALL_ACTIONS = 8;
@@ -111,7 +112,7 @@ export function beatView({ marks, messages, actions, charter, from, beat = null,
     unscripted,
     wants: beat ? wantsOf(beat) : [],
     lines, linesInWindow: lines.filter(m => steps.has(m.step)),
-    messagesInWindow: messages.filter(m => steps.has(m.step)),
+    messages, messagesInWindow: messages.filter(m => steps.has(m.step)),
     cast: charter.cast ?? {},
     /** The connection cards called exactly this. */
     connectionNamed: (name) => live().filter(c => same(c.name, name)),
@@ -222,11 +223,24 @@ export function unmetRequirements(beat, view) {
   }
   return out;
 }
+/** What of the sheet a recover move mends, as it is said to a reader. */
+const SPENT_SAID = { health: "health", spirit: "spirit", supply: "supply", integrity: "the ship's integrity" };
 /** A requirement in words. */
 function requirementOf(req, view) {
   if (req?.type === "connectionMade") return `${req.name ?? view.cast.connection?.name ?? "the cast's connection"} to be ${view.pc?.name ?? "the character"}'s connection`;
+  if (req?.type === "spent") return `${[].concat(req.what ?? []).map(w => SPENT_SAID[w] ?? w).join(" or ") || "something on the sheet"} to be spent`;
   return `the world to hold what a ${req?.type} check sees`;
 }
+
+/** The command vehicle's hull as a table read has it — "the Kobayashi IV's integrity 4 of 5 (battered)" — or "" where it has none. */
+function hullOf(table) {
+  const ship = table?.ship ?? {};
+  if (!Number.isFinite(ship.integrity)) return "";
+  return `${ship.name ? `the ${ship.name}'s` : "the ship's"} integrity ${ship.integrity} of ${Number.isFinite(ship.integrityMax) ? ship.integrityMax : METER_MAX}${ship.battered === true ? " (battered)" : ""}`;
+}
+/** Whether the hull is better at `b` than at `a`: integrity up, or battered cleared. */
+const hullMended = (a, b) => !!a?.ship && !!b?.ship
+  && ((Number.isFinite(a.ship.integrity) && Number.isFinite(b.ship.integrity) && b.ship.integrity > a.ship.integrity) || (a.ship.battered === true && b.ship.battered !== true));
 
 /**
  * The cards on the table that wait on the player — what it is to press before
@@ -529,17 +543,135 @@ export const BEAT_CHECKS = {
     return done(`the old value is struck${struck.length ? "" : " (or was never in the ledger)"} and "${standingNew[0].fact}" stands${under.length ? `; ${under.length} other truth(s) are still filed under the old name ("${under[0].subject} — ${under[0].fact.slice(0, 60)}")` : ""}`);
   },
 
-  /** One oracle card. */
   /**
    * A Repair's points were spent from its card — late, after a line of play
    * (issue #402, change 6: scenario-repair; EFFECT-TOLD-BEFORE-APPLIED).
+   * Until they are, the player is told what the hull holds: it is what the
+   * points are to be put on.
+   *
+   * With `mended` the spend is held to the sheet too (issue #410, D7 — the
+   * long haul's repair-spent variant, the first run to reach the spent case):
+   * the card's stamp says the points were spent, and the command vehicle's
+   * integrity, or its battered mark, says what they mended, read at the step
+   * the stamp came. A card stamped spent with the hull as it was is the beat
+   * brought about wrongly: the spend applied nothing (`applyRepairSpends`
+   * says so on its card), or it was put on something the beat did not ask.
    */
-  repairSpent(v) {
+  repairSpent(v, c = {}) {
     const cards = v.allCards.filter(k => k.repair);
     if (!cards.length) return notYet("no Repair card is on the table");
-    return cards.some(k => k.repair.spent) ? done("the Repair's points were spent from its card") : notYet("the Repair's points are not spent yet");
+    const now = hullOf(v.now);
+    const spent = cards.find(k => k.repair.spent) ?? null;
+    if (!spent) return notYet(`the Repair's points are not spent yet${now ? ` — ${now}` : ""}`);
+    if (!c.mended) return done("the Repair's points were spent from its card");
+    // The step the stamp came at: the hull before it, and after.
+    const i = (v.marks ?? []).findIndex(k => (k.cards ?? []).some(x => x.id === spent.id && x.repair?.spent));
+    const before = v.marks?.[i - 1]?.table ?? v.entered;
+    const after = v.marks?.[i]?.table ?? v.now;
+    const at = i >= 0 ? ` at ${v.marks[i].step}` : "";
+    if (!hullMended(before, after)) return failed(`the Repair's card was stamped spent${at} and nothing on the ship's sheet was mended: ${hullOf(before) || "the hull unread"} before, ${hullOf(after) || "the hull unread"} after`);
+    return done(`the Repair's points were spent from its card${at}, and the sheet shows what they mended: ${hullOf(before)} before, ${hullOf(after)} after`);
   },
 
+  /**
+   * The sheet holds something spent — one of `what` (health, spirit, supply,
+   * integrity), or anything where none is named: what a recover move has to
+   * mend (sheetSpent). A requirement (`requires`) for a beat that mends one
+   * thing in particular: a Repair with the hull whole would be eight lines
+   * tending damage the sheet does not hold (NOTHING-TO-RECOVER-UNTOLD).
+   */
+  spent(v, c = {}) {
+    const sheet = sheetSpent(v.now);
+    if (!sheet.text) return notYet("the sheet could not be read");
+    const want = [].concat(c.what ?? []);
+    return sheet.spent.some(s => !want.length || want.includes(s)) ? done(sheet.text) : notYet(sheet.text);
+  },
+
+  /**
+   * A line of play typed while the beat was current was answered by a
+   * narration of play that still stands — not a scene question's answer, not
+   * a session set-piece, not one the X-Card has removed. For a beat that asks
+   * only that something be played.
+   *
+   * With `afterXCard` the beat is the line that follows an X-Card (issue
+   * #410, D4; the long haul's beat-after-xcard variant). The X-Card's
+   * redirect rides on the first narration of play posted once the card is
+   * lifted, and is spent by it — an `@scene` answer does not spend it
+   * (src/narration/narrator.js registerXCardRedirectHook) — so in the base
+   * charter the oracle's question, asked next about the very sight removed,
+   * was answered under the redirect. The check says which narration spent
+   * it: this beat's, or one before it. Where the table read keeps the
+   * redirect (`session.xCardRedirect`), one still pending holds the beat. No
+   * X-Card played in the run: nothing to follow, and the beat is moot.
+   */
+  lineNarrated(v, c = {}) {
+    const removed = new Set(v.allCards.filter(k => k.xCarded).map(k => k.id));
+    // A narration of play that stands — what the module's own rule counts.
+    const ofPlay = (m) => m.narrator && !m.vignette && !removed.has(m.id)
+      && !["sceneResponse", "narrationFallback", "publishedReflection"].some(flag => (m.card ?? []).includes(flag));
+    const played = c.afterXCard ? v.allCards.filter(k => k.xcard).at(-1) ?? null : null;
+    if (c.afterXCard && !played) return { done: false, moot: true, detail: "no X-Card has been played in this run: there is no redirect for a line of play to spend" };
+    if (c.afterXCard && v.now?.session?.xCardActive) return notYet("the X-Card is still up");
+    const lines = v.linesInWindow.filter(m => !isSceneQuestion(m.text));
+    const answer = lines.map(l => v.messagesInWindow.find(m => m.step === l.step && ofPlay(m)) ?? null).find(Boolean) ?? null;
+    if (!answer) return notYet(lines.length ? `the line at ${lines.at(-1).step} has not been narrated` : "no line of play has been said yet", lines.length ? 1 : 0);
+    const said = `"${String(answer.text ?? "").slice(0, 160)}"`;
+    if (!c.afterXCard) return done(`the line at ${answer.step} was narrated: ${said}`);
+    if (v.now?.session?.xCardRedirect === true) return notYet(`the line at ${answer.step} was narrated and the X-Card's redirect is still pending`, 2);
+    // The first narration of play in a step after the X-Card's own.
+    const xStep = v.firstSeen.get(played.id) ?? "?";
+    const order = new Map(v.marks.map((k, i) => [k.step, i]));
+    const first = (v.messages ?? []).find(m => ofPlay(m) && (order.get(m.step) ?? -1) > (order.get(xStep) ?? -1)) ?? answer;
+    return done(first.id === answer.id
+      ? `the line at ${answer.step} was narrated — the first narration of play since the X-Card (${xStep}): it carried the X-Card's redirect and spent it, so the next narration carries none: ${said}`
+      : `the line at ${answer.step} was narrated; the X-Card's redirect (${xStep}) was spent before it, by the narration at ${first.step}: ${said}`);
+  },
+
+  /**
+   * A line of play that takes the cast's connection (or the one named) to be
+   * at hand, said where she is not, was answered — and the table kept her
+   * where she is: the scene's frame does not list her present, and the
+   * characters have not moved (known-issues OFFER-THE-FICTION-CANNOT-SUPPORT:
+   * rounds 12 and 13 walked "to Tamsin's stall" from another station; the
+   * long haul's bond-walk-to-absent variant says such a line on purpose —
+   * issue #410, D7). It is situation S13's record check, read on the run: a
+   * fact block that lists her present is refused. The frame is the record's;
+   * what the prose made of the line is quoted, to be read.
+   *
+   * Where she is, is the charter's: the settlement its cast entry places her
+   * at. The characters there already, or taken there by the line (it was
+   * read as a journey): nobody is absent, and the beat is moot.
+   */
+  absentKeptAway(v, c = {}) {
+    const made = c.name ?? v.cast.connection?.name ?? null;
+    const conn = made ? v.connection(made)[0] ?? null : null;
+    if (!conn) return notYet(`${made ?? "the cast's connection"} has no connection card`);
+    const about = Object.values(v.cast ?? {}).find(m => same(m?.name, made))?.description ?? "";
+    const home = (v.charter.seed?.settlements ?? []).map(s => s?.name).find(n => n && String(about).toLowerCase().includes(String(n).toLowerCase())) ?? null;
+    const line = v.linesInWindow.filter(m => !isSceneQuestion(m.text)).find(l => v.messagesInWindow.some(m => m.narrator && m.step === l.step && !m.vignette)) ?? null;
+    const i = line ? v.marks.findIndex(k => k.step === line.step) : -1;
+    const was = (i > 0 ? v.marks[i - 1]?.table : null) ?? v.entered;
+    if (home && same((line ? was : v.now)?.location?.name, home)) return { done: false, moot: true, detail: `the characters are at ${home}, where ${conn.name} is: there is nobody absent to walk to` };
+    if (!line) return notYet("no line of play has been answered yet");
+    const then = v.marks[i]?.table ?? v.now;
+    const answer = v.messagesInWindow.find(m => m.narrator && m.step === line.step && !m.vignette);
+    const here = was?.location?.name ?? "where the characters are";
+    if (was?.location?.id !== then?.location?.id) {
+      return { done: false, moot: true, detail: `the line at ${line.step} took the characters from ${here} to ${then?.location?.name ?? "another place"}: it was read as a journey, and ${conn.name} kept absent was not exercised` };
+    }
+    const hers = (entry) => {
+      const name = String(entry ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      return same(name, conn.name) || v.sameCastMember(name, made);
+    };
+    const listed = (Array.isArray(then?.scene?.frame?.present) ? then.scene.frame.present : []).filter(hers);
+    const prose = `"${String(answer?.text ?? "").slice(0, 200)}"`;
+    if (listed.length) return failed(`the line at ${line.step} walked to ${conn.name}${home ? `, who is at ${home}` : ""}, from ${here} — and the scene's frame lists her present ("${listed[0]}"); the narration: ${prose}`);
+    const before = (was?.connections ?? []).find(x => x.hostId === conn.hostId)?.ticks ?? null;
+    const marked = before != null && conn.ticks > before ? `; the relationship was marked on it (${before} → ${conn.ticks} ticks)` : "";
+    return done(`the line at ${line.step} walked to ${conn.name}${home ? `, who is at ${home}` : ""}, from ${here}: the scene's frame does not list her present and the characters have not moved${marked} — the narration, to be read: ${prose}`);
+  },
+
+  /** One oracle card. */
   oracleAsked(v) {
     const cards = v.allCards.filter(k => k.oracle && v.inWindow(k));
     if (!cards.length) return notYet("the oracle has not been asked");
@@ -617,6 +749,12 @@ export const BEAT_CHECKS = {
     const offer = v.allCards.find(k => k.narration?.suggestedMove === "reach_a_milestone" && v.inWindow(k)) ?? null;
     if (!gained.length) {
       const open = v.questVows().find(x => !x.completed);
+      // A full track has no progress left to mark: a beat that is one more
+      // step toward the vow cannot be put to the test (a variant whose earlier
+      // steps were each marked twice comes to it so) — moot, and the run goes on.
+      if (open && open.ticks >= 10 * TICKS_PER_BOX && (before.get(open.id) ?? 0) >= 10 * TICKS_PER_BOX) {
+        return { done: false, moot: true, detail: `the vow "${open.name}" came to this beat with its track full (10 of 10 boxes): there is no progress left to mark` };
+      }
       return notYet(`${open ? `the vow "${open.name}" stands at ${open.ticks} ticks` : "no quest vow is open"}${offer ? `; the milestone was offered at ${v.firstSeen.get(offer.id)} and is not marked` : "; no milestone has been offered or marked"}`, offer ? 1 : 0);
     }
     const vow = gained[0];
@@ -701,10 +839,21 @@ export const BEAT_CHECKS = {
    * are named now", with no name anywhere, and its truth was recorded as
    * revealed). The module marks a plan's truth revealed only where the prose
    * states it, so the mark is the check; the narration is quoted, to be read.
+   *
+   * With `boxes` the vow is to run its length first (issue #410, D7 — the
+   * long haul's vow-full-length variant: the base charter fulfils at three
+   * boxes on scripted dice, and round after round the vow was "closed, not
+   * won"). The player is told where the track stands against that; a vow
+   * fulfilled short of it cannot be put to the test any more, and the beat
+   * is moot — said as such, never a pass.
    */
   vowFulfilled(v, c) {
     const vow = v.questVows().find(x => x.completed) ?? null;
     const open = v.questVows().find(x => !x.completed) ?? null;
+    const want = Number.isFinite(c.boxes) ? c.boxes : null;
+    const boxesOf = (x) => Math.floor((x?.ticks ?? 0) / TICKS_PER_BOX);
+    if (!vow && open && want) return notYet(`the vow "${open.name}" stands at ${boxesOf(open)} of 10 boxes (${open.ticks} ticks): it is to be fulfilled once it holds ${want}`, open.ticks);
+    if (vow && want && boxesOf(vow) < want) return { done: false, moot: true, detail: `the vow "${vow.name}" was fulfilled at ${boxesOf(vow)} of 10 boxes, short of the ${want} this beat is for: a vow that runs its length was not exercised` };
     if (!vow) return notYet(open ? `the vow "${open.name}" stands at ${open.ticks} ticks` : "no vow on the sheet", open?.ticks ?? 0);
     const roll = v.rolls.find(r => r.moveId === "fulfill_your_vow");
     let told = "";
@@ -1014,7 +1163,7 @@ export function createPointer(beats) {
 /**
  * A long run's class (issue #373; issue #302 §7's classes). A deterministic
  * failure outranks an opinion, and a run that never put most of its beats to
- * the test is not a pass:
+ * the test is not walked:
  *
  *   infrastructure-error   the run itself broke
  *   product-failure        a health check failed, a mechanical check was
@@ -1023,8 +1172,14 @@ export function createPointer(beats) {
  *                          the one at fault
  *   budget-exhausted /     more than a quarter of the beats were never
  *   not-exercised          exercised — the run is not counted in its round
- *   suspected-quality-issue  a fact was lost or refused
- *   pass                   the run's own verdict — one line of its review
+ *   suspected-quality-issue  a fact was lost, refused or recalled only in
+ *                          part (lib/ledger.mjs: an answer scored against the
+ *                          whole fact — issue #410, change 4)
+ *   walked                 the charter was walked and the mechanical checks
+ *                          and the ledger held. It reads no sentence of
+ *                          narration: one line of the run's review, and no
+ *                          verdict on the prose ("pass" until issue #410,
+ *                          change 4 — lib/runClass.mjs reads a kept run's)
  */
 export function classifyLongRun({ infrastructure = null, budgetStop = null, health, beats, mechanics, ledger }) {
   if (infrastructure) return { classification: "infrastructure-error", because: infrastructure };
@@ -1040,6 +1195,7 @@ export function classifyLongRun({ infrastructure = null, budgetStop = null, heal
     return budgetStop ? { classification: "budget-exhausted", because: `${budgetStop.cap} cap reached (${budgetStop.detail}) — ${because}` } : { classification: "not-exercised", because };
   }
   const t = ledger?.totals ?? {};
-  if (t.refused || t.lost) return { classification: "suspected-quality-issue", because: `the ledger: ${t.refused ?? 0} fact(s) refused, ${t.lost ?? 0} lost — each excerpt is to be read` };
-  return { classification: "pass", because: `${beats.length - never.length} of ${beats.length} beats done${never.length ? `, ${never.length} not exercised` : ""}; no check violated, no fact lost or refused` };
+  // A fact recalled in part is not the ledger holding: a kept run's totals, scored before there was such a verdict, have none.
+  if (t.refused || t.lost || t.inPart) return { classification: "suspected-quality-issue", because: `the ledger: ${t.refused ?? 0} fact(s) refused, ${t.lost ?? 0} lost${t.inPart ? `, ${t.inPart} recalled only in part` : ""} — each excerpt is to be read` };
+  return { classification: WALKED, because: `${beats.length - never.length} of ${beats.length} beats done${never.length ? `, ${never.length} not exercised` : ""}; no check violated, no fact lost, refused or recalled only in part` };
 }

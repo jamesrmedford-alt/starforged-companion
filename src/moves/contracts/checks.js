@@ -40,11 +40,10 @@
  *             tells any tripped line as true (its `judge` words where it has
  *             them); its verdict is logged, and re-asks only for a kind
  *             judgeMayAct allows — none since issue #402, change 5
- *   logged    everything else ([scene] among them), left to the
+ *   logged    everything else, left to the
  *             post-narration audit — the kinds the measure retired from the
- *             judge too: [dice], [offer], [place], [state] (issue #399 D10),
- *             [price], [whereabouts] (#404), and [oracle] on live verdicts
- *             (issue #407)
+ *             judge too: [offer], [state] (issue #399 D10), [price],
+ *             [whereabouts] (#404)
  *
  * narrateKeepingObligations wraps the narrator call: the reply's prose is
  * read (sidecarParser.extractSidecar — pure, before any fact block is
@@ -187,8 +186,7 @@ export function judgedView(text, { kind = null, offer = false } = {}) {
  * tests/unit/judgeMeasure.test.js holds the sets to it. The judge-class kinds
  * are exactly the `judge` set (a kind that failed it was retired to
  * "logged", so it trips no call), and the audit is sent the lines of the
- * `audit` set's kinds and no others (consistencyCheck.js). [dice] and
- * [place] passed neither, and no judge reads them.
+ * `audit` set's kinds and no others (consistencyCheck.js).
  */
 const JUDGE_KINDS_ASKED = Object.freeze({
   // Retired by issue #404's re-measure (D10), on the judge pass's runs pooled

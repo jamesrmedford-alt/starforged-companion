@@ -43,6 +43,7 @@ import { ARTIFACTS } from "./lib/foundry.mjs";
 import { mayStart, scenarioProblem, scenarioResult, suitePlan, suiteSummary, summaryMarkdown } from "./lib/suite.mjs";
 import { loadSituations } from "./lib/situations.mjs";
 import { situationsOfRun } from "./lib/situationsLive.mjs";
+import { isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
 
 const MODE = ["rehearsal", "replay"].includes(process.env.EXPLORE_MODE) ? process.env.EXPLORE_MODE : "live";
 const NAME = process.env.EXPLORE_SUITE || "scenarios";
@@ -72,7 +73,8 @@ function situationsOn(charter, out) {
 
 function runScenario(name, env) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, ["explore.mjs"], { cwd: HERE, env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"] });
+    // A scenario has no variants (lib/variants.mjs): a long haul's EXPLORE_VARIANT left in the environment is not handed on.
+    const child = spawn(process.execPath, ["explore.mjs"], { cwd: HERE, env: { ...process.env, ...env, EXPLORE_VARIANT: "" }, stdio: ["ignore", "pipe", "pipe"] });
     const pass = (stream, out) => {
       let rest = "";
       stream.on("data", (chunk) => {
@@ -156,6 +158,8 @@ async function main() {
 
   const summary = write(true);
   log(`SUMMARY ${summary.verdict}`);
+  // What `walked` says and does not, once (summary.md says it too).
+  if (summary.results.some(r => r.status === "ran" && isWalked(r.classification))) log(`  ${WALKED_MEANS}`);
   for (const r of summary.results) log(`  ${r.name.padEnd(24)} ${r.status === "ran" ? `${r.classification}${r.reproduced === false ? " DIVERGED" : r.reproduced ? " REPRODUCED" : ""} — beats ${r.beats.done}/${r.beats.failed}/${r.beats.notExercised} of ${r.beats.of}, checks ${r.checks.made}/${r.checks.violated}, ${r.calls ?? "—"} calls, $${r.usd ?? "—"}, ${r.minutes ?? "—"} min — ${r.dir}` : `${r.status}: ${r.why}`}`);
   log(`summary: ${path.relative(HERE, path.join(dir, "summary.md"))}`);
   const bad = summary.results.filter(r => r.status === "crashed" || r.classification === "infrastructure-error" || r.reproduced === false);

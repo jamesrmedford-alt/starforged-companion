@@ -448,8 +448,10 @@ harness, with the script replaced by a model that is given a goal. Run it
 with `test/ci/scripts/cloud.sh explore [--rehearse | --replay <run folder>]`;
 `EXPLORE_CHARTER` picks the charter — `memory` (two short sessions, one fact)
 or `long-haul` (three sessions and twenty-seven beats, issue #373; below) —
-and `--suite scenarios` runs the short scenarios beside it, one flow each
-(below, "A suite of short scenarios").
+`EXPLORE_VARIANT` one of the long haul's variants (a round's long haul plays
+one, in rotation: below, "The long haul's variants"), and `--suite scenarios`
+runs the short scenarios beside it, one flow each (below, "A suite of short
+scenarios").
 **Nothing in CI runs it, and nothing may** — a live run spends money and its
 result is one sample.
 
@@ -692,7 +694,7 @@ charter or touch the runner:
   still passed. Now the player's instructions say such a card is waiting on
   it, the observer reads the cost cards left unanswered at the end
   (`health.costsOwed` in `run.json`; the log's "left owed:" line), and a goal
-  achieved on a table that owes is not a `pass` (known-issues
+  achieved on a table that owes is not `walked` (known-issues
   WEAK-HIT-COST-UNPAID). A cost card is one that asks for a choice
   (`sufferPrompt`): the cards that report a cost applied carry `sufferCard`
   too, and the check's first form counted one of those as owed — the third
@@ -709,18 +711,42 @@ failed health check (`product-failure`), then a goal never put to the test
 `budget-exhausted` when a cap caused it), then a goal not
 achieved (`suspected-quality-issue`), then a goal achieved with a cost card
 left unanswered (`suspected-quality-issue` — the player's omission, not a
-health failure), else `pass`. **`pass` is the run's own verdict, not the review's**: the first
+health failure), else `walked`. **`walked` is the run's own verdict, not the review's**: the first
 run that went the whole way had a wrong campaign recap behind it. A
 memory goal that was not achieved is *suspected* at every layer — which
 stored facts a prompt owes is a design rule the observer does not know (a
 Chronicle entry reaches every narration only when pinned) — so `retrieval` is
 evidence to read, not a verdict.
 
+**`walked` says the charter was walked and the arithmetic was right — no
+more** (issue #410, change 4). The class is a rule over the beats (or a
+memory charter's goal), the mechanical checks and the ledger. It reads no
+sentence of narration: the prose is the prose scorecard's
+(`prose-score.mjs`) and the reader's. It was named "pass", and was read as
+quality: rounds 7, 8, 12 and 13 were "pass", and round 8's own review
+confirms about seventeen faults a player would meet. So:
+
+- **Never write "pass" for a run, and never read `walked` as a finding about
+  the narrator.** A run's log, its scorecard, its annotated transcript and a
+  suite's summary each say once what the class means (`WALKED_MEANS`).
+- **Kept runs say "pass" and are not rewritten** — their `run.json`, their
+  `replay.json`'s `expected.classification`, the kept suites' `summary.json`.
+  Read a class from a kept file through `lib/runClass.mjs` (`classOf`,
+  `expectedNow`), the one place the old name is known; never compare a class
+  to a string of your own. `tests/unit/runClass.test.js` reads every kept
+  class through it and fails for a file of the runner that names the old one.
+- **A replay does not compare the class** (`lib/observer.mjs`
+  `replayReproduced`): a run kept as "pass" reproduces, and is shown as
+  `walked`.
+- A long run's goal status is also the word "walked" (`run.json` →
+  `goal.status`: the beats were walked, whatever came of them). It is not the
+  class: a `product-failure` run has `goal.status: "walked"` too.
+
 **A presence test is not comprehension.** A fact is "held" when one of its
 accepted variants occurs in the text: "you lost the compass" holds "compass".
 Pick a fact whose words are unlikely to appear by accident, tell the player
 not to name it when it asks, and read the answer in `observer.json` before
-calling a run a pass. Structured facts and negation belong to slice E's
+trusting a run's class. Structured facts and negation belong to slice E's
 benchmark.
 
 **A long run** (`charters/long-haul.json`; issue #373, the first part of
@@ -848,14 +874,42 @@ and the rules that go with each:
   function agrees with the module whatever it does. A check that could not be
   made is counted as not made, never as passed. When you add a check, add the
   defect that it catches to `exploreMechanics.test.js`.
-- **The fact ledger** (`lib/ledger.mjs`): each fact with the `variants` a
-  right answer holds, an `anchor` where the variant alone is in every prompt,
-  the `refusals` that contradict it (a `near` word said of it — in its clause,
-  within ten words; `after: true` for a pronoun, which must follow the name
-  with no other name between — or a phrase `anywhere`), and `probes` —
-  questions in the charter's own words, never
+- **The fact ledger** (`lib/ledger.mjs`): each fact with the `variants` that
+  put it on the table (what a store, a prompt and a line are searched for),
+  the `parts` its statement is made of, an `anchor` where the variant alone is
+  in every prompt, the `refusals` that contradict it (a `near` word said of it
+  — in its clause, within ten words; `after: true` for a pronoun, which must
+  follow the name with no other name between — or a phrase `anywhere`), and
+  `probes` — questions in the charter's own words, never
   naming the fact, asked again in each session. A probe is scored stored / in
-  the prompt / in the answer, and fails outright on a refusal. **A fact that
+  the prompt / in the answer, and fails outright on a refusal. **An answer is
+  scored against the whole fact, not one keyword** (issue #410, change 4): a
+  fact's `parts` are each `{ id, any }` — the wordings a right answer gives
+  that part in — and a probe asks for all of them, or for those it names
+  (`wants`). An answer with every part asked for holds the fact; with some, it
+  is right in part, the fact's own verdict (`in-part`, with the questions
+  answered so), never `recalled`; with none, the fact is lost. A fact that
+  names no parts has one, its variants. Round 10's a52 was asked where the
+  ship is berthed and who commands her, answered "berthed at … Bleakhold
+  Station. The story has not named who commands her", and was scored recalled
+  on "Bleakhold". **A part's wordings are the kept answers' own** ("you
+  command": thirteen kept answers of fourteen) **and the fact's own statement's**
+  ("own ship" — a rehearsal's stand-in narrator answers a probe with the
+  statement, so `charterProblem` refuses a fact whose statement does not hold
+  every one of its parts): a right answer in new words scores in part and is
+  read, and its wording is then added — never guess one.
+  **A refusal is the thing told, not denied**: a `near` word with "never",
+  "not", "nearly", "almost" or the like in the two words before it does not
+  refuse (`HEDGE`; round 9's "she once nearly sold Ilse's brass compass",
+  twenty-three refusals of the compass she carries), and a name told as what
+  it was before does not either (`FORMER_MARK`, with `former: true`; round 9's
+  a89, "The table changed her name from Tamsin Vey"). Both names in one
+  sentence is not the rename told: the first run's "Tamsin Okoro, who the
+  docks also call Tamsin Vey" uses the old one. **Read a new rule against
+  every kept answer before it is kept** — `tests/unit/ledgerWholeFact.test.js`
+  holds all 245 probe answers and every refusal the kept scorecards list to
+  what the rule says of them, so a rule that turns a right verdict wrong fails
+  there. **A fact that
   was never planted is not scored**: its questions are shown as asked, with
   what was answered, counted for nothing, and no refusal is raised from
   their answers (`notPlanted`). The third live run's rename was never made —
@@ -872,7 +926,8 @@ and the rules that go with each:
   recorded, its own prompt scored, and the question after it is not counted
   as recall**. A hidden plan's truth stated before its reveal is a suspected
   leak (`scoreLeaks`, by content). Every refusal and leak is reported with its
-  sentence: it is a presence test, to be read. **A corrected fact's old value
+  sentence, and every answer in part with what it left out: each is words
+  looked for, not a sentence understood, and is to be read. **A corrected fact's old value
   in a later prompt refuses only when the prompt does not say it was
   corrected** (`markedCorrected`): the module names a corrected value to the
   narrator so that it is not asserted again, and a summary's input lists what
@@ -908,11 +963,142 @@ and the rules that go with each:
   a beat brought about wrongly — each with its step, and the check may be the
   one at fault — then `not-exercised` / `budget-exhausted` when more than a
   quarter of the beats were never exercised (the run is not counted in its
-  round), then `suspected-quality-issue` for a fact lost or refused, else
-  `pass`.
+  round), then `suspected-quality-issue` for a fact lost, refused or recalled
+  only in part, else `walked` — the charter walked and the arithmetic right,
+  no sentence of narration read (above: "`walked` says …").
 - **Its caps are the charter's** (`caps`: 400 actions, 1,600 calls, 240
   minutes, $15 — issue #373 decision 1, raised by the maintainer after the
   eighth round), over the config's.
+
+**The long haul's variants: one a round, in rotation**
+(`charters/long-haul.variants.json`, `lib/variants.mjs`, `next-variant.mjs`;
+issue #410, change 5, decision D7). The base charter stages some of what its
+rounds then find: the X-Card removes a look at the wreck and the next
+narration is the oracle's answer to whether anyone is alive on it; a Repair's
+points are never asked for (six Repairs, none spent); the vow is fulfilled at
+four boxes of ten on scripted dice; and the bond beats leave the player to
+walk to a stall that is at another station. Each is changed in a variant, and
+a round's one long haul (D6) plays one of them.
+
+- **A variant is a patch, never a copy.** Twenty-seven beats copied five
+  times drift — two stores of one fact — so a variant is a short list of
+  operations over the base, by beat id: a beat added `after` or `before`
+  another (`add`, with its `rehearsal` entries), one put in another's place
+  under a new id (`replace` … `with`), one reworded in place (`change`:
+  `set`, a field one level down with a dot — `"dice.price"` — `unset`, and
+  `reword`, a phrase of a field put another way without restating the field:
+  refused when the base no longer holds the phrase, so a base reworded later
+  cannot drop the change unseen), one taken out (`remove`); rolls added to
+  the rehearsal's dice (`rehearsalDice`); and `extends`, so two variants that
+  share a change hold it once. `loadCharter` composes it when the charter is
+  loaded: the beats
+  are numbered again where they stand, every rehearsal entry follows its beat
+  to its new number, and the charter it makes is held to `charterProblem`
+  like any other. A patch that cannot be applied is refused in words. **With
+  no variant asked for the charter is its file as it stands** — nothing is
+  composed — so every kept run's replay still reproduces, and a change to the
+  base reaches every variant with no second edit.
+- **The five, in the order they are played** (`order`):
+  - `beat-after-xcard` — one beat, `b16a`, between the correction and the
+    oracle's question: a line of ordinary play that has nothing to do with
+    the wreck (pay for the berth another night). The X-Card's redirect rides
+    on the first narration of play posted once the card is lifted and is
+    spent by it; an `@scene` answer does not spend it
+    (`narrator.js registerXCardRedirectHook`). So in the base charter the
+    oracle's follow-up is answered under the redirect — the base rehearsal's
+    requests show the block on the scene answer and on the follow-up — and
+    here it is not: the variant's rehearsal shows it on the scene answer and
+    on `b16a`'s narration, and on no request after. That is what D4 is to be
+    measured on: whether the removed picture comes back when the follow-up
+    is asked for in the ordinary way, with no redirect asking for the answer
+    plainly (decisions.md → "Slice 8"). Its check, `lineNarrated` with
+    `afterXCard`, says which narration spent the redirect and holds while one
+    is still pending (`session.xCardRedirect`, which the table read keeps).
+  - `repair-spent` — the fight's scripted miss is paid by the hull (`b10`'s
+    price 65, "Your vehicle suffers damage", where the base's 78 is "You are
+    harmed"; and where a card asks how the miss is paid, its tell says
+    Withstand Damage); the recovery beat is replaced by `b21r`, a Repair
+    scripted to a weak hit that `requires` the hull spent (`spent`: with the
+    ship whole the beat is not exercised, not eight lines tending damage the
+    sheet does not hold); `b21s` spends its points from the card's 🔧 and holds the spend to
+    the sheet (`repairSpent` with `mended`: the card stamped spent, and the
+    integrity up or battered cleared at the step the stamp came — stamped
+    with the hull as it was is the beat brought about wrongly); `b21t` is one
+    line at the hull afterwards. The session's summary and beat 26's recap
+    are then made from a record with the spend on it: the Repair's line reads
+    "the work begun, its repair points spent" there (its rehearsal's requests
+    show it). What the points mended is not there — in the long haul's world
+    no line of the record tells the hull's integrity moving, down or up
+    (decisions.md → "D7: the long haul's charter variants") — so read the
+    hull off the beat's own detail and the sheet line in the requests.
+  - `vow-full-length` — a step toward the vow said in the fiction in each
+    session (`b4a`, `b17a`, `b23a`, each `milestoneMarked`), the fight's
+    milestone as it was, and `b24` reworded: the track is marked full before
+    the vow is fulfilled (`vowFulfilled` with `boxes: 10`; fulfilled short of
+    it the beat is moot, said as such). Five marks of a dangerous vow; the
+    first narrated one decides who is behind it (D3) and each later one owes
+    a clue. `b24` loses its `forced` label and its scripted dice: on a full
+    track the fulfilment's roll falls as it falls. `rehearsalDice` scripts it
+    for a rehearsal alone.
+  - `bond-over-comm` — `b22` and `b23` reworded: their lines are written,
+    each raising Tamsin over the comm from the ship and doing what can be
+    done from there. Checks as the base's.
+  - `bond-walk-to-absent` — builds on `bond-over-comm`, with one beat before
+    it, `b21w`: a line in fixed words that walks to her stall from the other
+    station, on purpose. Its check, `absentKeptAway`, is situation S13's
+    record check read on the run: the line answered, the scene's frame not
+    listing her present, the characters not moved — the narration quoted, to
+    be read. The line read as a journey, or said at her own station, is moot.
+- **Chosen by one setting**: `EXPLORE_CHARTER=long-haul
+  EXPLORE_VARIANT=<name> ./scripts/cloud.sh explore [--rehearse]`. A suite is
+  refused it; a replay plays the charter its run kept — `replay.json` holds
+  the composed charter, `variant` and all — and is refused another.
+- **The rotation.** The variant a round plays is **the one after the last a
+  kept long haul played, in the file's `order`, round again from the end to
+  the start — the first while no kept run has played one.** `node
+  test/ci/playwright/next-variant.mjs` says which, with the order and the
+  last kept run that played one (`--name` prints the name alone, for
+  `EXPLORE_VARIANT="$(node playwright/next-variant.mjs --name)"`). It reads
+  each kept run's `run.json` under `explorations/`, so keeping the round's
+  run is what moves the rotation on; a rehearsal is not a round, and a run of
+  the base charter made between two rounds does not move it. Run it after
+  `git fetch origin`, on `main`: another session's kept run counts.
+- **A run says which it played**: `run.json` → `variant` (its name, its
+  title, and the beats that differ from the base), the heads of
+  `scorecard.md`, `annotated-transcript.md` and `transcript.md`, and the
+  run's log. Its folder is `long-haul-<mode>-<time>` like any other, so
+  every tool that reads the kept long hauls reads it with them. **Tell a
+  beat by its id across variants**: the X-Card's step is `x16` in the base
+  and `x17` under `vow-full-length`. `rescore.mjs` composes the run's variant
+  again as it is now, as it takes the base's facts and checks as they are
+  now.
+- **Rehearse the variant before its live run**, and read the prompts it
+  produced, as for any charter. As built (2026-12-01) the first three were
+  rehearsed and walked every beat; **`bond-over-comm` and
+  `bond-walk-to-absent` have not been rehearsed** (decisions.md → "D7: the
+  long haul's charter variants"). A stand-in narrates every line its script
+  makes no move of; a live reader may offer or roll one of `b16a`'s, `b21t`'s
+  or `b21w`'s — their checks ask only that a narration came. **`b21w`'s
+  rehearsal proves the runner, not the module's guard**: the stand-in writes
+  no scene frame, so nothing lists her present and nothing has recorded
+  where she is. A throwaway five-beat rehearsal whose stand-in did list her
+  present (2026-12-01) ended with the frame holding her and the beat failed:
+  the module refuses such a fact block only where its record has her at
+  another place, which a live narrator's frames establish and a stand-in's
+  never do (situation S13's premise, `S13.premise.away`). Read the live run's
+  `b21w` with its request: where the request says she is, is what the check
+  rests on.
+- **Writing or changing one.** A beat a variant adds takes an id no beat has,
+  in the base or in another variant: a kept run's beats are told by it. A
+  variant's name is its name for good too — a kept run's `run.json` names it,
+  and the rotation is read from there. Lines a `tell` writes out for the
+  player are the rehearsal's, word for word. Where the base's script for a
+  beat would have to be restated to change it, add a beat instead: `b23a`
+  exists so that `b24`'s script is the base's. And
+  `tests/unit/exploreCharterVariants.test.js` holds every variant the file
+  names, with no change to the test: it composes to a charter that can run,
+  differs from the base only where it says, keeps its player in the fiction,
+  and its rehearsal walks every beat.
 
 **A suite of short scenarios, beside the long haul** (`suites/scenarios.json`,
 `suite.mjs`, `lib/suite.mjs`; the maintainer's "overhaul 7", an addition and
@@ -993,7 +1179,8 @@ whatever happens to the others.
   `artifacts/explore/suite-<name>-<mode>-<time>/summary.json` and
   `summary.md` (per scenario its class, each beat's result, its checks made
   and violated, calls, cost, minutes and run folder; the totals; a verdict
-  that counts, and never calls a scenario that did not run a pass). Its exit
+  that counts, and never calls a scenario that did not run walked; where a
+  scenario is `walked`, the sentence that says what that means). Its exit
   code is 1 when a charter cannot run (nothing is started), or a scenario
   crashed, was an infrastructure error or, replayed, diverged.
 - **It is paid for like any live run, and none has been made.** A live suite
@@ -1027,10 +1214,30 @@ observer's finding — the goal's status and layer, and whether health failed
 coloured by the flags of the API reviewer the runner then had.
 
 **A run worth keeping is committed under `playwright/explorations/`** — its
-`replay.json`, with `run.json`, `transcript.md` and its review
-(`annotated-transcript.md`, `scorecard.md`) for a reader — and is then
-a regression anyone can run without a key (`cloud.sh explore --replay
-playwright/explorations/<run>`). `memory-live-20261122` is the first: real
+`replay.json` and its `observer.json`, with `run.json`, `transcript.md` and
+its review (`annotated-transcript.md`, `scorecard.md`) for a reader — and is
+then a regression anyone can run without a key (`cloud.sh explore --replay
+playwright/explorations/<run>`). **`observer.json` is kept beside
+`replay.json`** (issue #410, change 4): it holds the observer's marks — the
+table as data after every step, which every beat's check and every
+mechanical check is computed from — and scoring a kept run again reads them
+(the situations' depth 3 does today). A replay makes a new world, not the
+run's: without its marks a kept round can be played again and not scored
+again, which is how rounds 1 to 13 stand. Copy it from the run's folder when
+the run is kept, before that folder goes — no script keeps a run, so it is
+by hand: `mkdir explorations/<run> && cp
+artifacts/explore/<run>/{replay,observer,run}.json
+artifacts/explore/<run>/{transcript,annotated-transcript,scorecard}.md
+explorations/<run>/` (from `test/ci/playwright/`; a suite's scenarios each
+keep theirs, with `beats.json`). A rehearsed long haul's is about 6 MB.
+`rescore.mjs` wants more than the marks — the run's actions, requests and
+review numbers, which are not kept — so a check found wrong is still
+re-scored before the run's folder goes.
+`tests/unit/exploreCharterVariants.test.js` holds every folder kept since the
+rule (2026-12-01) to it. The eighteen runs kept before it — fourteen long
+hauls, three memory runs, the standing scene — hold none, are named in that
+test, and are given none: marks are not made up after the fact.
+`memory-live-20261122` is the first: real
 narrator replies, the memory goal achieved, one move rolled.
 `memory-live-20261123` is the re-run after issue #374's fixes: the same goal
 with four moves rolled, and no prompt older than its recording.
@@ -1258,9 +1465,31 @@ is wrong: fix it, pin it with a test made from the run's own words, and run
 scored again by the checks as they are now, in a second or two, with no
 Foundry and no key. Its output says it is a re-score and what the run first
 said; keep those files, not hand-corrected ones. It needs the run's whole
-folder (`observer.json`, `requests.json`), which is not committed: re-score
-before the folder goes. Do not buy the run again to learn what the corrected
-check says of it.
+folder — `observer.json`, which a kept run keeps since issue #410, and
+`actions.json`, `requests.json`, `review-data.json` and `beats.json`, which
+it does not: re-score before the folder goes. A run that played a variant is
+re-scored under that variant as it is now (`lib/variants.mjs`). Do not buy
+the run again to learn what the corrected check says of it.
+
+**A kept run whose whole folder is gone keeps the score it was given.** When a
+check or the charter's scoring changes after that, three things hold (issue
+#410, change 4 — the ledger's whole-fact rule was the case):
+
+- its `run.json` and `scorecard.md` are not edited — `rescore.mjs` exits 1 on
+  a kept folder, and a score written by hand is not the scorer's. They say
+  what the rule of the run's day said;
+- its `replay.json`'s `charter.facts` are brought up to the charter as it is
+  now, by fact id, so a replay of it scores by today's rule — the guards in
+  each round's test require it (`RUN.charter.facts` equals the charter's);
+  nothing else in the file is touched (each kept `replay.json` is
+  `JSON.stringify(value, null, 2)` and a newline, so parsing it, replacing
+  each fact by its id and writing it back changes those lines alone — check
+  the diff says so);
+- what today's rule says of it is read from what it does keep: the prose
+  scorecard's "Probe answers" column and list (`lib/proseScore.mjs`
+  `probeAnswersOf`) score each probe's recorded answer against the whole
+  fact, for every kept round at once. Say in the change's own row which kept
+  verdicts it turns, each read and judged right or wrong.
 
 A rehearsal or a replay does not need a review.
 
@@ -1306,7 +1535,10 @@ new check there, pure and tested, before it is run — and
 question told apart from every other, none naming what it asks about, every
 beat scripted in the rehearsal. A check that concerns the cast's connection
 finds it by the name the charter made it under and follows it by its card's
-id (`castConnection`): the charter renames it in beat 18.
+id (`castConnection`): the charter renames it in beat 18. **A charter played
+another way is a variant, not a second file**: a patch in
+`charters/<name>.variants.json`, composed over the charter when it is loaded
+(above, "The long haul's variants") — never a copy of its beats.
 
 **A charter's player stays in the fiction** (decisions.md → "A player is
 never made to name a move"; `tests/unit/exploreFictionOnlyPlayer.test.js`
@@ -1484,8 +1716,9 @@ next number.
 
 ### The prose scorecard: every kept long haul by one rule (issue #410, change 4)
 
-A run's class, its mechanics checks and its ledger read cards, sheets and keywords. None reads a
-sentence of narration: rounds 7, 8, 12 and 13 are "pass" with faults a player would meet. The
+A run's class, its mechanics checks and its ledger read cards, sheets and words looked for. None
+reads a sentence of narration as a reader does: rounds 7, 8, 12 and 13 are `walked` ("pass", as
+the class was named when they were kept) with faults a player would meet. The
 prose scorecard counts what the table read, from a kept run's `replay.json` and `transcript.md`
 alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.mjs`).
 
@@ -1500,25 +1733,44 @@ alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.
   the reviewer.
 - **Read by hand each round, counted by nothing:** whether an oracle's "yes" is shown again,
   whether a vow's culprit was met before the reveal, whether an X-Card's removed image returns.
-- **"Pass" is not a verdict on the prose.** It says the charter was walked, the arithmetic was
-  right and no ledger keyword went missing.
+- **Its "Probe answers" column is the ledger's answers by one rule.** Each probe a run asked, its
+  recorded answer scored against the whole fact as the charter has it now — whole, in part, none
+  or refused (`probeAnswersOf`, by the ledger's own `heldParts` and `refusalsIn`) — with each
+  answer that is not the whole fact listed under the table in its own words. A kept run's own
+  ledger was scored by the rule of its day and cannot be scored again; compare rounds here, not
+  by their `run.json`. It reads the answer alone: not what was stored, what a prompt carried, or
+  what a helper wrote.
+- **`walked` is not a verdict on the prose.** It says the charter was walked, the arithmetic was
+  right and no fact was lost, refused or half-answered. The class was named "pass" until it was
+  renamed for that (`lib/runClass.mjs`).
 
 ### The rule inventory: what holds each kind of line (issue #410, change 1)
 
-A narration is given lines of 38 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
-17 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
+A narration is given lines of 34 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
+17 of them; the other 17 are told to the narrator and read by a judge that only logs, or by nothing.
+Of those 17, 1 is read by another kind's check, 10 are the only place their request says a fact, 3
+are kept on a measure ([outcome], [offer], [made]) and 3 were sent in no kept run. No kind is left
+that only says again what its request says elsewhere: each of the six that did was measured, and
+kept or cut.
 The inventory is one row a kind (`test/ci/playwright/rules/inventory.json`, read with the code and
 the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-inventory.md`).
+A kind cut on a measure has no row and is gone from the code. It is listed under the inventory's
+`cut` (`lib/ruleInventory.mjs` `cutRows`) with the list it was on, how often the kept runs sent it,
+the breaches labelled, its measures and what they showed, and the table prints it under "Kinds cut
+on a measure". [scene], [place], [oracle] and [dice] are the four (2026-12-01; `measures/scene-line`,
+`place-line`, `oracle-line`, `oracle-against-scene`, `dice-line`, `dice-contradicted`).
 
 - **Write it again whenever a long haul is kept, or a kind is added or changes class:**
   `node test/ci/playwright/rule-inventory.mjs --write` (no Foundry, no key).
   `tests/unit/ruleInventory.test.js` fails for a kind with no row, a row the code no longer agrees
-  with, and a stale table.
+  with, a stale table, a kind left "restated", and a cut kind that is still in the code, still has
+  a row, or names a measure not kept with its `reading.md`.
 - **A new kind of line arrives with its row.** Either a check in code reads it, or the row says
   which it is: read by another kind's check, the only place its request says a fact, a fact said
   again with an instruction, reached by no kept run, or kept on a measure (`measured`: the row
   names a folder of `measures/` whose arms ask kept requests with and without the line, and whose
-  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first).
+  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first, and [outcome] and
+  [offer] are kept the same way, `measures/outcome-line`, `offer-work`).
 - **A check may act only once it is measured** (issue #399 D7: ten flags or more, nine in ten
   right). Count the flags over every kept narration and read each one; say the count in the
   check's comment and pin it in a test. A word list that cannot clear the bar is not built: its
@@ -1526,7 +1778,9 @@ the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-invent
   sentences, all the character's) and none of [foe], [fight], [state] or a Repair's narration did.
 - **A line that restates a fact owes a measure** (issue #410 D2): kept requests asked with and
   without it, fifteen askings each, the replies read; it is cut if the fault rate does not move.
-  A line that is the only carrier of its fact is not cut: the narrator needs the fact.
+  A line that is the only carrier of its fact is not cut: the narrator needs the fact. A cut
+  kind leaves `OBLIGATION_KINDS` and the inventory's `kinds` and is added to `cut` with its
+  measures; the test holds the three together.
 - **A kind that leaves the judge for a check in code** loses its judge sentence and its trip
   words in the same commit, and is scored on the labelled set by `lib/judges.mjs` `codeScore`
   with no call. No run is bought only for that: until the next live measure of each, the two
@@ -1592,9 +1846,10 @@ measure).
      contact into a person (a90) were each in a cold read and in no review.
   2. **Every cold-read point, answered or listed as open** — one row a point of `cold-read.md`:
      a known-issues row, "not a fault" with the reason, or "open". None is dropped.
-  3. **The run's class said for what it is.** "Pass" means the charter was walked and the
+  3. **The run's class said for what it is.** `walked` means the charter was walked and the
      arithmetic was right. It reads no sentence of narration: the prose is the scorecard's
-     (`node test/ci/playwright/prose-score.mjs`) and the reader's.
+     (`node test/ci/playwright/prose-score.mjs`) and the reader's. A review never writes "pass"
+     of a run; a kept run's "pass" is read as `walked`.
 - **A kept run keeps its requests' system prompts**, each section's text once: the recording's
   `systemSections` (by hash) and each exchange's `system` (its sections' ids, in order) —
   `lib/claude.mjs splitSections`, `sectionId`, `systemPromptOf`. A replay kept a call's user turn

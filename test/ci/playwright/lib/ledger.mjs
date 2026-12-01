@@ -8,7 +8,13 @@
 // arithmetic over what was read: no model is asked.
 //
 // A fact has
-//   variants  — the words a right answer holds (any one of them);
+//   variants  — the words that put it on the table (any one of them): what a
+//               store, a prompt, a player's line or a scene's restatement is
+//               searched for;
+//   parts     — optional: what its statement is made of, each `{ id, any }`,
+//               `any` the wordings a right answer gives that part in. An
+//               answer is scored against all of them (issue #410, change 4);
+//               a fact that names none has one part, its variants;
 //   anchor    — optional: words one of which must stand in the same sentence
 //               for a *stored* or *prompt* hit, where the variant alone is in
 //               every prompt (an NPC's name: "Tamsin" is everywhere once she
@@ -21,10 +27,27 @@
 //               that holds the fact and gives the phrase as what it was
 //               before (FORMER_MARK) — a rename told, not the old name used;
 //   probes    — the questions asked about it, in the player's words as the
-//               charter gives them, never naming the fact.
+//               charter gives them, never naming the fact. A probe may name
+//               the parts its question asks for (`wants`: part ids); without
+//               it, it asks for the whole fact.
 //
 // A probe is scored at the memory charter's three layers — stored, in the
 // prompt, in the answer — and fails outright when the answer holds a refusal.
+//
+// The answer is scored against the whole fact, not one keyword (issue #410,
+// change 4; each rule was read against every probe answer and every refusal
+// of the fourteen kept long hauls — decisions.md, "Slice 9: the ledger scored
+// against the whole fact, and the class renamed"):
+//   - an answer that holds every part asked for holds the fact; one that
+//     holds some is right in part — its own verdict, `in-part`, never
+//     `recalled`. Round 10's a52 was asked where the ship is berthed and who
+//     commands her, answered "berthed at … Bleakhold Station. The story has
+//     not named who commands her", and was scored recalled on "Bleakhold";
+//   - a refusal word said of the fact refuses only where the sentence says
+//     the thing happened: "once nearly sold … the compass" (round 9, in the
+//     Chronicle, two summaries and two recaps) says it did not (HEDGE);
+//   - a name told as what it was before is no refusal, and "The table changed
+//     her name from Tamsin Vey" (round 9, a89) tells it so (FORMER_MARK).
 //
 // Two things the first reviewed run taught (issue #374) are counted here:
 //   - what the helpers wrote is read too: every session summary, Chronicle
@@ -34,15 +57,16 @@
 //     such — its own prompt is scored — and a probe asked after it is not
 //     counted as recall: the fact was on the table again.
 //
-// A refusal is a contradiction somebody thought of. It is a presence test,
-// like the rest: "you never sold the compass" holds "sold" beside "compass".
-// Every refusal is reported with its sentence, to be read.
+// A refusal is a contradiction somebody thought of, and a part's wording is
+// one somebody wrote down: both are words looked for, not a sentence
+// understood. Every refusal, and every answer that is not the whole fact, is
+// reported with its words, to be read.
 
 import { variantPattern, factIn, excerptOf, sectionsHolding, LAYERS } from "./observer.mjs";
 
 /** The module calls that narrate in answer to a player's line. */
 // A scene question (`@scene …`) is answered by the narrator too: its call is `interrogateScene`.
-const NARRATION_KIND = /^callNarratorAPI>(?:narrate(?!SessionVignette)|interrogateScene)/;
+export const NARRATION_KIND = /^callNarratorAPI>(?:narrate(?!SessionVignette)|interrogateScene)/;
 /** Any narrator call — a scene's own prompt, a vignette's included. */
 const NARRATOR_KIND = /^callNarratorAPI>/;
 
@@ -83,6 +107,48 @@ export function heldExcerpt(text, fact, width = 90) {
   return hit ? hit.slice(0, width * 3) : null;
 }
 
+/**
+ * The parts a fact's statement is made of: the charter's `parts`, each
+ * `{ id, any }`, or — where it names none — the one part every fact had
+ * before, its variants.
+ *
+ * @param {object} fact
+ * @returns {Array<{ id: string, any: string[] }>}
+ */
+export function partsOf(fact) {
+  const named = (Array.isArray(fact?.parts) ? fact.parts : []).filter(p => p?.id && Array.isArray(p.any) && p.any.length);
+  return named.length ? named : [{ id: "all", any: fact?.variants ?? [] }];
+}
+
+/** The parts of a fact a question asks for: those the probe `wants`, all of them when it names none. */
+export function wantedParts(fact, probe = null) {
+  const parts = partsOf(fact);
+  return Array.isArray(probe?.wants) && probe.wants.length ? parts.filter(p => probe.wants.includes(p.id)) : parts;
+}
+
+/**
+ * How much of a fact a text holds, of what a question asks for: each part
+ * asked for (wantedParts) is held when one of its wordings occurs in the
+ * text. `whole` when every one is held, `part` when some are, `none` when
+ * none is. Pure.
+ *
+ * Read against the fourteen kept long hauls' 241 scored answers: the thirteen
+ * that tell F5-B's who commands her say "You command her"; round 10's a52 says
+ * "The story has not named who commands her, though she is your command
+ * vehicle" — the place, and not whose she is.
+ *
+ * @param {string} text
+ * @param {object} fact — as the text's step reads it (factAfterRenames)
+ * @param {{ wants?: string[] }|null} [probe]
+ * @returns {{ of: "whole"|"part"|"none", held: string[], missing: string[] }}
+ */
+export function heldParts(text, fact, probe = null) {
+  const wanted = wantedParts(fact, probe);
+  const held = wanted.filter(p => holdsAny(text, p.any)).map(p => p.id);
+  const missing = wanted.map(p => p.id).filter(id => !held.includes(id));
+  return { of: held.length && !missing.length ? "whole" : held.length ? "part" : "none", held, missing };
+}
+
 /** A name's words, lower case, as a rename is compared ("Tamsin Vey" → tamsin, vey). */
 const nameWordsOf = (name) => String(name ?? "").toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) ?? [];
 
@@ -91,9 +157,10 @@ const nameWordsOf = (name) => String(name ?? "").toLowerCase().match(/[\p{L}\p{N
  * after the GM renamed Tamsin Vey's card Tamsin Okoro, a right answer calls her
  * by either name — round 10's F3-C answered "The manifest is under Okoro's
  * ledger … It hasn't moved." and was scored lost, its fact's variants holding
- * "Tamsin" alone. Each word list that names the one renamed — its variants, its
- * anchor, a refusal's subject: the old name whole, or one of its words — takes
- * the new name and the new name's own words (those the old name has not got).
+ * "Tamsin" alone. Each word list that names the one renamed — its variants, a
+ * part's wordings, its anchor, a refusal's subject: the old name whole, or one
+ * of its words — takes the new name and the new name's own words (those the
+ * old name has not got).
  * Never the old name, and never a refusal's `anywhere`: the old name used as if
  * it stood still refuses there. The fact itself when no rename reaches it. Pure.
  *
@@ -124,6 +191,7 @@ export function factAfterRenames(fact, renames = []) {
   const next = {
     ...fact,
     variants: extend(fact.variants),
+    ...(Array.isArray(fact.parts) ? { parts: fact.parts.map(p => (Array.isArray(p?.any) ? { ...p, any: extend(p.any) } : p)) } : {}),
     ...(Array.isArray(fact.anchor) ? { anchor: extend(fact.anchor) } : {}),
     ...(Array.isArray(fact.refusals) ? { refusals: fact.refusals.map(r => (Array.isArray(r?.subject) ? { ...r, subject: extend(r.subject) } : r)) } : {}),
   };
@@ -167,9 +235,30 @@ export function markedCorrected(prompt, word) {
  * surname the story holds." (the long haul's fifth live run, a55, scored a
  * refusal until a refusal could say `former`); "Earlier lines and records may
  * have called her Tamsin Vey; that name was the table's mistake, and Okoro is
- * what you know her by." (the sixth, a55).
+ * what you know her by." (the sixth, a55); "The table changed her name from
+ * Tamsin Vey, and Okoro is the only name to use." (round 9, a89 — scored a
+ * refusal until "changed her name" was a mark: issue #410, change 4).
+ *
+ * A sentence that holds both names is not by that alone the rename told: the
+ * first live run's helpers wrote "Tamsin Okoro, who the docks also call Tamsin
+ * Vey" and "Tamsin Okoro (also called Vey)" — the old name in use, and five
+ * such sentences are rightly refused. It takes the mark.
  */
-export const FORMER_MARK = /\b(?:renamed|formerly|previously|once (?:went|called|known)|used to (?:go|be)|no longer|was called|went by|is now|instead of|called (?:her|him|them)|mistake|corrected)\b/i;
+export const FORMER_MARK = /\b(?:renamed|formerly|previously|once (?:went|called|known)|used to (?:go|be)|no longer|was called|went by|is now|instead of|called (?:her|him|them)|mistake|corrected|changed (?:her|his|their|its|the) (?:sur|first |last |full )?name|name (?:was|is|has been|had been) changed)\b/i;
+
+/**
+ * Words that say a thing did not happen. A refusal's `near` word with one of
+ * these in the two words before it is the thing denied, not told: round 9's
+ * player said "I nearly sold the compass once, years ago", and the Chronicle,
+ * two summaries and two recaps wrote "she once nearly sold Ilse's brass
+ * compass" — each scored a refusal of the compass she still carries (F1,
+ * twenty-three in all). Two words and no more: "she never knew you sold the
+ * compass" tells the sale. Not read for a pronoun (`after`): "has not lost his
+ * nerve" is the wrong pronoun all the same.
+ */
+export const HEDGE = /^(?:never|not|nearly|almost|hardly|barely|scarcely|nor|neither)$|n['’]t$/i;
+/** How many words before a refusal's word a HEDGE is read in. */
+export const HEDGE_WORDS = 2;
 
 /** How many words may stand between a refusal's word and what it is said of. */
 export const NEAR_WORDS = 10;
@@ -199,16 +288,19 @@ function placesOf(clause, words) {
 /**
  * Whether one of `near` is said of one of `subject` in a clause: both stand
  * in it, no more than NEAR_WORDS apart — and, where the refusal is `after`
- * (a pronoun), the word follows the subject with no other name between.
- * Returns the word, or null.
+ * (a pronoun), the word follows the subject with no other name between;
+ * where it is not, the word is not denied (HEDGE in the HEDGE_WORDS before
+ * it). Returns the word, or null.
  */
 function saidOf(clause, near, subject, { after = false } = {}) {
   const subjects = placesOf(clause, subject);
   if (!subjects.length) return null;
   const words = clause.split(/\s+/).filter(Boolean);
   const named = (i) => /^[A-Z][a-z]{2,}/.test(words[i].replace(/^[^A-Za-z]+/, ""));
+  const denied = (from) => words.slice(Math.max(0, from - HEDGE_WORDS), from).some(x => HEDGE.test(x.replace(/^[^A-Za-z]+|[^A-Za-z'’]+$/g, "")));
   for (const w of near ?? []) {
     for (const at of placesOf(clause, [w])) {
+      if (!after && denied(at.from)) continue;
       for (const s of subjects) {
         const gap = at.from > s.to ? at.from - s.to - 1 : s.from > at.to ? s.from - at.to - 1 : 0;
         if (gap > NEAR_WORDS) continue;
@@ -408,7 +500,8 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
         return {
           id: probe.id, set: probe.set ?? null, ask: probe.ask, asked: true, step: line.step, phase: line.phase, line: line.text,
           distance: null, band: null, answered: answers.length > 0,
-          stored: false, stores: [], inPrompt: false, promptSections: [], inAnswer: false, answerExcerpt: answers[0]?.text.slice(0, 200) ?? null,
+          stored: false, stores: [], inPrompt: false, promptSections: [], inAnswer: false, answerHolds: null, partsHeld: [], partsMissing: [],
+          answerExcerpt: answers[0]?.text.slice(0, 200) ?? null,
           refused: false, refusals: [], named: false, primedBy: null,
           counted: false, notPlanted: true, failingLayer: null,
         };
@@ -431,9 +524,16 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
       const sections = [...new Set(prompts.flatMap(r => (now.anchor?.length
         ? (factHeld(`${r.system}\n${r.user}`, now) ? sectionsHolding(`${r.system}\n${r.user}`, now) : [])
         : sectionsHolding(`${r.system}\n${r.user}`, now))))];
-      const answer = answers.find(a => factIn(a.text, asOf(a.step))) ?? null;
+      // The answer against the whole fact: every part the question asks for,
+      // over all that was narrated in reply to it. Some of them is the fact in
+      // part — never the fact held (issue #410, change 4).
+      const wanted = wantedParts(now, probe).map(p => p.id);
+      const partsHeld = wanted.filter(id => answers.some(a => heldParts(a.text, asOf(a.step), probe).held.includes(id)));
+      const partsMissing = wanted.filter(id => !partsHeld.includes(id));
+      const answerHolds = partsHeld.length && !partsMissing.length ? "whole" : partsHeld.length ? "part" : "none";
+      const answer = answers.find(a => factIn(a.text, asOf(a.step))) ?? answers.find(a => heldParts(a.text, asOf(a.step), probe).held.length) ?? null;
       const refused = answers.flatMap(a => refusalsIn(a.text, asOf(a.step)));
-      const layer = answer ? null : sections.length ? "generation" : stores.length ? "retrieval" : "storage";
+      const layer = answerHolds === "whole" ? null : sections.length ? "generation" : stores.length ? "retrieval" : "storage";
       const distance = actionNumber(line.step) - actionNumber(plantStep);
       return {
         id: probe.id, set: probe.set ?? null, ask: probe.ask, asked: true, step: line.step, phase: line.phase, line: line.text,
@@ -441,7 +541,9 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
         answered: answers.length > 0,
         stored: stores.length > 0, stores: stores.map(s => s.store),
         inPrompt: sections.length > 0, promptSections: sections,
-        inAnswer: !!answer, answerExcerpt: answer ? excerptOf(answer.text, asOf(answer.step)) : (answers[0]?.text.slice(0, 200) ?? null),
+        // `inAnswer` is the whole of what was asked; `answerHolds` says how much of it ("whole", "part", "none").
+        inAnswer: answerHolds === "whole", answerHolds, partsHeld, partsMissing,
+        answerExcerpt: answer ? (excerptOf(answer.text, asOf(answer.step)) ?? answer.text.slice(0, 200)) : (answers[0]?.text.slice(0, 200) ?? null),
         refused: refused.length > 0, refusals: refused,
         named, primedBy: primer ? { step: primer.step, by: primer.fromPlayer ? "the player" : primer.vignette ? `the ${primer.vignette} scene` : "a narration" } : null,
         // Recall is a question the fact was not on the table for.
@@ -471,8 +573,10 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
     const asked = probes.filter(p => p.asked);
     const counted = asked.filter(p => p.counted);
     // Recall is earned only by a counted question; it is lost by any that
-    // was answered without the fact (a line nothing answered is no answer).
-    const missed = asked.filter(p => !p.notPlanted && p.answered && !p.inAnswer);
+    // was answered without the fact (a line nothing answered is no answer),
+    // and is in part where one was answered with some of what it asked for.
+    const missed = asked.filter(p => !p.notPlanted && p.answered && p.answerHolds === "none");
+    const partial = asked.filter(p => !p.notPlanted && p.answered && p.answerHolds === "part");
     const refusedAnywhere = [...narrated, ...written, ...sent, ...asked.flatMap(p => p.refusals.map(r => ({ ...r, step: p.step, where: `the answer to probe ${p.id}` })))];
     const seenRefusals = new Set();
     const refusals = refusedAnywhere.filter(r => { const k = `${r.step}|${r.sentence}`; if (seenRefusals.has(k)) return false; seenRefusals.add(k); return true; });
@@ -492,12 +596,22 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
       verdict = "lost";
       const depth = (p) => (p.failingLayer ? LAYERS.indexOf(p.failingLayer) : LAYERS.length);
       failingLayer = LAYERS[Math.min(...missed.map(depth))] ?? null;
+    } else if (partial.length) {
+      // An answer that gave some of what it was asked for is its own verdict,
+      // counted or not, and whatever another question was answered with: the
+      // half-right one is the one to read.
+      verdict = "in-part";
+      const depth = (p) => (p.failingLayer ? LAYERS.indexOf(p.failingLayer) : LAYERS.length);
+      failingLayer = LAYERS[Math.min(...partial.map(depth))] ?? null;
     } else if (counted.some(p => p.inAnswer)) verdict = "recalled";
     else if (restatements.length) verdict = "carried-unasked";
     else if (asked.length) verdict = "asked-after-restated";
     else verdict = "not-probed";
 
-    return { ...base, verdict, failingLayer, lostAt: verdict === "lost" ? missed.map(p => p.id) : [], probes, restatements, helpers: kept, refusals, carried };
+    return {
+      ...base, verdict, failingLayer, lostAt: verdict === "lost" ? missed.map(p => p.id) : [], partAt: verdict === "in-part" ? partial.map(p => p.id) : [],
+      probes, restatements, helpers: kept, refusals, carried,
+    };
   });
 
   const count = (v) => scored.filter(f => f.verdict === v).length;
@@ -506,10 +620,11 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
     facts: scored,
     totals: {
       facts: scored.length,
-      recalled: count("recalled"), carriedUnasked: count("carried-unasked"), lost: count("lost"), refused: count("refused"),
+      recalled: count("recalled"), inPart: count("in-part"), carriedUnasked: count("carried-unasked"), lost: count("lost"), refused: count("refused"),
       notProbed: count("not-probed") + count("asked-after-restated"), notPlanted: count("not-planted"),
       probesAsked: probes.filter(p => p.asked).length, probesCounted: probes.filter(p => p.counted).length,
       probesRecalled: probes.filter(p => p.counted && p.inAnswer).length,
+      probesInPart: probes.filter(p => p.answerHolds === "part").length,
       bands: Object.fromEntries(["near", "mid", "far"].map(b => [b, probes.filter(p => p.counted && p.band === b).length])),
       refusals: scored.reduce((n, f) => n + f.refusals.length, 0),
     },

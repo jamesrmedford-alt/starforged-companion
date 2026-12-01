@@ -764,7 +764,17 @@ severed NPC as friendly cast); CHARACTER STATE shows each bond's
 progress and its rank by name (`readConnections` maps the vendor's numeric
 rank through `rankName` — issue #321 U62), a forged one as "bonded" (the
 Item's `completed`, issue #342 Z57 — it read "fulfilled", a vow's word), and a severed one apart, under
-"Connections lost" (`readConnections`' `lost` — issue #330 D10). The pacing
+"Connections lost" (`readConnections`' `lost` — issue #330 D10). The rank is
+said for what it is, the standing first: `Connections: Tamsin Okoro (bonded;
+the relationship track's rank is dangerous (how long the tie takes to build,
+not what the person is like))`, and the entity card's line is `Rank of the
+relationship's track: dangerous (how long the tie takes to build, not what
+the person is like)` — one wording, `moves/situation.js connectionRankSaid`,
+read by `narratorPrompt.js buildCharacterBlock` and the card's field table
+(`formatEntityCard`, so both card writers). They read `(dangerous, bonded)`
+and `Rank: dangerous` until issue #410 D5, and `@scene` answers took the
+rank for the person's nature in 14 of 45 askings; in the words written now,
+1 of 45 (BOND-DOWNPLAYED-IN-AN-ANSWER, `test/ci/playwright/measures/bond-rank`). The pacing
 classifier and the move interpreter read the same mirror for the speaker alone
 — the Connections line of their SITUATION block (`moves/situation.js`:
 `- Connections: "Kael Dros" (dangerous, relationship 4 of 10 boxes); "Sable"
