@@ -85,7 +85,7 @@ import { getCreature }    from '../entities/creature.js';
 import { buildCampaignTruthsBlock } from '../system/campaignTruths.js';
 import { getTruth } from '../truths/generator.js';
 import { getChronicleEntries } from '../character/chronicle.js';
-import { campaignRecapSourceOf, citedRecap, recapText, recapReplyAgain, recapLastingUntold } from '../record/recapView.js';
+import { campaignRecapSourceOf, citedRecap, recapText, recapReplyAgain, recapLastingUntold, spendToldDoneNote, spendAsRecorded } from '../record/recapView.js';
 import {
   summaryState, summarySourceThrough, sessionSummaryText, summariesOwed,
   SESSION_SUMMARY_SYSTEM_PROMPT, sessionSummaryUserMessage, summaryLastingUntold, summaryReplyAgain,
@@ -3933,10 +3933,15 @@ export async function getCampaignRecap(campaignState, options = {}) {
     let cited = citedRecap(await ask(userMessage), source);
     if (!cited.ok) {
       cited = citedRecap(await ask(`${userMessage}\n\n${recapReplyAgain()}`), source);
-    } else if (cited.missing.length) {
-      const again = citedRecap(await ask(`${userMessage}\n\n${recapLastingUntold(cited.missing)}`), source);
+    } else if (cited.missing.length || cited.toldDone.length) {
+      // One asking again, for a lasting beat left untold and for work told
+      // done whose points are unspent (issue #410, the Repair pilot).
+      const notes = [cited.missing.length ? recapLastingUntold(cited.missing) : '', cited.toldDone.length ? spendToldDoneNote(cited.toldDone, source) : ''];
+      const again = citedRecap(await ask(`${userMessage}\n\n${notes.filter(Boolean).join('\n\n')}`), source);
       if (again.ok && again.paragraphs.length) cited = again;
     }
+    // A sentence that still tells it done is the record's own line.
+    cited = spendAsRecorded(cited, source);
     // Fail-open: the recap that stood stays — while it is still current.
     if (!cited.ok || !cited.paragraphs.length) return isRecapCacheCurrent(cache, source) ? cache.text : '';
     const text = recapText(cited.paragraphs, source);
@@ -4074,10 +4079,17 @@ export async function getRollingSessionSummary(campaignState, options = {}) {
     cited = citedRecap(await ask(message), source);
     if (!cited.ok) {
       cited = citedRecap(await ask(`${message}\n\n${summaryReplyAgain()}`), source);
-    } else if (cited.missing.length) {
-      const again = citedRecap(await ask(`${message}\n\n${summaryLastingUntold(cited.missing)}`), source);
+    } else if (cited.missing.length || cited.toldDone.length) {
+      // One asking again, for a lasting beat left untold and for work told
+      // done whose points are unspent (issue #410, the Repair pilot: round
+      // 13's summary told "the patch held and the amber board came back to
+      // light" from a beat whose line read "its repair points still to spend").
+      const notes = [cited.missing.length ? summaryLastingUntold(cited.missing) : '', cited.toldDone.length ? spendToldDoneNote(cited.toldDone, source) : ''];
+      const again = citedRecap(await ask(`${message}\n\n${notes.filter(Boolean).join('\n\n')}`), source);
       if (again.ok && again.paragraphs.length) cited = again;
     }
+    // A sentence that still tells it done is the record's own line.
+    cited = spendAsRecorded(cited, source);
   } catch (err) {
     console.warn(`${MODULE_ID} | narrator: the session summary could not be made:`, err?.message ?? err);
     return shown;

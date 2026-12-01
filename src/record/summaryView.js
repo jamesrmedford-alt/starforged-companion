@@ -49,7 +49,7 @@
 
 import { readRecord, recordHash, recordStamp } from './read.js';
 import { recordSource } from './pages.js';
-import { beatFacts } from './recapView.js';
+import { beatFacts, spendOwedOf } from './recapView.js';
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const quote = (s) => `“${clean(s)}”`;
@@ -112,15 +112,16 @@ function shipLinesOf(session) {
  * The summary's source for one session's read. Pure.
  *
  * @param {Object|null} session — one of readRecord's sessions
- * @returns {{ text: string, ids: string[], lasting: string[], hash: string, empty: boolean, through: number }}
- *   `ids`: the beat numbers a sentence may cite; `empty`: no beat to tell
+ * @returns {{ text: string, ids: string[], lasting: string[], unspent: Object<string, { moveId: string, line: string }>, hash: string, empty: boolean, through: number }}
+ *   `ids`: the beat numbers a sentence may cite; `unspent`: the beats whose hit still waits on a spend; `empty`: no beat to tell
  */
 export function summarySource(session) {
-  if (!session || session.legacy) return { text: '', ids: [], lasting: [], hash: recordHash(''), empty: true, through: -1 };
+  if (!session || session.legacy) return { text: '', ids: [], lasting: [], unspent: {}, hash: recordHash(''), empty: true, through: -1 };
   const told = [];
   const asked = [];
   const ids = [];
   const lasting = [];
+  const unspent = {};
   let n = 0;
   for (const beat of session.beats ?? []) {
     if (beat.kind === 'cutaway') continue;
@@ -140,6 +141,9 @@ export function summarySource(session) {
     const id = String(n);
     ids.push(id);
     if (beat.lasting) lasting.push(id);
+    // A hit whose points are not spent: a sentence that cites it may not tell the work done (recapView.js citedRecap).
+    const owed = spendOwedOf(beat);
+    if (owed) unspent[id] = owed;
     const telling = toldAs(beat);
     told.push(`[${id}] ${facts}${telling ? `\nTOLD AS: ${quote(telling)}` : ''}`);
   }
@@ -162,7 +166,7 @@ export function summarySource(session) {
   const letGo = (session.letGo ?? []).map(clean).filter(Boolean);
   if (letGo.length) out.push(`## LET GO — the narration posed these; play never took them up\n\n${letGo.map(t => `- ${quote(t)}`).join('\n')}`);
   const text = out.join('\n\n');
-  return { text, ids, lasting, hash: recordHash(text), empty: !ids.length && !earlier, through: session.through ?? -1 };
+  return { text, ids, lasting, unspent, hash: recordHash(text), empty: !ids.length && !earlier, through: session.through ?? -1 };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

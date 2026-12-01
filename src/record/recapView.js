@@ -43,7 +43,7 @@
 
 import { binds } from '../factContinuity/provenance.js';
 import { readRecord, recordHash } from './read.js';
-import { didText, changeText, moveText, OWN_WORDS } from './phrasing.js';
+import { didText, changeText, moveText, OWN_WORDS, waitsOnSpend, tellsSpendDone } from './phrasing.js';
 import { writeNewNames } from '../factContinuity/nameChanges.js';
 
 const MODULE_ID = 'starforged-companion';
@@ -62,6 +62,23 @@ const quote = (s) => `“${clean(s)}”`;
 function subjectText(subject) {
   if (!subject || typeof subject !== 'object') return '';
   return clean(subject.text ?? subject.name ?? '');
+}
+
+/**
+ * What a beat's move still owes a spend, for the views that retell it: null,
+ * or the move and the record's own line for it — "Mira Kestrel — Repair
+ * (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points
+ * still to spend." A summary's or a recap's sentence that cites the beat and
+ * tells the work done is sent back once, and then replaced by this line
+ * (issue #410, the Repair pilot). Pure.
+ *
+ * @param {Object} beat — one of readRecord's beats
+ * @returns {{ moveId: string, line: string }|null}
+ */
+export function spendOwedOf(beat) {
+  if (!waitsOnSpend(beat?.move)) return null;
+  const who = clean(beat.who?.name);
+  return { moveId: beat.move.moveId, line: `${who ? `${who} — ` : ''}${moveText(beat.move)}.` };
 }
 
 /**
@@ -139,6 +156,7 @@ export function recapSource({ read, standing = [], notes = [], earlier = [], cur
     .filter(s => !s.legacy && !(sessionStart && currentSessionId && s.sessionId === currentSessionId));
   const ids = [];
   const lasting = [];
+  const unspent = {};
   const blocks = [];
 
   sessions.forEach((session, i) => {
@@ -157,7 +175,7 @@ export function recapSource({ read, standing = [], notes = [], earlier = [], cur
       const place = placeOfBeat(beat, session.scenes);
       const at = place && place !== lastPlace ? `at ${place} — ` : '';
       if (place) lastPlace = place;
-      lines.push({ id, text: `[${id}] ${at}${facts}`, lasting: !!beat.lasting });
+      lines.push({ id, text: `[${id}] ${at}${facts}`, lasting: !!beat.lasting, unspent: spendOwedOf(beat) });
     });
     if (!newest && lines.length > TURNING_POINTS_PER_SESSION) lines = lines.slice(-TURNING_POINTS_PER_SESSION);
     // A strike as struck, a name changed since beside it (read.js).
@@ -189,6 +207,7 @@ export function recapSource({ read, standing = [], notes = [], earlier = [], cur
     for (const l of block.lines) {
       ids.push(l.id);
       if (l.lasting) lasting.push(l.id);
+      if (l.unspent) unspent[l.id] = l.unspent;
     }
   }
   if (record.length) {
@@ -232,7 +251,7 @@ export function recapSource({ read, standing = [], notes = [], earlier = [], cur
   // A campaign's first session has no session before it, however many beats
   // it has played — the vow sworn in Begin is its own first beat.
   const before = earlier.length > 0 || sessions.some(s => s.sessionId !== currentSessionId && s.beats.length > 0);
-  return { text, ids, lasting, hash: recordHash(text), empty, before, earlierTexts };
+  return { text, ids, lasting, unspent, hash: recordHash(text), empty, before, earlierTexts };
 }
 
 /** The JSON a reply holds — the object or the list — or null. */
@@ -265,7 +284,7 @@ export function citedRecap(reply, source) {
   const raw = Array.isArray(json?.paragraphs) ? json.paragraphs
     : Array.isArray(json) ? [json]
       : null;
-  if (!raw) return { ok: false, paragraphs: [], dropped: 0, missing: [...(source?.lasting ?? [])] };
+  if (!raw) return { ok: false, paragraphs: [], dropped: 0, missing: [...(source?.lasting ?? [])], toldDone: [] };
   const sent = new Set(source?.ids ?? []);
   let dropped = 0;
   const paragraphs = [];
@@ -281,7 +300,58 @@ export function citedRecap(reply, source) {
   }
   const cited = new Set(paragraphs.flat().flatMap(s => s.because));
   const missing = (source?.lasting ?? []).filter(id => !cited.has(id));
-  return { ok: true, paragraphs, dropped, missing };
+  return { ok: true, paragraphs, dropped, missing, toldDone: spendToldDoneIn(paragraphs, source) };
+}
+
+/**
+ * The sentences that cite a beat whose hit still waits on its spend and tell
+ * its work done: each with the beat's id. Pure.
+ *
+ * @param {Array<Array<{ text: string, because: string[] }>>} paragraphs
+ * @param {{ unspent?: Object<string, { moveId: string, line: string }> }} source
+ * @returns {Array<{ id: string, text: string }>}
+ */
+function spendToldDoneIn(paragraphs, source) {
+  const owed = source?.unspent ?? {};
+  const out = [];
+  for (const s of (paragraphs ?? []).flat()) {
+    const id = s.because.find(b => owed[b] && tellsSpendDone(owed[b].moveId, s.text));
+    if (id) out.push({ id, text: s.text });
+  }
+  return out;
+}
+
+/**
+ * What a reply that told such work done is sent back with, once: the
+ * sentence, and the record's own line for the beat.
+ *
+ * @param {Array<{ id: string, text: string }>} toldDone — citedRecap's
+ * @param {{ unspent?: Object }} source
+ * @returns {string}
+ */
+export function spendToldDoneNote(toldDone, source) {
+  const each = toldDone.map(({ id, text }) => `Your sentence "${text}" tells [${id}] as done. The record says of [${id}]: "${source?.unspent?.[id]?.line ?? ''}"`);
+  return `${each.join(' ')} What that hit gives is not spent yet, so nothing it would buy has happened: the work is begun, not finished. `
+    + 'Write it again, as JSON, telling that beat as work begun and still to finish.';
+}
+
+/**
+ * A cited reply with every sentence that still tells such work done replaced
+ * by the record's own line for its beat — the last word when a reply sent
+ * back says it again. Pure; the reply is not changed in place.
+ *
+ * @param {{ ok: boolean, paragraphs: Array, toldDone?: Array }} cited — citedRecap's
+ * @param {{ unspent?: Object }} source
+ * @returns {Object} cited, with `toldDone` empty
+ */
+export function spendAsRecorded(cited, source) {
+  if (!cited?.ok || !cited.toldDone?.length) return cited;
+  const owed = source?.unspent ?? {};
+  const paragraphs = cited.paragraphs.map(p => p.map((s) => {
+    const id = s.because.find(b => owed[b] && tellsSpendDone(owed[b].moveId, s.text));
+    return id ? { ...s, text: owed[id].line } : s;
+  }));
+  return { ...cited, paragraphs, toldDone: [] };
 }
 
 /**
