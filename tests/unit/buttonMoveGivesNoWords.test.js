@@ -34,7 +34,7 @@ import { scriptClaude, isReaderCall } from '../helpers/faults.js';
 import { CampaignStateSchema } from '../../src/schemas.js';
 import { bondItemFor } from '../helpers/fullStateFixture.js';
 import { obligationsFor, formatObligationsBlock } from '../../src/moves/contracts/obligations.js';
-import { trippedLines } from '../../src/moves/contracts/checks.js';
+import { trippedLines, certainViolations } from '../../src/moves/contracts/checks.js';
 import { buildNarratorUserMessage } from '../../src/narration/narratorPrompt.js';
 
 const CARD_LINE = 'Develop my relationship with Tamsin Okoro.';
@@ -45,12 +45,17 @@ const NARRATION = 'Tamsin sets the pen down and lets the stall go quiet.\n```jso
 describe('a move pressed on a card gives the character no words (issue #388 #10)', () => {
   const RESOLUTION = { moveId: 'develop_your_relationship', outcome: null, loremasterContext: '[MOVE: Develop Your Relationship]' };
 
-  it('its obligations hold NOT SO [unsaid], and a82\'s narration trips it to the judge', () => {
+  it('its obligations hold NOT SO [unsaid], and a82\'s narration breaks it — read in code, by no judge (issue #410)', () => {
     const made = obligationsFor({ mode: 'move', resolution: RESOLUTION, madeLine: true });
     const unsaid = made.find(o => o.kind === 'unsaid');
-    expect(unsaid).toMatchObject({ list: 'NOT SO', judge: expect.stringContaining('The player\'s character ("you") speaks') });
+    expect(unsaid).toMatchObject({ list: 'NOT SO' });
+    expect(unsaid.judge).toBeUndefined();
     expect(formatObligationsBlock(made)).toContain('- [unsaid] No line of the player\'s made this move — it was made from a button or the map.');
-    expect(trippedLines(A82, made).map(o => o.kind)).toContain('unsaid');
+    expect(certainViolations(A82, made).filter(v => v.tag === 'unsaid')).toEqual([expect.objectContaining({
+      quote: 'You tell Tamsin plainly that she is the one person on these docks you would trust with the ship\'s secrets.',
+      note: expect.stringContaining('no line of the player\'s gave them the words'),
+    })]);
+    expect(trippedLines(A82, made).map(o => o.kind)).not.toContain('unsaid');
     // A typed line's move has no such line.
     expect(obligationsFor({ mode: 'move', resolution: RESOLUTION }).map(o => o.kind)).not.toContain('unsaid');
   });
@@ -103,5 +108,28 @@ describe('the card\'s move, end to end', () => {
     expect(narration.userText).toContain('- [unsaid]');
     const [card] = table.cards(f => f.narratorCard && !f.pacedNarrative && typeof f.narrationText === 'string');
     expect(card.flags[MODULE_ID].playerText ?? '').toBe('');
+  }, 30_000);
+
+  it('a draft that speaks for the character is asked again, once, and the telling that posts gives them no words (issue #410)', async () => {
+    const SPOKEN = `${A82}\n\`\`\`json\n{"newTruths":[],"stateChanges":[]}\n\`\`\``;
+    scriptClaude(table, { fallback: (call) => (isReaderCall(call) ? '{}' : /## YOUR DRAFT — NOT POSTED/.test(call.userText) ? NARRATION : SPOKEN) });
+    await table.client('gm-1').run(() => globalThis.ChatMessage.create({
+      content: CARD_LINE, speaker: { actor: 'pc-mira', alias: 'Mira Kestrel' },
+      flags: { [MODULE_ID]: { bypassPacing: true, forcedMoveId: 'develop_your_relationship', deferWhileBusy: true, madeLine: true,
+        forcedMoveTarget: 'Tamsin Okoro', forcedMoveTargetId: 'npc-tamsin' } },
+    }));
+    await table.settle(); await table.drain();
+
+    const tellings = table.claude.calls.filter(c => /## THE MOVE — made from a button or the map/.test(c.userText));
+    expect(tellings, 'the first asking, and one asking again').toHaveLength(2);
+    expect(tellings[1].userText).toContain('## YOUR DRAFT — NOT POSTED');
+    expect(tellings[1].userText).toContain('- [unsaid] No line of the player\'s made this move');
+    expect(tellings[1].userText).toContain('(it says: "You tell Tamsin plainly that she is the one person on these docks you would trust with the ship\'s secrets.")');
+    expect(tellings[1].userText).toContain('the character speaks here, and no line of the player\'s gave them the words');
+    // No judge is asked about it: the check is the code's.
+    expect(table.claude.calls.filter(c => /^You check a short piece of game narration/.test(c.system ?? '') && /unsaid|The player's character \("you"\) speaks/.test(c.userText))).toEqual([]);
+    const [card] = table.cards(f => f.narratorCard && !f.pacedNarrative && typeof f.narrationText === 'string');
+    expect(card.flags[MODULE_ID].narrationText).toBe('Tamsin sets the pen down and lets the stall go quiet.');
+    expect(card.flags[MODULE_ID].narrationText).not.toContain('You tell Tamsin');
   }, 30_000);
 });

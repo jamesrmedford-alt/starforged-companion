@@ -1482,6 +1482,90 @@ next number.
   round (`situations/reports/`); depth 3 is read again from the suite's evidence with the list as
   it is now, and a known fault is said as the run showed it — there, or not shown in this run.
 
+### The prose scorecard: every kept long haul by one rule (issue #410, change 4)
+
+A run's class, its mechanics checks and its ledger read cards, sheets and keywords. None reads a
+sentence of narration: rounds 7, 8, 12 and 13 are "pass" with faults a player would meet. The
+prose scorecard counts what the table read, from a kept run's `replay.json` and `transcript.md`
+alone, so every kept round has the same row (`test/ci/playwright/lib/proseScore.mjs`).
+
+- **Write it again whenever a long haul is kept:** `node test/ci/playwright/prose-score.mjs --write`
+  (no Foundry, no key). `tests/unit/proseScore.test.js` fails while
+  `explorations/prose-scorecard.md` is not what the command writes.
+- **A review opens with its run's row, beside the rows before it.** A figure is a count to start
+  reading from: the review reads the steps it lists.
+- **A new measure is held to a hand reading before it is kept.** Each measure there was checked
+  against issue #410's reading of rounds 6 to 13, and the test pins that reading. A rule that
+  cannot match the reading stays a lead, said so in its column ("no word shared"), or is left to
+  the reviewer.
+- **Read by hand each round, counted by nothing:** whether an oracle's "yes" is shown again,
+  whether a vow's culprit was met before the reveal, whether an X-Card's removed image returns.
+- **"Pass" is not a verdict on the prose.** It says the charter was walked, the arithmetic was
+  right and no ledger keyword went missing.
+
+### The rule inventory: what holds each kind of line (issue #410, change 1)
+
+A narration is given lines of 38 kinds (`obligations.js` `OBLIGATION_KINDS`). A check in code reads
+17 of them; the others are told to the narrator and read by a judge that only logs, or by nothing.
+The inventory is one row a kind (`test/ci/playwright/rules/inventory.json`, read with the code and
+the kept runs by `lib/ruleInventory.mjs`; the table is `explorations/rule-inventory.md`).
+
+- **Write it again whenever a long haul is kept, or a kind is added or changes class:**
+  `node test/ci/playwright/rule-inventory.mjs --write` (no Foundry, no key).
+  `tests/unit/ruleInventory.test.js` fails for a kind with no row, a row the code no longer agrees
+  with, and a stale table.
+- **A new kind of line arrives with its row.** Either a check in code reads it, or the row says
+  which it is: read by another kind's check, the only place its request says a fact, a fact said
+  again with an instruction, reached by no kept run, or kept on a measure (`measured`: the row
+  names a folder of `measures/` whose arms ask kept requests with and without the line, and whose
+  `reading.md` holds the hand reading — issue #410 D2; TELL [made] is the first).
+- **A check may act only once it is measured** (issue #399 D7: ten flags or more, nine in ten
+  right). Count the flags over every kept narration and read each one; say the count in the
+  check's comment and pin it in a test. A word list that cannot clear the bar is not built: its
+  flags go in the row's "a check tried". [unsaid] cleared it as a reader of who speaks (45
+  sentences, all the character's) and none of [foe], [fight], [state] or a Repair's narration did.
+- **A line that restates a fact owes a measure** (issue #410 D2): kept requests asked with and
+  without it, fifteen askings each, the replies read; it is cut if the fault rate does not move.
+  A line that is the only carrier of its fact is not cut: the narrator needs the fact.
+- **A kind that leaves the judge for a check in code** loses its judge sentence and its trip
+  words in the same commit, and is scored on the labelled set by `lib/judges.mjs` `codeScore`
+  with no call. No run is bought only for that: until the next live measure of each, the two
+  replay tests (`tests/unit/judgeMeasure.test.js`, `situationsMeasure.test.js`) leave the kind's
+  kept verdicts out of their comparison by name, and say why. ([unsaid]'s were left out so for
+  one commit, and came out with the runs of 2026-12-01.)
+
+### A measure: kept requests asked with and without a change (issue #410, change 3, D5)
+
+A fix to what the narrator writes is proved before it is built. `test/ci/playwright/measure.mjs`
+asks kept requests again under arms — as sent, and with an edit — with no Foundry
+(`lib/measure.mjs` is its pure half; `tests/unit/measureArms.test.js` holds it and every kept
+measure).
+
+- **A spec is `measures/<id>/spec.json`:** the questions it is to answer (a spec with none is
+  refused, by the spending rules), the askings an arm, the samples, the arms and the readings.
+- **A sample is a request as the module sent it:** an exported situation's beat
+  (`{ situation, beat }`, exact) or a kept run's recorded call (`{ run, step, kind }`, its system
+  prompt put back together — a run kept before issue #402's change 6 holds none), or a request
+  kept with the measure (`{ body: "samples/<name>.json" }`) — for a situation's request that
+  the fix itself will change, and for a request no kept run holds, built at depth 1 and said so.
+- **A reading is a word rule over the reply's prose**, or over its fact block (`"in": "block"`):
+  a lead. The rate a decision rests on is a reader's, written in the measure's `reading.md`.
+- **An arm is a list of edits**, each replacing words that are in the request exactly once; one
+  arm asks the request as sent. An edit that does not apply stops the measure before a call.
+- **D5's floor:** at least three kept samples from rounds the fix was not written from, fifteen
+  askings an arm. A report short of it says so.
+- `node test/ci/playwright/measure.mjs <id>` prints the plan and its worst cost;
+  `MEASURE_MODE=live ANTHROPIC_API_KEY=… node test/ci/playwright/measure.mjs <id>` asks, each
+  reply written as it comes (`rows.jsonl`), so a run started again asks only what is missing;
+  `--report` writes the report again from the kept rows. `MEASURE_CAP_USD` (default 5) stops it.
+- **A reading is a word rule, and a lead.** The rate a decision rests on is a reader's, from the
+  kept replies: write it beside the report (`reading.md`), with what was read for. In the first
+  measure the word rule put the arm that worked at 33 of 45 and the request as sent at 22; read,
+  they were 44 and 15.
+- **Ask a few before asking all.** Five askings an arm prunes nothing by itself — the first
+  measure's pilot had one arm at 3 of 5 that ended at 4 of 15 — but it shows whether the edits
+  apply and what the replies look like, for a dollar.
+
 ### A fix is proved on the kept runs before a live round (issue #402, change 6)
 
 - **A fix lands with a test over kept-run data that fails without it**, recorded in
@@ -1496,6 +1580,21 @@ next number.
   with none adds a situation to the list (the list is the long haul's memory). The round's
   report counts them: `node test/ci/playwright/situations-report.mjs --long-haul <run folder>`.
   The share with a situation should fall round on round.
+- **The report gives the depth tests' hit rate** (issue #410, change 4): of the long haul's new
+  faults, how many a situation flagged beforehand — its row broke, or showed a known fault, at
+  some depth before the long haul ran. A situation that names the fault and held everywhere did
+  not flag it. It was 1 of 11 over rounds 12 and 13; quote it in the review.
+- **The review's template** (issue #410, change 4) — `review-notes.md` has, beside the table of
+  fixes under test:
+  1. **Faults a player would meet that no fix under test covers** — a section of its own, read
+     for on the transcript before the fixes are. A review written fix by fix finds what it was
+     looking for: round 8's sigil (a48) and round 13's closing scene that turned a scanner
+     contact into a person (a90) were each in a cold read and in no review.
+  2. **Every cold-read point, answered or listed as open** — one row a point of `cold-read.md`:
+     a known-issues row, "not a fault" with the reason, or "open". None is dropped.
+  3. **The run's class said for what it is.** "Pass" means the charter was walked and the
+     arithmetic was right. It reads no sentence of narration: the prose is the scorecard's
+     (`node test/ci/playwright/prose-score.mjs`) and the reader's.
 - **A kept run keeps its requests' system prompts**, each section's text once: the recording's
   `systemSections` (by hash) and each exchange's `system` (its sections' ids, in order) —
   `lib/claude.mjs splitSections`, `sectionId`, `systemPromptOf`. A replay kept a call's user turn

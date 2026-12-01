@@ -129,6 +129,10 @@ describe("every kind, from what calls for it", () => {
     expect(of("face_danger", "miss")).not.toContain("recommit");
     expect(lineOf(obligationsFor({ mode: "move", resolution: { moveId: "reach_a_milestone", outcome: null, moveTarget: "Find Chen" } }), "milestone").text)
       .toBe("Tell the headway as the scene has shown it: Find Chen.");
+    // …and only where the move names its vow: the bare line stated no fact, and asked with and without it the
+    // narration told the headway in 45 of 45 both ways (issue #410 D2; measures/milestone-line).
+    expect(kinds(obligationsFor({ mode: "move", resolution: { moveId: "reach_a_milestone", outcome: null } }))).not.toContain("milestone");
+    expect(kinds(obligationsFor({ mode: "move", resolution: { moveId: "reach_a_milestone", outcome: null, moveTarget: "  " } }))).not.toContain("milestone");
   });
 
   it("[match] for a roll with a match; [overridden] for a soft refusal the GM rolled", () => {

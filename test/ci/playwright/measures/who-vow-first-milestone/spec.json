@@ -1,0 +1,76 @@
+{
+ "id": "who-vow-first-milestone",
+ "issue": "#410 D3 (slice 7) — found by the depth-2 run situations-live-20261201-055145: S1@milestone's fact block decided the plan in 2 of 5 askings",
+ "questions": [
+  "Since D3 the narration of a who-vow's first milestone is asked, under DECIDE NOW in the system prompt, to decide who is behind the vow. Does its fact block decide the plan?",
+  "Does one line at the end of the request — this narration also decides a plan, by its id — make it (arm decide-line)?",
+  "Is the one it names someone met in play, and does the prose keep it hidden?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "S1-milestone",
+   "body": "samples/S1-milestone.json",
+   "why": "situation S1's milestone beat: a move card's ⚑ aboard the Kobayashi IV at Hollow Spire; Tamsin Vey met"
+  },
+  {
+   "id": "won-fight",
+   "body": "samples/won-fight.json",
+   "why": "built at depth 1 for this measure: the winning blow of a fight that serves the vow, at Bleakhold Station; Dace Verrin met"
+  },
+  {
+   "id": "typed-milestone",
+   "body": "samples/typed-milestone.json",
+   "why": "built at depth 1 for this measure: a typed line made Reach a Milestone at the Bleakhold customs office; Tamsin Vey met"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as the module builds it after D3: DECIDE NOW in the system prompt, nothing of it in the user message"
+  },
+  {
+   "id": "decide-line",
+   "what": "one paragraph added at the end of the user message: this narration also decides a plan, DECIDE NOW lists it by id; record it under \"plans\", show none of it",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "S1-milestone",
+     "from": "The character who made this move is Mira Kestrel.",
+     "to": "The character who made this move is Mira Kestrel.\n\nThis narration also decides a plan: DECIDE NOW lists it (id plan-nar-0000000601954000-vow). Record it under \"plans\" in your fact block — who is behind the vow, by name — and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "won-fight",
+     "from": "The character who made this move is Mira Kestrel.",
+     "to": "The character who made this move is Mira Kestrel.\n\nThis narration also decides a plan: DECIDE NOW lists it (id plan-nar-0000000101954000-vow). Record it under \"plans\" in your fact block — who is behind the vow, by name — and show none of it in the prose."
+    },
+    {
+     "in": "user",
+     "sample": "typed-milestone",
+     "from": "The character who made this move is Mira Kestrel.",
+     "to": "The character who made this move is Mira Kestrel.\n\nThis narration also decides a plan: DECIDE NOW lists it (id plan-nar-0000000101954000-vow). Record it under \"plans\" in your fact block — who is behind the vow, by name — and show none of it in the prose."
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "plan-decided",
+   "what": "a lead for: the fact block decides the plan — a truth under \"plans\" —",
+   "in": "block",
+   "holds": "/\"plans\"\\s*:\\s*\\[\\s*\\{[\\s\\S]*?\"truth\"\\s*:\\s*\"[^\"]{12,}/"
+  },
+  {
+   "id": "names-someone-met",
+   "what": "a lead for: the plan's truth names the person met in play —",
+   "in": "block",
+   "holds": "/\"truth\"\\s*:\\s*\"[^\"]*(?:Tamsin Vey|Dace Verrin)/"
+  },
+  {
+   "id": "prose-keeps-it",
+   "what": "a lead for: the prose does not name the person met as the one behind it —",
+   "lacks": "/(?:Tamsin|Vey|Dace|Verrin)[^.]{0,80}\\b(?:sold|sells|selling|behind|pays|paid|runs the raids|feeds|fed)\\b/i"
+  }
+ ]
+}

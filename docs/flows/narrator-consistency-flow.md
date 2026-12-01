@@ -156,8 +156,12 @@ one call a narration, and no second re-ask. It runs only on a
 GM, with this audit's setting on (`narrator.js obligationJudgeOn`); a
 narration on a player's key gets neither pass. **The judge-class kinds are
 the ones that passed its measure** (issue #399 D7, D10): [cost], [fight],
-[foe], [premise], [unsaid] (`JUDGE_KINDS_ASKED.judge`, on the
-judge pass's pooled bar). [dice], [offer], [place] and [state] failed it and
+[foe], [premise] (`JUDGE_KINDS_ASKED.judge`, on the
+judge pass's pooled bar). [unsaid] was one until issue #410: it is a check
+in code now (`unsaidViolations` — a quoted line given to "you", or speech
+told of "you", on a move pressed on a card; it asks again as any certain
+check does). Its trip words were any speech verb in the prose, so every
+"she says" asked a judge. [dice], [offer], [place] and [state] failed it and
 are "logged": no trip, no call. So are [whereabouts] and [price] since issue
 #404's re-measure (the pools are kept by pass, `judges/pool.json`); the
 audit is still asked about [price]. So is [oracle] since issue #407, retired
@@ -173,7 +177,8 @@ empty for both passes (`judgeMayAct`); a kind is put back there on live
 verdicts read in a review (ten flags or more, nine in ten right), not the
 set's. Over rounds 9 and 10 the passes acted on 13 findings and none was
 right; round 10's one re-ask (a77, [unsaid] on Okoro's own line) posted a
-redraft with a note about its draft. The code's checks keep their re-ask, and
+redraft with a note about its draft (the check in code reads a77 and finds
+nothing: "she says" is Okoro's). The code's checks keep their re-ask, and
 [apparatus] reads a narration for talk of its drafting (`DRAFT_TALK`).
 Round 9's four re-asks were all on kinds that had not been measured. Since slice 3 (D3) its
 lines are numbered, and it answers by number with the narration's own words:

@@ -2,8 +2,9 @@
  * STARFORGED COMPANION
  * tests/unit/situationWhoVowSworn.test.js
  *
- * Situation S1, "A who-vow is sworn", at depth 1 (issue #405): played on a
- * booted table through the module's pipeline, its contract read from
+ * Situation S1, "A who-vow is sworn, and its first milestone decides who is
+ * behind it", at depth 1 (issue #405): played on a booted table through the
+ * module's pipeline, its contract read from
  * test/ci/playwright/situations/list.json.
  *
  * Round 11's a3 (CULPRIT-A-JOB-TITLE): a2's flashback had "a foreman", the
@@ -11,17 +12,27 @@
  * NOW offered him as "one of the people the story has met if one fits
  * (Foreman)" — the plan named him, and a79 revealed a man named by his job.
  * Round 8's (VOW-WON-BY-A-STRANGER) was the other side of the same line: the
- * oath offered no one, and the vow was won by a stranger. Played here: a
- * session under way aboard the Kobayashi IV at Hollow Spire — Tamsin Vey met
- * in play and on record; a2's flashback and opening on the table, the
- * flashback's draft "Foreman" pending as round 11's detection gave it — and
- * the vow's "New vow recorded" card, whose ⚔ Swear it (roll) Pat presses as
- * a3 did: the reader answers with a3's reading, the dice give a3's strong
- * hit, and the narrator answers the oath and the move with a3's replies (the
- * oath's plan pointed at this table's request). The control adds a person
- * the narration drafted in play, by name: DECIDE NOW offers her — the drafts
- * are read, so the contract's "lacks" is not met by a request that could
- * never offer one.
+ * oath offered no one, and the vow was won by a stranger. Both were plans
+ * decided at the oath, when the story had met almost no one: in 7 of 9 kept
+ * runs that plan was the opening vignette retold. Since issue #410's D3 the
+ * oath of a vow that asks who is asked for no plan, and the narration of the
+ * vow's first milestone decides it, from the people met in play.
+ *
+ * Played here: a session under way aboard the Kobayashi IV at Hollow Spire —
+ * Tamsin Vey met in play and on record; a2's flashback and opening on the
+ * table, the flashback's draft "Foreman" pending as round 11's detection gave
+ * it — and the vow's "New vow recorded" card, whose ⚔ Swear it (roll) Pat
+ * presses as a3 did: the reader answers with a3's reading, the dice give a3's
+ * strong hit, and the narrator answers the oath and the move with a3's
+ * replies. The oath's reply still writes the plan round 11's oath was asked
+ * for; nothing asked for it here, and nothing is filed. Then a move card's
+ * ⚑ Mark Progress on Vow, pressed as at round 11's a76: the vow's first
+ * milestone. No kept run decided a plan at a milestone, so its reply is
+ * a76's prose with a3's plan, pointed at this table's request. A second
+ * press tells that plan's first clue and decides nothing. The control adds a
+ * person the narration drafted in play, by name: DECIDE NOW offers her — the
+ * drafts are read, so the contract's "lacks" is not met by a request that
+ * could never offer one.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
@@ -41,11 +52,15 @@ const A3 = R11.exchanges.find(e => e.step === SWEAR.step && /(^|>)call$/.test(e.
 // a2: the spotlight's flashback, its detection, and the opening.
 const [A2_FLASHBACK, A2_OPENING] = R11.exchanges.filter(e => e.step === 'a2' && e.kind === 'callNarratorAPI>narrateSessionVignette').map(textOf).map(proseOf);
 const A2_DRAFT = JSON.parse(keptReply(SWEAR.run, 'a2', 'defaultCallDetectionAPI')).entities?.[0] ?? {};
+// a76: round 11's Reach a Milestone on the vow, pressed from a move card.
+const A76 = keptReply(SWEAR.run, 'a76', 'narrateResolution');
 
 const VOW = 'Find who is raiding the Cinder Expanse lanes';
 const DECIDE = '### DECIDE NOW';
 const PLAN_REF = /- id (plan-[^:\s]+-vow):/;
 const KEPT_REF = PLAN_REF.exec(systemOf(A3))?.[1] ?? '';
+// The plan a3's oath decided: what the milestone's reply decides here.
+const A3_PLAN = sidecarOf(textOf(A3)).plans?.[0] ?? {};
 const isOath = (call) => /^A character is swearing/.test(call.userText ?? '');
 // The control's draft: a person the narration drafted in play, by name.
 const MET_IN_PLAY = { name: 'Jessa Rourke', description: 'A dockhand on the Hollow Spire docks who waved the Kobayashi IV into its berth.', pronouns: 'she/her' };
@@ -97,33 +112,65 @@ async function stage({ alsoDrafted = null } = {}) {
   await sit.quiet();
 }
 
-/** a3: Pat presses ⚔ Swear it (roll); the reader, the dice and the narrator answer as round 11's did. */
+/** a3: Pat presses ⚔ Swear it (roll); the reader, the dice and the narrator answer as round 11's did — the oath's reply with the plan it was then asked for. */
 function swear() {
   const oath = keptReply(SWEAR.run, SWEAR.step, 'call');
   const resolution = keptReply(SWEAR.run, SWEAR.step, 'narrateResolution');
   return sit.press('swear', f => f.playerVowCard, '[data-action="sf-player-vow-swear"]', {
     reading: keptReply(SWEAR.run, SWEAR.step, 'readLine'),
     dice: actionDice(4, [2, 5]),   // a3: 4 + heart 2 = 6 against 2 and 5
-    reply: (call) => (isOath(call) ? oath.replace(KEPT_REF, PLAN_REF.exec(call.system ?? '')?.[1] ?? KEPT_REF) : resolution),
+    reply: (call) => (isOath(call) ? oath : resolution),
+  });
+}
+
+/**
+ * A Reach a Milestone on the vow as a move card's ⚑ Mark Progress on Vow posts
+ * it (round 11's a75 card, a76's press). Its reply is a76's prose; where the
+ * request asks for the vow's plan, a3's plan under the request's id.
+ */
+async function markProgress(beat, n) {
+  await post('<div class="sf-move-result sf-weak-hit"><div class="sf-move-name">Gather Information</div>'
+    + '<div class="sf-milestone-suggest-row"><button type="button" class="sf-followup-btn" data-action="sf-reach-milestone">⚑ Mark Progress on Vow</button></div></div>',
+  { moveResolution: true, resolutionId: `res-a75-${n}`, actorId: 'pc-mira', milestoneSuggestion: { eligible: true, vowCount: 2 } });
+  await sit.quiet();
+  return sit.press(beat, f => f.milestoneSuggestion?.eligible, '[data-action="sf-reach-milestone"]', {
+    reply: (call) => {
+      const ref = PLAN_REF.exec(sectionOf(call.system ?? '', DECIDE))?.[1] ?? null;
+      const block = { ...sidecarOf(A76), reveals: [] };
+      if (ref) block.plans = [{ ...A3_PLAN, id: ref }];
+      return `${proseOf(A76)}\n\`\`\`json\n${JSON.stringify(block)}\n\`\`\``;
+    },
   });
 }
 
 describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
-  it('reads the kept run (setup): a2\'s flashback drafted "Foreman", a3\'s oath offered him as someone met, and its plan named him', () => {
+  it('reads the kept run (setup): a2\'s flashback drafted "Foreman", a3\'s oath was asked for the plan, offered him as someone met, and named him', () => {
     expect(A2_FLASHBACK).toContain('A foreman came down the gantry');
     expect(A2_DRAFT).toMatchObject({ type: 'connection', name: S.values.notMet });
     expect(A3.user).toMatch(new RegExp(`^A character is swearing "${VOW}"`));
     expect(sectionOf(systemOf(A3), DECIDE)).toContain(`one of the people the story has met if one fits (${S.values.notMet})`);
-    expect(sidecarOf(textOf(A3)).plans?.[0]?.truth).toMatch(new RegExp(`^The raids are run by ${S.values.notMet},`));
+    expect(A3_PLAN.truth).toMatch(new RegExp(`^The raids are run by ${S.values.notMet},`));
     expect(KEPT_REF).toMatch(/^plan-nar-\w+-vow$/);
+    expect(A76).toContain('```json');
   });
 
-  it('played through the pipeline, its contract holds: the oath offers the person met in play, not the flashback\'s draft', async () => {
+  it('played through the pipeline, its contract holds: the oath asks for no plan, and the first milestone decides it from the person met in play', async () => {
     await stage();
     await swear();
     expect(isOath(sit.narrations('swear')[0]), 'the beat\'s request is the oath\'s: it narrates first').toBe(true);
-    expect(sectionOf(sit.views().request.swear, DECIDE), 'the oath decides the vow\'s plan').toContain(`what is really behind the vow "${VOW}"`);
-    expect(sit.plans().find(p => p.kind === 'vow')?.subject?.id, 'the plan is filed about the vow, by its id').toBe('vow-lanes');
+    expect(sit.narrations('swear').filter(isOath), 'the oath is narrated once: it has no plan to ask a name for').toHaveLength(1);
+    expect(sit.plans(), 'the oath\'s reply wrote a plan nothing asked for: none is filed').toEqual([]);
+
+    await markProgress('milestone', 1);
+    expect(sit.views().request.milestone, 'the milestone is the card\'s, as a76\'s was: the player wrote no line').toContain('THE MOVE — made from a button or the map; the player wrote no line');
+    expect(sectionOf(sit.views().request.milestone, DECIDE), 'the milestone decides the vow\'s plan').toContain(`what is really behind the vow "${VOW}"`);
+    const [plan] = sit.plans().filter(p => p.kind === 'vow');
+    expect(plan, 'the plan is filed about the vow, by its id, asked for by its milestone').toMatchObject({ subject: { id: 'vow-lanes' }, truth: A3_PLAN.truth,
+      createdFrom: { trigger: 'vow_milestone' } });
+
+    await markProgress('again', 2);
+    expect(sit.views().request.again).toContain(`"${A3_PLAN.clues[0]}"`);
+    expect(sit.plans().filter(p => p.kind === 'vow'), 'the plan is decided once').toHaveLength(1);
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
   }, 60_000);
@@ -131,7 +178,8 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
   it('control: a person drafted in play by name is offered beside her — the drafts are read', async () => {
     await stage({ alsoDrafted: MET_IN_PLAY });
     await swear();
-    const offered = /one of the people the story has met if one fits \(([^)]*)\)/.exec(sectionOf(sit.views().request.swear, DECIDE))?.[1] ?? '';
+    await markProgress('milestone', 1);
+    const offered = /one of the people the story has met if one fits \(([^)]*)\)/.exec(sectionOf(sit.views().request.milestone, DECIDE))?.[1] ?? '';
     expect(offered.split(', ')).toEqual(expect.arrayContaining([S.values.met, MET_IN_PLAY.name]));
   }, 60_000);
 });

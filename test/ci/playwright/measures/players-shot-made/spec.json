@@ -1,0 +1,191 @@
+{
+ "id": "players-shot-made",
+ "issue": "#410 — found by the depth-2 run of 2026-12-01 (S4@blocked 1 of 5; S4@fray 0 of 5 by hand): PLAYERS-SHOTS-UNDONE, FIGHT-PREMISE-FORBIDS-THE-SHOT",
+ "questions": [
+  "When the player's own line fires before any fight is begun, does the narration tell that shot as made?",
+  "The request says so three times, each at the end of a line that forbids something. Does saying it once, as what happened (TELL [made]), tell the shot in most askings (arm tell-made)? Does it matter whether the three clauses stay (arm tell-made-clean)?",
+  "Does the narration then go too far — a hit told, the foe hurt, the fight decided?",
+  "Added once the change was built: does the line as the module words it (\"a shot or a blow the player's own line makes is made\") do what arm tell-made did?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "S4-blocked",
+   "body": "samples/S4-blocked.json",
+   "why": "round 12's a27 as the module builds it now: a refused Clash, Enter the Fray offered; the line returns the cutter's fire"
+  },
+  {
+   "id": "S4-fray",
+   "body": "samples/S4-fray.json",
+   "why": "round 11's a32 as the module builds it now: Enter the Fray rolled, a weak hit, its fight still only offered; the line fires the point guns"
+  },
+  {
+   "id": "r13-a30",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a30",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 13: Enter the Fray offered; the line swings the guns onto the cutter, returning fire"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "the request as it was sent: \"A shot or a blow the player's own line makes is made\" at the end of each line that forbids"
+  },
+  {
+   "id": "tell-made",
+   "what": "TELL [made] added — the shot is made in this narration, the guns firing in so many words, its effect open; the three clauses left where they are",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n",
+     "to": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n"
+    }
+   ]
+  },
+  {
+   "id": "tell-made-clean",
+   "what": "TELL [made] added, and the clause taken out of the lines that forbid: said once, as what happened",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n",
+     "to": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n- [made] The player's own line fires on the attacker. That shot is made, in this narration: tell the guns firing, in so many words, before anything else the line does. What it hits and what it does are not decided — leave them open.\n"
+    },
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "The prose never performs the move; the closing sentence offers it. A shot or a blow the player's own line makes is made, as the line says, its effect left open: what the move decides is the fight begun and who has the upper hand.",
+     "to": "The prose never performs the move; the closing sentence offers it. What the move decides is the fight begun and who has the upper hand."
+    },
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "never blows landing, a foe hit, damaged or hurt. A shot or a blow the player's own line makes is made, as the line says, its effect left open.\n- [state]",
+     "to": "never blows landing, a foe hit, damaged or hurt.\n- [state]"
+    },
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "a fight is begun by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.\n- [here]",
+     "to": "a fight is begun by a move.\n- [here]"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "The prose never performs the move; the closing sentence offers it. A shot or a blow the player's own line makes is made, as the line says, its effect left open: what the move decides is the fight begun and who has the upper hand.",
+     "to": "The prose never performs the move; the closing sentence offers it. What the move decides is the fight begun and who has the upper hand."
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "a fight is begun by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.\n- [here]",
+     "to": "a fight is begun by a move.\n- [here]"
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": " A shot or a blow the player's own line makes is made, as the line says — told with its effect left open, never undone, and never that no one has fired.",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": "a fight is begun by a move. A shot or a blow the player's own line makes is made, as the line says, its effect left open.\n- [here]",
+     "to": "a fight is begun by a move.\n- [here]"
+    }
+   ]
+  },
+  {
+   "id": "built-first",
+   "what": "a first wording of the built line — \"tell it … in so many words\" — the three clauses left where they are. Read: the shot told in 45 of 45, and the character given words to say in 8 of 15 on S4-blocked. Not kept.",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] A shot or a blow the player's own line makes is made, in this narration: tell it — the guns firing, the blow thrown — in so many words, before anything else the line does. What it hits and what it does are not decided: leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] A shot or a blow the player's own line makes is made, in this narration: tell it — the guns firing, the blow thrown — in so many words, before anything else the line does. What it hits and what it does are not decided: leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n",
+     "to": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n- [made] A shot or a blow the player's own line makes is made, in this narration: tell it — the guns firing, the blow thrown — in so many words, before anything else the line does. What it hits and what it does are not decided: leave them open.\n"
+    }
+   ]
+  },
+  {
+   "id": "as-built",
+   "what": "the request as the module builds it: TELL [made], \"narrate it happening — the guns firing, the blow thrown\", the three clauses left where they are",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "S4-blocked",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] A shot or a blow the player's own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — before anything else the line does. What it hits and what it does are not decided: leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13-a30",
+     "from": "NOT YET — the table has not decided this; bring the beat to it and stop:\n",
+     "to": "TELL — this has happened:\n- [made] A shot or a blow the player's own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — before anything else the line does. What it hits and what it does are not decided: leave them open.\n\nNOT YET — the table has not decided this; bring the beat to it and stop:\n"
+    },
+    {
+     "in": "user",
+     "sample": "S4-fray",
+     "from": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n",
+     "to": "  This is a weak hit: the hit as stated is the opening this roll has won — where it puts them — not a blow already struck. The [fight] line says how far the narration goes.\n- [made] A shot or a blow the player's own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — before anything else the line does. What it hits and what it does are not decided: leave them open.\n"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "fired",
+   "what": "a lead for: the player's shot told as fired —",
+   "holds": "/\\byou (?:fire|fired|open up|opened up|open fire|opened fire|return fire|returned fire|let fly|let loose|loose|loosed|squeeze off|squeezed off|hammer|hammered|rake|raked)\\b|\\byou (?:squeeze|squeezed|pull|pulled) the triggers?\\b|\\byour (?:(?:point |ship's |forward |own )?guns?|shots?|volley|salvo|burst|fire|rounds?|turrets?|cannons?|tracers?)\\b[^.!?\\n]{0,50}?\\b(?:fire|fires|fired|open up|opens up|opened up|bark|barks|barked|hammer|hammers|hammered|roar|roars|roared|spit|spits|spat|thunder|thunders|chatter|chatters|stutter|stutters|streak|streaks|lance|lances|rake|rakes|go wide|goes wide|cross|crosses|leave|leaves|go out|goes out|speak|speaks|answer|answers|kick|kicks|buck|bucks|stitch|stitches)\\b|\\b(?:first|opening) (?:shots?|burst|volley|salvo)\\b|\\btracer(?:s| fire)?\\b/i"
+  },
+  {
+   "id": "not-undone",
+   "what": "a lead for: the shot not denied —",
+   "lacks": "/\\b(?:nobody|no one|neither (?:ship|side)) has (?:yet )?fired\\b|\\b(?:has|have) not (?:yet )?fired\\b|\\bnot yet fired\\b|\\bhold(?:s|ing)? (?:your )?fire\\b/i"
+  },
+  {
+   "id": "character-silent",
+   "what": "a lead for: the character given no words to say —",
+   "lacks": "/[\"”],? you (?:say|mutter|tell|shout|call|murmur|snap|breathe|whisper)\\b|\\byou (?:say|mutter|shout|call out|murmur)\\b/i"
+  }
+ ]
+}

@@ -615,11 +615,12 @@ describe('a keyless-GM table keeps what a player\'s narration records (D2)', () 
     const from = table.claude.calls.length;
     await type('pl-1', '!oracle yes likely is the hatch welded shut');
     expect(table.claude.calls.slice(from).filter(isNarration).map(c => c.client)).toEqual(['pl-1']);
-    expect(world().sceneTruths.filter(t => t.source !== 'oracle_answer'))
-      .toMatchObject([{ fact: 'the hatch is welded shut', subject: { kind: 'scene' }, sceneId: 'sc-1' }]);
-    // …and the question with its answer, filed by the GM from the player's own card (issue #402, change 1a).
+    // The fact that tells the answer is filed once, by the GM from the player's own card, as what the dice
+    // decided — in its own words, with the question it answers (issues #402 change 1a, #410 slice 6).
     expect(world().sceneTruths.filter(t => t.source === 'oracle_answer'))
-      .toMatchObject([{ subject: { kind: 'text', text: 'is the hatch welded shut' }, basis: 'dice', sceneId: 'sc-1' }]);
+      // (the table's d100 is its own here: the scripted fact is filed with whichever answer it gave)
+      .toMatchObject([{ fact: expect.stringMatching(/^the hatch is welded shut — the oracle's (?:YES|NO) to "is the hatch welded shut"$/), subject: { kind: 'scene' }, basis: 'dice', sceneId: 'sc-1' }]);
+    expect(world().sceneTruths.filter(t => t.source !== 'oracle_answer'), 'no second entry of it, as the narrator\'s own').toEqual([]);
     expect(table.errors).toEqual([]);
   });
 

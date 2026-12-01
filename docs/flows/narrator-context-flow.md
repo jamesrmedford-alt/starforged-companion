@@ -104,7 +104,7 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   carries TELL [vow] "THE VOW IS FULFILLED." (never claim an answer the
   narration does not state — `vow-flow.md` §3); a **progress move's miss**
   with a recommit card (Fulfill Your Vow, Finish an Expedition, Forge a
-  Bond) NOT YET [recommit]; **Reach a Milestone** TELL [milestone]; a roll
+  Bond) NOT YET [recommit]; **Reach a Milestone** TELL [milestone] where the move names its vow (the bare line was measured and cut — issue #410 D2, `measures/milestone-line`); a roll
   **with a match** TELL [match] — tell the twist and never write the word;
   a soft refusal **rolled at the GM's word** TELL [overridden]. Which of
   these a move's result carries beyond the generic ones is its contract
@@ -1076,6 +1076,8 @@ Round 8's calls add two things to it:
   connection cards, then the pending drafts whose narration gave their name
   (`named`, read where they were drafted — `nameMatch.js` nameGivenIn; a draft
   with no reading by the role test), at most eight — as the culprit to prefer.
+  Since issue #410's slice 7 that DECIDE NOW is the vow's first milestone's,
+  not its oath's (the end of this doc; `vow-flow.md`).
 - **A stranger shown first.** A decided who-plan whose truth names someone not
   met (`skeletons.strangerNamedIn` → `extras.strangers`; a pending draft met
   only by its whole name, `exact`) is told "Not yet in play: X …" — under its
@@ -1370,15 +1372,16 @@ lines name no health lost and none of whose moves tells a wound by design —
 Endure Harm, Face Death, Heal, Sojourn; the move narration passes its
 `moveId`, a round its `moveIds` — or any wound on a refused Heal's
 character, "no wound is marked"; round 8's a40, a44, a46 and round 4's
-"starts on the cuts"); **floor** — [vow]
+"starts on the cuts"), and [unsaid] (`unsaidViolations`: the character's
+speech, a quoted line given to "you" or speech told of "you", on a move made
+from a button or the map — its line the table's own, `madeLine`, shown as
+"THE MOVE — made from a button or the map; the player wrote no line"; issue
+#388 #10, a judge's until issue #410); **floor** — [vow]
 (a word of the vow's name, or what is still not known) and [chosen]
 (logged); **tripwire → judge** — a NOT YET / NOT SO line of a kind that
 passed the judge's measure whose words appear in the prose ([premise] by its
 refusal's code — "starts on the cuts" under a refused Heal is caught in code
-first; [fight] — "your first salvo"; [foe]; [cost]; [unsaid] by speech
-words, on a move made from a button or the map — its line the table's own
-(`madeLine`), shown as "THE MOVE — made from a button or the map; the player
-wrote no line", issue #388 #10) sends one judge call (`api-proxy.js`, label
+first; [fight] — "your first salvo"; [foe]; [cost]) sends one judge call (`api-proxy.js`, label
 `obligationJudge`, 4 s, fail-open; only on a GM, with fact continuity's
 consistency check on). [dice], [offer], [place] and [state] failed the
 judge's measure and are **logged** (issue #399 D10): told to the narrator,
@@ -1490,7 +1493,16 @@ foe engaged in a fight" beside [state]'s shot made); NOT YET `[offer]`: the
 move offered is only offered (SUGGESTED MOVE's "It has not been made…" half,
 moved here — an Enter the Fray's adds that the player's own shot or blow is
 made, and that the move decides the fight begun and who has the upper hand,
-`obligations.js` `OFFER_MADE`);
+`obligations.js` `OFFER_MADE`); TELL `[made]` (issue #410): sent when the
+line's own "I", "we" or character fires or strikes and the sheet holds no fight
+(`ownShotIn`, its own reader of the line: [state]'s FIGHTING word rule takes a
+Repair's "the cutter's fire damaged" for fighting) — "A shot or a blow the player's own line makes is
+made, in this narration: narrate it happening — the guns firing, the blow thrown
+— before anything else the line does. What it hits and what it does are not
+decided: leave them open." The three clauses above said it only at the end of
+lines that forbid, and the shot was told in 25 of 45 kept askings; with this
+line, 45 of 45 (`measures/players-shot-made`). A logged kind: no code reads the
+reply, and it is kept on that measure (`rules/inventory.json`, `measured`);
 NOT SO `[sheet]`: no sheet changes in narration (the instruction's "Nor does
 anything…" sentence, moved here — for a refused line with no move offered
 in its place, "No move was rolled for this line, and none will be"; with one
@@ -1503,6 +1515,25 @@ Cinder Wren: engines hit and burning; driven off the docking ring with her guns
 silent. A line that takes otherwise for granted does not make it so: tell what
 is there." — its fact said as one sentence (`asSentence`: a delivered stakes
 line keeps its own full stop, DICE-LINE-DOUBLE-STOP, issue #407).
+**TELL `[answered]`** (issue #410, slice 6): an oracle's YES that put someone at
+a place, owed to the beat whose line names it — "The oracle answered YES to
+"Is anyone left alive aboard the Cinder Wren?", and it was told so — Cinder
+Wren: has at least one survivor aboard, … It is still so. The player's line
+names Cinder Wren, where the one the answer put there is: they are in this
+beat. Name them in your fact block, as "the one left alive aboard the Cinder
+Wren" or by what the story has called them — "present" … "remote" … — and show
+them in the prose as they are now." `diceFactsOf` marks the fact `answered`
+(`answeredOwed`): the kept telling read back (`toldAnswerOf`), a YES, a
+question that asks after someone (`oneAnswered`: "Is anyone / someone …", "Are
+there any survivors …" — their handle is the question's own words), and no
+frame since with someone new at the place under "present" — the record's
+frames in order, `known` being who the frame already had there when the
+answer was told. It replaces that fact's NOT SO `[dice]` line; a NO, a
+question that asks after no one, and an answer whose person has been met ride
+as `[dice]`. Certain: `checks.js` `answeredViolations` reads the reply's
+frame, and a reply that names no one new at the place is asked again. As sent
+before, two kept requests showed no one in 30 askings of 30; in these words,
+30 of 30 (`test/ci/playwright/measures/oracle-yes-told`).
 `narrator.js` `diceFactsOf` reads the record (`readRecord({ session:
 'campaign' })`, its names corrected): every session's established truths of
 basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
@@ -2141,7 +2172,9 @@ asserted — "is the captain called Vex?" answered no would name him.)
 The detector is told the pending people by name, pronouns and description —
 a figure who fits one is that person whatever the narration calls them now,
 and a name it gives them is a `renames` entry onto the row
-(`applyEntityRenames` → `carryNameChangeToPendingDrafts`) — and, when the
+(`applyEntityRenames` → `carryNameChangeToPendingDrafts`; applied only when
+the narration wrote the name and no other pending person holds it — issue
+#410, slice 7) — and, when the
 stored frame is this narration's (its `narrationId`), who the fact block has
 here, so an unnamed figure's draft takes the frame's words (WHO THIS
 NARRATION'S FACT BLOCK HAS HERE; issue #397, Code fix 5: round 8 drafted one
@@ -2219,12 +2252,19 @@ carries the id of its result card (`cardId`, the hook's own message id), so
 an X-Card on the narration that told it drops it too (issue #345 AA01). An
 answered yes/no question is a fact the dice decided as well (issue #402
 change 1a): the follow-up's sidecar apply, on the canonical GM, files the
-card's question with its answer — "the oracle answered YES", basis `dice`,
-read from the card itself (`oracleMemory.yesNoAnswerOfCard` →
-`ledgers.fileDiceFact`, relayed by card id from a player's own key and
-filed only from that player's card) — stamped with the follow-up narration,
-so it binds, is on the record in that beat, and goes with the narration's
-X-Card. So is a rolled move's delivered stakes line (issue #402, D1): a
+card's answer, basis `dice`, read from the card itself
+(`oracleMemory.yesNoAnswerOfCard` → `ledgers.fileDiceFact`, relayed by card
+id from a player's own key and filed only from that player's card) — stamped
+with the follow-up narration, so it binds, is on the record in that beat, and
+goes with the narration's X-Card. **What it files is the answer as the
+follow-up told it** (issue #410, slice 6 — SURVIVOR-DROPPED;
+`factContinuity/oracleTelling.js`): the first fact of the reply's block whose
+subject or words share a telling word with the question (`tellingOf` — 12 of
+the kept long hauls' 14 yes/no follow-ups wrote one, each a statement of the
+answer), under the narrator's own subject, in the words "<the fact> — the
+oracle's YES to "<the question>"" (`toldFact`): one entry, who and where,
+and no fact of the narrator's a second time. A block that tells nothing of
+the answer files the question with "the oracle answered YES", as before. So is a rolled move's delivered stakes line (issue #402, D1): a
 narration's `ctx.decidedFacts` (`narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove` — the hit on a strong or a weak hit, the miss
 where `priceStated`, none for a Repair hit before its spend or a move with
@@ -2556,3 +2596,13 @@ canonical-GM gated.
 - **The cap.** `maxLedgerTokens` counts only the tiers that can shed (described, standing); THE SCENE, WHAT BINDS and the ship sit outside it.
 - **Prompt text.** The reply format's examples are placeholders. THE SCENE's first beat after time passes carries the deadline sentence. The X-Card redirect reaches past the first image. A plan in DECIDE NOW agrees with the truths decided.
 - **What the record files from a reveal.** `applyNarratorSidecar`'s basis reads the revealed plan truths (`revealedTruthsOf`): a fact about whom they name binds as the GM's. It is marked `fromReveal` (the plan's id), and `sceneLifecycle.js migrateSceneTruth` files it to no Lore entry as confirmed: the plan's own entry, pending the GM, is its Lore home (AC37).
+
+### Issue #410, slice 7 (2026-12-01) — a who-vow's plan in this flow
+
+`vow-flow.md` has the whole of it ("A vow that asks who is decided at its first milestone"). What it changes in what a narration is sent:
+
+- **The oath** (`vow_swearing`) of a vow that asks who carries no plan request, so no DECIDE NOW for it. A vow that asks no who is asked as before.
+- **The first milestone's narration** (`move_resolution`, or a round's) carries the vow's plan request first among its requests: DECIDE NOW lists it with the people the story has met (`extras.storyPeople`).
+- **A fulfilment of a who-vow with no plan decided** carries the request and, under UNREVEALED, THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT (`narratorPrompt.js vowEndingUndecidedLines`). `applyNarratorSidecar` adds the code's reveal for that plan (`secrets.js endingDecisionReveals`), and `revealedTruthsOf` reads the truth of a plan the same fact block decides.
+- **An undecided who-vow plan** (one filed with its rolls alone before this slice) is in `extras.unrevealed` only for a milestone on its vow, which pins it, and for the beat that ends its vow. No other beat lists it under DECIDE NOW.
+- **A session's opening vignette is sent no who-vow's plan.** `narrateSessionVignette` passes `openingVignette` for a message that opens "OPENING VIGNETTE". `buildNarratorExtras` then leaves every who-vow plan out of `extras.unrevealed` and names them in `extras.withheldPlanIds`; `buildNarratorSystemBlocks` cuts those entries from the opening's copy of the snapshot and of CHANGED SINCE THE SNAPSHOT (`withoutPlans`). The opening's snapshot is its own cache entry when a who-vow plan exists. The spotlight and the closing cutaway are sent the plans as any narration is: every active plan in the snapshot, and under UNREVEALED the ones in play — a vow's when it is the vow the scene serves, or the frame names it.

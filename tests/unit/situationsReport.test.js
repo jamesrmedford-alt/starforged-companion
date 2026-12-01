@@ -50,8 +50,22 @@ describe('the round\'s report (issue #405, slice 4)', () => {
   it('the long haul\'s row: its ledger, and its new faults by whether a situation should have caught them', () => {
     const lh = longHaulRow({ name: 'long-haul-live-x', run: { goal: { ledger: { facts: 9, recalled: 7, lost: 1 } } },
       faults: [{ id: 'A', situation: 'S3' }, { id: 'B', situation: 'none: add one' }, { id: 'C', situation: 'S5' }] });
-    expect(lh).toEqual({ name: 'long-haul-live-x', ledger: { facts: 9, recalled: 7, lost: 1 }, faults: 3, hadASituation: 2, unlisted: ['B'] });
+    expect(lh).toEqual({ name: 'long-haul-live-x', ledger: { facts: 9, recalled: 7, lost: 1 }, faults: 3, hadASituation: 2, unlisted: ['B'], flagged: null });
     expect(renderSituationsReport([], { longHaul: lh })).toContain('7 of 9 facts recalled, 1 lost; 3 new fault(s), 2 with a situation that should have caught it; none for B — add one each.');
     expect(renderSituationsReport([], { longHaul: longHaulRow({ run: { goal: {} } }) })).toContain('its new faults not yet listed (new-faults.json).');
+  });
+
+  it('the depth tests\' hit rate: of the long haul\'s new faults, the ones a situation broke on or showed as known beforehand (issue #410, change 4)', () => {
+    const cell = (status) => ({ status, text: status });
+    const rows = [
+      { id: 'S3', title: 't', depth1: cell('held'), depth2: cell('known'), depth3: cell('owed') },      // showed its known fault at depth 2
+      { id: 'S5', title: 't', depth1: cell('held'), depth2: cell('held'), depth3: cell('held') },       // names the fault, and held everywhere
+      { id: 'S7', title: 't', depth1: cell('held'), depth2: cell('held'), depth3: cell('broke') },
+    ];
+    const faults = [{ id: 'A', situation: 'S3' }, { id: 'B', situation: 'none: add one' }, { id: 'C', situation: 'S5' }, { id: 'D', situation: 'S7' }];
+    const lh = longHaulRow({ name: 'x', run: { goal: {} }, faults, rows });
+    expect(lh.flagged).toEqual(['A', 'D']);
+    expect(renderSituationsReport(rows, { longHaul: lh })).toContain('The depth tests\' hit rate: 2 of 4 flagged beforehand by a situation that broke or showed a known fault (A, D).');
+    expect(renderSituationsReport(rows, { longHaul: longHaulRow({ name: 'x', run: { goal: {} }, faults, rows: [] }) })).toContain('hit rate: 0 of 4 flagged beforehand by a situation that broke or showed a known fault.');
   });
 });

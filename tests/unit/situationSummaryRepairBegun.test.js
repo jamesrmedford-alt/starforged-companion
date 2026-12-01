@@ -38,6 +38,14 @@
  * and three read the Kobayashi IV as a place. Nothing in the request said the
  * Kobayashi IV was hers: it now names the characters' own ship, as the
  * session's scenes began with it.
+ *
+ * Issue #410 (the Repair pilot): the request was right in round 13 and the
+ * summary still told the work done ("the patch held and the amber board came
+ * back to light"), following the narration's words. What the summary says is
+ * now read in code: a sentence that cites the Repair's beat and tells it done
+ * sends the reply back once, with the record's line; a sentence that tells it
+ * done again is replaced by that line. a92's recorded reply is such a
+ * sentence, so this table asks twice.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
@@ -81,6 +89,14 @@ afterEach(() => sit.unstage());
 
 /** The summary's call, made at End a Session. */
 const summaryCall = () => sit.narrations('summary')[0] ?? null;
+/** Every asking of the summary End a Session made, the first and any sent back. */
+const isScribe = (call) => /^You are the continuity scribe\b/.test(call?.system ?? '');
+const summaryAskings = () => (sit.beats.get('end')?.calls ?? []).filter(isScribe);
+/** A summary sent back for telling work done whose points are unspent (recapView.js spendToldDoneNote). */
+const isSentBack = (call) => isScribe(call) && /tells \[\d+\] as done/.test(call?.userText ?? '');
+/** The summary as stored on the session's page. */
+const storedSummary = () => (table.journal.contents ?? []).flatMap(j => j.pages?.contents ?? [])
+  .map(p => p.flags?.[MODULE_ID]?.sessionRecord?.views?.summary?.text).filter(Boolean).at(-1) ?? '';
 
 /**
  * Session 3 as round 11 began it: the Kobayashi IV docked at Bleakhold Station, damaged — her STARSHIP
@@ -160,5 +176,35 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(checks.length, 'the contract reads the summary\'s request').toBeGreaterThan(0);
     expect(sit.views().request.summary, 'the summary is made').toMatch(/\[\d+\] Mira Kestrel — Face Danger \(\+wits\), weak hit/);
     expect(checks.filter(c => evaluate(c, sit.views(), S.values).ok).map(c => c.id), 'none of the summary checks holds for a hit that spends nothing').toEqual([]);
+  }, 60_000);
+  it('a summary that tells the Repair done is sent back once, with the record\'s line, and the summary kept is the one that tells it begun (issue #410)', async () => {
+    await stage();
+    sit.script.when(isSentBack, (call) => {
+      const id = /tells \[(\d+)\] as done/.exec(call.userText)[1];
+      return JSON.stringify([{ text: 'Mira began repairing the Kobayashi IV\'s hull and power run, and the work is not yet finished.', because: [id] }]);
+    });
+    await playSessionThree();
+    const askings = summaryAskings();
+    expect(askings.length, 'the first asking, and one sent back').toBe(2);
+    expect(askings[1].userText).toContain('Your sentence "Mira repaired the cutter\'s damaged plating and power run by hand');
+    expect(askings[1].userText).toContain(`Repair (+wits) on “${S.values.ship}”, weak hit — ${S.values.begun}, ${S.values.unspent}.`);
+    expect(askings[1].userText).toContain('the work is begun, not finished');
+    expect(storedSummary()).toContain('Mira began repairing the Kobayashi IV');
+    expect(storedSummary(), 'nothing told as repaired').not.toMatch(/repaired/i);
+  }, 60_000);
+
+  it('…and a summary that tells it done again is kept with the record\'s own line in that sentence\'s place', async () => {
+    await stage();
+    sit.script.when(isSentBack, keptReply(SUMMARY.run, SUMMARY.step, 'getRollingSessionSummary'));
+    await playSessionThree();
+    expect(summaryAskings().length, 'asked again once, never a third time').toBe(2);
+    expect(storedSummary()).toContain(`Mira Kestrel — Repair (+wits) on “${S.values.ship}”, weak hit — ${S.values.begun}, ${S.values.unspent}.`);
+    expect(storedSummary(), 'nothing told as repaired').not.toMatch(/repaired/i);
+  }, 60_000);
+
+  it('control: a hit that waits on no spend may be told done — the summary is asked once', async () => {
+    await stage();
+    await playSessionThree('face_danger');
+    expect(summaryAskings().length).toBe(1);
   }, 60_000);
 });

@@ -2180,24 +2180,28 @@ export function withHiddenRolls(input, campaignState = null) {
 }
 
 /**
- * The plan a vow's swearing scene is asked to decide (issue #353 Phase 4,
+ * The plan a narration is asked to decide for a vow (issue #353 Phase 4,
  * "Swear an Iron Vow / the inciting incident → vow"): what is really behind
  * the vow, seeded with an Action + Theme. About the vow, by its id when it
- * has one.
+ * has one. The swearing scene asks it of a vow that does not ask who
+ * (`trigger` "vow"). A vow that asks who is asked at its first milestone, or
+ * at its end when it had none (issue #410, D3 — world/tellingWords.js
+ * VOW_MILESTONE_TRIGGER, VOW_END_TRIGGER; narrator.js vowPlanOwedFor).
  *
  * @param {{ name?: string, vowId?: string|null }} vow
  * @param {string} refBase — unique to the narration
+ * @param {{ trigger?: string }} [opts] — what asks for it, kept on the plan it files
  * @returns {{ ref: string, kind: "vow", trigger: string, label: string,
  *   subject: { type: "vow", id: string|null, name: string }, oracleSeeds: string[] }|null}
  */
-export function vowPlanRequest(vow, refBase) {
+export function vowPlanRequest(vow, refBase, { trigger = "vow" } = {}) {
   const name = String(vow?.name ?? "").trim();
   if (!name || typeof refBase !== "string" || !refBase) return null;
   const behind = safeRollPaired("action", "theme");
   return {
     ref:         `plan-${refBase}-vow`.slice(0, 64),
     kind:        "vow",
-    trigger:     "vow",
+    trigger:     typeof trigger === "string" && trigger ? trigger : "vow",
     label:       `what is really behind the vow "${name}"`,
     subject:     { type: "vow", id: typeof vow?.vowId === "string" && vow.vowId ? vow.vowId : null, name },
     oracleSeeds: behind ? [`What is behind it — Action + Theme: ${behind}`] : [],

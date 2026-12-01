@@ -111,10 +111,17 @@ layers. This file is the never-break list.
    (`secrets.withoutUntoldTruths`, before the ledger and the plans read the
    block — VOW-FULFILLED-WITH-NOBODY-NAMED). It is a floor; the instruction
    (UNREVEALED, THIS BEAT ENDS A VOW) is what asks for the truth to be stated.
+   One reveal is the code's own (issue #410 D3): a who-vow fulfilled with no
+   plan decided has its plan decided by that narration's block, and
+   `secrets.endingDecisionReveals` writes the reveal — the plan ended, its
+   truth revealed by the same floor — in place of the block's own for it.
    A newTruth's and a stateChange's `from` ("line", else null — the
    narrator's own colour; "result" is no tag since issue #402's D1: what the
    dice decided the code files itself, `narrator.js moveDiceFacts` /
-   `ledgers.js fileDiceFact`) is normalised in `sidecarParser.js`, asked for
+   `ledgers.js fileDiceFact` — and of a yes/no oracle's follow-up, the one
+   fact that tells its answer, picked by the code and filed as the dice's in
+   the words `oracleTelling.js toldFact` gives it, issue #410 slice 6: the
+   narrator writes no tag for it and cannot choose which fact it is) is normalised in `sidecarParser.js`, asked for
    in `appendSidecarInstruction` (a fact the player's own line states is
    always tagged "line", shown by a worked example whose facts pass the
    floor — the tag is the only way a narrator fact binds), and floored in
@@ -470,7 +477,10 @@ layers. This file is the never-break list.
      so does text deleted or reworded on an NPC card's or ship's Notes tab,
      `registry.js` `registerSheetNotesRemovalHook` — issue #364
      SNAPSHOT-NOTES-TAB-DELETE).
-   - **It holds every active hidden plan**, so it is the GMs' alone: stored
+   - **It holds every active hidden plan**, so it is the GMs' alone (an
+     `@scene` answer's copy has none, and a session's opening vignette's has
+     no who-vow's — `narratorPrompt.withoutHiddenPlans` / `withoutPlans`,
+     issue #410 D3): stored
      in the Secrets journal, read only by `narrator.js`
      (`secretsStayHidden.test.js`), never by a card builder, a panel or a
      player's client. Narration on a player's own key sends none. Nor does a

@@ -1,0 +1,103 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+    "forced": null,
+    "status": "done",
+    "actions": 3,
+    "steps": [
+      "a3",
+      "a4",
+      "a5"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a5",
+    "detail": "the dangerous expedition \"Source of the distress call\" was begun at a3 and marked to 2 of 10 boxes, a waypoint explored at a4 (a weak hit) — and finished (a weak hit), the ship at Source of the Distress Call",
+    "progress": 5,
+    "sinceProgress": 1,
+    "lines": 2,
+    "linesAtProgress": 2,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "undertake_an_expedition",
+        "outcome": "strong_hit"
+      },
+      {
+        "step": "a4",
+        "moveId": "explore_a_waypoint",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a5",
+        "moveId": "finish_an_expedition",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 2,
+    "waiting": [],
+    "diceUsed": true
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Where the journey ended",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a6"
+    ],
+    "enteredAt": "a5",
+    "doneAt": "a6",
+    "detail": "the scene question at a6 was answered in 2 sentence(s), and nothing of the answer was written back: \"You've brought the Kobayashi IV in beside the dead hauler, in the asteroid field at the source of the distress call, in uncharted space off the charted lane. Th\"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

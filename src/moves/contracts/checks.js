@@ -19,9 +19,13 @@
  *             characters at another place than the record's —
  *             hereViolations, which reads the fact block too), [arrival] (a
  *             journey's arrival: its fact block's present holding someone the
- *             record has elsewhere), and [quote] (a quoted line of six words
- *             or more an earlier narration of the session gave) — a failure
- *             is re-asked once
+ *             record has elsewhere), [quote] (a quoted line of six words
+ *             or more an earlier narration of the session gave), [unsaid]
+ *             (the character's speech, quoted or told, on a move pressed on a
+ *             card — unsaidViolations; issue #410), and [answered] (the fact
+ *             block's frame naming the one an oracle's YES put where the line
+ *             goes — answeredViolations; issue #410) — a failure is re-asked
+ *             once
  *   floor     a lexical minimum: [vow] (the prose shares a word with the
  *             vow's name, or says what is still not known — re-asked once);
  *             [chosen] (a word of the cost's meter — logged); [letgo] (a stem
@@ -29,9 +33,8 @@
  *             the beat's player words do not hold — logged; overhaul 2 §10.3)
  *   judge     a NOT YET / NOT SO line whose tripwire words appear in the prose
  *             (a word's possessive counts as the word)
- *             ([premise], [cost], [fight], [unsaid] (speech words, on a move
- *             pressed on a card), [foe] (the fight told over before Take
- *             Decisive Action) — the kinds that passed the measure,
+ *             ([premise], [cost], [fight], [foe] (the fight told over before
+ *             Take Decisive Action) — the kinds that passed the measure,
  *             JUDGE_KINDS_ASKED): one small model call (through
  *             api-proxy.js, label `obligationJudge`) asks whether the prose
  *             tells any tripped line as true (its `judge` words where it has
@@ -60,6 +63,7 @@ import { tellingStems } from "../../world/tellingWords.js";
 import { MOVES } from "../../schemas.js";
 import { moveDisplayName } from "../../system/i18n.js";
 import { personSaidIn } from "../../entities/nameMatch.js";
+import { placeWordsOf, atPlaceIn } from "../../factContinuity/oracleTelling.js";
 import { quotedLinesOf } from "../../narration/proseVariety.js";
 import { splitOfferLine } from "../../narration/closingOfferLine.js";
 import { OBLIGATION_KINDS } from "./obligations.js";
@@ -198,7 +202,11 @@ const JUDGE_KINDS_ASKED = Object.freeze({
   // set, but its NOT SO line tripped on the question's words on nearly every
   // yes/no follow-up, and of the 18 live follow-ups judged its two flags were
   // both wrong — a call a follow-up for a verdict that acts on nothing.
-  judge: Object.freeze(new Set(["cost", "fight", "foe", "premise", "unsaid"])),
+  // [unsaid] left the judge for a check in code (issue #410, the inventory
+  // of the kinds no code read; CERTAIN_CHECKS.unsaid): its trip words were
+  // any speech verb in the prose, so every "she says" asked a judge, and
+  // round 10's one re-ask took Okoro's line for the character's.
+  judge: Object.freeze(new Set(["cost", "fight", "foe", "premise"])),
   audit: Object.freeze(new Set(["cost", "fight", "offer", "premise", "price", "state"])),
 });
 
@@ -400,6 +408,12 @@ export const CERTAIN_CHECKS = Object.freeze({
   // no health (issue #399 D9, HARM-TOLD-WITHOUT-A-COST). The rest of the line
   // (supplies, repairs, bonds) is told, not held.
   sheet: (body, _sidecar, _o, { lines, ctx }) => harmViolations(body, lines, ctx),
+  // [unsaid]: the character's speech on a move no line of the player's made
+  // (BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER, round 5's a82).
+  unsaid: (body) => unsaidViolations(body),
+  // [answered]: the fact block's frame names the one an oracle's YES put
+  // where the line goes (SURVIVOR-DROPPED). It reads the fact block alone.
+  answered: (_body, sidecar, o) => answeredViolations(sidecar, o),
 });
 
 /**
@@ -421,6 +435,67 @@ export function certainViolations(prose, obligations, { sidecar = null, ctx = {}
     if (o) out.push(...check(body, sidecar, o, { lines, ctx: ctx ?? {} }));
   }
   return out;
+}
+
+/**
+ * [answered]: does the reply's fact block name the one an oracle's YES put at
+ * the place the line names (issue #410, slice 6 — SURVIVOR-DROPPED)? Its
+ * frame's "present" or "remote" holds an entry with every word of the place's
+ * name ("the one aboard the Cinder Wren", "Cinder Wren survivor") that is not
+ * one of the entries the frame already had there when the answer was told
+ * (`known`: the crewman who had come out before the oracle was asked). Asked
+ * with these words the narration named them so in 29 of 30 kept askings, and
+ * showed them in the same 29 (measures/oracle-yes-told); the thirtieth listed
+ * only the man already in the scene, which this reads. A reply with no fact
+ * block names no one. One violation at most.
+ *
+ * @param {Object|null} sidecar — the reply's fact block
+ * @param {{ subject?: string, one?: string, known?: string[] }} o — the [answered] line and what rides on it
+ * @returns {Array<{ tag: "answered", quote: string, note: string }>}
+ */
+export function answeredViolations(sidecar, { subject = "", one = "", known = [] } = {}) {
+  const words = placeWordsOf(subject);
+  if (!words.length) return [];
+  const already = new Set(Array.isArray(known) ? known : []);
+  if (atPlaceIn(sidecar?.sceneFrame ?? null, words).some(e => !already.has(e))) return [];
+  return [{ tag: "answered", quote: "", note: `the fact block's "present" and "remote" name no one for "${one}": the oracle put them at ${subject}, `
+    + "which the line names — name them there, and show them in the prose as they are now" }];
+}
+
+// A verb of speech said of "you": the rule's own four, and the plain ways a
+// narration tells a line spoken. Not "answer" — "you answer with a hard burn
+// to port" is no speech, and a move pressed on a card is often a fight's.
+const SPEECH_VERB = String.raw`(?:say|ask|tell|reply|promise|confess|whisper|murmur|mutter|shout|admit|swear|explain|warn|insist|call out)`;
+const SPEECH_TOLD = new RegExp(String.raw`\b[Yy]ou(?:\s+\w+ly)?\s+${SPEECH_VERB}\b|\b[Yy]ou hear yourself\s+${SPEECH_VERB}\b`);
+// Speech not made ("before you ask", "what you say next"), a thought ("you
+// tell yourself"), and "ask" as demand ("you ask a lot of the old drive").
+const SPEECH_NOT_MADE = new RegExp(String.raw`\b(?:what|whatever|if|unless|whether|before|should|could|would|might)\s+you(?:\s+\w+ly)?\s+${SPEECH_VERB}\b`
+  + String.raw`|\byou(?:\s+\w+ly)?\s+(?:tell|promise|admit|swear)\s+(?:to\s+)?yourself\b|\byou(?:\s+\w+ly)?\s+ask\s+(?:too\s+)?(?:a lot|much|more|everything)\s+of\b`, "i");
+// A quoted line given to "you": "Talk to me," you say.
+const SPEECH_QUOTED = new RegExp(String.raw`["”],?\s+you(?:\s+\w+ly)?\s+(?:${SPEECH_VERB.slice(3, -1)}|add|call|go on)\b`);
+
+/**
+ * [unsaid]: the player's character speaking — a quoted line given to "you",
+ * or speech told of "you" ("You tell Tamsin plainly that …") — on a move no
+ * line of the player's made (issue #388 #10, BUTTON-ROLL-SPEAKS-FOR-THE-
+ * CHARACTER; a check in code since issue #410). Quoted speech is blanked
+ * before the told reading, so a speaker's "Careful what you tell her" is no
+ * one's but theirs. Measured as a reader of "the character speaks" over the
+ * kept long hauls' 637 move, paced and oracle narrations: 47 sentences, each
+ * the character speaking; none in the 34 sent with this line, and round 5's
+ * a82 — the breach it was written for — is read (unsaidCheckMeasured.test.js).
+ * One violation at most.
+ *
+ * @param {string} body — the prose, its closing offer line left out
+ * @returns {Array<{ tag: "unsaid", quote: string, note: string }>}
+ */
+export function unsaidViolations(body) {
+  const note = "the character speaks here, and no line of the player's gave them the words — tell what the move does, and what the others do and say";
+  for (const s of String(body ?? "").split(/(?<=[.!?…]["”’]?)\s+/).map(t => t.trim()).filter(Boolean)) {
+    const told = s.replace(/"[^"\n]*"|“[^”\n]*”/g, (q) => " ".repeat(q.length));
+    if (SPEECH_QUOTED.test(s) || (SPEECH_TOLD.test(told) && !SPEECH_NOT_MADE.test(told))) return [{ tag: "unsaid", quote: s.slice(0, 200), note }];
+  }
+  return [];
 }
 
 /**
@@ -743,10 +818,6 @@ const PREMISE_WORDS = Object.freeze({
   "open-fight":         FIGHT_WORDS,
   "their-connection":   ["bond", "bonded", "connection", "trust"],
 });
-/** Speech, said or told — what trips [unsaid] (a move pressed on a card gives the character no words). */
-const SPEECH_WORDS = ["tell", "tells", "told", "say", "says", "said", "ask", "asks", "asked", "promise", "promises", "promised",
-  "admit", "admits", "confess", "confesses", "swear", "swears", "explain", "explains", "answer", "answers", "reply", "replies",
-  "assure", "assures", "whisper", "whispers", "murmur", "murmurs", "insist", "insists"];
 
 /**
  * The words that trip each judge-class kind's line, by what it tells — null
@@ -758,7 +829,6 @@ export const TRIPWIRES = Object.freeze({
   fight:   () => FIGHT_WORDS,
   foe:     () => FOE_DOWN_WORDS,
   cost:    (o) => Object.entries(METER_WORDS).filter(([m]) => new RegExp(m === "supply" ? "supply|resources" : m === "health" ? "health|harm" : m === "spirit" ? "spirit|stress" : m, "i").test(o.text)).flatMap(([, w]) => w),
-  unsaid:  () => SPEECH_WORDS,
 });
 
 /** The words that trip a line's judge: its kind's TRIPWIRES, for a judge-class line; null for any other. */

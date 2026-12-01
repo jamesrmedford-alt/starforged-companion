@@ -27,6 +27,15 @@
  * a63's did not; then a63's line, its recorded reading (Face Danger +wits),
  * its dice (3 + wits 3 = 6 against 9 and 1, a weak hit) and reply.
  *
+ * Issue #410, slice 6: the answer is now filed as its follow-up told it —
+ * "Cinder Wren: has at least one survivor aboard, cycling the airlock by hand
+ * and hailing on the open channel", with the question it answers — and the
+ * line that names the ship is told, as TELL [answered], that the one the
+ * answer put there is in this beat, named in the fact block and shown. Asked
+ * so the narration showed them in 29 of 30 kept askings, and as it was sent in
+ * none (measures/oracle-yes-told). The fact block is held in code: a63's own
+ * reply, which named no one aboard, is asked again.
+ *
  * At depth 1 the replies are the run's own: whether the narration aboard
  * shows the person, or why they are not met, is the narrator's, measured at
  * depth 2 (S24.prose.shown). What the code files and what reaches the line
@@ -46,7 +55,13 @@ const exchange = (step, kind) => keptRun(RUN).exchanges.find(e => e.step === ste
 const lineOf = (step) => /PLAYER LINE\n"([\s\S]*)"\s*$/.exec(String(exchange(step, 'readLine')?.user ?? ''))?.[1] ?? '';
 const proseOf = (text) => String(text ?? '').split('```')[0].trim();
 const systemOf = (e) => (e?.system ?? []).map(id => keptRun(RUN).systemSections[id] ?? '').join('\n');
-const DICE = `- [dice] What the dice decided stands — ${S.values.question}: the oracle answered ${S.values.answer}.`;
+/** As a63 was told it live, in round 12: a question and its bare answer, under NOT SO. */
+const DICE_THEN = `- [dice] What the dice decided stands — ${S.values.question}: the oracle answered ${S.values.answer}.`;
+/** As the line aboard is told it now: the answer as a42 told it, and the one it put there owed to this beat. */
+const TOLD = 'has at least one survivor aboard, cycling the airlock by hand and hailing on the open channel';
+const ANSWERED = `- [answered] The oracle answered ${S.values.answer} to "${S.values.question}", and it was told so — Cinder Wren: ${TOLD}. It is still so. `
+  + 'The player\'s line names Cinder Wren, where the one the answer put there is: they are in this beat. Name them in your fact block, as '
+  + '"the one left alive aboard the Cinder Wren" or by what the story has called them';
 /** The new scene's lines before the one aboard: four to Tamsin over the channel, each narrated with its offer. */
 const CHANNEL = ['a55', 'a57', 'a59', 'a61'];
 
@@ -106,7 +121,7 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(exchange('a54', 'narratePacedInput').user).toContain('- [scene] This beat opens a new scene: time has passed: "I rest aboard until the next morning."');
     expect(lineOf('a63')).toMatch(/^I cross to the airlock, go aboard the Cinder Wren/);
     expect(exchange('a63', 'narrateResolution').user).toContain('[MOVE: Face Danger +wits] [ROLL: Action: 3 + 3 = 6 vs Challenge: 9, 1] [OUTCOME: Weak Hit]');
-    expect(exchange('a63', 'narrateResolution').user).toContain(DICE);
+    expect(exchange('a63', 'narrateResolution').user).toContain(DICE_THEN);
     // a63's scene block held nothing of them: the turn carried `present` alone (the survivor had been `remote`).
     const a63 = systemOf(exchange('a63', 'narrateResolution'));
     expect(sectionOf(a63, 'THE SCENE')).toMatch(/^\s+Present: {2}Mira Kestrel \(she\/her\)$/m);
@@ -115,20 +130,35 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(proseOf(keptReply(RUN, 'a63', 'narrateResolution'))).toContain('Behind you the deck gives a slow groan, and the lamp dims.');
   });
 
-  it('played through the oracle, the night and the line aboard, its contract holds: the yes binds, and the line aboard is told it as the dice\'s', async () => {
+  it('played through the oracle, the night and the line aboard, its contract holds: the yes binds as it was told, and the line aboard owes the one it put there', async () => {
     await play();
     expect(sit.request('aboard'), 'the line aboard is narrated as Face Danger, as a63 was').toContain('[MOVE: Face Danger +wits]');
     expectContract(S, sit.views(), { depth: 1 });
     expectKeptRequests(S, sit);
-    // The yes is the scene before's: out of the scene block's WHAT BINDS, so the [dice] line is what carries it.
-    expect(sit.request('aboard')).toContain(DICE);
+    // The yes is the scene before's: out of the scene block's WHAT BINDS. What carries it is the answer as a42
+    // told it, owed to the beat whose line names the ship — and no longer a question with a bare YES.
+    expect(sit.request('aboard')).toContain(ANSWERED);
+    expect(sit.request('aboard')).not.toContain(DICE_THEN);
+    // One entry the dice decided, the telling: the record after the yes holds it no second time, as the narrator's own.
+    const filed = String(sit.views().record.yes ?? '').split('\n').filter(l => /survivor aboard/.test(l));
+    expect(filed).toEqual([`truth [dice] Cinder Wren — ${TOLD} — the oracle's ${S.values.answer} to "${S.values.question}"`]);
+  }, 60_000);
+
+  it('a63\'s own reply named no one aboard: its fact block is read in code, and it is asked again with what is owed', async () => {
+    await play();
+    const tellings = sit.narrations('aboard');
+    expect(tellings, 'the first asking, and one asking again').toHaveLength(2);
+    expect(tellings[1].userText).toContain('## YOUR DRAFT — NOT POSTED');
+    expect(tellings[1].userText).toContain('- [answered] The oracle answered YES');
+    expect(tellings[1].userText).toContain('the fact block\'s "present" and "remote" name no one for "the one left alive aboard the Cinder Wren"');
   }, 60_000);
 
   it('control: with no oracle asked, the line aboard is told nothing of anyone aboard — the premise is the yes\'s', async () => {
     await play({ yes: false });
     const views = sit.views();
     expect(views.request.aboard).not.toContain(S.values.question);
-    const dice = premisesAt(S, 1).find(p => p.id === 'S24.premise.dice');
-    expect(evaluate(dice, views, S.values).ok, 'no yes, no [dice] line').toBe(false);
+    const owed = premisesAt(S, 1).find(p => p.id === 'S24.premise.answered');
+    expect(evaluate(owed, views, S.values).ok, 'no yes, no [answered] line').toBe(false);
+    expect(sit.narrations('aboard'), 'nothing is owed, so nothing is asked again').toHaveLength(1);
   }, 60_000);
 });

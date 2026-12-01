@@ -24,7 +24,7 @@
  */
 
 import { sameSubject } from "../entities/nameMatch.js";
-import { words, tellingStems } from "./tellingWords.js";
+import { words, tellingStems, vowAsksWho, VOW_MILESTONE_TRIGGER, VOW_END_TRIGGER } from "./tellingWords.js";
 
 /** The kinds of plan (issue #353 "The skeleton record"). */
 export const SKELETON_KINDS = Object.freeze(["threat", "mystery", "npcAgenda", "expedition", "discovery", "vow"]);
@@ -547,7 +547,9 @@ export function applyRevealToSkeleton(record, reveal, { narrationId = null } = {
  * What the beat is made to play is marked as it plays (`reveals` — forced:
  * narrator.js applyNarratorSidecar's ctx.reveals), stamped with the
  * narration, so the X-Card on it takes it back. An active, decided vow plan
- * only, and none whose truth the X-Card withheld. Pure.
+ * only, and none whose truth the X-Card withheld. A who-vow whose plan is not
+ * yet decided owes none of these: the narration of its first milestone
+ * decides the plan instead (issue #410, D3 — narrator.js vowPlanOwedFor). Pure.
  *
  * @param {Object|null} plan — normaliseSkeleton's
  * @param {{ moveId?: string|null, outcome?: string|null, stranger?: string|null, nameOwed?: boolean, vowName?: string|null }} [beat] —
@@ -643,6 +645,46 @@ export function nameMentioned(name, passage) {
 // ─────────────────────────────────────────────────────────────────────────────
 // A vow that asks who (VOW-FULFILLED-UNANSWERED; tellingWords.js vowAsksWho)
 // ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Whether a plan request is a who-vow's — made at the vow's first milestone
+ * or at its end (issue #410, D3; tellingWords.js VOW_MILESTONE_TRIGGER,
+ * VOW_END_TRIGGER): it is filed as decided or not at all (secrets.js
+ * applyPlanSideData). A plan filed with its rolls alone is decided by
+ * whichever narration it is next in play for; a who-vow's is decided by a
+ * milestone or by its end, so until then the vow has no plan.
+ *
+ * @param {{ kind?: string, trigger?: string }|null} request
+ * @returns {boolean}
+ */
+export function filedOnlyDecided(request) {
+  return request?.kind === "vow" && (request.trigger === VOW_MILESTONE_TRIGGER || request.trigger === VOW_END_TRIGGER);
+}
+
+/**
+ * Whether a plan is a who-vow's (its subject's name asks who — the name it
+ * was filed under, as every reader of a who-plan reads it).
+ *
+ * @param {Object|null} record — normaliseSkeleton's
+ * @returns {boolean}
+ */
+export function whoVowPlan(record) {
+  return record?.kind === "vow" && vowAsksWho(record.subject?.name);
+}
+
+/**
+ * Whether a plan is a who-vow's with no truth decided (issue #410, D3): one
+ * filed with its rolls alone before the decision moved to the first
+ * milestone — an oath with no scene, or a reply that decided nothing. It is
+ * decided by a milestone on its vow or by the beat that ends it, and is in
+ * play nowhere else (narrator.js buildNarratorExtras).
+ *
+ * @param {Object|null} record — normaliseSkeleton's
+ * @returns {boolean}
+ */
+export function undecidedWhoVowPlan(record) {
+  return whoVowPlan(record) && !String(record.truth ?? "").trim();
+}
 
 /** A person's titles, said before a name ("Captain Joss Varrow"). */
 const NAME_TITLES = "Captain|Commander|Broker|Officer|Chief|Magistrate|Overseer|Director|Agent|Doctor|Dr\\.?|Lady|Lord|Sister|Brother|Mother|Father|Warden|Marshal|Admiral|Elder|Factor|Governor";

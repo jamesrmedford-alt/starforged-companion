@@ -31,7 +31,8 @@
  *   [vow]        a vow fulfilled says what it asked for (narratorPrompt.js
  *                formatVowFulfilledBlock — VOW-FULFILLED-WITH-NOBODY-NAMED)
  *   [recommit]   a progress miss's recommit is the player's (new)
- *   [milestone]  Reach a Milestone's headway, as the scene showed it (new)
+ *   [milestone]  Reach a Milestone's headway, where the move names its vow
+ *                (the bare line cut on its measure — issue #410 D2)
  *   [clue]       the vow's plan's next clue, shown by its milestone (issue
  *                #402, change 4 — skeletons.js vowPlanOwed)
  *   [culprit]    a who-vow's culprit the story has not met, entering it by
@@ -57,6 +58,12 @@
  *   [apparatus]  no dice, no sheet number, no outcome's or move's name
  *   [unsaid]     a move pressed on a card, with no line of the player's: no
  *                words for the character (issue #388 #10)
+ *   [made]       a shot or a blow the player's own line makes while no fight
+ *                is under way (ownShotIn): made in this narration, its effect
+ *                left open (issue #410; measures/players-shot-made)
+ *   [answered]   the one an oracle's YES put at the place the line names,
+ *                not yet met: in this beat, named in the fact block and shown
+ *                (issue #410, slice 6)
  *   [material]   a set-piece's rolled words, never written as rolled — as a
  *                name, a label or together (issue #388 #11; the MATERIAL
  *                block's own rule, sceneSeeds.js formatMaterial)
@@ -552,9 +559,17 @@ export const OBLIGATION_KINDS = Object.freeze({
     list: "NOT YET", check: "logged",
     text: () => "The player chooses whether to recommit or give it up; tell neither as done.",
   }),
+  // Sent only where the move names its vow: then the line is the one place
+  // the request says which vow the headway is on. Bare — "Tell the headway as
+  // the scene has shown it." — it stated no fact, no code read a reply against
+  // it and no review labelled a breach of it, so issue #410's D2 applied: asked
+  // with and without it on rounds 11 to 13's milestone requests, fifteen times
+  // an arm, the narration told the headway in 45 of 45 both ways, and wrote the
+  // table's own words ("the milestone settles", "you mark the vow") in 3 and 4
+  // of 45 (measures/milestone-line, read by hand). The bare line is cut.
   milestone: Object.freeze({
     list: "TELL", check: "logged",
-    text: ({ resolution }) => `Tell the headway as the scene has shown it${resolution?.moveTarget ? `: ${String(resolution.moveTarget).trim()}` : ""}.`,
+    text: ({ resolution }) => `Tell the headway as the scene has shown it: ${String(resolution?.moveTarget ?? "").trim()}.`,
   }),
   // A vow's plan played toward (issue #402, change 4; D4): what the vow's
   // hidden plan owes the beat — its next clue on a milestone, a stranger
@@ -700,13 +715,14 @@ export const OBLIGATION_KINDS = Object.freeze({
   // #388 #10, BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER): the fifth live long
   // haul's a82, a bonded Develop pressed on a card, was told "You tell Tamsin
   // plainly that she is the one person on these docks you would trust", the
-  // Chronicle filed it, and a85's answer quoted it as Mira's words.
+  // Chronicle filed it, and a85's answer quoted it as Mira's words. Held by
+  // its certain check (checks.js unsaidViolations) since issue #410: a judge
+  // read it until then, tripped by any speech verb in the prose.
   unsaid: Object.freeze({
-    list: "NOT SO", check: "judge",
+    list: "NOT SO", check: "certain",
     text: () => "No line of the player's made this move — it was made from a button or the map. The character says, asks, promises " +
       "and confesses nothing in this narration, in quotes or told (\"you tell her that …\"): what they say is the player's. " +
       "Tell what the move does, and what the others do and say.",
-    judge: () => "The player's character (\"you\") speaks — says, asks, promises or confesses something, in quotes or told (\"you tell her that …\").",
   }),
   // What the line names elsewhere (issue #393 D6, overhaul 8 —
   // CHARACTERS-MOVED-BY-THE-NARRATION): the sixth live long haul's a64, "I
@@ -770,6 +786,45 @@ export const OBLIGATION_KINDS = Object.freeze({
     list: "NOT SO", check: "logged",
     text: ({ subject, fact }) => `What the dice decided stands — ${subject}: ${asSentence(fact)} A line that takes otherwise for granted `
       + "does not make it so: tell what is there.",
+  }),
+  // The one an oracle's YES put at the place the line names (issue #410,
+  // slice 6 — SURVIVOR-DROPPED). "Is anyone left alive aboard the Cinder
+  // Wren?" — YES, and its follow-up told someone alive in there. A scene
+  // later the line went back aboard, the request held "the oracle answered
+  // YES" as NOT SO [dice], and the narration showed no one: 30 askings of 30
+  // on two kept requests (measures/oracle-yes-told, read by hand). A reworded
+  // line moved nothing, nor did a row among the people not yet on record.
+  // These words — the answer as it was told, the one it put there in this
+  // beat, a place for them in the fact block — showed them in 29 of 30, and
+  // the fact block named them in 29: held by its certain check (checks.js
+  // answeredViolations), the place's words and the entries that named someone
+  // there already riding on the line.
+  answered: Object.freeze({
+    list: "TELL", check: "certain",
+    text: ({ subject, fact, answered }) => `The oracle answered ${answered.answer} to "${answered.question}", and it was told so — ${subject}: `
+      + `${asSentence(fact)} It is still so. The player's line names ${subject}, where the one the answer put there is: they are in this beat. `
+      + `Name them in your fact block, as "${answered.one}" or by what the story has called them — "present" if the characters come upon `
+      + "them, \"remote\" if they are only heard or seen from where the characters stand — and show them in the prose as they are now.",
+    carry: ({ subject, answered }) => ({ subject, one: answered.one, known: Array.isArray(answered.known) ? answered.known : [] }),
+  }),
+  // A shot or a blow the player's own line makes, before any fight is begun
+  // (PLAYERS-SHOTS-UNDONE, FIGHT-PREMISE-FORBIDS-THE-SHOT). The request said
+  // it is made at the end of each line that forbids something — [offer],
+  // [premise], [state], [fight] — and the narration stopped short of it:
+  // told as fired in 25 of 45 kept askings, and on an Enter the Fray whose
+  // fight is still only offered in 1 of 15, with "Nobody has fired
+  // yet" among them (measures/players-shot-made, read by hand; the depth-2
+  // run of 2026-12-01 had S4@blocked at 1 of 5). Said once, as what happened,
+  // it is told in 45 of 45. The clauses on the other lines stay: with them
+  // taken out the narration gave the character words to say ("Fire back,"
+  // you say) in 8 of 15 — and so did a first wording of this line that asked
+  // for the shot "in so many words": the words below ask for it narrated.
+  // No check in code reads it — a word rule for "the guns fired" missed 22 of
+  // the 45 it was told in — so it is kept on that measure (issue #410 D2).
+  made: Object.freeze({
+    list: "TELL", check: "logged",
+    text: () => "A shot or a blow the player's own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — "
+      + "before anything else the line does. What it hits and what it does are not decided: leave them open.",
   }),
   // A second-person set-piece's character is "you" (issue #389 #4,
   // OPENING-IN-THE-THIRD-PERSON: three of the sixth live round's six openings
@@ -836,6 +891,8 @@ function namedIn(text, name) {
   return words.some(w => t.includes(` ${w} `));
 }
 
+/** The sheet's fact for a line that reads as fighting while no fight is open ([state]). */
+const NO_FIGHT = "No fight is under way.";
 // A line that reads as fighting, for "no fight is under way".
 const FIGHTING = /\b(fire|firing|fired|open(?:s|ed)? fire|shoot|shooting|shot|strike|striking|attack|attacking|swing|swings|stab|slash|lunge|salvo|broadside|charge at|ram)\b/i;
 
@@ -864,8 +921,50 @@ function stateFacts({ situation = null, line = "", target = null, cast = [] } = 
     else if (!c.bonded) out.push(`${c.name} is ${pc}'s connection, not a bond: no bond is forged.`);
   }
   const fights = situation?.tracks?.fights;
-  if (Array.isArray(fights) && !fights.length && FIGHTING.test(String(line ?? ""))) out.push("No fight is under way.");
+  if (Array.isArray(fights) && !fights.length && FIGHTING.test(String(line ?? ""))) out.push(NO_FIGHT);
   return out.slice(0, 4);
+}
+
+// A shot or a blow in a clause, read from its subject on — "fire back", "return
+// fire", "and fire", "firing from the berth", "open fire" — so another's shot
+// before it is not read ("the cutter opens fire on my berth, so I …"), nor one
+// after it in another's verb form ("… as the cutter opens fire"), and never
+// the noun ("the hull the cutter's fire damaged", "the firing controls").
+const SHOT = new RegExp("\\b(?:fires? back|return(?:s|ed|ing)? fire|open(?:ed|ing)? fire|takes? (?:the|a|my|her|his|their) shot|shoot(?:s|ing)?"
+  + "|firing\\b(?! (?:controls?|solutions?|lines?|studs?|pins?|arcs?)\\b)"
+  + "|(?:^|\\b(?:and|then|to)|,)\\s*(?:\\w+ly\\s+)?fire\\b(?! up\\b)"
+  + "|(?<!opens )(?<!opened )(?<!they )(?<!['’]s )fire (?:at|on|upon|into|again|every|everything|from)\\b"
+  + "|(?:strike|attack|stab|slash|punch)(?:s|es|ing)?\\b(?! (?:a|an|the|up a) (?:deal|bargain|match|light|chord|course|balance)\\b)"
+  + "|(?:swing|lunge)(?:s|ing)? at\\b)", "i");
+
+/**
+ * Whether the player's own line makes a shot or a blow: a clause whose
+ * subject is the line's "I" or "we", or the character by name, with a shot
+ * or a blow after it. [state]'s FIGHTING is too loose a reader for this: it
+ * takes "the hull and the systems the cutter's fire damaged" — a Repair's
+ * line — for fighting, which costs [state] nothing ("No fight is under way"
+ * is so) and would tell a Repair's narration to fire the guns. Measured over
+ * the kept long hauls' paced lines: 14 flagged, each a line that fires on the
+ * cutter, and none of the four Repair or helm lines FIGHTING takes
+ * (obligationsMadeShot.test.js reads them from the kept runs).
+ *
+ * @param {string} line — the player's line
+ * @param {string|null} [pc] — the character who spoke it
+ * @returns {boolean}
+ */
+export function ownShotIn(line, pc = null) {
+  const names = String(pc ?? "").split(/\s+/).filter(w => w.length >= 3).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const subject = new RegExp(`\\b(?:I|i|[Ww]e${names.length ? `|${names.join("|")}` : ""})\\b`);
+  return String(line ?? "").split(/[.;!?]+/).some(clause => {
+    const from = clause.search(subject);
+    return from >= 0 && SHOT.test(clause.slice(from).replace(subject, "").trimStart());
+  });
+}
+
+/** Whether a line's own shot or blow is made before any fight is begun ([made]). */
+function shotBeforeAFight({ situation = null, line = "" } = {}) {
+  const fights = situation?.tracks?.fights;
+  return !!situation?.roller && Array.isArray(fights) && !fights.length && ownShotIn(line, situation.roller.name ?? null);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1085,7 +1184,8 @@ function resultObligations(resolution, { speaker = null, entry = false } = {}) {
   if (r.outcome) out.push(line("outcome", { resolution: r, entry }));
   if (stakesShown(r.stakes ?? null).length) out.push(line("stakes", { resolution: r }));
   if (obliges.has("vow") && isHit(r.outcome)) out.push(line("vow", { resolution: r }));
-  if (obliges.has("milestone")) out.push(line("milestone", { resolution: r }));
+  // …only where the move names its vow (issue #410 D2: the bare line was measured and cut).
+  if (obliges.has("milestone") && String(r.moveTarget ?? "").trim()) out.push(line("milestone", { resolution: r }));
   if (r.chosen && Array.isArray(r.chosen.labels) && r.chosen.labels.length) out.push(line("chosen", { resolution: r, speaker }));
   if (r.isMatch === true) out.push(line("match", { resolution: r }));
   if (priceChoiceOpen(r.priceChoice)) out.push(line("price", { resolution: r }));
@@ -1224,13 +1324,18 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
   const personNames = Array.isArray(person?.names) ? [...new Set(person.names.map(n => String(n ?? "").trim()).filter(n => n.length >= 2))] : [];
   const you = () => (personNames.length ? [{ ...line("person", { names: personNames }), names: personNames }] : []);
   // What the dice decided about what the line names: told after the state (issue #389 #2).
-  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact).map(f => line("dice", f));
-  const state = () => stateFacts({ situation, line: said, target: resolution?.moveTarget ?? null, cast })
-    .map(fact => line("state", { fact }));
+  // …and the one an oracle's YES put where the line goes, owed to this beat (issue #410, slice 6).
+  const decided = () => (Array.isArray(dice) ? dice : []).filter(f => f?.subject && f?.fact)
+    .map(f => (f.answered?.one ? line("answered", f) : line("dice", f)));
+  const facts = () => stateFacts({ situation, line: said, target: resolution?.moveTarget ?? null, cast });
+  const state = () => facts().map(fact => line("state", { fact }));
+  // A line whose own "I" fires or strikes with no fight under way: that shot or blow is made (issue #410).
+  const made = () => (shotBeforeAFight({ situation, line: said }) ? [line("made")] : []);
   // A cost chosen after its narration, told here — a beat of play (D10).
   const since = () => (Array.isArray(chosenSince) ? chosenSince : []).filter(p => p?.labels?.length).map(pick => line("chosen-since", { pick }));
   if (mode === "paced") {
     out.push(...since());
+    out.push(...made());
     if (refusal?.premise) out.push(line("premise", { refusal }));
     if (offer) out.push(line("offer", { offer }));
     out.push(...state());
@@ -1247,6 +1352,7 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
   } else if (mode === "move") {
     out.push(...since());
     out.push(...resultObligations(resolution ?? (note ? { gateNote: note } : null), { speaker }));
+    out.push(...made());
     if (journeyUnasked(resolution, said, madeLine)) out.push(line("journey", { place: resolution.moveTarget ?? null }));
     out.push(...arrived());
     if (madeLine === true) out.push(line("unsaid"));

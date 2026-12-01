@@ -1177,7 +1177,10 @@ function connectionSlots(options) {
  * genuinely-named entity is ignored, so two distinct characters are never
  * auto-merged on a model hiccup — and never onto a name someone already
  * holds, whole or as a person's part name (issue #362 AC40; the GMs are
- * told). Fail-open per rename; never throws.
+ * told), nor onto the name of another person still pending on a draft card
+ * (issue #410, slice 7; the GMs are told). A pending draft takes a new name
+ * only when the narration wrote it (`named`, withNamesRead). Fail-open per
+ * rename; never throws.
  *
  * A rename a narration's capture made carries that narration's id on the
  * card (`renamedBy: { narrationId, from, to }`), so an X-Card on the
@@ -1227,8 +1230,13 @@ export async function applyEntityRenames(renames, campaignState, deps = {}) {
       // Never onto a name someone already holds: the GMs are told, as for a card.
       const row = pendingPersonRowNamed(from);
       if (!row) continue;
+      // A name the narration never wrote is the detector's own label, not a name revealed (issue #410, slice 7).
+      if (named === false) { console.info(`${MODULE_ID} | applyEntityRenames: "${row.name}" is not renamed "${to}" — the narration does not write that name.`); continue; }
       const known = entityExists(to, campaignState) ? null : knownPersonFor(to, withStoredEntityIds(campaignState));
       if (entityExists(to, campaignState) || known) { refused.push({ from: row.name, to, known }); continue; }
+      // …nor onto the name of another person still pending (issue #410, slice 7):
+      // the detector's say that two people the table has not yet met are one.
+      if (anotherPendingPersonNamed(to, from)) { refused.push({ from: row.name, to, known: null, pending: true }); continue; }
       // Whether the narration gave the new name, as the detection pass read it (withNamesRead).
       const carried = await carryNameChangeToPendingDrafts({ from: row.name, to, named });
       if (carried) applied.push({ from: row.name, to, id: null });
@@ -1249,6 +1257,13 @@ export async function applyEntityRenames(renames, campaignState, deps = {}) {
     const known = knownPersonFor(to, withStoredEntityIds(campaignState), { exceptId: target.id });
     if (known) {
       refused.push({ from: target.rec.name, to, known });
+      continue;
+    }
+    // …nor onto the name of a person still pending on a draft card (issue
+    // #410, slice 7): that row is someone the table has not yet confirmed, and
+    // whether the two are one person is the GMs' to say.
+    if (anotherPendingPersonNamed(to, from)) {
+      refused.push({ from: target.rec.name, to, known: null, pending: true });
       continue;
     }
 
@@ -1333,6 +1348,26 @@ function pendingPersonRowNamed(from) {
 }
 
 /**
+ * Whether another person is still pending on a draft card under a rename's
+ * new name (issue #410, slice 7). The detector's rename was applied whenever
+ * it came back: only a recorded name refused it, and a pending draft's was no
+ * bar. Round 13 applied three, two of them wrong — "Cinder Wren Crewman" and
+ * then "Dockhand" were renamed "Oren", a third person already pending, from a
+ * narration that said the cutter was Oren's (a57) and one that never wrote
+ * the name (a73); the vow's culprit then read as a crewman in a stained
+ * jacket. The third — "Oren" to "Oren Vashti", a name no row held — stands.
+ * A row's own name, its article aside, is no other person's. Never throws.
+ *
+ * @param {string} to — the rename's new name
+ * @param {string} from — the name it renames
+ * @returns {boolean}
+ */
+function anotherPendingPersonNamed(to, from) {
+  const key = draftNameKey(to);
+  return !!key && key !== draftNameKey(from) && !!pendingPersonRowNamed(to);
+}
+
+/**
  * GM-visible notice that an introduced figure was identified by name, so the
  * continuity (the existing card was renamed, not duplicated) is visible rather
  * than silent — the gap the playtest flagged.
@@ -1355,10 +1390,16 @@ async function postRenameNoticeCard(applied) {
  * (decisions.md → "Placeholder figures are renamed in place; genuinely-named
  * entities are never auto-merged").
  *
- * @param {Array<{ from: string, to: string, known: { name: string, pc: boolean }|null }>} refused
+ * @param {Array<{ from: string, to: string, known: { name: string, pc: boolean }|null, pending?: boolean }>} refused —
+ *   `pending`: the name is another pending draft's, not a known person's
  */
 async function postRenameRefusedCard(refused) {
-  const lines = refused.map(({ from, to, known }) => {
+  const lines = refused.map(({ from, to, known, pending }) => {
+    // Another person still waiting on a draft card (issue #410, slice 7): both are left as they are.
+    if (pending) {
+      return `<li>The narration may name <strong>${escapeHtml(from)}</strong> as <strong>${escapeHtml(to)}</strong> — the name of someone else `
+        + "still waiting on a draft card. Neither was changed: if they are one person, confirm one and dismiss the other; if not, leave them.</li>";
+    }
     const whose = !known ? "a name the table already knows"
       : known.pc ? `the name of the player character <strong>${escapeHtml(known.name)}</strong>`
       : `the name of <strong>${escapeHtml(known.name)}</strong>, whom the table already knows`;

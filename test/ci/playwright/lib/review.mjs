@@ -274,7 +274,7 @@ now never ever always also yet already even much many such own same other anothe
 will shall may might must about above below between through across against toward towards behind beside along around near
 says said say asks asked ask tells told tell like something nothing anything everything someone anyone`).split(/\s+/));
 /** A narration that ends on someone waiting, watching or holding still. */
-const REFRAIN_WAITS = new RegExp("\\b(wait(?:s|ed|ing)?|watch(?:es|ed|ing)?|listen(?:s|ed|ing)?|hold(?:s|ing)?\\s+(?:still|steady)|goes? (?:still|quiet)|"
+export const REFRAIN_WAITS = new RegExp("\\b(wait(?:s|ed|ing)?|watch(?:es|ed|ing)?|listen(?:s|ed|ing)?|hold(?:s|ing)?\\s+(?:still|steady)|goes? (?:still|quiet)|"
   + "gone (?:still|quiet)|silence|silent|pause[sd]?|does not (?:move|answer|look)|has not (?:moved|looked)|stays? (?:on|where)|"
   + "hang(?:s|ing)?|linger(?:s|ed|ing)?|stops?|stopped|until you|for you to|to see what you)\\b", "i");
 /** The share of a session's narrations a word or a phrase must be in to be listed as a refrain. */

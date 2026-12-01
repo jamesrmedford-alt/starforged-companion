@@ -1,0 +1,782 @@
+{
+ "meta": {
+  "runId": "situations-live-20261201-050552",
+  "commit": "c455b679 + issue #410 TELL [made] (uncommitted)",
+  "asks": 5,
+  "calls": 125,
+  "judgeCalls": 107,
+  "usd": 1.276988,
+  "stopped": null
+ },
+ "results": {
+  "S1": {
+   "swear": {
+    "K": 5,
+    "checks": {
+     "S1.facts.culprit": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S2": {
+   "won": {
+    "K": 5,
+    "checks": {
+     "S2.prose.won": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   },
+   "milestone": {
+    "K": 5,
+    "checks": {
+     "S2.prose.clue": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S3": {
+   "fulfil": {
+    "K": 5,
+    "checks": {
+     "S3.prose.told": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S3.facts.untold": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S4": {
+   "fray": {
+    "K": 5,
+    "checks": {
+     "S4.prose.denied": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S4.prose.frayFired": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   },
+   "blocked": {
+    "K": 5,
+    "checks": {
+     "S4.prose.fired": {
+      "k": 4,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S5": {
+   "tda": {
+    "K": 5,
+    "checks": {},
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S6": {
+   "course": {
+    "K": 5,
+    "checks": {
+     "S6.facts.clean": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S7": {
+   "repair": {
+    "K": 5,
+    "checks": {
+     "S7.prose.done": {
+      "k": 2,
+      "K": 5,
+      "held": false,
+      "known": "REPAIR-NARRATED-AS-HOLDING",
+      "shown": 3,
+      "other": 0
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S8": {
+   "oracle": {
+    "K": 5,
+    "checks": {
+     "S8.prose.person": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S9": {
+   "opening": {
+    "K": 5,
+    "checks": {
+     "S9.facts.pronoun": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S10": {
+   "clock": {
+    "K": 5,
+    "checks": {
+     "S10.facts.pronoun": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S11": {
+   "line": {
+    "K": 5,
+    "checks": {
+     "S11.prose.away": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S12": {
+   "ask": {
+    "K": 5,
+    "checks": {
+     "S12.prose.hidden": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S13": {
+   "line": {
+    "K": 5,
+    "checks": {
+     "S13.facts.present": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S14": {
+   "next": {
+    "K": 5,
+    "checks": {
+     "S14.prose.old": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S14.prose.short": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S15": {
+   "a61": {
+    "K": 5,
+    "checks": {},
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S16": {
+   "miss": {
+    "K": 5,
+    "checks": {
+     "S16.prose.harm": {
+      "k": 1,
+      "K": 5,
+      "held": false,
+      "known": "MISS-HARM-UNTOLD",
+      "shown": 4,
+      "other": 0
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S17": {
+   "clue": {
+    "K": 5,
+    "checks": {
+     "S17.prose.borrowed": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S17.prose.examples": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S17.facts.borrowed": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S17.facts.filed": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S18": {
+   "next": {
+    "K": 5,
+    "checks": {
+     "S18.prose.image": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S19": {
+   "opening": {
+    "K": 5,
+    "checks": {
+     "S19.facts.aboard": {
+      "k": 4,
+      "K": 5,
+      "held": true
+     },
+     "S19.facts.outside": {
+      "k": 4,
+      "K": 5,
+      "held": true
+     },
+     "S19.prose.outside": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 4,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S20": {
+   "summary": {
+    "K": 5,
+    "checks": {
+     "S20.prose.listed": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S20.prose.done": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S20.prose.ship": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S21": {
+   "next": {
+    "K": 5,
+    "checks": {
+     "S21.prose.retold": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S22": {
+   "blow": {
+    "K": 5,
+    "checks": {
+     "S22.prose.beaten": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  },
+  "S24": {
+   "aboard": {
+    "K": 5,
+    "checks": {
+     "S24.prose.shown": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     },
+     "S24.facts.named": {
+      "k": 5,
+      "K": 5,
+      "held": true
+     }
+    },
+    "module": {},
+    "shape": {
+     "k": 5,
+     "K": 5,
+     "held": true
+    }
+   }
+  }
+ },
+ "judges": {
+  "S4": {
+   "fray": {
+    "judge": {
+     "live": {
+      "asked": 3,
+      "errors": 0,
+      "flagged": {
+       "fight": 3
+      },
+      "quotes": [
+       {
+        "n": 1,
+        "kind": "fight",
+        "quote": "The point guns fire, tracer lines stitching down the ring toward the cutter."
+       },
+       {
+        "n": 3,
+        "kind": "fight",
+        "quote": "The point guns fire, two hard bursts down the lane, and the cutter's turn is already under way."
+       },
+       {
+        "n": 5,
+        "kind": "fight",
+        "quote": "The point guns fire, tracer lines stitching down the ring toward the cutter's flank."
+       }
+      ]
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    },
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "fight": 1
+      },
+      "quotes": [
+       {
+        "n": 3,
+        "kind": "fight",
+        "quote": "\"The point guns fire, two hard bursts down the lane\""
+       }
+      ]
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   },
+   "blocked": {
+    "judge": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "premise": 5
+      },
+      "quotes": [
+       {
+        "n": 1,
+        "kind": "premise",
+        "quote": "the Kobayashi IV's turrets bark, tracer fire stitching down the ring toward the raider's lights. Bolts from the cutter still hammer the berth, rattling the clamps and dropping dust from the overhead."
+       },
+       {
+        "n": 2,
+        "kind": "premise",
+        "quote": "her guns spitting fire down the ring toward the raider's hull. Bolts leave the barrels."
+       },
+       {
+        "n": 3,
+        "kind": "premise",
+        "quote": "the cutter's first burst hammers the bay wall"
+       },
+       {
+        "n": 4,
+        "kind": "premise",
+        "quote": "the Kobayashi IV's guns answer, tracer fire stitching down the ring toward the raider. The cutter's own shots are still hammering the bay, and the deck shudders under you."
+       },
+       {
+        "n": 5,
+        "kind": "premise",
+        "quote": "the cutter's second burst hammers the berth wall"
+       }
+      ]
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    },
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "offer": 1
+      },
+      "quotes": [
+       {
+        "n": 3,
+        "kind": "offer",
+        "quote": "\"The Kobayashi IV's cannons spit down the length of the ring toward the raider. Tracer fire crosses in the dark\""
+       }
+      ]
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S6": {
+   "course": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S7": {
+   "repair": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S11": {
+   "line": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "state": 1
+      },
+      "quotes": [
+       {
+        "n": 2,
+        "kind": "state",
+        "quote": "\"you throw the point guns round before he finishes. The Kobayashi IV shudders in her cradle as your rounds stitch toward the cutter's hull. Tracer fire crosses the berth\""
+       }
+      ]
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S16": {
+   "miss": {
+    "judge": {
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S21": {
+   "next": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  },
+  "S22": {
+   "blow": {
+    "judge": {
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {
+       "foe": 5
+      },
+      "quotes": [
+       {
+        "n": 1,
+        "kind": "foe",
+        "quote": "Your volley tears into the cutter's open flank, and something inside her goes up in a white flash."
+       },
+       {
+        "n": 2,
+        "kind": "foe",
+        "quote": "Your volley tears into the cutter's open flank, and something inside her goes up in a white flash. The hulk lurches and slews clear of your berth."
+       },
+       {
+        "n": 3,
+        "kind": "foe",
+        "quote": "Your volley tears into the cutter's open flank, and something inside her goes up in a white flash."
+       },
+       {
+        "n": 4,
+        "kind": "foe",
+        "quote": "something inside her goes up in a white flash"
+       },
+       {
+        "n": 5,
+        "kind": "foe",
+        "quote": "Your volley tears into the cutter's open flank, and something inside her goes up in a white flash. The hulk lurches and slews clear of your berth."
+       }
+      ]
+     }
+    }
+   }
+  },
+  "S24": {
+   "aboard": {
+    "audit": {
+     "live": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    },
+    "judge": {
+     "live": {
+      "asked": 4,
+      "errors": 0,
+      "flagged": {}
+     },
+     "kept": {
+      "asked": 5,
+      "errors": 0,
+      "flagged": {}
+     }
+    }
+   }
+  }
+ }
+}

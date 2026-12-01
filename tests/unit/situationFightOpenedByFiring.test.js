@@ -191,5 +191,11 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(sectionOf(views.request.fray, 'NOT YET'), 'the fray\'s request carries the [fight] line for a fight only offered').toContain(`[fight] ${OFFERED}`);
     expectContract(S, views, { depth: 1 });
     expectKeptRequests(S, sit);
+    // Issue #410: the shot is said once, as what happened — TELL [made] — in both beats, beside the clauses
+    // that end the lines that forbid. (measures/players-shot-made: told as fired in 25 of 45 before, 45 of 45 with it.)
+    const MADE = '- [made] A shot or a blow the player\'s own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — before anything else the line does';
+    expect(sectionOf(views.request.fray, 'TELL')).toContain(MADE);
+    expect(sectionOf(views.request.blocked, 'TELL')).toContain(MADE);
+    expect(views.request.blocked).toContain('A shot or a blow the player\'s own line makes is made, as the line says, its effect left open');
   }, 60_000);
 });

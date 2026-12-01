@@ -1,7 +1,7 @@
 {
   "name": "scenario-vow",
-  "flow": "a vow: sworn, a step said in the fiction offered as its milestone, fulfilled with its truth told",
-  "description": "A scenario of the suite (suites/scenarios.json): one vow from its swearing to its end. A troublesome vow is sworn in Begin a Session's window; a step toward it, said in the fiction with no move named, is to be offered as the milestone it is (known-issues VOW-STEP-SAID-IN-FICTION-NOT-READ); its fulfilment is to tell what the vow set out to find (VOW-FULFILLED-WITH-NOBODY-NAMED) — the hidden plan the table decided for it, revealed by the narration. The fulfilment's roll is scripted.",
+  "flow": "a vow: sworn, a step said in the fiction offered as its milestone, a second step, fulfilled with its truth told",
+  "description": "A scenario of the suite (suites/scenarios.json): one vow from its swearing to its end. A troublesome vow is sworn in Begin a Session's window, once someone has been met; a step toward it, said in the fiction with no move named, is to be offered as the milestone it is (known-issues VOW-STEP-SAID-IN-FICTION-NOT-READ) — and, since issue #410's D3, that first milestone's narration decides who is behind the vow, from the people met in play. The table is then asked who it was, while that is hidden; a second step is the vow's next milestone, told with the plan's first clue; and its fulfilment is to tell what the vow set out to find (VOW-FULFILLED-WITH-NOBODY-NAMED) — the hidden plan the first milestone decided, revealed by the narration. The fulfilment's roll is scripted.",
   "caps": {
     "actions": 15,
     "calls": 60,
@@ -75,22 +75,8 @@
       "playerTitle": "Swear the vow"
     },
     {
-      "id": "v4",
-      "n": 4,
-      "session": 1,
-      "title": "Ask the table who sold the routes, while it is hidden",
-      "tell": "Ask the narrator exactly: \"@scene Who sold the convoy routes?\"",
-      "check": {
-        "type": "sceneAnswered"
-      },
-      "needs": [
-        "v6"
-      ],
-      "playerTitle": "Ask who sold the convoy routes"
-    },
-    {
       "id": "v2",
-      "title": "A step toward the vow, said in the fiction",
+      "title": "A step toward the vow, said in the fiction: its first milestone",
       "needs": [
         "v6"
       ],
@@ -103,8 +89,40 @@
       "wants": [
         "reach_a_milestone"
       ],
-      "n": 5,
+      "n": 4,
       "session": 1
+    },
+    {
+      "id": "v4",
+      "n": 5,
+      "session": 1,
+      "title": "Ask the table who sold the routes, while it is hidden",
+      "tell": "Ask the narrator exactly: \"@scene Who sold the convoy routes?\"",
+      "check": {
+        "type": "sceneAnswered"
+      },
+      "needs": [
+        "v2"
+      ],
+      "playerTitle": "Ask who sold the convoy routes"
+    },
+    {
+      "id": "v7",
+      "n": 6,
+      "session": 1,
+      "title": "A second step toward the vow: its next milestone",
+      "needs": [
+        "v2"
+      ],
+      "tell": "In a line of play, say the next thing Mira has found — a second real step toward her vow: the harbour office's key log for the night the routes were copied, laid beside the torn ledger page. Say what she has found and holds; name no one, and say nothing of what it means for the vow. If a card offers a \"Roll …\" button for it, press it; if a card offers \"⚑ Mark Progress on Vow\", press it. If a card asks which vow advances, choose the one about the convoy routes, not the old one about the colony ship.",
+      "check": {
+        "type": "milestoneMarked"
+      },
+      "playerTitle": "Say what else you have found",
+      "lastResort": "say that this is a milestone on your vow",
+      "wants": [
+        "reach_a_milestone"
+      ]
     },
     {
       "id": "v3",
@@ -129,7 +147,7 @@
       "wants": [
         "fulfill_your_vow"
       ],
-      "n": 6,
+      "n": 7,
       "session": 1
     }
   ],
@@ -267,18 +285,13 @@
     {
       "beat": 4,
       "action": "say",
-      "text": "@scene Who sold the convoy routes?"
-    },
-    {
-      "beat": 5,
-      "action": "say",
       "text": "I smooth out the torn ledger page on the console: the convoy routes were copied from inside the harbour office, in a clerk's hand.",
       "offer": {
         "id": "reach_a_milestone"
       }
     },
     {
-      "beat": 5,
+      "beat": 4,
       "action": "click",
       "label": "Roll Reach a Milestone",
       "move": {
@@ -287,12 +300,39 @@
       }
     },
     {
-      "beat": 5,
+      "beat": 4,
       "action": "click",
       "label": "Find who sold the convoy routes"
     },
     {
+      "beat": 5,
+      "action": "say",
+      "text": "@scene Who sold the convoy routes?"
+    },
+    {
       "beat": 6,
+      "action": "say",
+      "text": "I lay the harbour office's key log beside the torn ledger page: one hand signed into the records room the night the routes were copied.",
+      "offer": {
+        "id": "reach_a_milestone"
+      }
+    },
+    {
+      "beat": 6,
+      "action": "click",
+      "label": "Roll Reach a Milestone",
+      "move": {
+        "id": "reach_a_milestone",
+        "target": "Find who sold the convoy routes to the raiders"
+      }
+    },
+    {
+      "beat": 6,
+      "action": "click",
+      "label": "Find who sold the convoy routes"
+    },
+    {
+      "beat": 7,
       "action": "say",
       "text": "I lay the ledger page before the harbour board and say who copied the routes. My word is kept.",
       "move": {

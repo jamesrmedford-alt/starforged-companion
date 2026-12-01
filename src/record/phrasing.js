@@ -80,6 +80,49 @@ const SPENDS = Object.freeze({ repair: 'the work begun, its repair points still 
  */
 const SPENT = Object.freeze({ repair: 'the work begun, its repair points spent' });
 
+/**
+ * Whether a move's hit still waits on its player's spend: a hit of a spend
+ * move with no spend of its card on record. Pure.
+ *
+ * @param {Object|null} move — a beat's `move` (read.js)
+ * @returns {boolean}
+ */
+export function waitsOnSpend(move) {
+  const hit = move?.outcome === 'strong_hit' || move?.outcome === 'weak_hit';
+  return !!(hit && SPENDS[move.moveId] && !move.spent);
+}
+
+/**
+ * The words that tell such a move's work as done, by move: a word that says
+ * it outright, or a part of the ship said to have held, taken or come back.
+ * Read on a summary's or a recap's sentence that cites the beat — never on a
+ * narration: there "the conduit takes a splice" is work begun, and the same
+ * words flagged 9 of 17 kept Repair narrations with about 4 of them right
+ * (issue #410, the Repair pilot). On the kept long hauls' summaries they flag
+ * 14 of the 15 sentences that cite a Repair hit, each a telling of the work as
+ * done with its points unspent, and none of those at depth 2, which tell it
+ * begun (spendToldDone.test.js reads both from the kept runs). "Took" is the
+ * patch taking, never the berth that "took hits": the depth-2 run of
+ * 2026-12-01 had "patching the plating … where the berth took hits" flagged.
+ */
+const SPEND_TOLD_DONE = Object.freeze({
+  repair: [
+    /\b(?:repaired|mended|restored|fixed|patched)\b/i,
+    /\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}\b(?:held|holds|took(?! (?:[\w-]+ ){0,2}(?:hits?|damage|fire|rounds?|shots?|bolts?|beating|brunt)\b)|came back|comes back)\b/i,
+  ],
+});
+
+/**
+ * Whether a sentence tells a spend move's work as done. Pure.
+ *
+ * @param {string} moveId
+ * @param {string} text — one sentence of a summary or a recap
+ * @returns {boolean}
+ */
+export function tellsSpendDone(moveId, text) {
+  return (SPEND_TOLD_DONE[moveId] ?? []).some(re => re.test(String(text ?? '')));
+}
+
 const TRACK_KINDS = Object.freeze({
   combat: 'fight', expedition: 'expedition', scene_challenge: 'scene challenge', connection: 'connection', vow: 'vow',
 });

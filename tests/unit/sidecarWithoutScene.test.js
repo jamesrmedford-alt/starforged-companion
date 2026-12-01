@@ -113,5 +113,9 @@ it('the move continues the scene the follow-up started', async () => {
   await table.settle();
 
   expect(world().currentSceneId).toBe(sceneId);
-  expect(world().sceneTruths.map(t => t.fact)).toContain('salvager camped aboard the derelict (he/him)');
+  // The follow-up's fact is its telling of the answer: the dice's, with the question it answers (issue #410, slice 6).
+  // (The table's d100 is its own here: the scripted narration tells its fact whichever way it fell.)
+  const told = world().sceneTruths.filter(t => t.source === 'oracle_answer');
+  expect(told.map(t => t.basis)).toEqual(['dice']);
+  expect(told[0].fact).toMatch(/^salvager camped aboard the derelict \(he\/him\) — the oracle's (?:YES|NO) to "is anyone aboard the derelict"$/);
 });

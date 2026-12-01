@@ -42,6 +42,7 @@ import { recentImages, pickBeatShape, beatShapeAfter, BEAT_SHAPES, IMAGE_SOURCE_
 import { extractSidecar, normaliseSidecar } from '../factContinuity/sidecarParser.js';
 import { markSeedsUsed, rolledWordsOf } from '../session/sceneSeeds.js';
 import { applySidecar, applySceneFrame, retractNarrations, newNarrationId, fileDiceFact, resolveSubject } from '../factContinuity/ledgers.js';
+import { tellingOf, toldFact, toldAnswerOf, oneAnswered, placeWordsOf, atPlaceIn } from '../factContinuity/oracleTelling.js';
 import { normalisePronounList, pronounsIn, pronounBreaks } from '../factContinuity/pronouns.js';
 import { readRecentOracleResults, dropOracleResultsFor, yesNoAnswerOfCard } from '../oracles/oracleMemory.js';
 import { logNarratorUsage, logConsistencyDecision } from '../pacing/telemetry.js';
@@ -55,7 +56,7 @@ import { revealFault, SPEND_EFFECTS } from '../moves/contracts/blockCheck.js';
 import { groundOf, normaliseGround, playersQuestion, touchesLetGo, letGoEntry, withLetGo, QUESTION_MODES, factBasis, decidedOfMove, binds as factBinds, COLOUR_BEATS } from '../factContinuity/provenance.js';
 import { refusalNote, unansweredCardsFor, obligationsFor, formatObligationsBlock, choicesChosenSince, markChosenCostsTold } from '../moves/contracts/obligations.js';
 import { contractFor } from '../moves/contracts/table.js';
-import { vowAsksWho } from '../world/tellingWords.js';
+import { vowAsksWho, VOW_MILESTONE_TRIGGER, VOW_END_TRIGGER } from '../world/tellingWords.js';
 import { readMoveSituation } from '../moves/situation.js';
 import { sceneObligations } from '../factContinuity/sceneTurns.js';
 import {
@@ -85,7 +86,7 @@ import { getCreature }    from '../entities/creature.js';
 import { buildCampaignTruthsBlock } from '../system/campaignTruths.js';
 import { getTruth } from '../truths/generator.js';
 import { getChronicleEntries } from '../character/chronicle.js';
-import { campaignRecapSourceOf, citedRecap, recapText, recapReplyAgain, recapLastingUntold } from '../record/recapView.js';
+import { campaignRecapSourceOf, citedRecap, recapText, recapReplyAgain, recapLastingUntold, spendToldDoneNote, spendAsRecorded } from '../record/recapView.js';
 import {
   summaryState, summarySourceThrough, sessionSummaryText, summariesOwed,
   SESSION_SUMMARY_SYSTEM_PROMPT, sessionSummaryUserMessage, summaryLastingUntold, summaryReplyAgain,
@@ -102,9 +103,9 @@ import { moveDisplayName } from '../system/i18n.js';
 import { SCENE_CHALLENGE_VARIANTS } from '../moves/sceneChallenge.js';
 import { priceRevealsNewEnemy, newEnemySeedLines, vowPlanRequest, withHiddenRolls, settlePriceChoice } from '../moves/resolver.js';
 import { priceChoiceStatus } from '../moves/resultUpgrade.js';
-import { withoutUntoldTruths } from '../world/secrets.js';
+import { withoutUntoldTruths, endingDecisionReveals } from '../world/secrets.js';
 import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planClock, fileRequestedPlan, rollReroll, rearmUnplayedPlanClock, requestPlansInPlay } from '../world/secrets.js';
-import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName } from '../world/skeletons.js';
+import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
 import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts } from '../factContinuity/whereabouts.js';
@@ -169,10 +170,15 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * narrations, 61 lines, the PC's own ship's two of them contradicting each
  * other. Never throws: a record that cannot be read tells nothing.
  *
+ * An oracle's answer is kept as its follow-up told it (oracleTelling.js). A
+ * YES that put someone at the place the line names, whom no narration since
+ * has brought to the characters, comes back with `answered`: it is told as
+ * TELL [answered], not NOT SO [dice] (issue #410, slice 6 — answeredOwed).
+ *
  * @param {string} line
  * @param {{ source?: Object, own?: string[], sceneId?: string|null }} [opts] — the record to read (default: the
  *   stored pages); the table's own names (meterOwnersOf); the current scene's id
- * @returns {Array<{ subject: string, fact: string }>}
+ * @returns {Array<{ subject: string, fact: string, answered?: { question: string, answer: "YES", one: string, known: string[] } }>}
  */
 export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
   try {
@@ -188,16 +194,26 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
     // Each session's beats, the newest first: a beat's truths with its scene
     // (the same truths as the session's `open.established`, which carries none).
     const told = (session) => (Array.isArray(session?.beats) ? session.beats : []).filter(b => !b?.removed).reverse()
-      .flatMap(b => [...(Array.isArray(b.established) ? b.established : [])].reverse().map(t => ({ t, scene: b.scene ?? null })));
+      .flatMap(b => [...(Array.isArray(b.established) ? b.established : [])].reverse().map(t => ({ t, scene: b.scene ?? null, beat: b })));
+    // Every frame the record holds, in order: the frame each beat began under
+    // (read.js `where` — the narration before it left it so), then the newest.
+    const inOrder = (record?.sessions ?? []).flatMap(session => (Array.isArray(session?.beats) ? session.beats : []).filter(b => !b?.removed));
+    const newest = (record?.sessions ?? []).flatMap(session => session?.scenes ?? []).at(-1)?.last ?? null;
     for (const session of [...(record?.sessions ?? [])].reverse()) {
-      for (const { t, scene } of told(session)) {
+      for (const { t, scene, beat } of told(session)) {
         if (t?.basis !== 'dice') continue;
         if (sceneId && scene === sceneId) continue;
         // As the record's views read it (summaryView.js subjectText): its words, or the name read gave it.
         const subject = typeof t.subject === 'string' ? t.subject.trim()
           : String(t.subject?.text ?? t.subject?.name ?? '').trim();
-        const fact = String(t.fact ?? '').trim();
-        if (!subject || !fact) continue;
+        const whole = String(t.fact ?? '').trim();
+        if (!subject || !whole) continue;
+        // An oracle's answer as its follow-up told it (oracleTelling.js): a
+        // YES that put someone at this place, whom no narration since has
+        // brought to the characters, is owed to the beat whose line names it.
+        const answer = toldAnswerOf(whole);
+        const owed = answer ? answeredOwed({ subject, answer, beat, inOrder, newest }) : null;
+        const fact = owed ? answer.fact : whole;
         if (ownKeys.has(subject.toLowerCase())) continue;
         if ((perSubject.get(subject.toLowerCase()) ?? 0) >= DICE_FACTS_PER_SUBJECT) continue;
         const also = changes.flatMap(c => (same(c?.to, subject) ? [c.about] : same(c?.about, subject) ? [c.to] : []));
@@ -207,7 +223,7 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (seen.has(key)) continue;
         seen.add(key);
         perSubject.set(subject.toLowerCase(), (perSubject.get(subject.toLowerCase()) ?? 0) + 1);
-        facts.push({ subject, fact });
+        facts.push({ subject, fact, ...(owed ? { answered: owed } : {}) });
         if (facts.length >= DICE_FACTS_MAX) return facts;
       }
     }
@@ -216,6 +232,40 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
     console.debug?.(`${MODULE_ID} | narrator: what the dice decided could not be read — none told:`, err?.message ?? err);
     return [];
   }
+}
+
+/**
+ * The one an oracle's YES put at a place, still owed to a beat that goes
+ * there (issue #410, slice 6 — SURVIVOR-DROPPED): who they are in the
+ * question's words, and the frame entries that already named someone at the
+ * place when the answer was told (`known` — the crewman who had come out
+ * before the oracle was asked is not the one the answer speaks of). Null for
+ * a NO, for a question that asks after no one, for a telling whose subject
+ * is not the place the question names, and once a later narration's
+ * fact block has had someone new at that place "present": they have been met,
+ * and the frame and the people's own paths carry them from there.
+ *
+ * @param {{ subject: string, answer: { fact: string, answer: string, question: string }, beat: Object, inOrder: Object[], newest: Object|null }} at
+ * @returns {{ question: string, answer: "YES", one: string, known: string[] }|null}
+ */
+function answeredOwed({ subject, answer, beat, inOrder, newest }) {
+  if (answer.answer !== 'YES') return null;
+  const one = oneAnswered(answer.question);
+  const words = placeWordsOf(subject);
+  if (!one || !words.length) return null;
+  // The telling is about the place the question names ("Cinder Wren: has at
+  // least one survivor aboard"). One told about a person by name ("Teo Varga:
+  // a salvager camped aboard the derelict") has named them: the frame and the
+  // people's own paths carry a named person, and a line that names them is
+  // not a line that goes anywhere.
+  const asked = new Set(placeWordsOf(answer.question));
+  if (!words.every(w => asked.has(w))) return null;
+  const at = inOrder.indexOf(beat);
+  // The frames since: the one this telling left, then each later narration's.
+  const since = [...(at >= 0 ? inOrder.slice(at + 1).map(b => b.where) : []), newest].filter(Boolean);
+  const known = atPlaceIn(since[0] ?? null, words);
+  const met = since.slice(1).some(frame => atPlaceIn(frame, words, { remote: false }).some(e => !known.includes(e)));
+  return met ? null : { question: answer.question, answer: 'YES', one, known };
 }
 
 /** What the line names elsewhere, with the words that trip its judge (issue #393 D6); null for nothing. */
@@ -515,7 +565,7 @@ async function readSceneVowFor(extras) {
  * @param {string} mode               — narrator mode (see NARRATOR_MODES)
  * @param {Object} campaignState
  * @param {Object} [opts] — the four below, and actingActorIds, planRequests,
- *   endingTrackIds, planIds and beatClaim (see the body)
+ *   endingTrackIds, planIds, beatClaim and openingVignette (see the body)
  * @param {string} [opts.playerNarration] — player text this turn (lexical relevance)
  * @param {Object|null} [opts.character]  — resolved active character (names the speaking PC for the roster)
  * @param {Object|null} [opts.relevance]  — pre-resolved FULL relevance result (move path only)
@@ -534,6 +584,7 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
     planIds         = [],
     beatClaim       = null,
     arriving        = false,
+    openingVignette = false,
   } = opts;
 
   // The scene's ledgers as they stand in the store (issue #325 W05; rules/
@@ -797,6 +848,8 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
   extras.planRequests = [];
   extras.decideNowRequests = [];
   extras.plannedSubjects = [];
+  // The plans cut from this narration's copy of the world snapshot (an opening vignette's who-vow plans).
+  extras.withheldPlanIds = [];
   // The vows this beat's move fulfils: UNREVEALED tells their plan's truth
   // now (formatUnrevealedBlock THIS BEAT ENDS A VOW).
   extras.endingTrackIds = Array.isArray(endingTrackIds) ? endingTrackIds : [];
@@ -825,9 +878,24 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
       const canAppear = (r) => r?.kind !== 'npcAgenda' || !away.some(n => sameSubjectName(n, nameOf(r)) || nameSaidIn(nameOf(r), n));
       const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes(), canAppear }) : null;
       extras.quietThread = quiet ? { id: quiet.plan.id, subject: nameOf(quiet.plan), scenes: quiet.scenes, clue: quiet.clue } : null;
+      // A who-vow's plan is decided by a milestone on its vow, or by the beat
+      // that ends it (issue #410, D3). One filed and not yet decided is in
+      // play only there: pinned by the milestone's narration (`planIds`), or
+      // its vow among the ones this beat ends. Listed under DECIDE NOW
+      // wherever its vow was the scene's, it was decided by the next
+      // narration of any kind.
+      const pinnedHere = new Set(planIds);
+      const endsHere = new Set(endingTrackIds);
+      const decidedHere = (r) => !undecidedWhoVowPlan(r) || pinnedHere.has(r.id) || (!!r.subject?.id && endsHere.has(r.subject.id));
+      // A session's opening vignette is given no who-vow's plan, decided or
+      // not (D3: "the opening vignette may not show the plan"): none is in
+      // play for it, and each is cut from its copy of the world snapshot
+      // (narratorPrompt.js withoutPlans).
+      if (openingVignette) extras.withheldPlanIds = allPlans.filter(whoVowPlan).map(r => r.id);
+      const shownHere = (r) => decidedHere(r) && !(openingVignette && whoVowPlan(r));
       // A beat that ends a track or a vow sees its plan, resolved in code as
       // the subject ended, to reveal its end (issue #362 D4; planInPlay).
-      extras.unrevealed = selectRelevantSkeletons(endingTrackIds.length ? listSkeletons({ includeInactive: true }) : allPlans, {
+      extras.unrevealed = selectRelevantSkeletons((endingTrackIds.length ? listSkeletons({ includeInactive: true }) : allPlans).filter(shownHere), {
         sceneId:           sceneState?.currentSceneId ?? null,
         frame:             sceneState?.sceneFrame ?? null,
         matchedEntityIds:  extras.matchedEntityIds ?? [],
@@ -1663,16 +1731,23 @@ export async function narrateResolution(resolution, campaignState, options = {},
   // milestone's next clue and a stranger culprit's first showing, a missed
   // fulfilment's next escalation — lines the narration must tell, the plan in
   // play, and what they play marked with this narration.
-  const planOwed = vowPlanOwedFor(resolution, { actorId: character?.actorId ?? null, moveTarget: options?.moveTarget ?? null, campaignState });
+  // And the plan itself, for a vow that asks who (issue #410, D3): its first
+  // milestone's narration is asked to decide it — or its fulfilment's, when
+  // it reached none — and is held to naming someone (`decide`, below).
+  const planOwed = vowPlanOwedFor(resolution, { actorId: character?.actorId ?? null, moveTarget: options?.moveTarget ?? null, campaignState,
+    refBase: narrationId });
+  const deciding = planOwed.decide ? [planOwed.decide] : [];
   const extras = await buildNarratorExtras('move_resolution', campaignState, {
     playerNarration: resolution.playerNarration ?? '',
     character,
     relevance,
     oracleSeeds:     resolution.oracleSeeds ?? null,
-    planRequests,
+    // The who-vow's first: DECIDE NOW lists as many as one fact block answers.
+    planRequests:    planOwed.request ? [planOwed.request, ...planRequests] : planRequests,
     // The plans already filed for this move, put to its narration by id.
-    // The vow's plan is in play for the beat it owes a line to — only then.
-    planIds:         planOwed.lines.length ? [...(owed.planIds ?? []), planOwed.plan.id] : owed.planIds,
+    // The vow's plan is in play for the beat it owes a line to, or that
+    // decides it — only then.
+    planIds:         planOwed.plan && (planOwed.lines.length || planOwed.decide) ? [...(owed.planIds ?? []), planOwed.plan.id] : owed.planIds,
     endingTrackIds,
     beatClaim,
     // A hit on Set a Course or Finish an Expedition: the characters have arrived ([arrival]).
@@ -1714,7 +1789,9 @@ export async function narrateResolution(resolution, campaignState, options = {},
     ),
     { audio: extras.audioMarkupEnabled === true, situation: touched.situation, cast: touched.cast, obligations: moveObligations,
       // An offer's Roll (issue #388 #14): its line was narrated on the offer's card.
-      toldBefore: resolution.inputMethod === 'offer', madeLine },
+      toldBefore: resolution.inputMethod === 'offer', madeLine,
+      // A who-vow's plan this narration decides: said last in the request (issue #410, D3).
+      decides: deciding },
   ), extras.keptShowing);
   // The card keeps the line the player wrote (B5) — not the marker a burn /
   // improve re-narration carries in its place.
@@ -1749,20 +1826,34 @@ export async function narrateResolution(resolution, campaignState, options = {},
       model:     settings.narrationModel,
       maxTokens: maxTokensWithSidecar(settings.narrationMaxTokens),
     }));
-    const kept = await narrateKeepingObligations(
-      ask,
-      moveObligations,
-      { apiKey, judge: obligationJudgeOn(), ctx: { vowName: resolution?.moveTarget ?? null, line: ground.line, moveId: resolution?.moveId ?? null },
-        stopped: () => xCard.stopped(),
-        onVerdict: (v) => logObligationVerdict('move', v, campaignState, narrationId) },
-    );
-    const raw = kept.raw;
+    const checking = { apiKey, judge: obligationJudgeOn(), ctx: { vowName: resolution?.moveTarget ?? null, line: ground.line, moveId: resolution?.moveId ?? null },
+      stopped: () => xCard.stopped(),
+      onVerdict: (v) => logObligationVerdict('move', v, campaignState, narrationId) };
+    const kept = await narrateKeepingObligations(ask, moveObligations, checking);
+    let raw = kept.raw;
     if (xCard.interrupted('narrateResolution')) {
       // The reply is discarded; the plans the move asked for are still owed
       // (issue #364 XCARD-PAUSED-NARRATION-PLAN-REQUESTS).
       filePausedPlanRequests(() => extras.planRequests, campaignState, { moveId: resolution?.moveId ?? null });
       await postNarrationPausedCard(resolution, campaignState);
       return null;
+    }
+    // A who-vow's plan this narration decided with no one named is asked for
+    // once more (issue #402, change 4 — at the oath then; here since issue
+    // #410's D3, where the plan is decided): a code check on the reply, by the
+    // one reader of who the story has met. Still no one, the first reply
+    // stands — no name is drawn for it. The call is made here, not in a
+    // helper, so the playthrough harness files it as this narration's.
+    const naming = namingAskOf(raw, deciding, campaignState);
+    if (naming) {
+      const again = (await narrateKeepingObligations((addendum) => ask([naming, addendum].filter(Boolean).join('\n\n')), moveObligations, checking)).raw;
+      if (xCard.interrupted('narrateResolution')) {
+        filePausedPlanRequests(() => extras.planRequests, campaignState, { moveId: resolution?.moveId ?? null });
+        await postNarrationPausedCard(resolution, campaignState);
+        return null;
+      }
+      if (namedReplyStands(again, deciding, campaignState)) raw = again;
+      else console.info(`${MODULE_ID} | the vow "${planOwed.decide?.vowName ?? ''}" asks who, and its plan names no one after a second asking — the first reply stands.`);
     }
     const narration = applyNarratorSidecar(raw, campaignState, { obligations: moveObligations,
       moveId:           resolution?.moveId,
@@ -1807,16 +1898,25 @@ export async function narrateResolution(resolution, campaignState, options = {},
           userMessage: addendum ? `${userMessage}\n\n${addendum}` : userMessage,
           model: settings.narrationModel, maxTokens: maxTokensWithSidecar(settings.narrationMaxTokens),
         }));
-        const raw = (await narrateKeepingObligations(ask,
-          moveObligations,
-          { apiKey, judge: obligationJudgeOn(), ctx: { vowName: resolution?.moveTarget ?? null, line: ground.line, moveId: resolution?.moveId ?? null },
-            stopped: () => xCard.stopped(),
-            onVerdict: (v) => logObligationVerdict('move', v, campaignState, narrationId) },
-        )).raw;
+        const checking = { apiKey, judge: obligationJudgeOn(), ctx: { vowName: resolution?.moveTarget ?? null, line: ground.line, moveId: resolution?.moveId ?? null },
+          stopped: () => xCard.stopped(),
+          onVerdict: (v) => logObligationVerdict('move', v, campaignState, narrationId) };
+        let raw = (await narrateKeepingObligations(ask, moveObligations, checking)).raw;
         if (xCard.interrupted('narrateResolution')) {
           filePausedPlanRequests(() => extras.planRequests, campaignState, { moveId: resolution?.moveId ?? null });
           await postNarrationPausedCard(resolution, campaignState);
           return null;
+        }
+        // Asked once more for a name, as the first try is (issue #410, D3).
+        const naming = namingAskOf(raw, deciding, campaignState);
+        if (naming) {
+          const again = (await narrateKeepingObligations((addendum) => ask([naming, addendum].filter(Boolean).join('\n\n')), moveObligations, checking)).raw;
+          if (xCard.interrupted('narrateResolution')) {
+            filePausedPlanRequests(() => extras.planRequests, campaignState, { moveId: resolution?.moveId ?? null });
+            await postNarrationPausedCard(resolution, campaignState);
+            return null;
+          }
+          if (namedReplyStands(again, deciding, campaignState)) raw = again;
         }
         const narration = applyNarratorSidecar(raw, campaignState, { obligations: moveObligations,
           moveId:           resolution?.moveId,
@@ -1995,6 +2095,37 @@ function roundPlanRequests(entries, refBase) {
     ...planRequestsFromSeeds(e.input?.oracleSeeds ?? null, `${refBase}-${i + 1}`),
     ...normalisePlanRequests(e.input?.skeletonRequests),
   ]));
+}
+
+/**
+ * The who-vow plans a round's narration is asked to decide (issue #410, D3):
+ * each entry that is a vow's first milestone, or a fulfilment of a who-vow
+ * with no one decided behind it (vowPlanOwedFor — its request and what the
+ * reply is held to; the lines a decided plan owes a beat are narrateResolution's
+ * alone). A vow two entries name is asked for once. A round entry keeps no
+ * target, so its milestone's vow is the roller's one open vow, or the one that
+ * has or waits for a plan.
+ *
+ * @param {Object[]} entries — roundNarrationEntries'
+ * @param {string} refBase — unique to the narration (its id)
+ * @param {Object|null} campaignState
+ * @returns {{ requests: Object[], decides: Array<{ id: string, vowName: string }>, planIds: string[] }}
+ */
+function roundWhoVowDecisions(entries, refBase, campaignState) {
+  const out = { requests: [], decides: [], planIds: [] };
+  entries.forEach((e, i) => {
+    if (e.input?.kind !== 'move') return;
+    const owed = vowPlanOwedFor(e.input, { actorId: e.actorId ?? null, campaignState, refBase: `${refBase}-${i + 1}` });
+    if (!owed.decide) return;
+    const subject = owed.request?.subject ?? null;
+    const same = (q) => (subject?.id && q.subject?.id === subject.id) || sameSubjectName(q.subject?.name, subject?.name);
+    if (owed.request && out.requests.some(same)) return;
+    if (!owed.request && out.decides.some(d => d.id === owed.decide.id)) return;
+    if (owed.request) out.requests.push(owed.request);
+    if (owed.plan) out.planIds.push(owed.plan.id);
+    out.decides.push(owed.decide);
+  });
+  return out;
 }
 
 /**
@@ -2207,6 +2338,9 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
     .filter((c, i, all) => c && all.findIndex(o => o?.actorId === c.actorId && o?.name === c.name) === i);
   // The tracks and vows the round's moves end (issue #362 D4; narrateResolution's rule).
   const endingTrackIds = entries.flatMap(e => (Array.isArray(e.input?.endingTrackIds) ? e.input.endingTrackIds : []));
+  // A who-vow's plan, decided by its first milestone or by its fulfilment
+  // (issue #410, D3; narrateResolution's rule): each such entry's.
+  const whoVows = roundWhoVowDecisions(entries, narrationId, campaignState);
   const extras = await buildNarratorExtras('round_resolution', campaignState, {
     playerNarration: entries.map(e => e.text).filter(Boolean).join('\n'),
     character:       null,
@@ -2214,8 +2348,9 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
     actingActorIds:  entries.map(e => e.actorId),
     // Each entry's price that revealed a new enemy asks for its plan (issue #353).
     planRequests:    skeletonsEnabled()
-      ? roundPlanRequests(entries, narrationId)
+      ? [...whoVows.requests, ...roundPlanRequests(entries, narrationId)]
       : [],
+    planIds:         whoVows.planIds,
     endingTrackIds,
     beatClaim,
   });
@@ -2239,6 +2374,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
     sentenceTarget,
     audio: extras.audioMarkupEnabled === true,
     sceneObligations: sceneObligationsOf(extras.sceneLedger, campaignState),
+    decides: whoVows.decides,
   }), extras.keptShowing);
   const maxTokens = maxTokensWithSidecar(roundMaxTokens(settings.narrationMaxTokens, entries.length));
   // What the round's narration must tell and must not — every entry's block
@@ -2274,17 +2410,28 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
         label: addendum ? 'narrateRound:reask' : 'narrateRound', apiKey, systemPrompt,
         userMessage: addendum ? `${userMessage}\n\n${addendum}` : userMessage, model: settings.narrationModel, maxTokens,
       }));
-      const raw = (await narrateKeepingObligations(ask,
-        roundObligations,
-        { apiKey, judge: obligationJudgeOn(), ctx: roundCheckContext(entries),
-          // Discarded if the X-Card is played or the round taken over meanwhile.
-          stopped: () => xCard.stopped() || superseded(),
-          onVerdict: (v) => logObligationVerdict('round', v, campaignState, narrationId) },
-      )).raw;
+      const checking = { apiKey, judge: obligationJudgeOn(), ctx: roundCheckContext(entries),
+        // Discarded if the X-Card is played or the round taken over meanwhile.
+        stopped: () => xCard.stopped() || superseded(),
+        onVerdict: (v) => logObligationVerdict('round', v, campaignState, narrationId) };
+      let raw = (await narrateKeepingObligations(ask, roundObligations, checking)).raw;
       if (superseded()) return { posted: null, superseded: true };
       if (xCard.interrupted('narrateRound')) {
         filePausedPlanRequests(() => extras.planRequests, campaignState);
         return { posted: 'paused', card: await postRoundPausedCard(round, entries, campaignState) };
+      }
+      // A who-vow's plan decided with no one named is asked for once more
+      // (narrateResolution's rule; issue #410, D3) — made here, so the call is
+      // filed as this narration's.
+      const naming = namingAskOf(raw, whoVows.decides, campaignState);
+      if (naming) {
+        const again = (await narrateKeepingObligations((addendum) => ask([naming, addendum].filter(Boolean).join('\n\n')), roundObligations, checking)).raw;
+        if (superseded()) return { posted: null, superseded: true };
+        if (xCard.interrupted('narrateRound')) {
+          filePausedPlanRequests(() => extras.planRequests, campaignState);
+          return { posted: 'paused', card: await postRoundPausedCard(round, entries, campaignState) };
+        }
+        if (namedReplyStands(again, whoVows.decides, campaignState)) raw = again;
       }
       const narration = applyNarratorSidecar(raw, campaignState, { obligations: roundObligations,
         moveId: null, matchedEntityIds: extras.matchedEntityIds ?? [], narrationId, planRequests: extras.planRequests,
@@ -3933,10 +4080,15 @@ export async function getCampaignRecap(campaignState, options = {}) {
     let cited = citedRecap(await ask(userMessage), source);
     if (!cited.ok) {
       cited = citedRecap(await ask(`${userMessage}\n\n${recapReplyAgain()}`), source);
-    } else if (cited.missing.length) {
-      const again = citedRecap(await ask(`${userMessage}\n\n${recapLastingUntold(cited.missing)}`), source);
+    } else if (cited.missing.length || cited.toldDone.length) {
+      // One asking again, for a lasting beat left untold and for work told
+      // done whose points are unspent (issue #410, the Repair pilot).
+      const notes = [cited.missing.length ? recapLastingUntold(cited.missing) : '', cited.toldDone.length ? spendToldDoneNote(cited.toldDone, source) : ''];
+      const again = citedRecap(await ask(`${userMessage}\n\n${notes.filter(Boolean).join('\n\n')}`), source);
       if (again.ok && again.paragraphs.length) cited = again;
     }
+    // A sentence that still tells it done is the record's own line.
+    cited = spendAsRecorded(cited, source);
     // Fail-open: the recap that stood stays — while it is still current.
     if (!cited.ok || !cited.paragraphs.length) return isRecapCacheCurrent(cache, source) ? cache.text : '';
     const text = recapText(cited.paragraphs, source);
@@ -4074,10 +4226,17 @@ export async function getRollingSessionSummary(campaignState, options = {}) {
     cited = citedRecap(await ask(message), source);
     if (!cited.ok) {
       cited = citedRecap(await ask(`${message}\n\n${summaryReplyAgain()}`), source);
-    } else if (cited.missing.length) {
-      const again = citedRecap(await ask(`${message}\n\n${summaryLastingUntold(cited.missing)}`), source);
+    } else if (cited.missing.length || cited.toldDone.length) {
+      // One asking again, for a lasting beat left untold and for work told
+      // done whose points are unspent (issue #410, the Repair pilot: round
+      // 13's summary told "the patch held and the amber board came back to
+      // light" from a beat whose line read "its repair points still to spend").
+      const notes = [cited.missing.length ? summaryLastingUntold(cited.missing) : '', cited.toldDone.length ? spendToldDoneNote(cited.toldDone, source) : ''];
+      const again = citedRecap(await ask(`${message}\n\n${notes.filter(Boolean).join('\n\n')}`), source);
       if (again.ok && again.paragraphs.length) cited = again;
     }
+    // A sentence that still tells it done is the record's own line.
+    cited = spendAsRecorded(cited, source);
   } catch (err) {
     console.warn(`${MODULE_ID} | narrator: the session summary could not be made:`, err?.message ?? err);
     return shown;
@@ -5281,7 +5440,9 @@ export async function narrateSessionVignette({ userMessage, campaignState, narra
   const { character, roundCharacters } = Array.isArray(actorIds)
     ? partyBlocksFor(actorIds, campaignState)
     : { character: getActiveCharacter(campaignState), roundCharacters: null };
-  const extras = await buildNarratorExtras('session_vignette', campaignState, { character });
+  // The opening is given no who-vow's plan (issue #410, D3); a closing or a
+  // spotlight cutaway is given the plans in play as before.
+  const extras = await buildNarratorExtras('session_vignette', campaignState, { character, openingVignette: !cutaway });
   if (roundCharacters) extras.roundCharacters = roundCharacters;
   // A spotlight vignette's latitude (issue #381 D3), over the mode's own.
   if (narratorClass) extras.narratorClass = narratorClass;
@@ -5588,7 +5749,9 @@ export async function narrateVowSwearing({ vow, campaignState, speakerActorId = 
 
   const character    = getActiveCharacter(campaignState, speakerActorId);
   const ironTruth    = getTruth(campaignState, 'iron');
-  // What is really behind the vow is decided here (issue #353 Phase 4).
+  // What is really behind the vow is decided here (issue #353 Phase 4) — for
+  // a vow that does not ask who. One that does is asked nothing here: its
+  // first milestone decides it (issue #410, D3; narrateAndPostVowSwearing).
   const extras       = await buildNarratorExtras('vow_swearing', campaignState, { character, planRequests });
   const systemPrompt = buildNarratorSystemPrompt(campaignState, settings, character, '', extras);
   // The scene it is sworn in: the oath is built from it (buildVowSwearingUserMessage).
@@ -5611,21 +5774,11 @@ export async function narrateVowSwearing({ vow, campaignState, speakerActorId = 
   }));
 
   const call = async () => {
-    let raw = (await narrateKeepingObligations(ask, obligations, checking)).raw;
+    const raw = (await narrateKeepingObligations(ask, obligations, checking)).raw;
     if (xCard.interrupted('narrateVowSwearing')) return null;
-    // A who-vow's plan that names no one is asked for once more, here at the
-    // oath (issue #402, change 4): a code check on the reply, by the one
-    // reader of who the story has met. Still no one, the first reply stands —
-    // no name is drawn for it; the vow ends on what was done and what is not
-    // known.
-    const naming = whoPlanNamingAsk(raw, vow, extras.planRequests, campaignState);
-    if (naming) {
-      const again = (await narrateKeepingObligations((addendum) => ask([naming, addendum].filter(Boolean).join('\n\n')), obligations, checking)).raw;
-      if (xCard.interrupted('narrateVowSwearing')) return null;
-      const narrated = typeof again === 'string' && String(extractSidecar(again).prose ?? '').trim() !== '';
-      if (narrated && !whoPlanNamingAsk(again, vow, extras.planRequests, campaignState)) raw = again;
-      else console.info(`${MODULE_ID} | the vow "${vow?.name ?? ''}" asks who, and its plan names no one after a second asking — it stands as decided.`);
-    }
+    // No second asking for a name here: a who-vow's plan is no longer decided
+    // at its oath (issue #410, D3). The asking moved with the decision, to the
+    // narration of the vow's first milestone (narrateResolution).
     const text = applyNarratorSidecar(raw, campaignState, { moveId: null, matchedEntityIds: extras.matchedEntityIds ?? [], narrationId, planRequests: extras.planRequests, mode: 'vow_swearing', ground: groundOf({ line: vow?.name ?? '' }) });
     return (text && text.trim()) ? text : null;
   };
@@ -5643,37 +5796,39 @@ export async function narrateVowSwearing({ vow, campaignState, speakerActorId = 
 }
 
 /**
- * The re-ask an oath's reply gets when its vow asks who and the plan it
- * decided for the vow names no one (issue #402, change 4), or '' — the vow
- * asks no who, the oath was asked to decide no plan for it, or the reply's
- * plan names someone: a person by name, a titled one, or someone the story
- * has met (skeletons.js truthNamesSomeone over world/storyPeople.js, the one
- * reader). A reply that gives the plan no truth names no one either. It
- * replaces namedIfAWhoVow's name drawn from the name oracle, which won round
- * 10's vow with "Talia Tolari" — a name the table never saw. Never throws.
+ * The re-ask a narration's reply gets when it was asked to decide a who-vow's
+ * plan and the plan it decided names no one (issue #402, change 4), or '' —
+ * it was asked to decide none, or the reply's plan names someone: a person by
+ * name, a titled one, or someone the story has met (skeletons.js
+ * truthNamesSomeone over world/storyPeople.js, the one reader). A reply that
+ * gives the plan no truth names no one either. It replaces namedIfAWhoVow's
+ * name drawn from the name oracle, which won round 10's vow with "Talia
+ * Tolari" — a name the table never saw. It was asked of the oath's reply
+ * while the oath decided the plan; since issue #410's D3 it is asked of the
+ * narration that decides it: the vow's first milestone, or its fulfilment
+ * when it had none (vowPlanOwedFor's `decide`). Never throws.
  *
- * @param {string|null} raw — the oath's reply
- * @param {{ name?: string }|null} vow
- * @param {Array<Object>} planRequests — the oath's (vowPlanRequest's)
+ * @param {string|null} raw — the narration's reply
+ * @param {{ id: string, vowName: string }|null} decide — the plan it was asked to decide, by the id
+ *   DECIDE NOW lists it under, and its vow's name
  * @param {Object|null} campaignState
  * @returns {string}
  */
-function whoPlanNamingAsk(raw, vow, planRequests, campaignState) {
+function whoPlanNamingAsk(raw, decide, campaignState) {
   try {
-    const name = String(vow?.name ?? '').trim();
-    if (!name || !vowAsksWho(name)) return '';
-    const request = (Array.isArray(planRequests) ? planRequests : []).find(q => q?.kind === 'vow' && q.ref) ?? null;
-    if (!request) return '';
-    const plan = (extractSidecar(String(raw ?? '')).sidecar?.plans ?? []).find(p => p?.id === request.ref) ?? null;
+    const name = String(decide?.vowName ?? '').trim();
+    const id = typeof decide?.id === 'string' && decide.id ? decide.id : null;
+    if (!id || !name || !vowAsksWho(name)) return '';
+    const plan = (extractSidecar(String(raw ?? '')).sidecar?.plans ?? []).find(p => p?.id === id) ?? null;
     const story = storyPeople(campaignState);
     const truth = String(plan?.truth ?? '').trim();
     if (truth && truthNamesSomeone(truth, { people: story.people, exact: story.drafts, notNames: [...story.notNames, name] })) return '';
     const met = [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED);
-    return `THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT (id ${request.ref}) NAMES NO ONE. Write this narration again, with `
+    return `THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT (id ${id}) NAMES NO ONE. Write this narration again, with `
       + 'its fact block, and give that plan a truth that names the one behind it — a person, by name: '
       + (met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name.` : 'someone the story has met, or a new name.');
   } catch (err) {
-    console.debug?.(`${MODULE_ID} | an oath's plan was not read for a name:`, err?.message ?? err);
+    console.debug?.(`${MODULE_ID} | a who-vow's plan was not read for a name:`, err?.message ?? err);
     return '';
   }
 }
@@ -5693,7 +5848,12 @@ export async function narrateAndPostVowSwearing({ vow, campaignState, speakerAct
   // The vow's plan (issue #353 Phase 4): decided by its swearing scene, or —
   // no scene (switched off, no key, a failure) — filed with its roll for the
   // next narration it is in play for. The canonical GM's (callers are GM-gated).
-  const request = skeletonsEnabled() ? vowPlanRequest(vow, narrationId) : null;
+  // Not for a vow that asks who (issue #410, D3): at its oath the story has
+  // met almost no one, and the plan decided here was the opening vignette
+  // retold in 7 of 9 kept runs. No request is made and nothing is filed —
+  // the vow has no hidden answer until the narration of its first milestone
+  // decides it, from the people met by then (vowPlanOwedFor).
+  const request = skeletonsEnabled() && !vowAsksWho(vow?.name) ? vowPlanRequest(vow, narrationId) : null;
   const text = await narrateVowSwearing({ vow, campaignState, speakerActorId, narrationId, planRequests: request ? [request] : [] });
   if (!text) {
     if (request) await fileRequestedPlan(request, { campaignState }).catch(() => null);
@@ -7558,13 +7718,19 @@ export function applyNarratorSidecar(rawText, campaignState, ctx = {}) {
   // saying it is not kept while the frame is on — it bound, and went stale.
   const metered = withoutMeterClaims(withoutUntoldTruths(parsedBlock.sidecar, prose), { owners: meterOwnersOf(campaignState) });
   const written = sceneFrameEnabledFromSettings() ? withoutPlaceClaims(metered, { pcs: playerNamesOf() }) : metered;
+  // A who-vow this beat fulfils with no one decided behind it, decided by this
+  // fact block (issue #410, D3): the code writes its reveal — the plan's story
+  // ended, its truth revealed when the prose tells it — in place of the
+  // block's own for that plan.
+  const ended = endingDecisionReveals(written, prose, { planRequests: ctx.planRequests, endingSubjectIds: ctx.endingTrackIds });
+  const owed = [...forced, ...ended.reveals];
   // The forced reveals go first: the reveals are capped at
   // REVEALS_PER_SIDECAR, and a fact block that held four of its own cut the
   // step the beat was made to play — its clock then stayed full though the
   // vignette was written (issue #362 AC08; coverage FC D5).
-  const sidecar = (forced.length || asked)
+  const sidecar = (owed.length || asked)
     ? { ...(written ?? normaliseSidecar({})),
-      ...(forced.length ? { reveals: [...forced, ...(written?.reveals ?? [])] } : {}) }
+      ...(owed.length ? { reveals: [...owed, ...(written?.reveals ?? []).filter(r => !ended.ids.has(r?.id))] } : {}) }
     : written;
 
   if (parseError) {
@@ -7819,8 +7985,11 @@ export async function applyRelayedNarratorSidecar(payload = {}, relay = {}) {
 /**
  * The truths of the plans a narration reveals (REVEAL-FACTS-NOT-FILED): the
  * plan's `truth` for each reveal — its fact block's own, or one the beat was
- * made to play (`ctx.reveals`) — that names the truth. The canonical GM's
- * plans; never throws.
+ * made to play (`ctx.reveals`) — that names the truth. A plan this same block
+ * decides is read from the block: a who-vow's, decided and told by the
+ * narration that fulfils it, is not stored yet when its facts are filed
+ * (issue #410, D3 — its reveal names the request's ref, or a plan filed with
+ * its rolls alone). The canonical GM's plans; never throws.
  *
  * @param {Object} sidecar
  * @param {Object} ctx
@@ -7832,7 +8001,8 @@ function revealedTruthsOf(sidecar, ctx) {
       .filter(r => Array.isArray(r?.revealed) && r.revealed.includes('truth'));
     if (!reveals.length) return [];
     const plans = listSkeletons({ includeInactive: true });
-    return reveals.map(r => ({ planId: r.id, truth: plans.find(p => p?.id === r.id)?.truth }))
+    const decidedHere = new Map(normalisePlans(sidecar?.plans).filter(p => p.truth).map(p => [p.id, p.truth]));
+    return reveals.map(r => ({ planId: r.id, truth: plans.find(p => p?.id === r.id)?.truth || decidedHere.get(r.id) }))
       .filter(r => typeof r.truth === 'string' && r.truth.trim());
   } catch (err) {
     console.debug?.(`${MODULE_ID} | narrator: revealed truths unread:`, err?.message ?? err);
@@ -7908,15 +8078,36 @@ function namedPlanOf(planOwed, campaignState) {
  * roller's one open who-vow with a plan the name it finds, while its truth is
  * hidden ([named]: a go-between's, written into the plan — CLUE-NAMES-
  * SOMEONE-THE-PLAN-DOES-NOT); with two such vows the name is no one plan's,
- * and nothing is owed. The canonical GM's: a player's client reads no plan.
- * Never throws: nothing is owed then.
+ * and nothing is owed.
  *
- * @param {Object|null} resolution
- * @param {{ actorId?: string|null, moveTarget?: string|null, campaignState?: Object|null }} [opts]
- * @returns {{ plan: Object|null, lines: Array<{ kind: string, text: string }>, reveals: Array<Object> }}
+ * And the plan itself, for a vow that asks who (issue #410, D3). Such a vow
+ * has no plan from its oath: the narration of its first milestone decides
+ * it, from the people the story has met by then (`request`, a plan request
+ * for DECIDE NOW; `decide`, the plan the reply is held to naming someone in —
+ * whoPlanNamingAsk). "First" is read from what is stored, never counted: the
+ * milestone, or the won fight that serves the vow, whose vow has no plan of
+ * any status. A milestone the X-Card took back, or whose reply decided
+ * nothing, leaves the vow with no plan, and the next one asks again. A plan
+ * of the vow filed earlier with its rolls alone is put to the milestone the
+ * same way (`plan`, with `decide`). A Fulfill Your Vow that hits a who-vow
+ * with no one decided behind it — it reached no milestone — asks for the plan
+ * too, to decide and tell in that narration (VOW_END_TRIGGER; the vow is the
+ * one the move's `endingTrackIds` names, closed by then). Forsake Your Vow
+ * asks for none: a forsaken vow's plan is closed with its truth untold, so
+ * one forsaken before any milestone ends with no hidden answer.
+ *
+ * The canonical GM's: a player's client reads no plan. Never throws: nothing
+ * is owed then.
+ *
+ * @param {Object|null} resolution — a move's, or a round entry's narration input
+ * @param {{ actorId?: string|null, moveTarget?: string|null, campaignState?: Object|null, refBase?: string|null }} [opts] —
+ *   `refBase`: unique to the narration (its id), for the ref of a plan it is asked to decide
+ * @returns {{ plan: Object|null, lines: Array<{ kind: string, text: string }>, reveals: Array<Object>,
+ *   request: Object|null, decide: { id: string, vowName: string, ends?: boolean }|null }} — `ends`: decided by the
+ *   narration that ends the vow, which tells it (no closing note asks it to show none: narratorPrompt.js decidesPlanNote)
  */
-function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaignState = null } = {}) {
-  const none = { plan: null, lines: [], reveals: [] };
+function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaignState = null, refBase = null } = {}) {
+  const none = { plan: null, lines: [], reveals: [], request: null, decide: null };
   try {
     const moveId = resolution?.moveId ?? null;
     const missed = moveId === 'fulfill_your_vow' && resolution?.outcome === 'miss';
@@ -7931,10 +8122,35 @@ function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaig
     // 12's a71 "Dessa Halloran, harbor clerk" — names neither plan held, which
     // the reveal never came back to.
     const nameOwed = moveId === 'gather_information' && hit && stakesPromiseAName(resolution?.stakes ?? null);
-    if ((moveId !== 'reach_a_milestone' && !missed && !served && !nameOwed) || !skeletonsEnabled() || !isCanonicalGM()) return none;
+    // The vows a fulfilment's hit ends, by their stable ids (movePipeline.js, a sheet roll's sheetRolledVowIds).
+    const ended = moveId === 'fulfill_your_vow' && hit && Array.isArray(resolution?.endingTrackIds)
+      ? resolution.endingTrackIds.filter(id => typeof id === 'string' && id) : [];
+    if ((moveId !== 'reach_a_milestone' && !missed && !served && !nameOwed && !ended.length) || !skeletonsEnabled() || !isCanonicalGM()) return none;
     const target = moveTarget ?? resolution?.moveTarget ?? null;
-    const plans = listSkeletons().filter(r => r?.kind === 'vow' && r.status === 'active');
-    const planOf = (v) => plans.find(r => (v.vowId && r.subject?.id === v.vowId) || sameSubjectName(r.subject?.name, v.name)) ?? null;
+    const everyPlan = listSkeletons({ includeInactive: true }).filter(r => r?.kind === 'vow');
+    const planOf = (v) => everyPlan.find(r => r.status === 'active'
+      && ((v.vowId && r.subject?.id === v.vowId) || sameSubjectName(r.subject?.name, v.name))) ?? null;
+    // Any plan the vow has had — one closed with a story told, or one a GM
+    // retired, is not decided a second time: by the vow's id, or by its name
+    // where one of the two has no id (as secrets.js files a request).
+    const everPlanOf = (v) => everyPlan.find(r => (v.vowId && r.subject?.id === v.vowId)
+      || ((!v.vowId || !r.subject?.id) && sameSubjectName(r.subject?.name, v.name))) ?? null;
+    const undecided = (plan) => !String(plan?.truth ?? '').trim();
+    // The plan this narration is asked to decide for a who-vow that has none.
+    const asked = (vow, trigger) => {
+      const request = typeof refBase === 'string' && refBase
+        ? vowPlanRequest({ name: vow.name, vowId: vow.vowId ?? null }, refBase, { trigger }) : null;
+      return request ? { ...none, request, decide: { id: request.ref, vowName: vow.name, ends: trigger === VOW_END_TRIGGER } } : none;
+    };
+    if (ended.length) {
+      // The vow is closed by now, so it is found by its id, not among the open ones.
+      const vow = (getPlayerActors() ?? []).flatMap(a => readVows(a)).find(v => v.vowId && ended.includes(v.vowId)) ?? null;
+      if (!vow || !vowAsksWho(vow.name)) return none;
+      const had = everPlanOf(vow);
+      if (!had) return asked(vow, VOW_END_TRIGGER);
+      // A plan filed with its rolls alone is in play for the beat that ends its vow (planInPlay): decided there.
+      return undecided(had) && had.status !== 'retired' ? { ...none, decide: { id: had.id, vowName: vow.name, ends: true } } : none;
+    }
     let vow = null;
     if (served) {
       const actor = actorId ? (globalThis.game?.actors?.get?.(actorId) ?? null) : null;
@@ -7950,24 +8166,35 @@ function vowPlanOwedFor(resolution, { actorId = null, moveTarget = null, campaig
       // A milestone pressed from a card names no vow, and with a background
       // vow open beside the quest's the move's picker asks after this
       // narration (round 10's a72; the vow scenario's rehearsal): the one open
-      // vow with a plan is the one it serves.
-      const planned = vows.filter(v => !v.completed && planOf(v));
-      vow = selectMilestoneVow(vows, target) ?? (planned.length === 1 ? planned[0] : null);
+      // vow with a plan — or, since a who-vow has none until its first
+      // milestone, the one that asks who and waits for its plan — is the one
+      // it serves.
+      const owed = vows.filter(v => !v.completed && (planOf(v) || (vowAsksWho(v.name) && !everPlanOf(v))));
+      vow = selectMilestoneVow(vows, target) ?? (owed.length === 1 ? owed[0] : null);
     } else {
       const vows = (getPlayerActors() ?? []).flatMap(a => readVows(a).map(v => ({ ...v, actorId: a.id })));
       vow = selectFulfilVow(vows, target, { rollerActorId: actorId }).vow ?? null;
     }
     if (!vow) return none;
     const plan = planOf(vow);
-    if (!plan) return none;
+    const milestone = moveId === 'reach_a_milestone' || !!served;
+    if (!plan) return milestone && vowAsksWho(vow.name) && !everPlanOf(vow) ? asked(vow, VOW_MILESTONE_TRIGGER) : none;
+    if (milestone && vowAsksWho(vow.name) && undecided(plan)) return { ...none, plan, decide: { id: plan.id, vowName: vow.name } };
     const stranger = strangersOfWhoPlans([plan], storyPeople(campaignState))[plan.id] ?? null;
-    return { plan, ...vowPlanOwed(plan, { moveId: served ? 'reach_a_milestone' : moveId, outcome: resolution?.outcome ?? null, stranger,
+    return { ...none, plan, ...vowPlanOwed(plan, { moveId: served ? 'reach_a_milestone' : moveId, outcome: resolution?.outcome ?? null, stranger,
       nameOwed, vowName: vow.name ?? null }) };
   } catch (err) {
     console.debug?.(`${MODULE_ID} | narrator: what the vow's plan owes this beat was not read:`, err?.message ?? err);
     return none;
   }
 }
+
+/** The re-ask for the first plan of `decides` that `raw` decided with no one named, or '' (whoPlanNamingAsk). */
+const namingAskOf = (raw, decides, campaignState) => decides.map(d => whoPlanNamingAsk(raw, d, campaignState)).find(Boolean) ?? '';
+
+/** Whether the reply to that re-ask stands: it has prose, and every plan it was asked to decide names someone. */
+const namedReplyStands = (again, decides, campaignState) => typeof again === 'string'
+  && String(extractSidecar(again).prose ?? '').trim() !== '' && !namingAskOf(again, decides, campaignState);
 
 /**
  * The yes/no question a narration answers, from its oracle card on this GM
@@ -8229,7 +8456,13 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
   // text is no fact of the beat's — round 10's a75 told a name and "one hand
   // behind all of it", and the plan's whole truth (who runs the raids, why,
   // what he holds, a second name) was filed as the GM's and told by the recap.
-  const filteredSidecar = { ...sidecar, stateChanges: otherChanges };
+  // An oracle's yes or no, and the fact of this block that tells it (issue
+  // #410, slice 6): the telling is filed by the code as what the dice
+  // decided, in its own words (below), so it is no fact of the narrator's.
+  const answered = oracleAnswerOf(ctx);
+  const telling = answered ? tellingOf(answered.question, sidecar.newTruths) : null;
+  const filteredSidecar = { ...sidecar, stateChanges: otherChanges,
+    ...(telling ? { newTruths: sidecar.newTruths.filter((_t, i) => i !== telling.index) } : {}) };
 
   try {
     // Narrator-memory A2 — resolve sidecar subjects against the full
@@ -8301,8 +8534,15 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
     // stakes line a rolled move's outcome delivered (D1: a `result` tag binds
     // nothing; factBasis).
     const filedAt = { narrationId, sessionId: campaignState.currentSessionId ?? null, sceneId: campaignState.currentSceneId ?? null };
-    const answered = oracleAnswerOf(ctx);
-    if (answered) {
+    if (answered && telling) {
+      // The answer as its follow-up told it — who or what, and where — with
+      // the question it answers (oracleTelling.js toldFact). "The oracle
+      // answered YES" named no one, and a scene later the line that went back
+      // aboard was shown no one: 30 askings of 30 (issue #410, slice 6).
+      fileDiceFact(campaignState, { subject: resolveSubject(telling.subject, campaignState, entities), fact: toldFact(telling.fact, answered),
+        source: 'oracle_answer' }, filedAt);
+    } else if (answered) {
+      // A follow-up whose block told nothing of the answer: the answer itself.
       fileDiceFact(campaignState, { subject: { kind: 'text', text: answered.question }, fact: `the oracle answered ${answered.answer}`,
         source: 'oracle_answer' }, filedAt);
     }
