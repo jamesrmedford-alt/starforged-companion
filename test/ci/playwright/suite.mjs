@@ -73,7 +73,8 @@ function situationsOn(charter, out) {
 
 function runScenario(name, env) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, ["explore.mjs"], { cwd: HERE, env: { ...process.env, ...env }, stdio: ["ignore", "pipe", "pipe"] });
+    // A scenario has no variants (lib/variants.mjs): a long haul's EXPLORE_VARIANT left in the environment is not handed on.
+    const child = spawn(process.execPath, ["explore.mjs"], { cwd: HERE, env: { ...process.env, ...env, EXPLORE_VARIANT: "" }, stdio: ["ignore", "pipe", "pipe"] });
     const pass = (stream, out) => {
       let rest = "";
       stream.on("data", (chunk) => {

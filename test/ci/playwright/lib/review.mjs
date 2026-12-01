@@ -19,6 +19,7 @@ import { contentWords, sentencesOf, isProbeLine } from "./ledger.mjs";
 import { costOf } from "./budget.mjs";
 import { movesNamedIn } from "./moveNames.mjs";
 import { classOf, isWalked, WALKED_MEANS } from "./runClass.mjs";
+import { variantLine } from "./variants.mjs";
 
 // ── speed ────────────────────────────────────────────────────────────────────
 
@@ -1419,6 +1420,8 @@ const table = (head, rows) => [`| ${head.join(" | ")} |`, `| ${head.map(() => "-
 export const questionsOf = (text) => String(text ?? "").split(/\r?\n/).map(q => q.replace(/^\s*(?:[-*]|\d+[.)])\s*/, "").trim()).filter(Boolean);
 
 const TO_WRITE = "_To write — the reader's notes: what went right, what went wrong, and why._";
+/** The variant a run played, under a document's head — nothing for a run of the base charter (lib/variants.mjs). */
+const variantHead = (charter) => (variantLine(charter) ? [`Played the ${variantLine(charter)}.`, ""] : []);
 /** A re-scored run says so, and what its own verdict was — a class by its name now (lib/runClass.mjs). */
 const rescoredLine = (run) => (run.rescored
   ? [`**Re-scored ${String(run.rescored.at ?? "").slice(0, 10)}** from this run's own evidence, by the checks as corrected after it (\`rescore.mjs\`). What the table did is unchanged. The run's own verdict was **${classOf(run.rescored.was?.classification) ?? "?"}** — ${run.rescored.was?.because ?? ""}`, ""]
@@ -1477,7 +1480,7 @@ export function againstRunFour({ refrains = null, mechanics = null, scenes = nul
  */
 export function annotatedTranscript({ charter, run, actions = [], messages = [], requests = [], autopilot = [], beats = [], mechanics = null, interruptions = [] }) {
   const out = [`# ${charter.name} — annotated transcript`, ""];
-  out.push(`Run \`${run.id ?? "?"}\` · ${run.mode} · ${run.startedAt ?? ""} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...rescoredLine(run));
+  out.push(`Run \`${run.id ?? "?"}\` · ${run.mode} · ${run.startedAt ?? ""} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...variantHead(charter), ...rescoredLine(run));
   out.push("Generated layers: the beat, the player's reason, the table's calls, rolls, the GM's answers, the checks' findings, time and cost.",
     "The notes under each step are the reader's, and are not generated.", "");
   const byStep = (list, step) => list.filter(x => x.step === step);
@@ -1542,7 +1545,7 @@ export function scorecard({ charter, run, goal = null, beats = [], mechanics = n
   const worstOpening = Object.values(repetition ?? {}).map(r => r.worst).filter(Boolean).sort((a, b) => b.sharedShare - a.sharedShare)[0] ?? null;
   const helperRows = (ledger?.facts ?? []).flatMap(f => f.refusals.filter(r => !/narration|answer/.test(r.where)).map(r => ({ fact: f.id, ...r })));
   const out = [`# ${charter.name} — scorecard`, "",
-    `Run \`${run.id ?? "?"}\` · ${run.mode} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...rescoredLine(run),
+    `Run \`${run.id ?? "?"}\` · ${run.mode} · class **${classShown(run)}** — ${run.because ?? ""}`, "", ...walkedNote(run), ...variantHead(charter), ...rescoredLine(run),
     ...(run.mode === "live" ? COLD_READ : []),
     ...((run.questions ?? []).length ? ["## What this run was to answer", "", ...run.questions.map((q, i) => `${i + 1}. ${q}`), "", TO_ANSWER, ""] : []),
     table(["Dimension", "Result", "Basis", "Trust"], [

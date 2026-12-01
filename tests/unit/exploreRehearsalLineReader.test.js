@@ -28,10 +28,20 @@ import { buildReaderSystemPrompt, buildReaderUserMessage, parseReading, READING_
 import { interpretMove } from '../../src/moves/interpreter.js';
 import { invalidateActorCache } from '../../src/character/actorBridge.js';
 import { createRehearsal } from '../../test/ci/playwright/lib/rehearsal.mjs';
+import { loadCharter } from '../../test/ci/playwright/lib/variants.mjs';
 
 const CHARTERS_DIR = path.resolve(__dirname, '../../test/ci/playwright/charters');
-const CHARTERS = Object.fromEntries(fs.readdirSync(CHARTERS_DIR).filter(f => f.endsWith('.json'))
+const CHARTERS = Object.fromEntries(fs.readdirSync(CHARTERS_DIR).filter(f => f.endsWith('.json') && !f.endsWith('.variants.json'))
   .map(f => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(CHARTERS_DIR, f), 'utf8'))]));
+// A charter's variants are charters too, each composed over its base
+// (lib/variants.mjs; issue #410 D7): the lines a variant scripts are read here
+// as any charter's are.
+for (const f of fs.readdirSync(CHARTERS_DIR).filter(x => x.endsWith('.variants.json'))) {
+  const name = f.replace(/\.variants\.json$/, '');
+  for (const variant of JSON.parse(fs.readFileSync(path.join(CHARTERS_DIR, f), 'utf8')).order) {
+    CHARTERS[`${name}+${variant}`] = loadCharter({ dir: CHARTERS_DIR, name, variant });
+  }
+}
 const LONG_HAUL = CHARTERS['long-haul'];
 
 const SYSTEM = buildReaderSystemPrompt();

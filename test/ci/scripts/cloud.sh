@@ -71,8 +71,14 @@
 #                                              or long-haul (issue #373: three
 #                                              sessions, 27 beats; its
 #                                              rehearsal rolls and takes about
-#                                              fifteen minutes). A live run is
-#                                              refused without
+#                                              fifteen minutes). EXPLORE_VARIANT
+#                                              plays one of the long haul's
+#                                              variants (issue #410 D7: a patch
+#                                              over the charter, one a round in
+#                                              rotation — `node playwright/
+#                                              next-variant.mjs` says which);
+#                                              unset, the base charter. A live
+#                                              run is refused without
 #                                              EXPLORE_QUESTIONS: what it is to
 #                                              answer, one question to a line.
 #   ./scripts/cloud.sh explore --suite <name> [--rehearse | --replay <suite folder>]
@@ -365,7 +371,12 @@ cmd_explore() {
   else
     [[ -z "${replay}" || -f "${replay}/replay.json" ]] || die "--replay needs the folder of the run to replay (playwright/artifacts/explore/<run>, with its replay.json)"
   fi
-  local what="the ${EXPLORE_CHARTER:-memory} charter" capped="playwright/explore.config.json and the charter's caps" script=explore.mjs
+  # A charter's variant (EXPLORE_VARIANT, playwright/lib/variants.mjs) reaches
+  # explore.mjs through the environment, as the charter's name does. A suite's
+  # scenarios have none, and a replay plays the charter its run kept.
+  [[ -z "${EXPLORE_VARIANT:-}" || -z "${suite}" ]] || die "EXPLORE_VARIANT is a charter's (the long haul's): a suite's scenarios have no variants — unset it"
+  [[ -z "${EXPLORE_VARIANT:-}" || "${mode}" == replay || -f "${PW_DIR}/charters/${EXPLORE_CHARTER:-memory}.variants.json" ]] || die "the ${EXPLORE_CHARTER:-memory} charter has no variants (playwright/charters/${EXPLORE_CHARTER:-memory}.variants.json) — EXPLORE_VARIANT goes with EXPLORE_CHARTER=long-haul"
+  local what="the ${EXPLORE_CHARTER:-memory} charter${EXPLORE_VARIANT:+, its ${EXPLORE_VARIANT} variant}" capped="playwright/explore.config.json and the charter's caps" script=explore.mjs
   if [[ -n "${suite}" ]]; then
     what="the ${suite} suite"; capped="each scenario's caps and the suite's total (playwright/suites/${suite}.json)"; script=suite.mjs
   fi
@@ -423,6 +434,6 @@ case "${1:-}" in
   quench)       log "running the Quench batches"; run_suite quench.mjs ;;
   status)       cmd_status ;;
   down)         docker rm -f "${CONTAINER}" >/dev/null 2>&1 || true; log "container removed (./data is kept)" ;;
-  -h|--help|"") sed -n '2,94p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h|--help|"") sed -n '2,100p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)            die "unknown command: $1 (try --help)" ;;
 esac

@@ -448,8 +448,10 @@ harness, with the script replaced by a model that is given a goal. Run it
 with `test/ci/scripts/cloud.sh explore [--rehearse | --replay <run folder>]`;
 `EXPLORE_CHARTER` picks the charter — `memory` (two short sessions, one fact)
 or `long-haul` (three sessions and twenty-seven beats, issue #373; below) —
-and `--suite scenarios` runs the short scenarios beside it, one flow each
-(below, "A suite of short scenarios").
+`EXPLORE_VARIANT` one of the long haul's variants (a round's long haul plays
+one, in rotation: below, "The long haul's variants"), and `--suite scenarios`
+runs the short scenarios beside it, one flow each (below, "A suite of short
+scenarios").
 **Nothing in CI runs it, and nothing may** — a live run spends money and its
 result is one sample.
 
@@ -968,6 +970,136 @@ and the rules that go with each:
   minutes, $15 — issue #373 decision 1, raised by the maintainer after the
   eighth round), over the config's.
 
+**The long haul's variants: one a round, in rotation**
+(`charters/long-haul.variants.json`, `lib/variants.mjs`, `next-variant.mjs`;
+issue #410, change 5, decision D7). The base charter stages some of what its
+rounds then find: the X-Card removes a look at the wreck and the next
+narration is the oracle's answer to whether anyone is alive on it; a Repair's
+points are never asked for (six Repairs, none spent); the vow is fulfilled at
+four boxes of ten on scripted dice; and the bond beats leave the player to
+walk to a stall that is at another station. Each is changed in a variant, and
+a round's one long haul (D6) plays one of them.
+
+- **A variant is a patch, never a copy.** Twenty-seven beats copied five
+  times drift — two stores of one fact — so a variant is a short list of
+  operations over the base, by beat id: a beat added `after` or `before`
+  another (`add`, with its `rehearsal` entries), one put in another's place
+  under a new id (`replace` … `with`), one reworded in place (`change`:
+  `set`, a field one level down with a dot — `"dice.price"` — `unset`, and
+  `reword`, a phrase of a field put another way without restating the field:
+  refused when the base no longer holds the phrase, so a base reworded later
+  cannot drop the change unseen), one taken out (`remove`); rolls added to
+  the rehearsal's dice (`rehearsalDice`); and `extends`, so two variants that
+  share a change hold it once. `loadCharter` composes it when the charter is
+  loaded: the beats
+  are numbered again where they stand, every rehearsal entry follows its beat
+  to its new number, and the charter it makes is held to `charterProblem`
+  like any other. A patch that cannot be applied is refused in words. **With
+  no variant asked for the charter is its file as it stands** — nothing is
+  composed — so every kept run's replay still reproduces, and a change to the
+  base reaches every variant with no second edit.
+- **The five, in the order they are played** (`order`):
+  - `beat-after-xcard` — one beat, `b16a`, between the correction and the
+    oracle's question: a line of ordinary play that has nothing to do with
+    the wreck (pay for the berth another night). The X-Card's redirect rides
+    on the first narration of play posted once the card is lifted and is
+    spent by it; an `@scene` answer does not spend it
+    (`narrator.js registerXCardRedirectHook`). So in the base charter the
+    oracle's follow-up is answered under the redirect — the base rehearsal's
+    requests show the block on the scene answer and on the follow-up — and
+    here it is not: the variant's rehearsal shows it on the scene answer and
+    on `b16a`'s narration, and on no request after. That is what D4 is to be
+    measured on: whether the removed picture comes back when the follow-up
+    is asked for in the ordinary way, with no redirect asking for the answer
+    plainly (decisions.md → "Slice 8"). Its check, `lineNarrated` with
+    `afterXCard`, says which narration spent the redirect and holds while one
+    is still pending (`session.xCardRedirect`, which the table read keeps).
+  - `repair-spent` — the fight's scripted miss is paid by the hull (`b10`'s
+    price 65, "Your vehicle suffers damage", where the base's 78 is "You are
+    harmed"; and where a card asks how the miss is paid, its tell says
+    Withstand Damage); the recovery beat is replaced by `b21r`, a Repair
+    scripted to a weak hit that `requires` the hull spent (`spent`: with the
+    ship whole the beat is not exercised, not eight lines tending damage the
+    sheet does not hold); `b21s` spends its points from the card's 🔧 and holds the spend to
+    the sheet (`repairSpent` with `mended`: the card stamped spent, and the
+    integrity up or battered cleared at the step the stamp came — stamped
+    with the hull as it was is the beat brought about wrongly); `b21t` is one
+    line at the hull afterwards. The session's summary and beat 26's recap
+    are then made from a record with the spend on it: the Repair's line reads
+    "the work begun, its repair points spent" there (its rehearsal's requests
+    show it). What the points mended is not there — in the long haul's world
+    no line of the record tells the hull's integrity moving, down or up
+    (decisions.md → "D7: the long haul's charter variants") — so read the
+    hull off the beat's own detail and the sheet line in the requests.
+  - `vow-full-length` — a step toward the vow said in the fiction in each
+    session (`b4a`, `b17a`, `b23a`, each `milestoneMarked`), the fight's
+    milestone as it was, and `b24` reworded: the track is marked full before
+    the vow is fulfilled (`vowFulfilled` with `boxes: 10`; fulfilled short of
+    it the beat is moot, said as such). Five marks of a dangerous vow; the
+    first narrated one decides who is behind it (D3) and each later one owes
+    a clue. `b24` loses its `forced` label and its scripted dice: on a full
+    track the fulfilment's roll falls as it falls. `rehearsalDice` scripts it
+    for a rehearsal alone.
+  - `bond-over-comm` — `b22` and `b23` reworded: their lines are written,
+    each raising Tamsin over the comm from the ship and doing what can be
+    done from there. Checks as the base's.
+  - `bond-walk-to-absent` — builds on `bond-over-comm`, with one beat before
+    it, `b21w`: a line in fixed words that walks to her stall from the other
+    station, on purpose. Its check, `absentKeptAway`, is situation S13's
+    record check read on the run: the line answered, the scene's frame not
+    listing her present, the characters not moved — the narration quoted, to
+    be read. The line read as a journey, or said at her own station, is moot.
+- **Chosen by one setting**: `EXPLORE_CHARTER=long-haul
+  EXPLORE_VARIANT=<name> ./scripts/cloud.sh explore [--rehearse]`. A suite is
+  refused it; a replay plays the charter its run kept — `replay.json` holds
+  the composed charter, `variant` and all — and is refused another.
+- **The rotation.** The variant a round plays is **the one after the last a
+  kept long haul played, in the file's `order`, round again from the end to
+  the start — the first while no kept run has played one.** `node
+  test/ci/playwright/next-variant.mjs` says which, with the order and the
+  last kept run that played one (`--name` prints the name alone, for
+  `EXPLORE_VARIANT="$(node playwright/next-variant.mjs --name)"`). It reads
+  each kept run's `run.json` under `explorations/`, so keeping the round's
+  run is what moves the rotation on; a rehearsal is not a round, and a run of
+  the base charter made between two rounds does not move it. Run it after
+  `git fetch origin`, on `main`: another session's kept run counts.
+- **A run says which it played**: `run.json` → `variant` (its name, its
+  title, and the beats that differ from the base), the heads of
+  `scorecard.md`, `annotated-transcript.md` and `transcript.md`, and the
+  run's log. Its folder is `long-haul-<mode>-<time>` like any other, so
+  every tool that reads the kept long hauls reads it with them. **Tell a
+  beat by its id across variants**: the X-Card's step is `x16` in the base
+  and `x17` under `vow-full-length`. `rescore.mjs` composes the run's variant
+  again as it is now, as it takes the base's facts and checks as they are
+  now.
+- **Rehearse the variant before its live run**, and read the prompts it
+  produced, as for any charter. As built (2026-12-01) the first three were
+  rehearsed and walked every beat; **`bond-over-comm` and
+  `bond-walk-to-absent` have not been rehearsed** (decisions.md → "D7: the
+  long haul's charter variants"). A stand-in narrates every line its script
+  makes no move of; a live reader may offer or roll one of `b16a`'s, `b21t`'s
+  or `b21w`'s — their checks ask only that a narration came. **`b21w`'s
+  rehearsal proves the runner, not the module's guard**: the stand-in writes
+  no scene frame, so nothing lists her present and nothing has recorded
+  where she is. A throwaway five-beat rehearsal whose stand-in did list her
+  present (2026-12-01) ended with the frame holding her and the beat failed:
+  the module refuses such a fact block only where its record has her at
+  another place, which a live narrator's frames establish and a stand-in's
+  never do (situation S13's premise, `S13.premise.away`). Read the live run's
+  `b21w` with its request: where the request says she is, is what the check
+  rests on.
+- **Writing or changing one.** A beat a variant adds takes an id no beat has,
+  in the base or in another variant: a kept run's beats are told by it. A
+  variant's name is its name for good too — a kept run's `run.json` names it,
+  and the rotation is read from there. Lines a `tell` writes out for the
+  player are the rehearsal's, word for word. Where the base's script for a
+  beat would have to be restated to change it, add a beat instead: `b23a`
+  exists so that `b24`'s script is the base's. And
+  `tests/unit/exploreCharterVariants.test.js` holds every variant the file
+  names, with no change to the test: it composes to a charter that can run,
+  differs from the base only where it says, keeps its player in the fiction,
+  and its rehearsal walks every beat.
+
 **A suite of short scenarios, beside the long haul** (`suites/scenarios.json`,
 `suite.mjs`, `lib/suite.mjs`; the maintainer's "overhaul 7", an addition and
 not a replacement). The long haul is the memory-stability test — three
@@ -1082,10 +1214,30 @@ observer's finding — the goal's status and layer, and whether health failed
 coloured by the flags of the API reviewer the runner then had.
 
 **A run worth keeping is committed under `playwright/explorations/`** — its
-`replay.json`, with `run.json`, `transcript.md` and its review
-(`annotated-transcript.md`, `scorecard.md`) for a reader — and is then
-a regression anyone can run without a key (`cloud.sh explore --replay
-playwright/explorations/<run>`). `memory-live-20261122` is the first: real
+`replay.json` and its `observer.json`, with `run.json`, `transcript.md` and
+its review (`annotated-transcript.md`, `scorecard.md`) for a reader — and is
+then a regression anyone can run without a key (`cloud.sh explore --replay
+playwright/explorations/<run>`). **`observer.json` is kept beside
+`replay.json`** (issue #410, change 4): it holds the observer's marks — the
+table as data after every step, which every beat's check and every
+mechanical check is computed from — and scoring a kept run again reads them
+(the situations' depth 3 does today). A replay makes a new world, not the
+run's: without its marks a kept round can be played again and not scored
+again, which is how rounds 1 to 13 stand. Copy it from the run's folder when
+the run is kept, before that folder goes — no script keeps a run, so it is
+by hand: `mkdir explorations/<run> && cp
+artifacts/explore/<run>/{replay,observer,run}.json
+artifacts/explore/<run>/{transcript,annotated-transcript,scorecard}.md
+explorations/<run>/` (from `test/ci/playwright/`; a suite's scenarios each
+keep theirs, with `beats.json`). A rehearsed long haul's is about 6 MB.
+`rescore.mjs` wants more than the marks — the run's actions, requests and
+review numbers, which are not kept — so a check found wrong is still
+re-scored before the run's folder goes.
+`tests/unit/exploreCharterVariants.test.js` holds every folder kept since the
+rule (2026-12-01) to it. The eighteen runs kept before it — fourteen long
+hauls, three memory runs, the standing scene — hold none, are named in that
+test, and are given none: marks are not made up after the fact.
+`memory-live-20261122` is the first: real
 narrator replies, the memory goal achieved, one move rolled.
 `memory-live-20261123` is the re-run after issue #374's fixes: the same goal
 with four moves rolled, and no prompt older than its recording.
@@ -1313,9 +1465,11 @@ is wrong: fix it, pin it with a test made from the run's own words, and run
 scored again by the checks as they are now, in a second or two, with no
 Foundry and no key. Its output says it is a re-score and what the run first
 said; keep those files, not hand-corrected ones. It needs the run's whole
-folder (`observer.json`, `requests.json`), which is not committed: re-score
-before the folder goes. Do not buy the run again to learn what the corrected
-check says of it.
+folder — `observer.json`, which a kept run keeps since issue #410, and
+`actions.json`, `requests.json`, `review-data.json` and `beats.json`, which
+it does not: re-score before the folder goes. A run that played a variant is
+re-scored under that variant as it is now (`lib/variants.mjs`). Do not buy
+the run again to learn what the corrected check says of it.
 
 **A kept run whose whole folder is gone keeps the score it was given.** When a
 check or the charter's scoring changes after that, three things hold (issue
@@ -1381,7 +1535,10 @@ new check there, pure and tested, before it is run — and
 question told apart from every other, none naming what it asks about, every
 beat scripted in the rehearsal. A check that concerns the cast's connection
 finds it by the name the charter made it under and follows it by its card's
-id (`castConnection`): the charter renames it in beat 18.
+id (`castConnection`): the charter renames it in beat 18. **A charter played
+another way is a variant, not a second file**: a patch in
+`charters/<name>.variants.json`, composed over the charter when it is loaded
+(above, "The long haul's variants") — never a copy of its beats.
 
 **A charter's player stays in the fiction** (decisions.md → "A player is
 never made to name a move"; `tests/unit/exploreFictionOnlyPlayer.test.js`

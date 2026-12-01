@@ -328,6 +328,9 @@ function readTableOnPage(gm) {
         active: cs.sessionActive === true, number: cs.sessionNumber ?? null, id: cs.currentSessionId || null,
         pendingMove: cs.pendingMove === true, sceneId: cs.currentSceneId ?? null,
         xCardActive: cs.xCardActive === true, questFocus: cs.questFocus ?? "", connectionFocus: cs.connectionFocus ?? "",
+        // The X-Card's redirect, pending: it rides on the next narration of play and is spent by it
+        // (lib/beats.mjs lineNarrated — the long haul's beat-after-xcard variant, issue #410 D4).
+        xCardRedirect: !!cs.xCardRedirect && (!cs.xCardRedirect.sessionId || cs.xCardRedirect.sessionId === (cs.currentSessionId ?? null)),
       },
       location: { id: cs.currentLocationId ?? null, type: cs.currentLocationType ?? null, name: here?.name ?? null },
       ship: {

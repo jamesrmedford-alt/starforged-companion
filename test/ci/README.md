@@ -253,8 +253,20 @@ code or rewrites a recording: it writes evidence.
 ./scripts/cloud.sh explore --replay playwright/artifacts/explore/<run>   # an earlier run again, no key
 EXPLORE_CHARTER=long-haul ./scripts/cloud.sh explore --rehearse           # the long haul, rehearsed (about 15 minutes)
 EXPLORE_DRAFT_HOLDER=pc EXPLORE_CHARTER=long-haul ./scripts/cloud.sh explore --rehearse   # the fourth live run's road: the draft card makes the connection
+node playwright/next-variant.mjs                                          # which of the long haul's variants the next round plays
+EXPLORE_CHARTER=long-haul EXPLORE_VARIANT=repair-spent ./scripts/cloud.sh explore --rehearse   # the long haul under one of its variants, rehearsed
 ./scripts/cloud.sh explore --suite scenarios --rehearse   # the short scenarios, one flow each, rehearsed — see below
 ```
+
+**The long haul's variants** (`charters/long-haul.variants.json`; issue #410,
+D7): `beat-after-xcard`, `repair-spent`, `vow-full-length`, `bond-over-comm`
+and `bond-walk-to-absent` — each a small patch over the charter, composed when
+it is loaded, never a copy of its beats. A round's one long haul plays one,
+in that order: the one after the last a kept long haul played
+(`next-variant.mjs` says which; `--name` prints the name alone). With no
+`EXPLORE_VARIANT` the long haul is its base charter. What each changes, the
+rotation and how to write one are in `rules/ci-e2e.md` → "The long haul's
+variants".
 
 | Mode | Key | What it tells you |
 | --- | --- | --- |
@@ -544,7 +556,11 @@ reason given, what happened), `transcript.md`, `observer.json` (the world
 after each action, the goal scored layer by layer, health), `requests.json`
 (every prompt and reply, no headers), `replay.json`. The key is
 in none of them. The folder is not committed; to keep a finding, turn its
-`replay.json` into a scripted playthrough or a unit test.
+`replay.json` into a scripted playthrough or a unit test. A run worth keeping
+is copied under `playwright/explorations/` — its `replay.json` **and its
+`observer.json`** (the observer's marks, which scoring it again reads; issue
+#410), with `run.json`, `transcript.md` and its review: `rules/ci-e2e.md` →
+"A run worth keeping". The runs kept before 2026-12-01 hold no marks.
 
 **Results** (`run.json` → `classification`):
 

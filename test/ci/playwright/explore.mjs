@@ -32,6 +32,11 @@
 //               scores it again. A failure a live run found reproduces this
 //               way.
 // EXPLORE_CHARTER=<name> picks the charter (default: memory).
+// EXPLORE_VARIANT=<name> plays one of that charter's variants — a named patch
+// over it, composed when it is loaded (lib/variants.mjs; the long haul's are
+// charters/long-haul.variants.json, one a round in rotation: issue #410 D7).
+// Unset, the charter is its file as it stands. A replay plays the charter its
+// run kept, variant and all.
 //
 // Evidence lands in artifacts/explore/<charter>-<mode>-<time>/ — and is
 // written as the run goes, so a run a cap or a crash stops still leaves it:
@@ -78,6 +83,7 @@ import { expectedNow, isWalked, WALKED_MEANS } from "./lib/runClass.mjs";
 import { installRehearsal } from "./lib/rehearsal.mjs";
 import { castCardId, createPointer, classifyLongRun } from "./lib/beats.mjs";
 import { charterProblem } from "./lib/charter.mjs";
+import { loadCharter, variantLine } from "./lib/variants.mjs";
 import { scoreLongRun } from "./lib/longrun.mjs";
 import { GM_ANSWERS, draftHolderFor, startGmRules, reloadGm, cancelEndSession, playXCard, renameConnection } from "./lib/gm.mjs";
 import {
@@ -89,6 +95,7 @@ const MODE        = ["rehearsal", "replay"].includes(process.env.EXPLORE_MODE) ?
 const CALLS       = MODE !== "replay";
 const FORGETFUL   = process.env.EXPLORE_REHEARSAL_FORGET === "1";
 const CHARTER     = process.env.EXPLORE_CHARTER || "memory";
+const VARIANT     = process.env.EXPLORE_VARIANT || null;
 const REPLAY_FROM = process.env.EXPLORE_REPLAY ? path.resolve(process.env.EXPLORE_REPLAY) : null;
 const API_KEY     = MODE === "live" ? process.env.ANTHROPIC_API_KEY || null : MODE === "rehearsal" ? "rehearsal-not-a-key" : null;
 const SETTLE_MS   = MODE === "live" ? 180_000 : 60_000;
@@ -277,7 +284,7 @@ const versions = (gm, browser) => gm.page.evaluate((id) => ({
 }), MODULE_ID).then(v => ({ ...v, browser: `chromium ${browser.version()}` }));
 
 function transcriptMarkdown(charter, messages) {
-  const lines = [`# ${charter.name} — transcript`, ""];
+  const lines = [`# ${charter.name} — transcript`, "", ...(variantLine(charter) ? [`Played the ${variantLine(charter)}.`, ""] : [])];
   let step = null;
   for (const m of messages) {
     if (m.step !== step) { step = m.step; lines.push(`---`, `*${step} · ${m.phase}*`, ""); }
@@ -296,7 +303,10 @@ async function main() {
     assert(REPLAY_FROM, "replay mode needs EXPLORE_REPLAY=<the folder of the run to replay>");
     return readJson(path.join(REPLAY_FROM, "replay.json"));
   })() : null;
-  const charter = earlier ? earlier.charter : { name: CHARTER, ...readJson(path.resolve("charters", `${CHARTER}.json`)) };
+  // The charter: its file under its name — with a variant, that patch composed
+  // over it — or, in a replay, the charter the run kept (its variant with it).
+  const charter = earlier ? earlier.charter : loadCharter({ dir: path.resolve("charters"), name: CHARTER, variant: VARIANT });
+  if (earlier && VARIANT) assert(VARIANT === (earlier.charter?.variant?.name ?? null), `a replay plays the charter its run kept (${variantLine(earlier.charter) || "the base charter, no variant"}): unset EXPLORE_VARIANT`);
   const problem = charterProblem(charter);
   assert(!problem, `the ${charter.name} charter can't run: ${problem}`);
   if (MODE === "live") assert(API_KEY, "a live run needs ANTHROPIC_API_KEY (EXPLORE_MODE=rehearsal runs without one)");
@@ -361,6 +371,7 @@ async function main() {
   hardStop.unref();
 
   log(`${charter.name} charter, ${MODE} mode — evidence in ${path.relative(process.cwd(), dir)}`);
+  if (variantLine(charter)) log(`its ${variantLine(charter)}`);
   if (MODE === "rehearsal") log(`a rehearsal: the model API is stood in for${FORGETFUL ? " — by a narrator that keeps nothing" : ""}`);
   if (draftHolder !== "none") log(`the GM's rules confirm a cast member's draft with the player character's button where the card offers one (${MODE === "replay" ? "the replayed run's rule" : "EXPLORE_DRAFT_HOLDER"}): the draft makes the connection, and Make a Connection cannot`);
   if (CALLS) log(`caps: ${caps.actions} actions, ${caps.calls} model calls, ${caps.minutes} minutes, $${caps.usd} — player ${config.player.model}`);
@@ -715,6 +726,8 @@ async function main() {
     out.json("run.json", {
       schema: 1,
       charter: charter.name, mode: MODE,
+      // The variant played, where one was (lib/variants.mjs): what the rotation reads from a kept run.
+      variant: charter.variant ?? undefined,
       questions: QUESTIONS.length ? QUESTIONS : undefined,
       startedAt: startedAt.toISOString(), finishedAt: new Date().toISOString(),
       commit: process.env.EXPLORE_COMMIT || null,
