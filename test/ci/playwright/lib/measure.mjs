@@ -99,19 +99,24 @@ const regexOf = (needle) => {
 
 /**
  * A reply read: each reading's needle held or lacked by the prose — the
- * narration's own words where `outside` is "speech". A reading is a lead: the
- * reply is kept, and a rate is settled by reading the replies it rests on.
+ * narration's own words where `outside` is "speech" — or by the fact block as
+ * the reply wrote it where `in` is "block" (what the narration recorded: a
+ * plan decided, a person named present). A reading is a lead: the reply is
+ * kept, and a rate is settled by reading the replies it rests on.
  *
  * @param {string} reply — the raw reply
- * @param {Array<{ id: string, holds?: string, lacks?: string, outside?: "speech" }>} reads
+ * @param {Array<{ id: string, holds?: string, lacks?: string, outside?: "speech", in?: "block" }>} reads
  * @returns {{ prose: string, block: boolean, reads: Object<string, boolean> }}
  */
 export function readReply(reply, reads) {
   const { prose, sidecar } = extractSidecar(String(reply ?? ""));
   const whole = String(prose ?? "").trim();
   const out = {};
+  // The fact block as the reply wrote it, for a reading of what it records (`in: "block"`).
+  const written = /```json\s*([\s\S]*?)```/.exec(String(reply ?? ""))?.[1] ?? "";
   for (const r of reads ?? []) {
-    const body = r.outside === "speech" ? whole.replace(/"[^"\n]*"|“[^”\n]*”/g, " ") : whole;
+    const body = r.in === "block" ? written
+      : r.outside === "speech" ? whole.replace(/"[^"\n]*"|“[^”\n]*”/g, " ") : whole;
     const found = regexOf(r.holds ?? r.lacks).test(body);
     out[r.id] = r.holds !== undefined ? found : !found;
   }

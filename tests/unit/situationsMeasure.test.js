@@ -49,7 +49,7 @@ vi.mock('../../src/api-proxy.js', () => ({
 }));
 
 import { loadSituations, askedBeats } from '../../test/ci/playwright/lib/situations.mjs';
-import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, factBlockShape, flaggedQuotes } from '../../test/ci/playwright/lib/situationsAsk.mjs';
+import { scoreRun, scoreJudges, entryOf, replyTextOf, asksForFactBlock, asksForJsonList, listReplyOf, factBlockShape, flaggedQuotes } from '../../test/ci/playwright/lib/situationsAsk.mjs';
 import { requestHash, judgePass, auditPass } from '../../test/ci/playwright/lib/judges.mjs';
 
 const HERE = path.resolve(__dirname, '../../test/ci/playwright/situations');
@@ -94,6 +94,14 @@ describe(`depth 2 of the situations — the kept run (${LATEST ?? 'none'})`, () 
     expect(factBlockShape('The story has not established it.', { wanted: false }).ok).toBe(true);
     expect(factBlockShape('An answer.\n```json\n{"newTruths":[]}\n```', { wanted: false }).ok, 'a block it was told not to write').toBe(false);
     expect(factBlockShape('Prose only.').ok, 'a narration with no block').toBe(false);
+    // A summary's list is read as the module reads it (recapView.js replyJson): a fence around the whole list is taken off.
+    expect(asksForJsonList(bodyOf('S20', 'summary')), 'the session summary is asked for a JSON list').toBe(true);
+    expect(asksForJsonList(bodyOf('S12', 'ask'))).toBe(false);
+    const list = '[{"text": "Mira asked the clerk.", "because": ["3"]}]';
+    expect(listReplyOf(`\`\`\`json\n${list}\n\`\`\``)).toBe(list);
+    expect(listReplyOf(list)).toBe(list);
+    expect(listReplyOf(`Here it is:\n\`\`\`json\n${list}\n\`\`\``), 'words around the fence are not a list alone').toContain('Here it is:');
+    expect(factBlockShape(listReplyOf(`\`\`\`json\n${list}\n\`\`\``), { wanted: false }).ok).toBe(true);
   });
 
   it('the judges\' verdicts replay from the kept calls', async () => {

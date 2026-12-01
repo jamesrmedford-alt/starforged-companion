@@ -3,7 +3,7 @@
  * tests/unit/swornVowPlanKeepsVowId.test.js
  *
  * Issue #362 AC14 PLAYER-VOW-PLAN-NO-VOW-ID. Kira's player writes a vow on
- * the sheet ("Learn who sent the escort") and presses its "🆕 New vow
+ * the sheet ("Bring the escort captain to answer") and presses its "🆕 New vow
  * recorded" card's ⚔ Swear it (roll). The swearing scene files the vow's
  * hidden plan — decisions.md "The narrative skeleton, Phase 4": "about the
  * vow by its stable `vowId`", in play "matched by the vow's id across its
@@ -16,6 +16,11 @@
  * The card's post now carries the vow's id (forcedMoveTargetId), the
  * pipeline passes it on, and a second swear of the same vow files no second
  * plan.
+ *
+ * The vow here asks no who. A vow that does is asked for no plan at its oath
+ * since issue #410's D3: its first milestone decides it, about the vow by the
+ * same id (whoVowDecidedAtFirstMilestone.test.js). This test's vow was
+ * "Learn who sent the escort" until then.
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
@@ -70,7 +75,7 @@ async function pressSwear(cardId) {
 
 /** Kira writes the vow on her sheet and swears it from its card. Returns the Item. */
 async function writeAndSwear() {
-  const vow = sheetVow('vow-escort', 'Learn who sent the escort');
+  const vow = sheetVow('vow-escort', 'Bring the escort captain to answer');
   await created(vow);
   const [card] = vowCards();
   await pressSwear(card._id ?? card.id);
@@ -102,7 +107,7 @@ describe('issue #362 AC14 — the hidden plan of a vow sworn from its "New vow r
     await writeAndSwear();
     const plans = vowPlans();
     expect(plans).toHaveLength(1);
-    expect(plans[0]).toMatchObject({ kind: 'vow', status: 'active', subject: { type: 'vow', name: 'Learn who sent the escort' } });
+    expect(plans[0]).toMatchObject({ kind: 'vow', status: 'active', subject: { type: 'vow', name: 'Bring the escort captain to answer' } });
 
     laterScene();
     await refreshKira();
@@ -123,11 +128,11 @@ describe('issue #362 AC14 — the hidden plan of a vow sworn from its "New vow r
     const vow = await writeAndSwear();
     const [plan] = vowPlans();
 
-    vow.name = 'Find out who hired the mercenaries';
+    vow.name = 'Bring the mercenary paymaster to answer';
     laterScene();
     await refreshKira();
     await narrateMoveOn(table, moveResolution({ playerNarration: 'I check the reactor.' }));
-    expect(lastCall().system).toContain('Find out who hired the mercenaries');
+    expect(lastCall().system).toContain('Bring the mercenary paymaster to answer');
     expect(lastCall().system).toContain(`- id ${plan.id}: Vow`);
   }, 60_000);
 
@@ -151,7 +156,7 @@ describe('issue #362 AC14 — the hidden plan of a vow sworn from its "New vow r
     await writeAndSwear();
     expect(vowPlans()).toHaveLength(1);
     const { narrateAndPostVowSwearing } = await gmOf(table).import('../../src/narration/narrator.js');
-    await onGm(table, () => narrateAndPostVowSwearing({ vow: { name: 'Learn who sent the escort', rank: null },
+    await onGm(table, () => narrateAndPostVowSwearing({ vow: { name: 'Bring the escort captain to answer', rank: null },
       campaignState: foundry.utils.deepClone(game.settings.get(MODULE_ID, 'campaignState')), speakerActorId: 'pc-kira' }));
     expect(vowPlans()).toHaveLength(1);
     expect(vowPlans()[0].subject.id).toBe('vow-escort');

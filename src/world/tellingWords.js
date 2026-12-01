@@ -43,6 +43,21 @@ export function vowAsksWho(name) {
   return /\b(?:who|whom|whose)\b|\b(?:unmask|identify)\b/i.test(String(name ?? ""));
 }
 
+/**
+ * What asks for a who-vow's plan (issue #410, D3) — a plan request's
+ * `trigger`, kept on the plan it files (`createdFrom.trigger`). A vow that
+ * asks who has no hidden answer at its oath. The narration of its first
+ * milestone decides it, from the people the story has met by then
+ * (VOW_MILESTONE_TRIGGER). A vow fulfilled before any milestone is decided,
+ * and told, by the narration of its fulfilment (VOW_END_TRIGGER). Decided at
+ * the oath, the plan was the opening vignette retold in 7 of 9 kept runs.
+ * Words only, kept here beside vowAsksWho so the prompt builder reads them
+ * without importing the plan model (skeletons.js filedOnlyDecided reads them
+ * for the store).
+ */
+export const VOW_MILESTONE_TRIGGER = "vow_milestone";
+export const VOW_END_TRIGGER = "vow_end";
+
 /** The words of a name or a passage, lower-cased, for whole-word matching. */
 export function words(value) {
   return String(value ?? "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);

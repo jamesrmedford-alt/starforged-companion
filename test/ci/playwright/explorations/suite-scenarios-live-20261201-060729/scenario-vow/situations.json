@@ -1,0 +1,176 @@
+[
+  {
+    "id": "S1",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "swear": "a4",
+      "milestone": "a6",
+      "again": "a10"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S1.request.oath",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.record.oath",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.request.decide",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.request.met",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.request.flashback",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.request.note",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.request.noClue",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.facts.plan",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S1.facts.culprit",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 9,
+    "broke": 0
+  },
+  {
+    "id": "S2",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "milestone": "a10"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S2.request.clueAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S2.record.shownAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S3",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "fulfil": "a13"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S3.request.ends",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S3.record.boundAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S3.record.revealed",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 3,
+    "broke": 0
+  },
+  {
+    "id": "S12",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "ask": "a7"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S12.request.plans",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S12.request.unrevealed",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]

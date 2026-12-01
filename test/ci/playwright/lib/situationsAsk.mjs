@@ -66,6 +66,26 @@ export function asksForFactBlock(body) {
 }
 
 /**
+ * Whether a request asks for its reply as a JSON list and nothing else — the
+ * session summary's and the recap's ("Reply with JSON only: [{"text"…").
+ */
+export function asksForJsonList(body) {
+  return /^Reply with JSON only: \[\{"text"/m.test(`${textOf(body?.system)}\n${userOf(body)}`);
+}
+
+/**
+ * A reply to such a request as the module reads it (recapView.js replyJson,
+ * which takes the fences off): a list wrapped whole in a code fence is that
+ * list. The depth-2 run of 2026-12-01 had two of five summaries fenced, each
+ * a list the module reads, and scored them as fact blocks nobody asked for.
+ * Any other reply is returned as it is.
+ */
+export function listReplyOf(raw) {
+  const text = String(raw ?? "");
+  return /^\s*```(?:json)?\s*\n(\[[\s\S]*\])\s*\n```\s*$/i.exec(text)?.[1] ?? text;
+}
+
+/**
  * The fact block's shape, as the request asks for it: parsed, an object, and
  * each list it carries a list — or, where the request asks for none
  * (`wanted: false`), none. `{ ok, why }`.
@@ -104,7 +124,9 @@ export function moduleBreaches(body, raw) {
 }
 
 /** One asking of a situation's beat, scored: each depth-2 check read on that beat, the module's breaches, the shape. */
-export function scoreAsking(sit, beat, body, raw) {
+export function scoreAsking(sit, beat, body, asked) {
+  // A reply asked for as a JSON list is read as the module reads it: its fence off.
+  const raw = asksForJsonList(body) ? listReplyOf(asked) : asked;
   const v = replyViews(raw);
   const views = { prose: { [beat]: v.prose }, facts: { [beat]: v.facts } };
   const checks = checksAt(sit, 2).filter(c => c.beat === beat).map((c) => {

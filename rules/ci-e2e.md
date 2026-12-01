@@ -1545,7 +1545,11 @@ measure).
   refused, by the spending rules), the askings an arm, the samples, the arms and the readings.
 - **A sample is a request as the module sent it:** an exported situation's beat
   (`{ situation, beat }`, exact) or a kept run's recorded call (`{ run, step, kind }`, its system
-  prompt put back together — a run kept before issue #402's change 6 holds none).
+  prompt put back together — a run kept before issue #402's change 6 holds none), or a request
+  kept with the measure (`{ body: "samples/<name>.json" }`) — for a situation's request that
+  the fix itself will change, and for a request no kept run holds, built at depth 1 and said so.
+- **A reading is a word rule over the reply's prose**, or over its fact block (`"in": "block"`):
+  a lead. The rate a decision rests on is a reader's, written in the measure's `reading.md`.
 - **An arm is a list of edits**, each replacing words that are in the request exactly once; one
   arm asks the request as sent. An edit that does not apply stops the measure before a call.
 - **D5's floor:** at least three kept samples from rounds the fix was not written from, fifteen

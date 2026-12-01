@@ -18,7 +18,7 @@ import { PORTRAIT_BLOCK_RE } from '../art/notesPortrait.js';
 import { lengthPhrase, sentenceRule, KEPT_SHOWING_WINDOW } from './proseVariety.js';
 import { obligationsFor, formatObligationsBlock } from '../moves/contracts/obligations.js';
 import { connectionStanding } from '../moves/situation.js';
-import { vowAsksWho } from '../world/tellingWords.js';
+import { vowAsksWho, VOW_END_TRIGGER } from '../world/tellingWords.js';
 import { vowNameById, trackVowName, tableVows } from '../session/openThreads.js';
 import { pronounsIn } from '../factContinuity/pronouns.js';
 
@@ -2248,6 +2248,40 @@ export function withoutHiddenPlans(text) {
   return cut.replace(', what earlier sessions left, and the hidden plans.', ' and what earlier sessions left.');
 }
 
+/**
+ * A snapshot's text — or a CHANGED SINCE THE SNAPSHOT list — without the
+ * plans of `ids`: each one's entry cut from the HIDDEN PLANS section, and the
+ * section with it when it then holds none (withoutHiddenPlans). What a
+ * session's opening vignette is shown (issue #410, D3: the opening vignette
+ * may not show a who-vow's plan). The section's standing line says a plan
+ * UNREVEALED does not name is background; the entry is cut all the same, so
+ * the rule does not rest on that line being obeyed. Pure.
+ *
+ * @param {string} text
+ * @param {string[]} ids — the plans to cut, by id
+ * @returns {string}
+ */
+export function withoutPlans(text, ids) {
+  const s = typeof text === 'string' ? text : '';
+  const cut = (Array.isArray(ids) ? ids : []).filter(id => typeof id === 'string' && id);
+  if (!s || !cut.length) return s;
+  const head = `### ${SNAPSHOT_PLANS_HEADING}`;
+  const at = s.startsWith(head) ? 0 : s.indexOf(`\n${head}`);
+  if (at < 0) return s;
+  const from = at === 0 ? 0 : at + 1;
+  const next = s.indexOf('\n### ', from + head.length);
+  const end = next < 0 ? s.length : next;
+  let section = s.slice(from, end);
+  for (const id of cut) {
+    // An entry is its heading's line and the lines under it, to the next blank line.
+    const escaped = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    section = section.replace(new RegExp(`\\n+#### [^\\n]*\\(id ${escaped}\\)(?:\\n(?!#### )[^\\n]+)*`), '');
+  }
+  if (section === s.slice(from, end)) return s;
+  if (!/\n#### /.test(section)) return withoutHiddenPlans(s);
+  return s.slice(0, from) + section + s.slice(end);
+}
+
 // A meta mode's prompt (the campaign recap) is one block: it is sent once a
 // session, so there is nothing to read back from a cache. Its headings differ
 // so splitNarratorSystemPrompt leaves it whole.
@@ -2431,6 +2465,8 @@ const ANSWER_BLOCK =
  * @param {Object|null} [extras.inPlay] — what IN PLAY NOW names (formatInPlayBlock), the cards of
  *   entities in play the snapshot leaves out (`uncoveredCards`, `currentLocationCard`) and the ids
  *   of the plans in play it holds (`coveredPlanIds`)
+ * @param {string[]} [extras.withheldPlanIds] — plans cut from this narration's copy of the snapshot and
+ *   of what changed since: a session's opening vignette's who-vow plans (issue #410, D3; withoutPlans)
  * @returns {{ standing: string, snapshot: string, mode: string, beat: string, cached: boolean }}
  */
 export function buildNarratorSystemBlocks(
@@ -2503,11 +2539,17 @@ export function buildNarratorSystemBlocks(
   // plan (issue #404, SCENE-ANSWER-SEES-HIDDEN-PLANS): its snapshot without
   // the plans section, nor a plan changed since, and no UNREVEALED below.
   const answering = resolvedMode === 'scene_interrogation';
+  // A session's opening vignette is given no who-vow's plan (issue #410, D3):
+  // the ones buildNarratorExtras kept out of its plans in play are cut from
+  // its copy of the snapshot too, and from what changed since.
+  const withheld = Array.isArray(extras?.withheldPlanIds) ? extras.withheldPlanIds : [];
   const snapshot = !isMetaMode && typeof worldSnapshot?.text === 'string'
     && worldSnapshot.text.startsWith(`${SNAPSHOT_BLOCK_HEADING}\n`)
     ? (answering
       ? { ...worldSnapshot, text: withoutHiddenPlans(worldSnapshot.text), changesText: withoutHiddenPlans(worldSnapshot.changesText) }
-      : worldSnapshot)
+      : (withheld.length
+        ? { ...worldSnapshot, text: withoutPlans(worldSnapshot.text, withheld), changesText: withoutPlans(worldSnapshot.changesText, withheld) }
+        : worldSnapshot))
     : null;
   const audioMarkupEnabled = extras?.audioMarkupEnabled === true;
 
@@ -3223,6 +3265,34 @@ function vowEndingLines(decided, endingSubjectIds) {
 }
 
 /**
+ * [6.6] THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT — for each who-vow the
+ * beat's move fulfils with no one decided behind it (issue #410, D3). A
+ * who-vow's plan is decided at its first milestone, so one fulfilled before
+ * any has no hidden answer; its fulfilment decides it under DECIDE NOW and
+ * tells it in the same narration. The code files the plan as ended, and
+ * revealed when the prose tells it (secrets.js endingDecisionReveals), so the
+ * narration writes no "reveals" entry for it.
+ *
+ * @param {Array<{ id: string, name: string }>} vows — each by the id DECIDE NOW lists it under
+ * @returns {string[]} lines, [] for none
+ */
+function vowEndingUndecidedLines(vows) {
+  if (!vows.length) return [];
+  return [
+    '',
+    '### THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT',
+    `The move this beat narrates fulfils ${vows.map(v => `the vow "${v.name}" (id ${v.id}, under DECIDE NOW below)`).join(' and ')},`,
+    'and who is behind it was never decided. Decide it now, as DECIDE NOW asks, and tell it in this narration:',
+    '- For this plan the rule against stating a truth outright is lifted, and so is DECIDE NOW\'s "show none of',
+    '  it outright". State the truth you decide in the prose itself, in plain words a player could repeat: who',
+    '  it is, by name, and what they did.',
+    '- Record the decision under "plans" with that id, and write no "reveals" entry for it: it is recorded as',
+    '  revealed when the prose states it.',
+    '- Never write that an answer is "known", "named", "found" or "proved" without saying what it is.',
+  ];
+}
+
+/**
  * An active plan as the world snapshot holds it (issue #357): a decided one
  * as UNREVEALED shows it; one not yet decided by its heading and the oracle
  * rolls it waits on (DECIDE NOW lists it, in the context, when it is in
@@ -3280,7 +3350,10 @@ function strangerLine(name) {
  *   `coveredIds`: the decided plans the world snapshot holds (issue #357) — each is named by its
  *   heading and id, not printed again; a decided plan not among them is printed as before;
  *   `endingSubjectIds`: the vows the beat's move fulfils (its `endingTrackIds`) — a vow plan about one
- *   is told now (THIS BEAT ENDS A VOW, vowEndingLines);
+ *   is told now (THIS BEAT ENDS A VOW, vowEndingLines), and a who-vow's with no truth decided — a
+ *   request made for the vow's end (trigger VOW_END_TRIGGER) or a plan filed with its rolls alone —
+ *   is decided and told now (THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT, vowEndingUndecidedLines;
+ *   issue #410, D3);
  *   `nameChanges`: the names the table changed — each plan's subject is named as it goes by now
  *   (planSubjectName: by its id where it has one, else in the names the table uses now)
  * @returns {string} '' when there is nothing to show
@@ -3360,6 +3433,18 @@ export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSub
   // The vow this beat's move fulfils is told now — with the fact block, which
   // records it (the Private Channel narrates no move).
   if (sidecar) lines.push(...vowEndingLines(everyDecided, endingSubjectIds));
+  // …and a who-vow it fulfils with no one decided behind it is decided now and
+  // told now (issue #410, D3): a request made for the vow's end, or a plan of
+  // the vow filed earlier with its rolls alone.
+  const endingIds = new Set(endingSubjectIds ?? []);
+  const endsUndecided = [
+    ...requests.filter(q => q.kind === 'vow' && q.trigger === VOW_END_TRIGGER)
+      .map(q => ({ id: q.ref, name: String(q.subject?.name ?? '').trim() })),
+    ...pending.filter(r => r.kind === 'vow' && vowAsksWho(r.subject?.name) && r.subject?.id && endingIds.has(r.subject.id))
+      .map(r => ({ id: r.id, name: String(r.subject.name ?? '').trim() })),
+  ];
+  const endsNow = new Set(endsUndecided.map(v => v.id));
+  lines.push(...vowEndingUndecidedLines(endsUndecided));
 
   if (pending.length || requests.length) {
     lines.push(
@@ -3385,28 +3470,31 @@ export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSub
     );
     const rerollOf = (x) => (typeof x?.reroll === 'string' && x.reroll ? ` Re-roll: ${x.reroll}.` : '');
     // A vow that asks who is won by a name (VOW-FULFILLED-UNANSWERED): its
-    // truth names the one behind it — and an oath whose plan names no one is
-    // asked for it once more (narrator.js whoPlanNamingAsk; issue #402,
-    // change 4, which deleted the name drawn from the name oracle).
+    // truth names the one behind it — and a narration whose plan for it names
+    // no one is asked for it once more (narrator.js whoPlanNamingAsk; issue
+    // #402, change 4, which deleted the name drawn from the name oracle).
     // The one behind it is one of the story's people where one fits (the
     // maintainer's call after round 8, VOW-WON-BY-A-STRANGER), and a new one is
-    // shown in play before the truth comes out.
+    // shown in play before the truth comes out — but for a vow this beat ends
+    // (`ends`): its truth is told in this narration, so there is no "before".
+    // Since issue #410's D3 a who-vow's request is made at its first
+    // milestone, not its oath, so these people are the ones met in play.
     const met = (Array.isArray(people) ? people : []).map(n => String(n ?? '').trim()).filter(Boolean);
-    const whoOf = (kind, name) => (kind === 'vow' && vowAsksWho(name)
-      ? ` Its truth names the one behind it — a person, by name: ${met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name` : 'someone the story has met, or a new name'}; a new one is shown in play, by name, before the truth is revealed.`
+    const whoOf = (kind, name, ends = false) => (kind === 'vow' && vowAsksWho(name)
+      ? ` Its truth names the one behind it — a person, by name: ${met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name` : 'someone the story has met, or a new name'}${ends ? '.' : '; a new one is shown in play, by name, before the truth is revealed.'}`
       : '');
     for (const q of requests) {
       const seeds = Array.isArray(q.oracleSeeds) && q.oracleSeeds.length ? ` Oracle: ${q.oracleSeeds.join('; ')}.` : '';
       const journey = q.kind === 'expedition'
         ? ' Its truth is what waits at the end, its clues are 2-4 waypoints in order, its escalation the danger along the way.'
         : '';
-      lines.push(`- id ${q.ref}: ${SKELETON_KIND_NAMES[q.kind] ?? 'Plan'} — ${q.label}.${journey}${whoOf(q.kind, q.label)}${seeds}${rerollOf(q)}`);
+      lines.push(`- id ${q.ref}: ${SKELETON_KIND_NAMES[q.kind] ?? 'Plan'} — ${q.label}.${journey}${whoOf(q.kind, q.label, endsNow.has(q.ref))}${seeds}${rerollOf(q)}`);
     }
     for (const r of pending) {
       const seeds = Array.isArray(r.oracleSeeds) && r.oracleSeeds.length ? ` Oracle: ${r.oracleSeeds.join('; ')}` : '';
       const what = r.kind === 'mystery' && r.question
         ? `the hidden answer to ${skeletonHeading(r).replace(/^Mystery — /, '')}.${seeds}${seeds ? ' — use the pair that fits.' : ''}`
-        : `${skeletonHeading(r)}.${whoOf(r.kind, r.subject?.name)}${seeds}`;
+        : `${skeletonHeading(r)}.${whoOf(r.kind, r.subject?.name, endsNow.has(r.id))}${seeds}`;
       lines.push(`- id ${r.id}: ${what}${rerollOf(r)}`);
     }
     // Issue #354 P2-30: one enemy named three ways got three plans. Names
@@ -3983,6 +4071,29 @@ export function buildPacedNarrativeUserMessage(playerText, recentContext, senten
 }
 
 /**
+ * The request's last paragraph when its narration also decides a who-vow's
+ * plan — the vow's first milestone (issue #410, D3) — or ''. DECIDE NOW, in
+ * the system prompt, lists the plan; said only there, a move's narration
+ * decided it in 12 of 45 kept askings (1 of 15 on situation S1's milestone),
+ * and the code had to ask again. With this paragraph at the end of the
+ * request: 45 of 45, each naming someone met in play, the prose showing none
+ * of it (measures/who-vow-first-milestone, read by hand). The reply is held to
+ * it in code: a plan missing, or naming no one, is asked for once more
+ * (narrator.js whoPlanNamingAsk). Not for a vow's end, whose narration is
+ * told to decide the plan and tell it (formatUnrevealedBlock). Pure.
+ *
+ * @param {Array<{ id: string, ends?: boolean }>} decides — narrator.js vowPlanOwedFor's `decide`
+ * @returns {string}
+ */
+export function decidesPlanNote(decides) {
+  const ids = (Array.isArray(decides) ? decides : []).filter(d => d && !d.ends && typeof d.id === 'string' && d.id).map(d => d.id);
+  if (!ids.length) return '';
+  return ids.length === 1
+    ? `This narration also decides a plan: DECIDE NOW lists it (id ${ids[0]}). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose.`
+    : `This narration also decides ${ids.length} plans: DECIDE NOW lists them (ids ${ids.join(', ')}). Record each under "plans" in your fact block — who is behind its vow, by name — and show none of it in the prose.`;
+}
+
+/**
  * Build the user message for a single narration call.
  * This is the uncached portion — it changes every call.
  *
@@ -3991,9 +4102,10 @@ export function buildPacedNarrativeUserMessage(playerText, recentContext, senten
  * @param {number} sentenceTarget   — the Length setting: a word budget (proseVariety.js lengthBudget)
  * @param {string|null} [speakerName]
  * @param {string} [recentContext]  — the last few ring entries (may be empty)
- * @param {{ audio?: boolean, toldBefore?: boolean, madeLine?: boolean }} [opts] — `audio`: the narration is read
+ * @param {{ audio?: boolean, toldBefore?: boolean, madeLine?: boolean, decides?: Object[] }} [opts] — `audio`: the narration is read
  *   aloud (shorter sentences); `toldBefore`: the line was narrated before the roll — an offer's Roll (issue #388
- *   #14); `madeLine`: the line is a card's words for a move pressed on it, not the player's (issue #388 #10)
+ *   #14); `madeLine`: the line is a card's words for a move pressed on it, not the player's (issue #388 #10);
+ *   `decides`: the who-vow plans this narration is asked to decide (issue #410, D3 — decidesPlanNote)
  * @returns {string}
  */
 export function buildNarratorUserMessage(resolution, playerNarration, sentenceTarget, speakerName = null, recentContext = '', opts = {}) {
@@ -4068,6 +4180,9 @@ export function buildNarratorUserMessage(resolution, playerNarration, sentenceTa
     (obligations ? ` Keep to the block above: what it says is not yet decided stays undecided, and what it says is not so is never told as so.` : '') +
     (speaker ? ` The character who made this move is ${speaker}.` : ''),
   );
+  // Last, so it is the last thing read: a who-vow's plan this narration decides (issue #410, D3).
+  const decides = decidesPlanNote(opts?.decides);
+  if (decides) parts.push(decides);
 
   return parts.join('\n\n');
 }
@@ -4134,7 +4249,7 @@ const ROUND_LATITUDE_LINES = Object.freeze({
  * @returns {string}
  */
 export function buildRoundUserMessage({ recentContext = '', entries = [], sentenceTarget = 3, audio = false,
-  sceneObligations = [], chosenSince = [], roundLines = {} }) {
+  sceneObligations = [], chosenSince = [], roundLines = {}, decides = [] }) {
   const parts = [];
   const cleanedRecent = stripHtml(recentContext).trim();
   if (cleanedRecent) parts.push(`## RECENT SCENE\n\n${cleanedRecent}`);
@@ -4202,6 +4317,9 @@ export function buildRoundUserMessage({ recentContext = '', entries = [], senten
     `remark on who did not act. Close on a beat the whole party can answer, not a question ` +
     `to one character.`,
   );
+  // A who-vow's plan a milestone entry of this round decides (issue #410, D3 — decidesPlanNote; a move's request is the measured one).
+  const deciding = decidesPlanNote(decides);
+  if (deciding) parts.push(deciding);
   return parts.join('\n\n');
 }
 

@@ -13,9 +13,11 @@
  * plan's next clue not yet shown, marked shown with the narration; a who-vow's
  * culprit the story has not met enters it by name on a milestone; a Fulfill
  * Your Vow that misses plays the plan's next escalation step; and a who-vow's
- * plan that names no one is asked for once more at the oath — the drawn name
- * is gone (skeletons.js vowPlanOwed, narrator.js vowPlanOwedFor and
- * whoPlanNamingAsk).
+ * plan that names no one is asked for once more — the drawn name is gone
+ * (skeletons.js vowPlanOwed, narrator.js vowPlanOwedFor and
+ * whoPlanNamingAsk). That asking was the oath's reply's; since issue #410's
+ * D3 the plan is decided by the vow's first milestone, and the asking is of
+ * that narration's reply.
  *
  * CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT (round 11's a75, long haul 12's a71):
  * a Gather Information hit on stakes that promise a name, while the roller's
@@ -144,7 +146,7 @@ describe('the lines a narration must tell, and their floors', () => {
   });
 });
 
-describe('on the table: the milestone shows the clue; a missed fulfilment plays the step; the oath asks for a name', () => {
+describe('on the table: the milestone shows the clue; a missed fulfilment plays the step; the first milestone asks for a name', () => {
   let table;
   let restore;
   beforeAll(async () => { table = await simulateTable({ users: [USERS.GM, USERS.P1] }); }, 30_000);
@@ -286,49 +288,58 @@ describe('on the table: the milestone shows the clue; a missed fulfilment plays 
     expect(planNow(filed.id).clues.every(c => !c.revealed)).toBe(true);
   }, 60_000);
 
-  describe('the oath: a who-vow\'s plan that names no one is asked for once more', () => {
+  // Asked of the oath's reply while the oath decided the plan (issue #402,
+  // change 4). Since issue #410's D3 a who-vow's plan is decided by the
+  // narration of its first milestone, and the asking moved there with it
+  // (whoVowDecidedAtFirstMilestone.test.js has the rest of that decision).
+  describe('the first milestone: a who-vow\'s plan that names no one is asked for once more', () => {
     const NAMELESS = 'The raids are staged by a faction inside the lanes\' own water trade, using the raiders\' ambushes to push haulers into dependence.';
     const NAMED = 'Broker Ilse Marrow stages the raids from inside the lanes\' water trade, to push haulers into dependence on her supply.';
-    /** The oath's reply: its plan for the request DECIDE NOW lists, with the truth `truthOf(call)` gives. */
-    const oathReplies = (truthOf) => (call) => {
-      const ref = /- id (plan-[^:\s]+-vow):/.exec(call.system ?? '')?.[1] ?? 'plan-x-vow';
-      return { prose: 'You set your palm on the cold plating and swear it.',
-        sidecar: { newTruths: [], stateChanges: [], plans: [{ id: ref, subject: 'the lane raiders', truth: truthOf(call), wants: 'To keep the lanes afraid.' }] } };
+    /** The milestone's reply: its plan for the request DECIDE NOW lists, with the truth `truthOf(call)` gives. */
+    const decidingReplies = (truthOf) => (call) => {
+      const ref = /- id (plan-[^:\s]+-vow):/.exec(call.system ?? '')?.[1] ?? null;
+      return { prose: 'You trace the convoy routes on the board until the pattern holds.',
+        sidecar: { newTruths: [], stateChanges: [],
+          ...(ref ? { plans: [{ id: ref, subject: 'the lane raiders', truth: truthOf(call), wants: 'To keep the lanes afraid.' }] } : {}) } };
     };
-    const swear = async (vowName = VOW) => {
+    const milestoneCalls = () => narrationCallsOf(table).filter(c => /\[MOVE: Reach a Milestone\]/.test(c.userText ?? ''));
+    const swear = async (vowName) => {
       const { narrateAndPostVowSwearing } = await gmOf(table).import('../../src/narration/narrator.js');
       return onGm(table, () => narrateAndPostVowSwearing({ vow: { name: vowName, rank: 'dangerous', vowId: 'vid-kira' },
         campaignState: foundry.utils.deepClone(game.settings.get(MODULE_ID, 'campaignState')), speakerActorId: 'pc-kira' }));
     };
-    const vowCalls = () => narrationCallsOf(table).filter(c => /\bvow\b/i.test(c.userText ?? ''));
 
     it('named on the second asking: that reply stands, and its plan is filed with the name — none is drawn', async () => {
-      table.replies = oathReplies((call) => (/THE VOW ASKS WHO/.test(call.userText ?? '') ? NAMED : NAMELESS));
-      await swear();
-      expect(vowCalls()).toHaveLength(2);
-      expect(vowCalls()[1].userText).toContain('THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT');
+      table.replies = decidingReplies((call) => (/THE VOW ASKS WHO/.test(call.userText ?? '') ? NAMED : NAMELESS));
+      await milestone();
+      expect(milestoneCalls()).toHaveLength(2);
+      expect(milestoneCalls()[1].userText).toContain('THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT');
       const [plan] = plansOf(table).filter(p => p.kind === 'vow');
       expect(plan.truth).toBe(NAMED);
     }, 60_000);
 
     it('still no one: the first reply stands as decided, with no name drawn for it', async () => {
-      table.replies = oathReplies(() => NAMELESS);
-      await swear();
-      expect(vowCalls()).toHaveLength(2);
+      table.replies = decidingReplies(() => NAMELESS);
+      await milestone();
+      expect(milestoneCalls()).toHaveLength(2);
       const [plan] = plansOf(table).filter(p => p.kind === 'vow');
       expect(plan.truth).toBe(NAMELESS);
       expect(plan.truth).not.toMatch(/The one behind it is/);
     }, 60_000);
 
-    it('control: a plan that names someone, and a vow that asks no who, are asked once', async () => {
-      table.replies = oathReplies(() => NAMED);
-      await swear();
-      expect(vowCalls()).toHaveLength(1);
+    it('control: a plan that names someone is asked once; the oath of a who-vow, and of a vow that asks no who, is asked once', async () => {
+      table.replies = decidingReplies(() => NAMED);
+      await milestone();
+      expect(milestoneCalls()).toHaveLength(1);
       restore?.();
       restore = await resetSkeletonTable(table);
-      table.replies = oathReplies(() => 'The colony ship drifts dark in the Cinder Expanse, her crew long gone.');
+      const oaths = () => narrationCallsOf(table).filter(c => /^A character is swearing/.test(c.userText ?? ''));
+      table.replies = decidingReplies(() => NAMELESS);
+      await swear(VOW);
+      expect(oaths(), 'the oath decides no who-vow plan, so it has none to ask a name for').toHaveLength(1);
+      table.replies = decidingReplies(() => 'The colony ship drifts dark in the Cinder Expanse, her crew long gone.');
       await swear('Find the lost colony ship Verity\'s Hope');
-      expect(vowCalls()).toHaveLength(1);
+      expect(oaths()).toHaveLength(2);
     }, 60_000);
   });
 });

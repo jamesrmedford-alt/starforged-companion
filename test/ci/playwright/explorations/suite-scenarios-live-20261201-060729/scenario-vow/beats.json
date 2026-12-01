@@ -1,0 +1,234 @@
+[
+  {
+    "id": "v1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session, writing a vow in its window",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open; the troublesome vow \"Find who sold the convoy routes to the raiders\" is on the sheet at 0 ticks",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v5",
+    "n": 2,
+    "session": 1,
+    "title": "Ask at the harbour office, before the vow is sworn",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a3"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a3",
+    "detail": "the line at a3 was narrated with nothing of  offered or rolled — Mira Kestrel at health 5, spirit 5, supply 5, no impact marked",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v6",
+    "n": 3,
+    "session": 1,
+    "title": "Swear the vow, once someone has been met",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a4"
+    ],
+    "enteredAt": "a3",
+    "doneAt": "a4",
+    "detail": "session 1 is open; the troublesome vow \"Find who sold the convoy routes to the raiders\" is on the sheet at 0 ticks",
+    "progress": 2,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a4",
+        "moveId": "swear_an_iron_vow",
+        "outcome": "weak_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v2",
+    "n": 4,
+    "session": 1,
+    "title": "A step toward the vow, said in the fiction: its first milestone",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a5",
+      "a6"
+    ],
+    "enteredAt": "a4",
+    "doneAt": "a6",
+    "detail": "the vow \"Find who sold the convoy routes to the raiders\" went from 0 to 12 ticks, the milestone offered at a5",
+    "progress": 1,
+    "sinceProgress": 1,
+    "lines": 1,
+    "linesAtProgress": 1,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a6",
+        "moveId": "reach_a_milestone",
+        "outcome": null,
+        "noRoll": true
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v4",
+    "n": 5,
+    "session": 1,
+    "title": "Ask the table who sold the routes, while it is hidden",
+    "forced": null,
+    "status": "done",
+    "actions": 1,
+    "steps": [
+      "a7"
+    ],
+    "enteredAt": "a6",
+    "doneAt": "a7",
+    "detail": "the scene question at a7 was answered in 2 sentence(s), and nothing of the answer was written back: \"The story has not established who sold them. You know only that the routes were copied from inside the harbour office, and the foreman, who keeps the night ledg\"",
+    "progress": 0,
+    "sinceProgress": 1,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "v7",
+    "n": 6,
+    "session": 1,
+    "title": "A second step toward the vow: its next milestone",
+    "forced": null,
+    "status": "done",
+    "actions": 4,
+    "steps": [
+      "a8",
+      "a9",
+      "a10",
+      "a11"
+    ],
+    "enteredAt": "a7",
+    "doneAt": "a11",
+    "detail": "the vow \"Find who sold the convoy routes to the raiders\" went from 12 to 24 ticks, the milestone offered at a9",
+    "progress": 1,
+    "sinceProgress": 2,
+    "lines": 2,
+    "linesAtProgress": 2,
+    "lastResort": true,
+    "lastResortGivenAt": 1,
+    "lastResortSpent": [],
+    "named": [
+      {
+        "at": 2,
+        "step": "a9"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a8",
+        "moveId": "gather_information",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a10",
+        "moveId": "reach_a_milestone",
+        "outcome": null,
+        "noRoll": true
+      }
+    ],
+    "rolledAtProgress": 1,
+    "waiting": []
+  },
+  {
+    "id": "v3",
+    "n": 7,
+    "session": 1,
+    "title": "Fulfill Your Vow, and tell what it found",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a12",
+      "a13"
+    ],
+    "enteredAt": "a11",
+    "doneAt": "a13",
+    "detail": "the vow \"Find who sold the convoy routes to the raiders\" is fulfilled (strong_hit); its truth is told (\"Odile Marr copied the convoy routes from the manifests she logs and sold them to the raiders. She spreads the blame towa\") — the narration: \"\"I wouldn't, if I were you.\" Odile Marr says it quietly as you lay the key log and the torn page side by side on the counter. The rewritten entry matches her ow\"",
+    "progress": 24,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a13",
+        "moveId": "fulfill_your_vow",
+        "outcome": "strong_hit"
+      }
+    ],
+    "rolledAtProgress": 0,
+    "waiting": [],
+    "diceUsed": true
+  }
+]

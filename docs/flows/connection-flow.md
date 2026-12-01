@@ -223,7 +223,10 @@ recorded under its name promoted to it; its bond is §2's.
     figure who fits one is not drafted again, and a name a later narration
     gives them renames the row (`applyEntityRenames` → `pendingPersonRowNamed`
     → `carryNameChangeToPendingDrafts`), never onto a name someone already
-    holds. It is also told who the narration's own fact block has here, so a
+    holds, never onto the name of another person still pending (the GMs are
+    whispered and neither row changes), and only when the narration wrote
+    the new name (issue #410, slice 7: round 13 merged a crewman and a
+    dockhand into the pending culprit). It is also told who the narration's own fact block has here, so a
     new figure's draft takes the frame's words (issue #397, Code fix 5).
 
   Confirm creates the

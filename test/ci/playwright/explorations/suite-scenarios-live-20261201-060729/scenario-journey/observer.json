@@ -1,0 +1,2263 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "3 of 3 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 3,
+      "done": 3,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "G5BwgXO6sbLlDBl9",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "G5BwgXO6sbLlDBl9",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "O4DNv8PajsF1inGB",
+          "timestamp": 1796107267547
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "G5BwgXO6sbLlDBl9",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "G5BwgXO6sbLlDBl9",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "InAS2UrFklYhjSWM",
+          "timestamp": 1796107295117
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "KWZUlSRMwA7iShzW",
+        "pendingMove": false,
+        "sceneId": "sc-f37fadf5",
+        "locationId": "G5BwgXO6sbLlDBl9",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "KWZUlSRMwA7iShzW",
+          "pendingMove": false,
+          "sceneId": "sc-f37fadf5",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "G5BwgXO6sbLlDBl9",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-f37fadf5",
+          "frame": {
+            "location": "the laundry closet aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira folds laundry alone while an odd grown object tumbles in the drum.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-f37fadf5",
+            "updatedAt": 1796107308372,
+            "narrationId": "nar-067e21454ce04c2b"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-f37fadf5",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "chars": 2585
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "KqR7WTrHjoQdSsb8",
+          "timestamp": 1796107300846,
+          "lifecycle": true
+        },
+        {
+          "id": "2Ea8RD1oOu4lkYio",
+          "timestamp": 1796107308375,
+          "narration": {
+            "narrationId": "nar-067e21454ce04c2b"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "KWZUlSRMwA7iShzW",
+        "pendingMove": false,
+        "sceneId": "sc-7c9439a9",
+        "locationId": "YdJrdUxkWUSHayFW",
+        "owed": [
+          {
+            "actor": "Mira Kestrel",
+            "move": "set_a_course"
+          }
+        ]
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "KWZUlSRMwA7iShzW",
+          "pendingMove": false,
+          "sceneId": "sc-7c9439a9",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "YdJrdUxkWUSHayFW",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-7c9439a9",
+          "frame": {
+            "location": "the approach to Bleakhold Station",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The Kobayashi IV has reached Bleakhold Station and a tender crew is signalling it before docking.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-7c9439a9",
+            "updatedAt": 1796107332522,
+            "narrationId": "nar-b66bb71d62fc4070",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-7c9439a9",
+              "updatedAt": 1796107327539
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-de702a86",
+              "subject": "dock controller",
+              "fact": "ordered the Kobayashi IV to hold position on approach to Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b66bb71d62fc4070"
+              ]
+            },
+            {
+              "id": "tr-ff450b2b",
+              "subject": "Bleakhold Station",
+              "fact": "You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-7c9439a9",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "KWZUlSRMwA7iShzW",
+              "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "7d948nkw7L8q4KKl",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+              "type": "discovery",
+              "sessionId": "KWZUlSRMwA7iShzW",
+              "narrationId": "nar-b66bb71d62fc4070",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Set a Course (+supply), weak hit. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "chars": 7007
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "KWZUlSRMwA7iShzW",
+            "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "7d948nkw7L8q4KKl",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+            "type": "discovery",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "narrationId": "nar-b66bb71d62fc4070",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Set a Course (+supply), weak hit. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "FsRoEd6hiG3UdZ1T",
+          "timestamp": 1796107321591
+        },
+        {
+          "id": "Qmn7AVtpSQ88CYRP",
+          "timestamp": 1796107326792,
+          "move": {
+            "resolutionId": "yKUEQU3v4gKW1Qi3",
+            "actorId": "q9GP6scydpHrW99z",
+            "name": "Set a Course",
+            "statLine": "+supply (5)",
+            "diceLine": "Action: 6 + 5 = 10 | Challenge: 1, 10",
+            "outcomeLine": "Weak Hit",
+            "effect": "Arrived but with cost or complication. Choose: suffer move (-2) or two suffer moves (-1), OR face complication at destination.",
+            "shown": "weak_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "cU2rkZmT3vuvhEq3",
+          "timestamp": 1796107326800,
+          "course": {
+            "outcome": "weak_hit",
+            "destination": "Bleakhold Station",
+            "tokenMoved": true
+          }
+        },
+        {
+          "id": "FY285IWorO712I5N",
+          "timestamp": 1796107332523,
+          "narration": {
+            "moveId": "set_a_course",
+            "outcome": "weak_hit",
+            "resolutionId": "yKUEQU3v4gKW1Qi3",
+            "narrationId": "nar-b66bb71d62fc4070",
+            "playerText": "I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "g9ZH6MmeasjDggiE",
+          "timestamp": 1796107333164,
+          "suffer": {
+            "resolved": false,
+            "picked": [],
+            "moveId": "set_a_course",
+            "resolutionId": "yKUEQU3v4gKW1Qi3",
+            "actorId": "q9GP6scydpHrW99z",
+            "options": [
+              {
+                "label": "One suffer move (-2)",
+                "kind": "enum",
+                "sufferId": null
+              },
+              {
+                "label": "Two suffer moves (-1 each)",
+                "kind": "enum",
+                "sufferId": null
+              },
+              {
+                "label": "Complication at destination",
+                "kind": "enum",
+                "sufferId": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "KWZUlSRMwA7iShzW",
+        "pendingMove": false,
+        "sceneId": "sc-7c9439a9",
+        "locationId": "YdJrdUxkWUSHayFW",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "KWZUlSRMwA7iShzW",
+          "pendingMove": false,
+          "sceneId": "sc-7c9439a9",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "YdJrdUxkWUSHayFW",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-7c9439a9",
+          "frame": {
+            "location": "the approach to Bleakhold Station",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The Kobayashi IV is clamped by a tender crew and held on approach until a berth fee is paid.",
+            "remote": [
+              "dock controller"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-7c9439a9",
+            "updatedAt": 1796107356555,
+            "narrationId": "nar-30b9d879ee3e409f",
+            "previous": {
+              "location": "the approach to Bleakhold Station",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV has reached Bleakhold Station and a tender crew is signalling it before docking.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-7c9439a9",
+              "updatedAt": 1796107332522,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "previous": {
+                "location": "",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-7c9439a9",
+                "updatedAt": 1796107327539
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-de702a86",
+              "subject": "dock controller",
+              "fact": "ordered the Kobayashi IV to hold position on approach to Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b66bb71d62fc4070"
+              ]
+            },
+            {
+              "id": "tr-ff450b2b",
+              "subject": "Bleakhold Station",
+              "fact": "You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-34d18983",
+              "subject": "dock controller",
+              "fact": "corporate dock controller at Bleakhold Station; assessing a berth fee on the Kobayashi IV and holding her until it is paid",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-1eef8f1b",
+              "subject": "dock tender",
+              "fact": "tender crew at Bleakhold Station; clamped the Kobayashi IV's hull with a clamp-bar and hooked a cable to her hull ring",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-fd34d66e",
+              "subject": "Kobayashi IV",
+              "fact": "held by the station's tender crew pending payment of a berth fee",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-7c9439a9",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "KWZUlSRMwA7iShzW",
+              "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "7d948nkw7L8q4KKl",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+              "type": "discovery",
+              "sessionId": "KWZUlSRMwA7iShzW",
+              "narrationId": "nar-b66bb71d62fc4070",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "chars": 10078
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "KWZUlSRMwA7iShzW",
+            "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "7d948nkw7L8q4KKl",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+            "type": "discovery",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "narrationId": "nar-b66bb71d62fc4070",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "g9ZH6MmeasjDggiE",
+          "timestamp": 1796107333164,
+          "suffer": {
+            "resolved": true,
+            "picked": [],
+            "moveId": "set_a_course",
+            "resolutionId": "yKUEQU3v4gKW1Qi3",
+            "actorId": "q9GP6scydpHrW99z",
+            "options": []
+          }
+        },
+        {
+          "id": "7NRaZejpv6kGqoAR",
+          "timestamp": 1796107350154,
+          "oracle": {
+            "answer": null,
+            "question": null
+          }
+        },
+        {
+          "id": "JNIxQAPdqoOouMcy",
+          "timestamp": 1796107356556,
+          "narration": {
+            "narrationId": "nar-30b9d879ee3e409f",
+            "oracleNarrationCard": true
+          }
+        },
+        {
+          "id": "ZlHh0fI1VjP1d9g1",
+          "timestamp": 1796107361071,
+          "drafts": [
+            {
+              "name": "Dock Controller",
+              "type": "connection",
+              "status": "pending",
+              "index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "KWZUlSRMwA7iShzW",
+        "pendingMove": false,
+        "sceneId": "sc-7c9439a9",
+        "locationId": "YdJrdUxkWUSHayFW",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "KWZUlSRMwA7iShzW",
+          "pendingMove": false,
+          "sceneId": "sc-7c9439a9",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "YdJrdUxkWUSHayFW",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-7c9439a9",
+          "frame": {
+            "location": "cockpit of the Kobayashi IV, clamped at berth",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The Kobayashi IV is clamped at a red berth while tender crew work the cable on her hull ring.",
+            "remote": [
+              "dock controller"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "question": "who the tender crew are and what they want",
+            "sceneId": "sc-7c9439a9",
+            "updatedAt": 1796107382320,
+            "narrationId": "nar-6d7ea6db9f5944d7",
+            "previous": {
+              "location": "the approach to Bleakhold Station",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV is clamped by a tender crew and held on approach until a berth fee is paid.",
+              "remote": [
+                "dock controller"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-7c9439a9",
+              "updatedAt": 1796107356555,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "previous": {
+                "location": "the approach to Bleakhold Station",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The Kobayashi IV has reached Bleakhold Station and a tender crew is signalling it before docking.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-7c9439a9",
+                "updatedAt": 1796107332522,
+                "narrationId": "nar-b66bb71d62fc4070",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-7c9439a9",
+                  "updatedAt": 1796107327539
+                }
+              }
+            },
+            "questionBeats": 0
+          },
+          "truths": [
+            {
+              "id": "tr-de702a86",
+              "subject": "dock controller",
+              "fact": "ordered the Kobayashi IV to hold position on approach to Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b66bb71d62fc4070"
+              ]
+            },
+            {
+              "id": "tr-ff450b2b",
+              "subject": "Bleakhold Station",
+              "fact": "You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-34d18983",
+              "subject": "dock controller",
+              "fact": "corporate dock controller at Bleakhold Station; assessing a berth fee on the Kobayashi IV and holding her until it is paid",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-1eef8f1b",
+              "subject": "dock tender",
+              "fact": "tender crew at Bleakhold Station; clamped the Kobayashi IV's hull with a clamp-bar and hooked a cable to her hull ring",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-fd34d66e",
+              "subject": "Kobayashi IV",
+              "fact": "held by the station's tender crew pending payment of a berth fee",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-2cb9920c",
+              "subject": "berth",
+              "fact": "stenciled with a fee-before-release notice in three languages",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6d7ea6db9f5944d7",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-6d7ea6db9f5944d7"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-7c9439a9",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "KWZUlSRMwA7iShzW",
+              "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "7d948nkw7L8q4KKl",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+              "type": "discovery",
+              "sessionId": "KWZUlSRMwA7iShzW",
+              "narrationId": "nar-b66bb71d62fc4070",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "chars": 12291
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "KWZUlSRMwA7iShzW",
+            "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "7d948nkw7L8q4KKl",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+            "type": "discovery",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "narrationId": "nar-b66bb71d62fc4070",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "3psK47ORkjD2jEoI",
+          "timestamp": 1796107374191
+        },
+        {
+          "id": "IeLwDfqflm9mrX4x",
+          "timestamp": 1796107382322,
+          "narration": {
+            "narrationId": "nar-6d7ea6db9f5944d7",
+            "playerText": "I look over the berth my ship is clamped to, and at the tender crew working the cable on my hull ring, checking who they are and what they're doing.",
+            "pacedNarrative": true,
+            "suggestedMove": "gather_information"
+          }
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "KWZUlSRMwA7iShzW",
+        "pendingMove": false,
+        "sceneId": "sc-7c9439a9",
+        "locationId": "YdJrdUxkWUSHayFW",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "KWZUlSRMwA7iShzW",
+          "pendingMove": false,
+          "sceneId": "sc-7c9439a9",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": ""
+        },
+        "location": {
+          "id": "YdJrdUxkWUSHayFW",
+          "type": "settlement",
+          "name": "Bleakhold Station"
+        },
+        "ship": {
+          "token": {
+            "x": 1500,
+            "y": 500
+          },
+          "tokenAt": "Bleakhold Station",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "q9GP6scydpHrW99z",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "SNVn0E7bhrI6M7Ey",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "3EJPrqUnd69QRI0M",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "G5BwgXO6sbLlDBl9",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "YdJrdUxkWUSHayFW",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-7c9439a9",
+          "frame": {
+            "location": "cockpit of the Kobayashi IV, clamped at berth",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The Kobayashi IV is clamped at a red berth while tender crew work the cable on her hull ring.",
+            "remote": [
+              "dock controller"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "question": "who the tender crew are and what they want",
+            "sceneId": "sc-7c9439a9",
+            "updatedAt": 1796107382320,
+            "narrationId": "nar-6d7ea6db9f5944d7",
+            "previous": {
+              "location": "the approach to Bleakhold Station",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV is clamped by a tender crew and held on approach until a berth fee is paid.",
+              "remote": [
+                "dock controller"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-7c9439a9",
+              "updatedAt": 1796107356555,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "previous": {
+                "location": "the approach to Bleakhold Station",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The Kobayashi IV has reached Bleakhold Station and a tender crew is signalling it before docking.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-7c9439a9",
+                "updatedAt": 1796107332522,
+                "narrationId": "nar-b66bb71d62fc4070",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-7c9439a9",
+                  "updatedAt": 1796107327539
+                }
+              }
+            },
+            "questionBeats": 0
+          },
+          "truths": [
+            {
+              "id": "tr-de702a86",
+              "subject": "dock controller",
+              "fact": "ordered the Kobayashi IV to hold position on approach to Bleakhold Station",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b66bb71d62fc4070"
+              ]
+            },
+            {
+              "id": "tr-ff450b2b",
+              "subject": "Bleakhold Station",
+              "fact": "You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b66bb71d62fc4070",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-34d18983",
+              "subject": "dock controller",
+              "fact": "corporate dock controller at Bleakhold Station; assessing a berth fee on the Kobayashi IV and holding her until it is paid",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-1eef8f1b",
+              "subject": "dock tender",
+              "fact": "tender crew at Bleakhold Station; clamped the Kobayashi IV's hull with a clamp-bar and hooked a cable to her hull ring",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-fd34d66e",
+              "subject": "Kobayashi IV",
+              "fact": "held by the station's tender crew pending payment of a berth fee",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-30b9d879ee3e409f",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-30b9d879ee3e409f"
+              ]
+            },
+            {
+              "id": "tr-2cb9920c",
+              "subject": "berth",
+              "fact": "stenciled with a fee-before-release notice in three languages",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-6d7ea6db9f5944d7",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-6d7ea6db9f5944d7"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-7c9439a9",
+            "cause": "place",
+            "what": "the characters have reached Bleakhold Station",
+            "place": "Bleakhold Station",
+            "ship": "SHIP POSITION: Kobayashi IV docked at Bleakhold Station (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "KWZUlSRMwA7iShzW",
+              "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "7d948nkw7L8q4KKl",
+              "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+              "type": "discovery",
+              "sessionId": "KWZUlSRMwA7iShzW",
+              "narrationId": "nar-b66bb71d62fc4070",
+              "automated": true,
+              "moveId": "set_a_course"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "chars": 12291
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "KWZUlSRMwA7iShzW",
+            "text": "Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "7d948nkw7L8q4KKl",
+            "text": "Mira Kestrel flew the Kobayashi IV from Hollow Spire to Bleakhold Station and arrived with the initiative, but a tender crew met her with a clamp-bar.",
+            "type": "discovery",
+            "sessionId": "KWZUlSRMwA7iShzW",
+            "narrationId": "nar-b66bb71d62fc4070",
+            "automated": true,
+            "moveId": "set_a_course"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : “I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.” — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose “Complication at destination” An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the laundry closet aboard the Kobayashi IV). An opening scene was told. A new scene — the characters have reached Bleakhold Station (the approach to Bleakhold Station). Mira Kestrel : — Set a Course (+supply), weak hit — arrived at Bleakhold Station — chose An oracle's answer was told. Established and standing Bleakhold Station — You fly the route to Bleakhold Station and arrive with the initiative — though not cleanly: a cost or a complication comes with it. Session summary Mira Kestrel plotted a route from Hollow Spire to Bleakhold Station and flew the Kobayashi IV there, a weak hit on the course-setting. The Kobayashi IV arrived at Bleakhold Station and is docked there."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a3",
+      "did": "accepted the proposed move",
+      "note": "set_a_course"
+    }
+  ],
+  "messages": [
+    {
+      "id": "O4DNv8PajsF1inGB",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107267547,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "InAS2UrFklYhjSWM",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796107295117,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "KqR7WTrHjoQdSsb8",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1796107300846,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "2Ea8RD1oOu4lkYio",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107308375,
+      "text": "The laundry on the Kobayashi IV is a closet with a drum in it, and you are the only one who uses it. You stand over the sorting bin, folding a flight suit with the care of someone arranging a very small, very dull treaty. Nobody else is aboard, so every pairing is a negotiation between you and your own socks. Behind the drum's cloudy porthole, something grown rather than built turns slowly in the suds, soft and faintly luminous, a piece of alien craft you never quite decided to keep. It surfaces against the glass once, as though checking the schedule. You nod to it, and tuck the sleeves under.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-f37fadf5",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "FsRoEd6hiG3UdZ1T",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796107321591,
+      "text": "I plot the route from Hollow Spire to Bleakhold Station, set the course, and fly the Kobayashi IV there.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "Qmn7AVtpSQ88CYRP",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107326792,
+      "text": "Set a Course +supply (5) Action: 6 + 5 = 10 | Challenge: 1, 10 Weak Hit Arrived but with cost or complication. Choose: suffer move (-2) or two suffer moves (-1), OR face complication at destination. ⚑ Mark Progress on Vow 🏁 Attempt to Fulfill Vow",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "milestoneSuggestion"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "cU2rkZmT3vuvhEq3",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107326800,
+      "text": "Set a Course resolved Arrived at Bleakhold Station with a cost or complication — see the suffer prompt for your choice. Token moved to Bleakhold Station .",
+      "card": [
+        "setACourseFeedback",
+        "outcome",
+        "destination",
+        "tokenMoved"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": "weak_hit",
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "FY285IWorO712I5N",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107332523,
+      "text": "\"Hold your position, Kobayashi IV,\" the dock controller says, bored, as the station's ring swings into view. You hold. Bleakhold Station is all gray plating and corporate stencils, and a single berth blinks green. You make the approach with the initiative, which counts for something. Then a tender swings out to meet you, and its crew waves a clamp-bar at your hull. Whatever they want, it isn't a greeting.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "set_a_course",
+      "outcome": "weak_hit",
+      "sceneId": "sc-7c9439a9",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "g9ZH6MmeasjDggiE",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107333164,
+      "text": "◈ Resolve consequence Choose one: One suffer move (-2) Two suffer moves (-1 each) Complication at destination",
+      "card": [
+        "sufferCard",
+        "sufferPrompt",
+        "executorOpts",
+        "actorId",
+        "moveId",
+        "resolutionId",
+        "pickedIndices",
+        "resolved"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": "set_a_course",
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "7NRaZejpv6kGqoAR",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107350154,
+      "text": "Complication: Complication at destination The cost you chose arrives.",
+      "card": [
+        "sufferDeferred",
+        "complication",
+        "scope",
+        "oracleCommandCard",
+        "oracleNarration"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "JNIxQAPdqoOouMcy",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107356556,
+      "text": "The tender crew doesn't wave the clamp-bar again. They use it. It bites into your hull plating with a shriek you feel through the deck, and the dock controller's voice cuts in, flat as a form letter: \"Berth fee is assessed on contact, Kobayashi IV. Standard corporate rate, payable before release.\" The green berth light goes red. A tender hand hooks a cable to your hull ring and looks up at your cockpit as though nothing in the arrangement were unusual, which on Bleakhold Station it probably isn't.",
+      "card": [
+        "oracleNarrationCard",
+        "narrationKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "oracleCardId",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-7c9439a9",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "ZlHh0fI1VjP1d9g1",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107361071,
+      "text": "◈ New Entities Detected [⬡ Connection] Dock Controller — Remote voice of the station's docking control, who assesses the berth fee on contact. Confirm 🤝 Make a Connection Dismiss Confirm to add to the Entities panel; Dismiss to suppress this name. A person's Confirm records them, with no connection on anyone's sheet; 🤝 Make a Connection rolls the move for that character — a connection is made only by the move.",
+      "card": [
+        "draftEntityCard",
+        "drafts",
+        "source",
+        "actorId",
+        "narrationId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "3psK47ORkjD2jEoI",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796107374191,
+      "text": "I look over the berth my ship is clamped to, and at the tender crew working the cable on my hull ring, checking who they are and what they're doing.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "IeLwDfqflm9mrX4x",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796107382322,
+      "text": "Through the cockpit glass you read the berth first: a red light, a gray clamp-ring, a stencil that says FEE BEFORE RELEASE in three languages. The tender crew work in matching orange. One checks a slate against your hull number, and one hasn't looked up from the cable. The third watches your cockpit and drums two fingers on the clamp-bar. None of them hurries, which tells you how often they do this. *If you want to read what they're really after, this could be a Gather Information.*",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "offerReading",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-7c9439a9",
+      "suggestedMove": "gather_information",
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

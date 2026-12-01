@@ -572,7 +572,8 @@ quest, though `isBackground` labels it "Background vow" for the narrator.
   End again can note another, Begin's dialog and card mark it "a vow already
   fulfilled", and `sessionFocus` carries no quest.
 
-**The vow's hidden plan (issue #353 Phase 4).** `narrateAndPostVowSwearing`
+**The vow's hidden plan (issue #353 Phase 4).** For a vow that does not ask
+who, `narrateAndPostVowSwearing`
 asks its scene what is really behind the vow (`resolver.vowPlanRequest`: an
 Action + Theme, a `vow` plan about the vow by its stable `vowId` — the swear
 passes the inciting card's message id, and a sheet-made vow's ⚔ Swear it
@@ -583,17 +584,68 @@ went by name alone, so a reworded vow lost its plan, issue #362 AC14); a
 typed swear with no vow Item behind it stays name-only); the scene's sidecar `plans` decides
 it into the GM-only Secrets journal (`secrets.applyPlanSideData` — a request
 about a subject that already has a plan, the same vow sworn again, files no
-second one, issue #362 AC14). A vow that asks who (`tellingWords.vowAsksWho` —
-"Find who…", "whose", "unmask", "identify") is won by a name
-(VOW-FULFILLED-UNANSWERED, five live rounds running): DECIDE NOW tells its plan
-"Its truth names the one behind it". An oath whose reply decides a plan that
-names no one (`truthNamesSomeone` — a story's person, or a name the truth gives
-that is no place's, ship's, faction's or the vow's own) is asked once more,
-with the people the story has met (`narrator.js whoPlanNamingAsk`, issue #402
-change 4): a reply that names someone stands; still no one, the first reply
-stands as decided, and the fulfilment tells what was done and what is not
-known. Nothing draws a name any more — `secrets.namedIfAWhoVow`'s name from the
-name oracle won round 10's vow with "Talia Tolari", whom the table never saw.
+second one, issue #362 AC14).
+
+**A vow that asks who is decided at its first milestone (issue #410, D3).**
+A vow that asks who (`tellingWords.vowAsksWho` — "Find who…", "whose",
+"unmask", "identify") is won by a name (VOW-FULFILLED-UNANSWERED, five live
+rounds running). At its oath the story has met almost no one, and the plan
+decided there was the opening vignette retold in 7 of 9 kept runs. So:
+- **The oath asks for nothing and files nothing.** `narrateAndPostVowSwearing`
+  builds no request for such a vow: no DECIDE NOW, no second asking, and no
+  plan with its roll alone when no scene is written. Until its milestone the
+  vow has no plan record, so no reader of plans holds anything of it: not
+  UNREVEALED, not the world snapshot's HIDDEN PLANS, not the Secrets panel,
+  and none of [clue], [culprit], [escalation] or [named].
+- **The first milestone's narration decides it.** `narrator.js vowPlanOwedFor`
+  returns a plan request (`vowPlanRequest`, trigger `vow_milestone`, about
+  the vow by its `vowId`) for a Reach a Milestone — or the winning blow of a
+  fight that serves the vow — whose vow asks who and has no plan of any
+  status. `narrateResolution` puts it first among the narration's plan
+  requests, and DECIDE NOW lists it with the people the story has met ("one
+  of the people the story has met if one fits (…), else a new name"). The
+  same narration carries [milestone] and no [clue]. A Batch Mode round's
+  milestone entry asks the same way (`roundWhoVowDecisions`). The victory
+  card's ⚑ and the milestone picker narrate nothing and decide nothing.
+- **"First" is read from the store.** No counter is kept. A milestone whose
+  reply decided nothing, whose narration failed, or which the X-Card took
+  back (the plan it filed is deleted) leaves the vow with no plan, and the
+  next milestone asks again.
+- **Filed as decided or not at all** (`skeletons.filedOnlyDecided`,
+  `secrets.applyPlanSideData`): a reply with no truth for the request files
+  no plan. Every other request is still filed with its rolls alone.
+- **The request ends by saying so** (`narratorPrompt.js decidesPlanNote`, the last paragraph of a move's or a round's request): "This narration also decides a plan: DECIDE NOW lists it (id …). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose." Said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings; with the paragraph, in 45 of 45, each naming someone met (`measures/who-vow-first-milestone`). Not sent on a fulfilment that decides the plan: that narration tells it.
+- **Asked once more for a name.** A reply whose plan for the vow names no one
+  (`truthNamesSomeone` — a story's person, or a name the truth gives that is
+  no place's, ship's, faction's or the vow's own) is asked again with the
+  people the story has met (`narrator.js whoPlanNamingAsk`, issue #402
+  change 4; it was the oath's reply until D3). A reply that names someone
+  stands; still no one, the first reply stands, and the fulfilment tells what
+  was done and what is not known. Nothing draws a name — `secrets.namedIfAWhoVow`'s
+  name from the name oracle won round 10's vow with "Talia Tolari", whom the
+  table never saw.
+- **The next milestone tells the plan's first clue** and decides nothing
+  (below, "The plan is played toward").
+- **Fulfilled before any milestone.** A Fulfill Your Vow hit on a who-vow with
+  no plan (found by the move's `endingTrackIds`; the vow is closed by then)
+  carries the request with trigger `vow_end`. UNREVEALED adds **THIS BEAT ENDS
+  A VOW — DECIDE IT AND TELL IT**: decide it under DECIDE NOW and state it in
+  the prose. The code writes the reveal (`secrets.endingDecisionReveals`, in
+  `applyNarratorSidecar`): the plan is filed resolved, and its truth revealed
+  when the prose tells any of it (`proseTellsTruth`). The reply's own reveal
+  for the request is dropped. A reply that decides nothing files nothing.
+  Forsake Your Vow asks for no plan: a forsaken vow's plan is closed with its
+  truth untold, so one forsaken before any milestone has no hidden answer.
+- **A plan filed earlier with its roll alone** (an oath with no scene, before
+  D3) is decided by a milestone on its vow (pinned in play, `planIds`) or by
+  its fulfilment, and `buildNarratorExtras` keeps it out of every other
+  beat's DECIDE NOW (`skeletons.undecidedWhoVowPlan`).
+- **A session's opening vignette is given no who-vow's plan**, decided or not
+  (`narrateSessionVignette` → `buildNarratorExtras`' `openingVignette`): none
+  in play, and each cut from its copy of the world snapshot
+  (`narratorPrompt.withoutPlans`). The spotlight and the closing cutaway are
+  given a decided plan as any narration is.
+
 Since round 8, the name is someone the story has met where one fits
 (VOW-WON-BY-A-STRANGER, the maintainer's call):
 - Who the story has met is one reader's (`world/storyPeople.js storyPeople`:
@@ -601,8 +653,10 @@ Since round 8, the name is someone the story has met where one fits
   name, and one its narration did not name (`named`, read where it was
   drafted; else the role test) left out — and the names that are no person's;
   issue #402, change 3b). DECIDE NOW
-  lists its people (at most eight) and asks for one of them; the oath's re-ask
-  and the stranger check read the same lists. Round 10's a75 was the readers
+  lists its people (at most eight) and asks for one of them; the second
+  asking and the stranger check read the same lists. Whether a person drafted
+  from a flashback or a cutaway counts as met is still open
+  (CUTAWAY-DRAFT-OFFERED-AS-MET). Round 10's a75 was the readers
   disagreeing: the oath chose "the foreman", the a2 draft, and
   `namedIfAWhoVow`, reading no drafts, appended "Talia Tolari", whom the
   stranger check then took for met.
@@ -623,8 +677,10 @@ Since round 8, the name is someone the story has met where one fits
   `narrator.js vowPlanOwedFor` finds the vow as the move's handler does
   (`selectMilestoneVow` over the roller's vows, `selectFulfilVow` over every
   PC's; a milestone that names no vow, with a background vow open beside the
-  quest's, takes the one open vow with a plan) and its plan by the vow's
-  stable id or name; the plan is pinned in play
+  quest's, takes the one open vow that has a plan or — a who-vow — waits for
+  one; with two such vows nothing is told or decided) and its plan by the vow's
+  stable id or name; a who-vow with no decided plan owes no line, and its
+  plan is asked for instead (above); the plan is pinned in play
   (`planIds`), its lines ride on the resolution (`planOwed` →
   `obligations.js resultObligations`), and what they play is marked by the
   narration as a forced reveal (`ctx.reveals` → `applyPlanSideData`:
@@ -664,8 +720,9 @@ Since round 8, the name is someone the story has met where one fits
 - A plan quiet for three scenes comes back with a clue (A THREAD GONE QUIET,
   `skeletons.quietestPlan`).
 No scene
-(the setting off, no key, a failure): the request is filed with its roll
-alone (`secrets.fileRequestedPlan`) for a later narration to decide. The
+(the setting off, no key, a failure): the oath's request — a vow that asks no
+who — is filed with its roll alone (`secrets.fileRequestedPlan`) for a later
+narration to decide. A
 plan reaches the narrator as [6.6] UNREVEALED while its vow is the one the
 scene serves (`extras.sceneVow`, below → `selectRelevantSkeletons`'
 `sceneVow`, by the vow's id or name), when the fiction names it, and in the narration of the
@@ -698,7 +755,9 @@ plan's truth as revealed). Three parts:
   stated in the prose in plain words, and nothing the truth does not hold is
   claimed — where it gives no name there is none, and the narration says what
   is still not known. The vow plan's own line no longer ties "truth" to the
-  vow's end: it is revealed by being told;
+  vow's end: it is revealed by being told. A who-vow fulfilled with no plan
+  decided carries **THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT** in its
+  place (issue #410, D3; above);
 - every Fulfill Your Vow hit's user message carries **THE VOW IS FULFILLED** (the obligations block's TELL [vow] line, `moves/contracts/obligations.js` — the row's `obliges`, overhaul 4 slice 2)
   (`buildNarratorUserMessage`, a round's entry too; a sheet-rolled hit goes
   the same way): never write that an answer is known, named, found or proved
@@ -1145,3 +1204,7 @@ summary lives in the `known-issues.md` table and the code.
 - **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one. Since long haul 12 (2026-11-29; round 12's cutaway drafted "Spire priest" for "A priest of the Spire's dry cisterns", which the role test read as a name), whether a draft's name was given is read where it is drafted — `entityExtractor.js` runCombinedDetectionPass, `nameMatch.js` nameGivenIn: the whole name written as is in the narration or the player's line, not straight after an article — and kept on its card row as `named`; the role test reads only a draft with no reading.
 - **The reveal's facts bind.** A fulfilment's narration's facts about whom the revealed truth names are the GM's (`narrator.js` basisOf).
 - **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own.
+
+### Issue #410, slice 7 (2026-12-01)
+
+- **A who-vow's plan is decided at its first milestone** (D3): §3b, "A vow that asks who is decided at its first milestone". The oath asks for nothing; the first Reach a Milestone's narration, or the winning blow of a fight that serves the vow, decides it from the people met; a fulfilment before any milestone decides it and tells it; a session's opening vignette is given none of it. The line above ("the oath's DECIDE NOW is not offered it") now reads on the milestone's DECIDE NOW.

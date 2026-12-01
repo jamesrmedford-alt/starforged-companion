@@ -35,7 +35,9 @@ import {
   normaliseCountdown, applyPlanToSkeleton, applyRevealToSkeleton, sameQuestion, sameSubjectName, nameMentioned,
   normaliseNewThreats, withAlias, BEING_KINDS, planInPlay, isPlanRequestLabel, selectRelevantSkeletons,
   MAX_RELEVANT_SKELETONS, SKELETON_KIND_LABELS, PLAN_REQUESTS_PER_NARRATION, proseTellsTruth, namesAddedToTruth,
+  filedOnlyDecided, undecidedWhoVowPlan,
 } from "./skeletons.js";
+import { VOW_END_TRIGGER } from "./tellingWords.js";
 import { GM_RELAY_SOCKET, hasActiveGM } from "../multiplayer/gmRelay.js";
 
 import { sameSubject, personNameMatch, withoutTitle, isBareTitle } from "../entities/nameMatch.js";
@@ -899,6 +901,59 @@ export function withoutUntoldTruths(sidecar, prose) {
 }
 
 /**
+ * A who-vow fulfilled with no one decided behind it is decided, and told, by
+ * the narration of its fulfilment (issue #410, D3): the reveals the code
+ * writes for it. One for each plan this fact block decides that the beat
+ * ends — a request made for the vow's end (VOW_END_TRIGGER), by its ref, or
+ * a plan of the vow filed earlier with its rolls alone, by its id. Each says
+ * the plan's story has ended, and its truth revealed when the prose tells it
+ * (proseTellsTruth — the floor a narration's own reveal is held to,
+ * withoutUntoldTruths). The decision moved from the oath to the first
+ * milestone; a vow that never had one would otherwise be fulfilled with
+ * nothing to reveal. The block's own reveals of those plans are replaced by
+ * these (`ids`): a reveal by a request's ref names no stored plan, so nothing
+ * checked it against the prose. Canonical GM (it reads the plans). Never
+ * throws.
+ *
+ * @param {Object|null} sidecar — normaliseSidecar's
+ * @param {string} prose — the narration, its fact block removed
+ * @param {{ planRequests?: Object[], endingSubjectIds?: string[] }} [ctx] — the narration's plan requests,
+ *   and the vows its move ends (`endingTrackIds`)
+ * @returns {{ reveals: Array<{ id: string, revealed: string[], advanced: null, resolved: true }>, ids: Set<string> }}
+ */
+export function endingDecisionReveals(sidecar, prose, { planRequests = [], endingSubjectIds = [] } = {}) {
+  const none = { reveals: [], ids: new Set() };
+  if (!skeletonsEnabled() || !isCanonicalGM()) return none;
+  try {
+    const decided = new Map(normalisePlans(sidecar?.plans).filter(p => p.truth).map(p => [p.id, p]));
+    if (!decided.size) return none;
+    const ended = [];
+    for (const req of normalisePlanRequests(planRequests, { max: PLAN_REQUESTS_PER_NARRATION })) {
+      if (req.kind === "vow" && req.trigger === VOW_END_TRIGGER && decided.has(req.ref)) ended.push({ id: req.ref, about: req.subject?.name ?? "" });
+    }
+    const ending = new Set(Array.isArray(endingSubjectIds) ? endingSubjectIds : []);
+    if (ending.size) {
+      for (const r of listSkeletons({ includeInactive: true })) {
+        if (undecidedWhoVowPlan(r) && r.subject?.id && ending.has(r.subject.id) && planInPlay(r, ending) && decided.has(r.id)) {
+          ended.push({ id: r.id, about: r.subject.name });
+        }
+      }
+    }
+    if (!ended.length) return none;
+    return {
+      ids: new Set(ended.map(e => e.id)),
+      reveals: ended.map(e => ({
+        id: e.id, advanced: null, resolved: true,
+        revealed: proseTellsTruth(prose, decided.get(e.id).truth, { about: [e.about].filter(Boolean) }) ? ["truth"] : [],
+      })),
+    };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | secrets: a vow's end decided in its own narration could not be read:`, err?.message ?? err);
+    return none;
+  }
+}
+
+/**
  * Apply a narration's plan side-data on the canonical GM (narrator.js
  * applySidecarSideData; a relayed sidecar's too):
  *  1. each plan the narration was asked to decide (`planRequests` — a price
@@ -907,7 +962,12 @@ export function withoutUntoldTruths(sidecar, prose) {
  *     the next narration to decide ("keep the raw rolls as the skeleton");
  *     a request past the PLANS_PER_SIDECAR the narration was shown (a Batch
  *     Mode round's fifth onward, up to PLAN_REQUESTS_PER_NARRATION) has no
- *     answer, and is filed the same way (issue #364 ROUND-PLAN-REQUEST-CAP);
+ *     answer, and is filed the same way (issue #364 ROUND-PLAN-REQUEST-CAP).
+ *     A who-vow's request — made at its first milestone, or at its end — is
+ *     filed only as decided: with no truth in the sidecar nothing is filed,
+ *     and the vow still has no hidden answer (issue #410, D3; skeletons.js
+ *     filedOnlyDecided). One made at the vow's end is filed ended, its truth
+ *     revealed when the prose told it (endingDecisionReveals);
  *  2. each other `plans` entry decides or corrects the plan of its id;
  *  3. each `openQuestions` entry not already a mystery of this scene becomes
  *     one, its hidden answer rolled now and decided by a later narration;
@@ -958,9 +1018,17 @@ export async function applyPlanSideData(sidecar, { campaignState, narrationId = 
     const sessionId = campaignState?.currentSessionId ?? null;
     const byId = new Map(plans.map(p => [p.id, p]));
 
+    // The plan filed for a request made at a vow's end, by the request's ref:
+    // the reveal the code wrote for it names the ref (endingDecisionReveals).
+    const filedAs = new Map();
     for (const req of requests) {
       const plan = byId.get(req.ref) ?? null;
       byId.delete(req.ref);
+      // A who-vow's plan is filed as decided or not at all (issue #410, D3):
+      // until a milestone's narration, or its fulfilment's, decides it, the
+      // vow has no hidden answer. Filed with its rolls alone it was decided by
+      // whichever narration it was next in play for.
+      if (filedOnlyDecided(req) && !plan?.truth) continue;
       // The subject the narration named already has a plan (issue #354
       // P2-30) — by a name the two share, or by the narrator's own say
       // (`sameAs`): this decision joins it — no second plan, no second clock.
@@ -1014,6 +1082,13 @@ export async function applyPlanSideData(sidecar, { campaignState, narrationId = 
       const filed = await createSkeleton(record, { narrationId });
       if (filed) {
         out.filed += 1;
+        if (req.kind === "vow" && req.trigger === VOW_END_TRIGGER) {
+          filedAs.set(req.ref, filed.id);
+          // Its vow closed before the plan existed, so nothing else ends the
+          // plan (closePlansAbout): its story ends with this narration, its
+          // truth told or not.
+          if (!reveals.some(r => r.id === req.ref)) reveals.push({ id: req.ref, revealed: [], advanced: null, resolved: true });
+        }
         await showRollsIfSet(filed);
         await ensureThreatClock(filed, { narrationId });
       }
@@ -1070,7 +1145,9 @@ export async function applyPlanSideData(sidecar, { campaignState, narrationId = 
     // The plans whose truth this narration's prose told but whose reveal the
     // X-Card overtook, for one notice to the GMs (issue #364 XCARD-BEFORE-REVEAL-WRITE).
     const withheld = [];
-    for (const reveal of reveals) {
+    for (const written of reveals) {
+      // A vow's end decided in this narration is revealed under the plan just filed for it.
+      const reveal = filedAs.has(written.id) ? { ...written, id: filedAs.get(written.id) } : written;
       const before = getSkeleton(reveal.id);
       if (!before || !planInPlay(before, ending)) continue;
       // A truth the X-Card withheld is not revealed, filed or shown by a

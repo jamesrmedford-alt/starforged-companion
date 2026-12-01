@@ -1,0 +1,143 @@
+[
+  {
+    "id": "S8",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "oracle": "a4",
+      "opening": "a8"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S8.request.toldAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S8.request.person",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S8.prose.person",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S8.record.boundAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S8.request.openingAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 5,
+    "broke": 0
+  },
+  {
+    "id": "S9",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "meet": "a4",
+      "opening": "a8"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S9.request.stopAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S9.request.scene",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S15",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "a59": "a3",
+      "a61": "a4"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S15.request.load",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S15.request.describedAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  },
+  {
+    "id": "S19",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "closing": "a6",
+      "opening": "a8"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S19.request.place",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S19.request.where",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 2,
+    "broke": 0
+  }
+]
