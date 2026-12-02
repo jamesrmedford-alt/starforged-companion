@@ -1,0 +1,18 @@
+Defect: issue #415 D6 (slice 1) — a closing's rolled zone is not said to be in the place the record has its person at: rollClosingSeeds ignores `within`, and labels it "Where Tamsin Okoro is" as before the fix.
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: a rolled zone is said to be in the place the record has them at
+Catches: long haul 14's a45: her spot is rolled in Hollow Spire
+
+diff --git a/src/session/sceneSeeds.js b/src/session/sceneSeeds.js
+index a4620594..4a5db684 100644
+--- a/src/session/sceneSeeds.js
++++ b/src/session/sceneSeeds.js
+@@ -241,7 +241,7 @@ export function rollClosingSeeds({ subject = null, lastKnown = "", within = "" }
+   const name  = subject.result;
+   const place = subject.kind === "settlement";
+   const known = place ? "" : String(lastKnown ?? "").trim();
+-  const at    = place ? "" : String(within ?? "").trim();
++  const at    = place ? "" : String(within ?? "").trim() && "";
+   return [
+     subject,
+     known

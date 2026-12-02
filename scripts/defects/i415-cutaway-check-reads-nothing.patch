@@ -1,0 +1,20 @@
+Defect: issue #415 D6 (slice 1) — the [cutaway] check reads nothing: cutawayViolations finds no breach in any "location", so a closing told her place that sets her "on a station other than Hollow Spire" (round 6's a96) is posted as written.
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: round 6's a96
+Catches: another recorded place, by its name or its core, is a breach
+Catches: it is a set-piece's certain line
+Catches: is not posted: the second draft is
+
+diff --git a/src/moves/contracts/checks.js b/src/moves/contracts/checks.js
+index c784d631..8d5b4c78 100644
+--- a/src/moves/contracts/checks.js
++++ b/src/moves/contracts/checks.js
+@@ -497,7 +497,7 @@ const PART_OF_THE_PLACE = /^(?:['’]s\b|\s+(?!(?:and|or|but|nor|where|while|wit
+ export function cutawayViolations(sidecar, { name = "", place = "", places = [] } = {}) {
+   const location = cleanText(sidecar?.sceneFrame?.location);
+   const at = cleanText(place);
+-  if (!location || !at) return [];
++  if (!location || !at || true) return [];
+   const who = cleanText(name) || "the cutaway's person";
+   const fix = `by the record ${who} is at ${at} — set the cutaway at a spot within ${at}, and name ${at} in "location"`;
+   const own = placeIn(location, [{ name: at }]);

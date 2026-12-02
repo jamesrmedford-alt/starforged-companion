@@ -21,7 +21,7 @@
  */
 
 /* global makeTestActor */
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
 vi.mock('../../src/api-proxy.js', () => ({ apiPost: vi.fn() }));
 
@@ -29,12 +29,13 @@ import { apiPost } from '../../src/api-proxy.js';
 import { cutawayPlaceOf } from '../../src/factContinuity/whereabouts.js';
 import { readRecord } from '../../src/record/read.js';
 import { rollClosingSeeds, recordSeed, formatMaterial } from '../../src/session/sceneSeeds.js';
-import { buildEndSessionVignetteUserMessage } from '../../src/session/endSessionVignette.js';
+import { buildEndSessionVignetteUserMessage, composeClosingScene } from '../../src/session/endSessionVignette.js';
 import { obligationsFor, cutawayPlaceLine } from '../../src/moves/contracts/obligations.js';
 import { cutawayViolations, certainViolations } from '../../src/moves/contracts/checks.js';
 import { narrateSessionVignette } from '../../src/narration/narrator.js';
 import { framedAtThePlace } from '../../src/factContinuity/sceneLifecycle.js';
-import { recordedEvent, recordSourceOf } from '../helpers/sessionRecordSeed.js';
+import { recordedEvent, recordSourceOf, seedSessionRecord } from '../helpers/sessionRecordSeed.js';
+import { installJournalMock } from '../helpers/fullStateFixture.js';
 
 const MODULE_ID = 'starforged-companion';
 const BLEAK = { id: 'act-bleak', type: 'settlement', name: 'Bleakhold Station' };
@@ -44,15 +45,19 @@ const LINE = cutawayPlaceLine('Tamsin Okoro', 'Hollow Spire');
 const at = (session, scene, k, opts = {}) => ({ ...recordedEvent(session, k, opts), scene });
 
 /** Session 2: the broker met at Hollow Spire, then the characters at Bleakhold without her. */
-function readOf() {
-  return readRecord({ session: 'campaign' }, recordSourceOf('sess-2', [
+function sessionTwo() {
+  return [
     at('sess-2', null, 'session.begun', { d: { number: 2, table: {} } }),
     at('sess-2', 'sc-2a', 'scene.started', { d: { sceneId: 'sc-2a', reason: 'first', cause: 'first', what: 'the session begins', place: SPIRE } }),
     at('sess-2', 'sc-2a', 'frame', { d: { location: 'the ledger stall on the Hollow Spire docks', present: ['Mira Kestrel', 'Tamsin Okoro (she/her)'] } }),
     at('sess-2', 'sc-2a', 'scene.ended', { d: { sceneId: 'sc-2a', turn: true } }),
     at('sess-2', 'sc-2b', 'scene.started', { d: { sceneId: 'sc-2b', reason: 'place', cause: 'place', what: 'a new place', place: BLEAK } }),
     at('sess-2', 'sc-2b', 'frame', { d: { location: 'harbourmaster\'s window, docking ring', present: ['Mira Kestrel (she/her)'] } }),
-  ], { number: 2 }));
+  ];
+}
+
+function readOf() {
+  return readRecord({ session: 'campaign' }, recordSourceOf('sess-2', sessionTwo(), { number: 2 }));
 }
 
 function seat({ lastKnown = null } = {}) {
@@ -127,6 +132,37 @@ describe('the closing\'s material and its request say where', () => {
   it('control: no sentence without a recorded place, nor for a settlement', () => {
     expect(buildEndSessionVignetteUserMessage({ kind: 'connection', name: 'Tamsin Okoro' }, {}, { earlier: [] })).not.toContain('By the record');
     expect(buildEndSessionVignetteUserMessage({ kind: 'settlement', name: 'Hollow Spire' }, {}, { recordedAt: 'Hollow Spire', earlier: [] })).not.toContain('By the record');
+  });
+});
+
+describe('the closing is composed with her place, from the stored record (composeClosingScene)', () => {
+  // The hop between the reader and the request: the place read from the
+  // record is handed to the material and to the user message.
+  const frame = { location: 'harbourmaster\'s window, docking ring', present: ['Mira Kestrel (she/her)'] };
+  const placeOf = (seeds) => seeds.find(s => s.slot === 'place');
+  let journal = null;
+
+  beforeEach(() => {
+    global.game.messages = { contents: [] };
+    journal = installJournalMock();
+  });
+  afterEach(() => journal?.restore());
+
+  it('long haul 14\'s a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there', async () => {
+    const state = seat();
+    await seedSessionRecord('sess-2', sessionTwo(), { number: 2 });
+    const { subject, seeds, userMessage } = composeClosingScene(state, { connectionFocus: 'Tamsin Okoro', frame, draw: () => 1 });
+    expect(subject.name).toBe('Tamsin Okoro');
+    expect(placeOf(seeds)).toMatchObject({ label: 'Where in Hollow Spire Tamsin Okoro is', from: 'oracle' });
+    expect(userMessage).toContain('2. Where in Hollow Spire Tamsin Okoro is — Settlement zone + area (');
+    expect(userMessage).toContain(LINE);
+  });
+
+  it('control: with no record of her, her spot is rolled as before and no place is said', () => {
+    const state = seat();
+    const { seeds, userMessage } = composeClosingScene(state, { connectionFocus: 'Tamsin Okoro', frame, draw: () => 1 });
+    expect(placeOf(seeds)).toMatchObject({ label: 'Where Tamsin Okoro is', from: 'oracle' });
+    expect(userMessage).not.toContain('By the record');
   });
 });
 
