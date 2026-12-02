@@ -54,6 +54,19 @@ describe('depth 3: a situation found and read on a recorded run (issue #405)', (
     expect(found.gone).toBeNull();
   });
 
+  it('the nth match counts a narration once: one the module asked for again in its step is the same beat, not the next', () => {
+    // The suite of 2026-12-01: the first milestone's plan named "the foreman", the code asked again (a6, twice),
+    // and S1's "again" beat — the second Reach a Milestone — read the re-ask until matches were counted by narration.
+    const call = (step, user) => ({ step, kind: 'callNarratorAPI>narrateResolution', user: `[MOVE: Reach a Milestone] ${user}` });
+    const recording = { exchanges: [call('a6', 'first'), call('a6', 'first, asked again'), { step: 'a7', kind: 'callHaiku>readLine', user: '' }, call('a8', 'second')] };
+    const sit = { beats: [
+      { id: 'milestone', live: { kind: 'narrateResolution', move: 'Reach a Milestone' } },
+      { id: 'again', live: { kind: 'narrateResolution', move: 'Reach a Milestone', nth: 2 } },
+      { id: 'third', live: { kind: 'narrateResolution', move: 'Reach a Milestone', nth: 3 } },
+    ] };
+    expect(findBeats(sit, recording)).toEqual({ milestone: 0, again: 3, third: null });
+  });
+
   it('reads the request from the recorded sections, the prose and the fact block from the reply, the record from the step\'s mark', () => {
     const marks = [{ step: 'a39', table: table([{ subject: 'Ashen Wake', fact: 'You prevail: the fight is won.', basis: 'dice' }]) }];
     const { views, reached, notReached } = liveViews(FIGHT, { recording: R11, marks });

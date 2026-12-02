@@ -1,0 +1,4639 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "5 of 5 beats done, 0 failed, 0 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 5,
+      "done": 5,
+      "failed": 0,
+      "notExercised": 0
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "quNI8WLajJmzauJY",
+          "timestamp": 1796138889031
+        },
+        {
+          "id": "iiOfoah99vsKfF8Z",
+          "timestamp": 1796138889037
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "u37bzkvPQSuWfiYI",
+          "timestamp": 1796138913315
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-d7deb0e4",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-d7deb0e4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-d7deb0e4",
+          "frame": {
+            "location": "Mira's quarters aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira has pried open a captured raider scanner in her quarters and it has started to warm up.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-d7deb0e4",
+            "updatedAt": 1796138925059,
+            "narrationId": "nar-7fa2b1ec149547dc"
+          },
+          "truths": [
+            {
+              "id": "tr-c6de6561",
+              "subject": "Mira Kestrel",
+              "fact": "has a captured raider scanner on her footlocker and is prying its safety interlock loose with a butter knife",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7fa2b1ec149547dc",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7fa2b1ec149547dc"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-d7deb0e4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 3304
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "93UKLjKzGCNBb5YJ",
+          "timestamp": 1796138918916,
+          "lifecycle": true
+        },
+        {
+          "id": "nhrDPAZY0HFoxxts",
+          "timestamp": 1796138925063,
+          "narration": {
+            "narrationId": "nar-7fa2b1ec149547dc"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-d7deb0e4",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-d7deb0e4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-d7deb0e4",
+          "frame": {
+            "location": "at the guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "A raider cutter has dropped out of the dark off Hollow Spire with the advantage, and Mira has opened fire.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-d7deb0e4",
+            "updatedAt": 1796138945158,
+            "narrationId": "nar-ca75fa85b9194538",
+            "previous": {
+              "location": "Mira's quarters aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has pried open a captured raider scanner in her quarters and it has started to warm up.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-d7deb0e4",
+              "updatedAt": 1796138925059,
+              "narrationId": "nar-7fa2b1ec149547dc"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c6de6561",
+              "subject": "Mira Kestrel",
+              "fact": "has a captured raider scanner on her footlocker and is prying its safety interlock loose with a butter knife",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7fa2b1ec149547dc",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7fa2b1ec149547dc"
+              ]
+            },
+            {
+              "id": "tr-b9d1dd82",
+              "subject": "raider cutter",
+              "fact": "dropped out of the dark off Hollow Spire and has the better angle on the Kobayashi IV",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            },
+            {
+              "id": "tr-364bb00c",
+              "subject": "Kobayashi IV",
+              "fact": "fired her point guns at the cutter as it closed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-d7deb0e4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 6662
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "DzqlSquOjr8CKPUX",
+          "timestamp": 1796138935542
+        },
+        {
+          "id": "ggW604hXn2fB5NlM",
+          "timestamp": 1796138939584,
+          "move": {
+            "resolutionId": "JF3SflV2J5Qo9piK",
+            "actorId": "mIRkKRfiVReVzchy",
+            "name": "Enter the Fray",
+            "statLine": "+edge (2)",
+            "diceLine": "Action: 1 + 2 = 3 | Challenge: 9, 10",
+            "outcomeLine": "Miss",
+            "effect": "Fight begins with you in a bad spot.",
+            "shown": "miss",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "s35wAag84zad1GGX",
+          "timestamp": 1796138939590,
+          "threshold": {
+            "label": "Raider cutter off Hollow Spire",
+            "position": "bad_spot",
+            "actorId": "mIRkKRfiVReVzchy"
+          }
+        },
+        {
+          "id": "khejpr00aTbqxJVl",
+          "timestamp": 1796138945158,
+          "narration": {
+            "moveId": "enter_the_fray",
+            "outcome": "miss",
+            "resolutionId": "JF3SflV2J5Qo9piK",
+            "narrationId": "nar-ca75fa85b9194538",
+            "playerText": "The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-d7deb0e4",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-d7deb0e4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-d7deb0e4",
+          "frame": {
+            "location": "at the guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "A raider cutter has dropped out of the dark off Hollow Spire with the advantage, and Mira has opened fire.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-d7deb0e4",
+            "updatedAt": 1796138945158,
+            "narrationId": "nar-ca75fa85b9194538",
+            "previous": {
+              "location": "Mira's quarters aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has pried open a captured raider scanner in her quarters and it has started to warm up.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-d7deb0e4",
+              "updatedAt": 1796138925059,
+              "narrationId": "nar-7fa2b1ec149547dc"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c6de6561",
+              "subject": "Mira Kestrel",
+              "fact": "has a captured raider scanner on her footlocker and is prying its safety interlock loose with a butter knife",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7fa2b1ec149547dc",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7fa2b1ec149547dc"
+              ]
+            },
+            {
+              "id": "tr-b9d1dd82",
+              "subject": "raider cutter",
+              "fact": "dropped out of the dark off Hollow Spire and has the better angle on the Kobayashi IV",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            },
+            {
+              "id": "tr-364bb00c",
+              "subject": "Kobayashi IV",
+              "fact": "fired her point guns at the cutter as it closed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-d7deb0e4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 6662
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-d7deb0e4",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-d7deb0e4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inABadSpot",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 0,
+            "completed": false,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "bad_spot",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-d7deb0e4",
+          "frame": {
+            "location": "at the guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "A raider cutter has dropped out of the dark off Hollow Spire with the advantage, and Mira has opened fire.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-d7deb0e4",
+            "updatedAt": 1796138945158,
+            "narrationId": "nar-ca75fa85b9194538",
+            "previous": {
+              "location": "Mira's quarters aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira has pried open a captured raider scanner in her quarters and it has started to warm up.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-d7deb0e4",
+              "updatedAt": 1796138925059,
+              "narrationId": "nar-7fa2b1ec149547dc"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-c6de6561",
+              "subject": "Mira Kestrel",
+              "fact": "has a captured raider scanner on her footlocker and is prying its safety interlock loose with a butter knife",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-7fa2b1ec149547dc",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-7fa2b1ec149547dc"
+              ]
+            },
+            {
+              "id": "tr-b9d1dd82",
+              "subject": "raider cutter",
+              "fact": "dropped out of the dark off Hollow Spire and has the better angle on the Kobayashi IV",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            },
+            {
+              "id": "tr-364bb00c",
+              "subject": "Kobayashi IV",
+              "fact": "fired her point guns at the cutter as it closed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-ca75fa85b9194538",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-ca75fa85b9194538"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-d7deb0e4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 7649
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "s35wAag84zad1GGX",
+          "timestamp": 1796138939590,
+          "threshold": {
+            "label": "Raider cutter off Hollow Spire",
+            "position": "bad_spot",
+            "actorId": "mIRkKRfiVReVzchy",
+            "thresholdTaken": "fray"
+          }
+        },
+        {
+          "id": "YC7g54NwyUQrLC5O",
+          "timestamp": 1796138970669,
+          "trackCard": {
+            "created": true,
+            "trackId": "PdpICI7PVELluAfE",
+            "trackLabel": "Raider cutter off Hollow Spire"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inABadSpot",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 0,
+            "completed": false,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "bad_spot",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796138989933,
+            "narrationId": "nar-fccd4cd2ba874612",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796138985860
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 12433
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "YhoH8ERZkwYmnhmp",
+          "timestamp": 1796138980651
+        },
+        {
+          "id": "pn0omhYT3OE1XjSO",
+          "timestamp": 1796138984045,
+          "move": {
+            "resolutionId": "ovaB8J2951Zn4MYD",
+            "actorId": "mIRkKRfiVReVzchy",
+            "name": "Clash",
+            "statLine": "+edge (2)",
+            "diceLine": "Action: 1 + 2 = 3 | Challenge: 10, 9",
+            "outcomeLine": "Miss",
+            "effect": "Foe dominates. Stay in a bad spot. Pay the Price.",
+            "shown": "miss",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": "PdpICI7PVELluAfE"
+          }
+        },
+        {
+          "id": "TjrpfSd93qtlZgKB",
+          "timestamp": 1796138984050,
+          "price": {
+            "text": "Pay the PriceClashThe price: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.Routes to Withstand Damage (-1).",
+            "actorId": null,
+            "resolutionId": null
+          }
+        },
+        {
+          "id": "0NkLr5kqX96BuAAO",
+          "timestamp": 1796138985259,
+          "sufferTaken": {
+            "move": "withstand_damage",
+            "amount": 1,
+            "before": 5,
+            "after": 4,
+            "atZero": false,
+            "actorId": null,
+            "text": "Withstand Damage (-1)Kobayashi IV: 5 → 4"
+          }
+        },
+        {
+          "id": "NskNxf7KmkJf5tWY",
+          "timestamp": 1796138989934,
+          "narration": {
+            "moveId": "clash",
+            "outcome": "miss",
+            "resolutionId": "ovaB8J2951Zn4MYD",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "playerText": "She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a7",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 5,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inABadSpot",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 8,
+            "completed": false,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "bad_spot",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796138989933,
+            "narrationId": "nar-fccd4cd2ba874612",
+            "previous": {
+              "location": "",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796138985860
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 13666
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "anx0lwboBLbExjeV",
+          "timestamp": 1796139006937
+        },
+        {
+          "id": "ko04wGvUStx1AFJG",
+          "timestamp": 1796139012151,
+          "move": {
+            "resolutionId": "HnIWskrK3iTi3me6",
+            "actorId": "mIRkKRfiVReVzchy",
+            "name": "Clash",
+            "statLine": "+edge (2)",
+            "diceLine": "Action: 1 + 2 = 3 | Challenge: 1, 4",
+            "outcomeLine": "Weak Hit",
+            "effect": "Mark progress, but dealt a counterblow. Stay in a bad spot. Pay the Price.",
+            "shown": "weak_hit",
+            "upgraded": false,
+            "burn": {
+              "canBurn": true,
+              "momentum": 5,
+              "originalOutcome": "weak_hit",
+              "previewOutcome": "strong_hit",
+              "originalApplied": true,
+              "moveId": "clash",
+              "challengeDice": [
+                1,
+                4
+              ]
+            },
+            "improve": null,
+            "held": {
+              "open": true,
+              "resolvedBy": null,
+              "resolution": {
+                "moveId": "clash",
+                "outcome": "weak_hit",
+                "isMatch": false,
+                "actionDie": 1,
+                "actionDieCancelled": false,
+                "actionScore": 3,
+                "statUsed": "edge",
+                "statValue": 2,
+                "adds": 0,
+                "challengeDice": [
+                  1,
+                  4
+                ],
+                "progressScore": 0,
+                "rollKind": "action"
+              }
+            },
+            "combatTrackId": "PdpICI7PVELluAfE"
+          }
+        },
+        {
+          "id": "NYSx3wLNg1foDgqF",
+          "timestamp": 1796139012158
+        }
+      ]
+    },
+    {
+      "step": "a8",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inControl",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 16,
+            "completed": false,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "in_control",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The Kobayashi IV has broken the raider cutter's hold with a salvo to her engines, and the cutter is hunting for a way back in.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796139028456,
+            "narrationId": "nar-33061722481d4603",
+            "previous": {
+              "location": "at the point guns aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+              "remote": [
+                "raider cutter captain"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796138989933,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "previous": {
+                "location": "",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-08763f9f",
+                "updatedAt": 1796138985860
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-1117f1cf",
+              "subject": "raider cutter",
+              "fact": "engine housing breached by the Kobayashi IV's point guns; one engine flare dead",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-33061722481d4603"
+              ]
+            },
+            {
+              "id": "tr-0dd76af9",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "Your salvo rakes the cutter's engines and breaks her hold on you.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "eTIxmuoX7DbwN9YO",
+              "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-33061722481d4603",
+              "automated": true,
+              "moveId": "clash"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 17214
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "eTIxmuoX7DbwN9YO",
+            "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-33061722481d4603",
+            "automated": true,
+            "moveId": "clash"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ko04wGvUStx1AFJG",
+          "timestamp": 1796139012151,
+          "move": {
+            "resolutionId": "HnIWskrK3iTi3me6",
+            "actorId": "mIRkKRfiVReVzchy",
+            "name": "Clash",
+            "statLine": "+edge (2)",
+            "diceLine": "Action: 1 + 2 = 3 | Challenge: 1, 4",
+            "outcomeLine": "Weak Hit",
+            "effect": "Momentum burned: 5 → 2 (reset).",
+            "shown": "weak_hit",
+            "upgraded": true,
+            "burn": {
+              "canBurn": true,
+              "momentum": 5,
+              "originalOutcome": "weak_hit",
+              "previewOutcome": "strong_hit",
+              "originalApplied": true,
+              "consumed": true,
+              "moveId": "clash",
+              "challengeDice": [
+                1,
+                4
+              ]
+            },
+            "improve": null,
+            "held": {
+              "open": false,
+              "resolvedBy": "burn",
+              "resolution": {
+                "moveId": "clash",
+                "outcome": "weak_hit",
+                "isMatch": false,
+                "actionDie": 1,
+                "actionDieCancelled": false,
+                "actionScore": 3,
+                "statUsed": "edge",
+                "statValue": 2,
+                "adds": 0,
+                "challengeDice": [
+                  1,
+                  4
+                ],
+                "progressScore": 0,
+                "rollKind": "action"
+              }
+            },
+            "combatTrackId": "PdpICI7PVELluAfE"
+          }
+        },
+        {
+          "id": "cmD2cugSKD1FVWpp",
+          "timestamp": 1796139023588
+        },
+        {
+          "id": "4wAZxXgQZrSzK2q0",
+          "timestamp": 1796139028457,
+          "narration": {
+            "moveId": "clash",
+            "outcome": "strong_hit",
+            "resolutionId": "sBG1NMdAJ8ITSLCz",
+            "narrationId": "nar-33061722481d4603",
+            "upgradeOf": "HnIWskrK3iTi3me6",
+            "playerText": "I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a9",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inControl",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 16,
+            "completed": true,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "in_control",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The raider cutter is crippled and drifting off Hollow Spire, and her captain has yielded over the comm.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796139049972,
+            "narrationId": "nar-4860bf4bcda74817",
+            "previous": {
+              "location": "at the point guns aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV has broken the raider cutter's hold with a salvo to her engines, and the cutter is hunting for a way back in.",
+              "remote": [
+                "raider cutter captain"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796139028456,
+              "narrationId": "nar-33061722481d4603",
+              "previous": {
+                "location": "at the point guns aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+                "remote": [
+                  "raider cutter captain"
+                ],
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-08763f9f",
+                "updatedAt": 1796138989933,
+                "narrationId": "nar-fccd4cd2ba874612",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-08763f9f",
+                  "updatedAt": 1796138985860
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-1117f1cf",
+              "subject": "raider cutter",
+              "fact": "engine housing breached by the Kobayashi IV's point guns; one engine flare dead",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-33061722481d4603"
+              ]
+            },
+            {
+              "id": "tr-0dd76af9",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "Your salvo rakes the cutter's engines and breaks her hold on you.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-bf1d5a94",
+              "subject": "raider cutter captain",
+              "fact": "has yielded the cutter to the Kobayashi IV and offers a prisoner or a corpse; the cutter's turrets are silent",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-4860bf4bcda74817"
+              ]
+            },
+            {
+              "id": "tr-f623981f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "You prevail: the fight is won.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "eTIxmuoX7DbwN9YO",
+              "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-33061722481d4603",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "BGUGXNxsTMCRu2vt",
+              "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-4860bf4bcda74817",
+              "automated": true,
+              "moveId": "take_decisive_action"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 21405
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "eTIxmuoX7DbwN9YO",
+            "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-33061722481d4603",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "BGUGXNxsTMCRu2vt",
+            "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-4860bf4bcda74817",
+            "automated": true,
+            "moveId": "take_decisive_action"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "goHdVCghaoQZAvAJ",
+          "timestamp": 1796139043878
+        },
+        {
+          "id": "Z8aAQ3ZUXcRTqTs1",
+          "timestamp": 1796139044629,
+          "move": {
+            "resolutionId": "aFsrkWEwcTSQ5xCX",
+            "actorId": "mIRkKRfiVReVzchy",
+            "name": "Take Decisive Action",
+            "statLine": "progress (16 ticks)",
+            "diceLine": "Progress: 4 | Challenge: 1, 2",
+            "outcomeLine": "Strong Hit",
+            "effect": "Prevail. Take +1 momentum.",
+            "shown": "strong_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          }
+        },
+        {
+          "id": "qLAfNi7eQxvRGJum",
+          "timestamp": 1796139044635
+        },
+        {
+          "id": "w4I1T57innd4pa7u",
+          "timestamp": 1796139045144,
+          "victory": {
+            "vowName": "Drive the raider cutters out of the Cinder Expanse",
+            "vowId": "seed-vow-2",
+            "marks": 1,
+            "connectionName": null,
+            "actorId": "mIRkKRfiVReVzchy"
+          }
+        },
+        {
+          "id": "75f9yIvNg9drcHsy",
+          "timestamp": 1796139049972,
+          "narration": {
+            "moveId": "take_decisive_action",
+            "outcome": "strong_hit",
+            "resolutionId": "aFsrkWEwcTSQ5xCX",
+            "narrationId": "nar-4860bf4bcda74817",
+            "playerText": "",
+            "sessionNumber": 1
+          }
+        },
+        {
+          "id": "lLbpG5wfiwwt4ncZ",
+          "timestamp": 1796139049993
+        },
+        {
+          "id": "keKux5Gkcn2AaCiL",
+          "timestamp": 1796139053708,
+          "drafts": [
+            {
+              "name": "Raider Cutter Captain",
+              "type": "connection",
+              "status": "pending",
+              "index": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "step": "a10",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inControl",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 8,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {
+                  "milestone:w4I1T57innd4pa7u": true
+                },
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 16,
+            "completed": true,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "in_control",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The raider cutter is crippled and drifting off Hollow Spire, and her captain has yielded over the comm.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796139049972,
+            "narrationId": "nar-4860bf4bcda74817",
+            "previous": {
+              "location": "at the point guns aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV has broken the raider cutter's hold with a salvo to her engines, and the cutter is hunting for a way back in.",
+              "remote": [
+                "raider cutter captain"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796139028456,
+              "narrationId": "nar-33061722481d4603",
+              "previous": {
+                "location": "at the point guns aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+                "remote": [
+                  "raider cutter captain"
+                ],
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-08763f9f",
+                "updatedAt": 1796138989933,
+                "narrationId": "nar-fccd4cd2ba874612",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-08763f9f",
+                  "updatedAt": 1796138985860
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-1117f1cf",
+              "subject": "raider cutter",
+              "fact": "engine housing breached by the Kobayashi IV's point guns; one engine flare dead",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-33061722481d4603"
+              ]
+            },
+            {
+              "id": "tr-0dd76af9",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "Your salvo rakes the cutter's engines and breaks her hold on you.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-bf1d5a94",
+              "subject": "raider cutter captain",
+              "fact": "has yielded the cutter to the Kobayashi IV and offers a prisoner or a corpse; the cutter's turrets are silent",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-4860bf4bcda74817"
+              ]
+            },
+            {
+              "id": "tr-f623981f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "You prevail: the fight is won.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "eTIxmuoX7DbwN9YO",
+              "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-33061722481d4603",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "BGUGXNxsTMCRu2vt",
+              "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-4860bf4bcda74817",
+              "automated": true,
+              "moveId": "take_decisive_action"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 22071
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "eTIxmuoX7DbwN9YO",
+            "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-33061722481d4603",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "BGUGXNxsTMCRu2vt",
+            "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-4860bf4bcda74817",
+            "automated": true,
+            "moveId": "take_decisive_action"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "w4I1T57innd4pa7u",
+          "timestamp": 1796139045144,
+          "victory": {
+            "vowName": "Drive the raider cutters out of the Cinder Expanse",
+            "vowId": "seed-vow-2",
+            "marks": 1,
+            "connectionName": null,
+            "actorId": "mIRkKRfiVReVzchy",
+            "resolvedActions": {
+              "markMilestone": true
+            }
+          }
+        },
+        {
+          "id": "2Uh0KUukNV3kDLnc",
+          "timestamp": 1796139066903
+        },
+        {
+          "id": "5OxkC4UBveW24WNb",
+          "timestamp": 1796139066909,
+          "milestone": true
+        }
+      ]
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "pPa61CwmvcoKdLeO",
+        "pendingMove": false,
+        "sceneId": "sc-08763f9f",
+        "locationId": "UIrwqrAyl0EhS5PD",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "pPa61CwmvcoKdLeO",
+          "pendingMove": false,
+          "sceneId": "sc-08763f9f",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "UIrwqrAyl0EhS5PD",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 4,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "mIRkKRfiVReVzchy",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 3,
+            "momentumMax": 10,
+            "momentumReset": 2,
+            "debilities": [],
+            "combatPosition": "inControl",
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "hg9TWlHqvrelOSm3",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              },
+              {
+                "id": "5qu9TXsIvS22dAGJ",
+                "name": "Drive the raider cutters out of the Cinder Expanse",
+                "rank": 2,
+                "ticks": 8,
+                "completed": false,
+                "vowId": "seed-vow-2",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {
+                  "milestone:w4I1T57innd4pa7u": true
+                },
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "9m6nSHBrs9h8bZSJ",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "UIrwqrAyl0EhS5PD",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "5OTWzW3kAM9bXQpY",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "PdpICI7PVELluAfE",
+            "label": "Raider cutter off Hollow Spire",
+            "type": "combat",
+            "rank": "dangerous",
+            "ticks": 16,
+            "completed": true,
+            "linkedVowName": "Drive the raider cutters out of the Cinder Expanse",
+            "linkedVowId": "seed-vow-2",
+            "combatState": "in_control",
+            "objective": null,
+            "siteId": null
+          }
+        ],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-08763f9f",
+          "frame": {
+            "location": "at the point guns aboard the Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "The raider cutter is crippled and drifting off Hollow Spire, and her captain has yielded over the comm.",
+            "remote": [
+              "raider cutter captain"
+            ],
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-08763f9f",
+            "updatedAt": 1796139049972,
+            "narrationId": "nar-4860bf4bcda74817",
+            "previous": {
+              "location": "at the point guns aboard the Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "The Kobayashi IV has broken the raider cutter's hold with a salvo to her engines, and the cutter is hunting for a way back in.",
+              "remote": [
+                "raider cutter captain"
+              ],
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-08763f9f",
+              "updatedAt": 1796139028456,
+              "narrationId": "nar-33061722481d4603",
+              "previous": {
+                "location": "at the point guns aboard the Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "The raider cutter has the Kobayashi IV exposed and is pressing her broadside off Hollow Spire.",
+                "remote": [
+                  "raider cutter captain"
+                ],
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-08763f9f",
+                "updatedAt": 1796138989933,
+                "narrationId": "nar-fccd4cd2ba874612",
+                "previous": {
+                  "location": "",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-08763f9f",
+                  "updatedAt": 1796138985860
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-4ba94d5d",
+              "subject": "Kobayashi IV",
+              "fact": "raked by the raider cutter's turrets after a hard roll left her exposed",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-fccd4cd2ba874612"
+              ]
+            },
+            {
+              "id": "tr-64971a1f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-fccd4cd2ba874612",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-1117f1cf",
+              "subject": "raider cutter",
+              "fact": "engine housing breached by the Kobayashi IV's point guns; one engine flare dead",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-33061722481d4603"
+              ]
+            },
+            {
+              "id": "tr-0dd76af9",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "Your salvo rakes the cutter's engines and breaks her hold on you.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-33061722481d4603",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            },
+            {
+              "id": "tr-bf1d5a94",
+              "subject": "raider cutter captain",
+              "fact": "has yielded the cutter to the Kobayashi IV and offers a prisoner or a corpse; the cutter's turrets are silent",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-4860bf4bcda74817"
+              ]
+            },
+            {
+              "id": "tr-f623981f",
+              "subject": "Raider cutter off Hollow Spire",
+              "fact": "You prevail: the fight is won.",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-4860bf4bcda74817",
+              "asserter": "narrator",
+              "basis": "dice",
+              "said": []
+            }
+          ],
+          "began": {
+            "sceneId": "sc-08763f9f",
+            "cause": "fight",
+            "what": "a fight has begun: Raider cutter off Hollow Spire",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [
+          {
+            "where": "the ship Kobayashi IV",
+            "fact": "fired her point guns at the cutter as it closed",
+            "narrationId": "nar-ca75fa85b9194538"
+          }
+        ],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [
+            {
+              "session": "pPa61CwmvcoKdLeO",
+              "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "chronicle": [
+            {
+              "id": "I9HKL8zObuJc8reX",
+              "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+              "type": "scar",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-fccd4cd2ba874612",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "eTIxmuoX7DbwN9YO",
+              "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-33061722481d4603",
+              "automated": true,
+              "moveId": "clash"
+            },
+            {
+              "id": "BGUGXNxsTMCRu2vt",
+              "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+              "type": "moment",
+              "sessionId": "pPa61CwmvcoKdLeO",
+              "narrationId": "nar-4860bf4bcda74817",
+              "automated": true,
+              "moveId": "take_decisive_action"
+            }
+          ],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "chars": 22071
+          }
+        ],
+        "plans": [],
+        "recentOracles": [
+          {
+            "name": "Pay the Price",
+            "question": "Clash",
+            "answer": "The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed."
+          }
+        ]
+      },
+      "helpers": {
+        "summaries": [
+          {
+            "session": "pPa61CwmvcoKdLeO",
+            "text": "Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "chronicle": [
+          {
+            "id": "I9HKL8zObuJc8reX",
+            "text": "Mira Kestrel's hard roll left the Kobayashi IV exposed, and the raider cutter off Hollow Spire raked her plating with turret fire while the point guns missed.",
+            "type": "scar",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-fccd4cd2ba874612",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "eTIxmuoX7DbwN9YO",
+            "text": "Mira Kestrel swung the point guns onto the raider cutter off Hollow Spire and raked her engines, breaking the cutter's hold on the Kobayashi IV.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-33061722481d4603",
+            "automated": true,
+            "moveId": "clash"
+          },
+          {
+            "id": "BGUGXNxsTMCRu2vt",
+            "text": "Mira Kestrel destroyed the raider cutter's engine off Hollow Spire, and its captain yielded over the comm, leaving Mira to choose between prisoner and corpse.",
+            "type": "moment",
+            "sessionId": "pPa61CwmvcoKdLeO",
+            "narrationId": "nar-4860bf4bcda74817",
+            "automated": true,
+            "moveId": "take_decisive_action"
+          }
+        ],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : “The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.” — Enter the Fray (+edge), miss — a fight offered: “Raider cutter off Hollow Spire” (dangerous) — chose “Begin the fight” The scene moves — at the guns aboard the Kobayashi IV. began the fight “Raider cutter off Hollow Spire” (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in “Raider cutter off Hollow Spire” A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : “She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.” — Clash (+edge), miss — asked the oracle (Pay the Price) “Clash”: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : “I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.” — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on “Raider cutter off Hollow Spire” 0 → 2 boxes. progress on “Raider cutter off Hollow Spire” 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in “Raider cutter off Hollow Spire” Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return.",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (Mira's quarters aboard the Kobayashi IV). An opening scene was told. Mira Kestrel : — Enter the Fray (+edge), miss — a fight offered: (dangerous) — chose The scene moves — at the guns aboard the Kobayashi IV. began the fight (dangerous). Mira Kestrel : Mira Kestrel in a bad spot in A new scene — a fight has begun: Raider cutter off Hollow Spire (at the point guns aboard the Kobayashi IV). Mira Kestrel : — Clash (+edge), miss — asked the oracle (Pay the Price) : The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Mira Kestrel : — Clash (+edge), weak hit, made a strong hit by burning momentum — Momentum 5 → 2. progress on 0 → 2 boxes. progress on 2 → 4 boxes. Mira Kestrel : Mira Kestrel in control in Established and standing Kobayashi IV — fired her point guns at the cutter as it closed Raider cutter off Hollow Spire — The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Raider cutter off Hollow Spire — Your salvo rakes the cutter's engines and breaks her hold on you. Session summary Mira Kestrel ran to the Kobayashi IV's point guns and opened fire on a raider cutter that dropped out of the dark off Hollow Spire, before it could close. The raider's channel crackled with the cutter's voice, and a fight began against the cutter, which took the Kobayashi IV in a bad spot. Mira threw the Kobayashi IV into a hard roll and hammered the cutter's hull with the point guns, but the move missed and the cutter's turrets raked the ship in return."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a3",
+      "did": "accepted the proposed move",
+      "note": "enter_the_fray"
+    },
+    {
+      "step": "a6",
+      "did": "accepted the proposed move",
+      "note": "clash"
+    },
+    {
+      "step": "a7",
+      "did": "accepted the proposed move",
+      "note": "clash"
+    },
+    {
+      "step": "a9",
+      "did": "accepted the proposed move",
+      "note": "take_decisive_action"
+    }
+  ],
+  "messages": [
+    {
+      "id": "quNI8WLajJmzauJY",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138889031,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "iiOfoah99vsKfF8Z",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138889037,
+      "text": "Mira Kestrel: Added Drive the raider cutters out of the Cinder Expanse",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "u37bzkvPQSuWfiYI",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796138913315,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "93UKLjKzGCNBb5YJ",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1796138918916,
+      "text": "Begin a Session Flagged content reviewed; scene set.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "nhrDPAZY0HFoxxts",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138925063,
+      "text": "Your quarters are the one room aboard that the ship's designers meant for a person rather than a function, and you have turned it into a small museum of other people's property. On the footlocker sits a salvaged raider scanner, taken in the last scrap and still smelling faintly of someone else's cigarettes. You have been prying its safety interlock loose with a butter knife, because the manual that came with it was a threat, not a manual. Every few seconds the scanner coughs up a burst of static, as if offended. The knife slips, the casing pops open, and the scanner, now free of its one restraint, chirps cheerfully and begins to warm up.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-d7deb0e4",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "DzqlSquOjr8CKPUX",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796138935542,
+      "text": "The cutter drops out of the dark off Hollow Spire, so I run to the guns and open fire on her with the Kobayashi IV's point guns before she can close.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "ggW604hXn2fB5NlM",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138939584,
+      "text": "Enter the Fray +edge (2) Action: 1 + 2 = 3 | Challenge: 9, 10 Miss Fight begins with you in a bad spot.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "s35wAag84zad1GGX",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138939590,
+      "text": "⚔ A fight looms — Raider cutter off Hollow Spire Your Enter the Fray is rolled, but the fight's track is not made yet: set it up here and press ⚔ Begin the fight to begin it — or look for a way out instead. The narrator suggests this is a dangerous fight. ⚑ If you enter this fight, you begin in a bad spot . Difficulty: troublesome dangerous formidable extreme epic This fight serves: (not tied to a vow) Find the lost colony ship Verity's Hope Drive the raider cutters out of the Cinder Expanse Objective: ⚔ Begin the fight 🚪 Find another way",
+      "card": [
+        "combatThresholdCard",
+        "label",
+        "position",
+        "actorId",
+        "resolutionId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "khejpr00aTbqxJVl",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138945158,
+      "text": "\"Hold your fire, you idiot, you're lit up like a festival.\" The voice crackles from the scanner, thin and furious, a raider's channel left open. You are already at the guns, point guns tracking and loosing a salvo as the cutter swings broadside. She has the angle. Her own turrets are turning, and the Kobayashi IV sits exactly where she wants her.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "enter_the_fray",
+      "outcome": "miss",
+      "sceneId": "sc-d7deb0e4",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "YC7g54NwyUQrLC5O",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138970669,
+      "text": "Enter the Fray Created combat track Raider cutter off Hollow Spire (dangerous). This fight's progress lives in the Progress Tracks panel. Winning this fight is a milestone on your vow: “Drive the raider cutters out of the Cinder Expanse”. Rank dangerous — each milestone marks 2 boxes (8 ticks) of progress. ⊕ Open Progress Tracks ⚔ Battle instead Prefer to settle it in one stroke? Battle resolves the whole fight with a single roll instead of marking the track move by move.",
+      "card": [
+        "combatTrackCard",
+        "created",
+        "trackId",
+        "trackLabel",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "YhoH8ERZkwYmnhmp",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796138980651,
+      "text": "She has me in a bad spot, so I fight back hard: I throw the Kobayashi IV into a hard roll and hammer her hull with the point guns.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "pn0omhYT3OE1XjSO",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138984045,
+      "text": "Clash +edge (2) Action: 1 + 2 = 3 | Challenge: 10, 9 Miss Foe dominates. Stay in a bad spot. Pay the Price. 🎲 Interesting. Not the approach I'd have predicted. ⚔ Attempt to Finish the Fight: Raider cutter off Hollow Spire",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "combatMoveCard",
+        "combatTrackId",
+        "combatTrackLabel"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "TjrpfSd93qtlZgKB",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138984050,
+      "text": "Pay the Price Clash The price: The cutter's turrets rake the Kobayashi IV as the hard roll leaves you exposed. Routes to Withstand Damage (-1).",
+      "card": [
+        "payThePriceCard",
+        "sufferRoutes",
+        "oracleMemory"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "0NkLr5kqX96BuAAO",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138985259,
+      "text": "Withstand Damage (-1) Kobayashi IV: 5 → 4",
+      "card": [
+        "sufferCard",
+        "suffer",
+        "amount",
+        "before",
+        "after",
+        "atZero",
+        "resistOwed",
+        "vehicleItemId",
+        "vehicleActorId",
+        "priceOf"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "NskNxf7KmkJf5tWY",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796138989934,
+      "text": "You throw the Kobayashi IV into a hard roll. The point guns spit wide and the cutter's hull stays whole. Her turrets answer, and the ship shudders as the rounds rake across her plating. Alarms start up in a flat, bored tone. Her hull integrity reads worse than it did a moment ago. The scanner in your quarters crackles through the comm: \"Now that was a mistake. Do you want to try that again?\"",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "clash",
+      "outcome": "miss",
+      "sceneId": "sc-08763f9f",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a6",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "anx0lwboBLbExjeV",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796139006937,
+      "text": "I stay on the guns and swing the point guns back onto her, firing again at her engines as she turns.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "ko04wGvUStx1AFJG",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139012151,
+      "text": "Clash +edge (2) Action: 1 + 2 = 3 | Challenge: 1, 4 Weak Hit Mark progress, but dealt a counterblow. Stay in a bad spot. Pay the Price. 🔥 Burn Momentum (5 → Strong Hit) Keep the result Nothing has been paid or narrated yet: burn or improve the result, or keep it — the price and the narration follow your choice. Your next line keeps it. ⚔ Attempt to Finish the Fight: Raider cutter off Hollow Spire",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "combatMoveCard",
+        "combatTrackId",
+        "combatTrackLabel",
+        "burn",
+        "awaitingUpgrade"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "NYSx3wLNg1foDgqF",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139012158,
+      "text": "Combat progress Marked progress once on Raider cutter off Hollow Spire .",
+      "card": [
+        "combatProgressCard",
+        "marksApplied"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a7",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "cmD2cugSKD1FVWpp",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139023588,
+      "text": "Combat progress Marked progress once more, for the upgraded result, on Raider cutter off Hollow Spire .",
+      "card": [
+        "combatProgressCard",
+        "marksApplied"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "4wAZxXgQZrSzK2q0",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139028457,
+      "text": "You swing the point guns back as the cutter turns and walk the salvo across her engine housing. Plating peels. A engine flare gutters and dies, and her hold on you goes with it. The Kobayashi IV steadies, and the angle is yours. Over the comm, the voice has lost its cheer. \"Cut that out! Do you have any idea what that engine costs?\" The cutter's turrets swing wide, hunting for a way back in.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "upgradeOf",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "clash",
+      "outcome": "strong_hit",
+      "sceneId": "sc-08763f9f",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a8",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "goHdVCghaoQZAvAJ",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1796139043878,
+      "text": "Take decisive action to seize the objective — Raider cutter off Hollow Spire.",
+      "card": [
+        "forcedMoveId",
+        "madeLine",
+        "forcedMoveTargetId",
+        "forcedMoveTarget",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "Z8aAQ3ZUXcRTqTs1",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139044629,
+      "text": "Take Decisive Action progress (16 ticks) Progress: 4 | Challenge: 1, 2 Strong Hit Prevail. Take +1 momentum.",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "qLAfNi7eQxvRGJum",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139044635,
+      "text": "Fight over Raider cutter off Hollow Spire marked complete.",
+      "card": [
+        "combatFinishCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "w4I1T57innd4pa7u",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139045144,
+      "text": "⚔ Victory — a milestone toward your vow You won the fight serving “Drive the raider cutters out of the Cinder Expanse”. ⚑ Mark milestone (×1) 🏁 Attempt to Fulfill",
+      "card": [
+        "fightVowCard",
+        "vowName",
+        "vowId",
+        "marks",
+        "connectionName",
+        "vowRank",
+        "actorId",
+        "resolutionId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "75f9yIvNg9drcHsy",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139049972,
+      "text": "The cutter's captain tries one last run, and you are already waiting for it. The point guns find the crippled engine and the housing goes up in a dull orange bloom. Her turrets fall silent, and the hull drifts, dark and listing. Hollow Spire's lamps still burn behind you. \"Enough, enough, I'm yielding,\" the captain says over the comm, voice cracked flat. \"You've made your point. Do you want a prisoner, or a corpse?\"",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "take_decisive_action",
+      "outcome": "strong_hit",
+      "sceneId": "sc-08763f9f",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "lLbpG5wfiwwt4ncZ",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139049993,
+      "text": "Mira Kestrel: +1 momentum (now 3)",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "keKux5Gkcn2AaCiL",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139053708,
+      "text": "◈ New Entities Detected [⬡ Connection] Raider Cutter Captain — Captain of the crippled raider cutter who surrenders over comm after Mira's point guns disable their engine. Confirm 🤝 Make a Connection Dismiss Confirm to add to the Entities panel; Dismiss to suppress this name. A person's Confirm records them, with no connection on anyone's sheet; 🤝 Make a Connection rolls the move for that character — a connection is made only by the move.",
+      "card": [
+        "draftEntityCard",
+        "drafts",
+        "source",
+        "actorId",
+        "narrationId"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a9",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "2Uh0KUukNV3kDLnc",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139066903,
+      "text": "Mira Kestrel: Drive the raider cutters out of the Cinder Expanse progress advanced",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a10",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "5OxkC4UBveW24WNb",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796139066909,
+      "text": "⚑ Reach a Milestone Marked progress on Drive the raider cutters out of the Cinder Expanse — +8 ticks (dangerous rank).",
+      "card": [
+        "reachMilestoneCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a10",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

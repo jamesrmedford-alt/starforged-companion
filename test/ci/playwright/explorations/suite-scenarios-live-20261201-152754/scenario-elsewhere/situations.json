@@ -1,0 +1,114 @@
+[
+  {
+    "id": "S13",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "journey": "a6",
+      "line": "a7"
+    },
+    "staged": true,
+    "notStaged": [],
+    "unstaged": [],
+    "checks": [
+      {
+        "id": "S13.request.where",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.request.inPlay",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.request.involved",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.record.present",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S13.facts.present",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 5,
+    "broke": 0
+  },
+  {
+    "id": "S14",
+    "reached": true,
+    "notReached": [],
+    "steps": {
+      "journey": "a6",
+      "next": "a7"
+    },
+    "staged": true,
+    "notStaged": [
+      {
+        "id": "S14.premise.truth",
+        "detail": "request@next (WHAT BINDS) does not hold / — [^\\n]*\\bTamsin\\b/",
+        "guards": [
+          "S14.request.binds"
+        ]
+      }
+    ],
+    "unstaged": [
+      "S14.request.binds"
+    ],
+    "checks": [
+      {
+        "id": "S14.request.planName",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.request.new",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.request.toldAny",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.prose.old",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      },
+      {
+        "id": "S14.prose.short",
+        "ok": true,
+        "known": null,
+        "shown": null,
+        "detail": null
+      }
+    ],
+    "held": 5,
+    "broke": 0
+  }
+]

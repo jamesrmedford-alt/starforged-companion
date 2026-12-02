@@ -1,0 +1,2181 @@
+{
+  "outcome": {
+    "status": "walked",
+    "reason": "3 of 4 beats done, 0 failed, 1 not exercised",
+    "failingLayer": null,
+    "asks": [],
+    "milestones": {
+      "beats": 4,
+      "done": 3,
+      "failed": 0,
+      "notExercised": 1
+    }
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "errors": [],
+    "knownFailures": []
+  },
+  "marks": [
+    {
+      "step": "(setup)",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "ay1WVoNrq2sfbant",
+          "timestamp": 1796140313766
+        }
+      ]
+    },
+    {
+      "step": "a1",
+      "phase": "before",
+      "session": {
+        "active": false,
+        "number": 0,
+        "id": null,
+        "pendingMove": false,
+        "sceneId": null,
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": false,
+          "number": 0,
+          "id": null,
+          "pendingMove": false,
+          "sceneId": null,
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": null,
+          "frame": null,
+          "truths": [],
+          "began": null,
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [],
+          "recapCache": null
+        },
+        "records": [],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "2pNPWzCZAafOJ7fp",
+          "timestamp": 1796140336588
+        }
+      ]
+    },
+    {
+      "step": "a2",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "the bar on the common deck of Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140348439,
+            "narrationId": "nar-22b1b28dea904722"
+          },
+          "truths": [],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 2724
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "YPGsJRuvHiOtXSx9",
+          "timestamp": 1796140342106,
+          "lifecycle": true
+        },
+        {
+          "id": "kXeHLdPre5zEQrt0",
+          "timestamp": 1796140348443,
+          "narration": {
+            "narrationId": "nar-22b1b28dea904722"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a3",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "beneath the drive housing aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira lies under the exposed drive housing with a repair kit, about to seal the cracked feeds.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140370475,
+            "narrationId": "nar-b83c6566ff1040e6",
+            "previous": {
+              "location": "the bar on the common deck of Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-cb48adb4",
+              "updatedAt": 1796140348439,
+              "narrationId": "nar-22b1b28dea904722"
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d95e3961",
+              "subject": "drive feeds",
+              "fact": "cracked along their length and weeping residue onto the plating",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-9fc9f20f",
+              "subject": "Mira Kestrel",
+              "fact": "took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 5289
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "2kxi1fmeSdEIg44Q",
+          "timestamp": 1796140363575
+        },
+        {
+          "id": "MIt281PD7nmU7loX",
+          "timestamp": 1796140370476,
+          "narration": {
+            "narrationId": "nar-b83c6566ff1040e6",
+            "playerText": "I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.",
+            "pacedNarrative": true,
+            "suggestedMove": "repair"
+          }
+        }
+      ]
+    },
+    {
+      "step": "a4",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "beneath the drive housing aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira works seal-gel into the cracked drive feeds; the first closes, the second sets slowly, and the repair is not yet proven.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140391348,
+            "narrationId": "nar-0e7e12c1c00d413e",
+            "previous": {
+              "location": "beneath the drive housing aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira lies under the exposed drive housing with a repair kit, about to seal the cracked feeds.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-cb48adb4",
+              "updatedAt": 1796140370475,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "previous": {
+                "location": "the bar on the common deck of Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-cb48adb4",
+                "updatedAt": 1796140348439,
+                "narrationId": "nar-22b1b28dea904722"
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d95e3961",
+              "subject": "drive feeds",
+              "fact": "cracked along their length and weeping residue onto the plating",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-9fc9f20f",
+              "subject": "Mira Kestrel",
+              "fact": "took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+              "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 7708
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened Nothing recorded yet.",
+            "own": "Session 1 — 2026-12-01 What happened Nothing recorded yet."
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "TEhLEaZgRReKYAt1",
+          "timestamp": 1796140385964
+        },
+        {
+          "id": "VYibKiafmWtjzekF",
+          "timestamp": 1796140387088,
+          "move": {
+            "resolutionId": "AjDsHV2B2AqZ4hwF",
+            "actorId": "U1umGD3g3fq8HC7H",
+            "name": "Repair",
+            "statLine": "+wits (3)",
+            "diceLine": "Action: 6 + 3 = 9 | Challenge: 1, 10",
+            "outcomeLine": "Weak Hit",
+            "effect": "Gain repair points: facility 3, field 1, under fire 0. Same spend options.",
+            "shown": "weak_hit",
+            "upgraded": false,
+            "burn": null,
+            "improve": null,
+            "held": null,
+            "combatTrackId": null
+          },
+          "repair": {
+            "spent": false
+          }
+        },
+        {
+          "id": "oxodlYljqH47Hutt",
+          "timestamp": 1796140391349,
+          "narration": {
+            "moveId": "repair",
+            "outcome": "weak_hit",
+            "resolutionId": "AjDsHV2B2AqZ4hwF",
+            "narrationId": "nar-0e7e12c1c00d413e",
+            "playerText": "I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.",
+            "sessionNumber": 1
+          }
+        }
+      ]
+    },
+    {
+      "step": "a5",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "the cargo bay aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira checks the cargo straps while the seal-gel cures on the drive feeds; one strap near the aft hatch is frayed and slack.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140409939,
+            "narrationId": "nar-854638c5ceac4078",
+            "previous": {
+              "location": "beneath the drive housing aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works seal-gel into the cracked drive feeds; the first closes, the second sets slowly, and the repair is not yet proven.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-cb48adb4",
+              "updatedAt": 1796140391348,
+              "narrationId": "nar-0e7e12c1c00d413e",
+              "previous": {
+                "location": "beneath the drive housing aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira lies under the exposed drive housing with a repair kit, about to seal the cracked feeds.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-cb48adb4",
+                "updatedAt": 1796140370475,
+                "narrationId": "nar-b83c6566ff1040e6",
+                "previous": {
+                  "location": "the bar on the common deck of Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-cb48adb4",
+                  "updatedAt": 1796140348439,
+                  "narrationId": "nar-22b1b28dea904722"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d95e3961",
+              "subject": "drive feeds",
+              "fact": "cracked along their length and weeping residue onto the plating",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-9fc9f20f",
+              "subject": "Mira Kestrel",
+              "fact": "took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-5f018629",
+              "subject": "cargo strap",
+              "fact": "the strap nearest the aft hatch has slack and a frayed edge",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-854638c5ceac4078",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-854638c5ceac4078"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 9680
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": [
+        {
+          "id": "MAQvozuKapgbtTYT",
+          "timestamp": 1796140404750
+        },
+        {
+          "id": "66edo0WGrSqrVklN",
+          "timestamp": 1796140409940,
+          "narration": {
+            "narrationId": "nar-854638c5ceac4078",
+            "playerText": "While the gel cures, I crawl out and check the cargo straps, running my hand along each one for slack or fraying.",
+            "pacedNarrative": true,
+            "suggestedMove": null
+          }
+        }
+      ]
+    },
+    {
+      "step": "a6",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "waitingOnGm": false,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "the cargo bay aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira checks the cargo straps while the seal-gel cures on the drive feeds; one strap near the aft hatch is frayed and slack.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140409939,
+            "narrationId": "nar-854638c5ceac4078",
+            "previous": {
+              "location": "beneath the drive housing aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works seal-gel into the cracked drive feeds; the first closes, the second sets slowly, and the repair is not yet proven.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-cb48adb4",
+              "updatedAt": 1796140391348,
+              "narrationId": "nar-0e7e12c1c00d413e",
+              "previous": {
+                "location": "beneath the drive housing aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira lies under the exposed drive housing with a repair kit, about to seal the cracked feeds.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-cb48adb4",
+                "updatedAt": 1796140370475,
+                "narrationId": "nar-b83c6566ff1040e6",
+                "previous": {
+                  "location": "the bar on the common deck of Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-cb48adb4",
+                  "updatedAt": 1796140348439,
+                  "narrationId": "nar-22b1b28dea904722"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d95e3961",
+              "subject": "drive feeds",
+              "fact": "cracked along their length and weeping residue onto the plating",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-9fc9f20f",
+              "subject": "Mira Kestrel",
+              "fact": "took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-5f018629",
+              "subject": "cargo strap",
+              "fact": "the strap nearest the aft hatch has slack and a frayed edge",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-854638c5ceac4078",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-854638c5ceac4078"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 9680
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    },
+    {
+      "step": "(after)",
+      "phase": "session-1",
+      "session": {
+        "active": true,
+        "number": 1,
+        "id": "3a28Jg0t5uAZxCWf",
+        "pendingMove": false,
+        "sceneId": "sc-cb48adb4",
+        "locationId": "WDAwuwoiMzu6ScCx",
+        "owed": []
+      },
+      "stores": {},
+      "gmWindows": [],
+      "settled": true,
+      "table": {
+        "session": {
+          "active": true,
+          "number": 1,
+          "id": "3a28Jg0t5uAZxCWf",
+          "pendingMove": false,
+          "sceneId": "sc-cb48adb4",
+          "xCardActive": false,
+          "questFocus": "",
+          "connectionFocus": "",
+          "xCardRedirect": false
+        },
+        "location": {
+          "id": "WDAwuwoiMzu6ScCx",
+          "type": "settlement",
+          "name": "Hollow Spire"
+        },
+        "ship": {
+          "token": {
+            "x": 500,
+            "y": 500
+          },
+          "tokenAt": "Hollow Spire",
+          "name": "Kobayashi IV",
+          "integrity": 5,
+          "integrityMax": 5,
+          "battered": false,
+          "position": "Kobayashi IV near Hollow Spire (Cinder Expanse)"
+        },
+        "pcs": [
+          {
+            "id": "U1umGD3g3fq8HC7H",
+            "name": "Mira Kestrel",
+            "health": 5,
+            "spirit": 5,
+            "supply": 5,
+            "momentum": 2,
+            "momentumMax": 9,
+            "momentumReset": 1,
+            "debilities": [
+              "battered"
+            ],
+            "combatPosition": null,
+            "legacies": {
+              "quests": 0,
+              "bonds": 0,
+              "discoveries": 0
+            },
+            "vows": [
+              {
+                "id": "uMSg97CzlCyDUMTx",
+                "name": "Find the lost colony ship Verity's Hope",
+                "rank": 5,
+                "ticks": 0,
+                "completed": false,
+                "vowId": "seed-vow-1",
+                "linkedConnectionName": null,
+                "linkedConnectionId": null,
+                "fulfilPaid": false,
+                "fulfilPayoff": {},
+                "reward": null
+              }
+            ],
+            "bonds": []
+          }
+        ],
+        "connections": [],
+        "entityCards": [
+          {
+            "id": "MB4d4ygT9HmMAjm3",
+            "name": "Kobayashi IV",
+            "entityType": "ship"
+          },
+          {
+            "id": "WDAwuwoiMzu6ScCx",
+            "name": "Hollow Spire",
+            "entityType": "settlement"
+          },
+          {
+            "id": "3n3l6P0wXvbQ1Z2A",
+            "name": "Bleakhold Station",
+            "entityType": "settlement"
+          }
+        ],
+        "tracks": [],
+        "legacy": {
+          "quests": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "bonds": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          },
+          "discoveries": {
+            "ticks": 0,
+            "cleared": false,
+            "cycles": 0
+          }
+        },
+        "scene": {
+          "id": "sc-cb48adb4",
+          "frame": {
+            "location": "the cargo bay aboard Kobayashi IV",
+            "present": [
+              "Mira Kestrel"
+            ],
+            "situation": "Mira checks the cargo straps while the seal-gel cures on the drive feeds; one strap near the aft hatch is frayed and slack.",
+            "pronouns": [
+              {
+                "name": "Mira Kestrel",
+                "pronouns": "she/her"
+              }
+            ],
+            "sceneId": "sc-cb48adb4",
+            "updatedAt": 1796140409939,
+            "narrationId": "nar-854638c5ceac4078",
+            "previous": {
+              "location": "beneath the drive housing aboard Kobayashi IV",
+              "present": [
+                "Mira Kestrel"
+              ],
+              "situation": "Mira works seal-gel into the cracked drive feeds; the first closes, the second sets slowly, and the repair is not yet proven.",
+              "pronouns": [
+                {
+                  "name": "Mira Kestrel",
+                  "pronouns": "she/her"
+                }
+              ],
+              "sceneId": "sc-cb48adb4",
+              "updatedAt": 1796140391348,
+              "narrationId": "nar-0e7e12c1c00d413e",
+              "previous": {
+                "location": "beneath the drive housing aboard Kobayashi IV",
+                "present": [
+                  "Mira Kestrel"
+                ],
+                "situation": "Mira lies under the exposed drive housing with a repair kit, about to seal the cracked feeds.",
+                "pronouns": [
+                  {
+                    "name": "Mira Kestrel",
+                    "pronouns": "she/her"
+                  }
+                ],
+                "sceneId": "sc-cb48adb4",
+                "updatedAt": 1796140370475,
+                "narrationId": "nar-b83c6566ff1040e6",
+                "previous": {
+                  "location": "the bar on the common deck of Kobayashi IV",
+                  "present": [
+                    "Mira Kestrel"
+                  ],
+                  "situation": "Mira sits alone at the ship's bar in a quiet lull, turning a wrench over in her hands.",
+                  "pronouns": [
+                    {
+                      "name": "Mira Kestrel",
+                      "pronouns": "she/her"
+                    }
+                  ],
+                  "sceneId": "sc-cb48adb4",
+                  "updatedAt": 1796140348439,
+                  "narrationId": "nar-22b1b28dea904722"
+                }
+              }
+            }
+          },
+          "truths": [
+            {
+              "id": "tr-d95e3961",
+              "subject": "drive feeds",
+              "fact": "cracked along their length and weeping residue onto the plating",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-9fc9f20f",
+              "subject": "Mira Kestrel",
+              "fact": "took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-b83c6566ff1040e6",
+              "asserter": "narrator",
+              "basis": "player",
+              "said": [
+                "nar-b83c6566ff1040e6"
+              ]
+            },
+            {
+              "id": "tr-5f018629",
+              "subject": "cargo strap",
+              "fact": "the strap nearest the aft hatch has slack and a frayed edge",
+              "retracted": false,
+              "retractedBy": null,
+              "narrationId": "nar-854638c5ceac4078",
+              "asserter": "narrator",
+              "basis": "narrator",
+              "said": [
+                "nar-854638c5ceac4078"
+              ]
+            }
+          ],
+          "began": {
+            "sceneId": "sc-cb48adb4",
+            "cause": "session",
+            "what": "the session begins",
+            "place": "Hollow Spire",
+            "ship": "SHIP POSITION: Kobayashi IV near Hollow Spire (Cinder Expanse)"
+          },
+          "letGo": []
+        },
+        "filed": [],
+        "xCardedNarrationIds": [],
+        "helpers": {
+          "summaries": [],
+          "chronicle": [],
+          "recap": "",
+          "sessionLog": [
+            {
+              "name": "Session 1 — 2026-12-01",
+              "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+              "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+            }
+          ],
+          "recapCache": null
+        },
+        "records": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "sessionId": "3a28Jg0t5uAZxCWf",
+            "chars": 9680
+          }
+        ],
+        "plans": [],
+        "recentOracles": []
+      },
+      "helpers": {
+        "summaries": [],
+        "chronicle": [],
+        "recap": "",
+        "sessionLog": [
+          {
+            "name": "Session 1 — 2026-12-01",
+            "text": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : “I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.” The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on “Kobayashi IV”, weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds",
+            "own": "Session 1 — 2026-12-01 What happened A new scene — the session begins (the bar on the common deck of Kobayashi IV). An opening scene was told. Mira Kestrel : The scene moves — beneath the drive housing aboard Kobayashi IV. Mira Kestrel : Repair (+wits) on , weak hit — the work begun, its repair points still to spend. Established and standing Mira Kestrel — took the wrench and the ship's kit down to the drive housing to seal the feeds"
+          }
+        ],
+        "recapCache": null
+      },
+      "cards": []
+    }
+  ],
+  "autopilot": [
+    {
+      "step": "a4",
+      "did": "accepted the proposed move",
+      "note": "repair"
+    }
+  ],
+  "messages": [
+    {
+      "id": "ay1WVoNrq2sfbant",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140313766,
+      "text": "Mira Kestrel: Added Find the lost colony ship Verity's Hope",
+      "card": [
+        "systemNote"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "(setup)",
+      "phase": "before",
+      "fromPlayer": false
+    },
+    {
+      "id": "2pNPWzCZAafOJ7fp",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796140336588,
+      "text": "!begin-session",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a1",
+      "phase": "before",
+      "fromPlayer": true
+    },
+    {
+      "id": "YPGsJRuvHiOtXSx9",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1796140342106,
+      "text": "Begin a Session Flagged content reviewed; scene set. No character has a vow in play besides a background vow — swear an iron vow to give this session a quest.",
+      "card": [
+        "sessionLifecycleCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "kXeHLdPre5zEQrt0",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140348443,
+      "text": "You wanted a drink, and the ship's bar, a counter and three stools bolted into a corner of the common deck, was where you took the wanting. The bottle on the counter sits there unopened, because you have decided against it, again, in the formal tone you use on subordinates who are not there. Instead you are turning a wrench over in your hands, a tool you have refused to use for two days on principle, as if the thing might apologize first. Through the viewport the old ruins of Hollow Spire stand open to the dark, all ribs and doorways, with no one in them to disagree with you. The wrench stays on the counter, the bottle stays shut, and the stools remain exactly as occupied as the crew roster says they are.",
+      "card": [
+        "sessionVignetteCard",
+        "vignetteKind",
+        "sessionId",
+        "narratorCard",
+        "narrationText",
+        "narrationId",
+        "builtFrom",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": "galley_begin",
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-cb48adb4",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a2",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "2kxi1fmeSdEIg44Q",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796140363575,
+      "text": "I pick up the wrench and the ship's kit, slide under the drive housing, and start sealing the cracked drive feeds.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "MIt281PD7nmU7loX",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140370476,
+      "text": "The bottle stays shut on the counter, which is the only thing in the bar still keeping its word. You take the wrench and the kit and go down to the drive housing. The panel comes off with a groan. Behind it the feeds run dull and gray, a hairline crack along each one, weeping a thin residue onto the plating. Seal-gel is in the kit. You are on your back with the housing above you when the hull ticks twice, somewhere forward, and goes quiet. *Sealing the feeds would be a Repair.*",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "offerReading",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-cb48adb4",
+      "suggestedMove": "repair",
+      "cannotMake": null,
+      "step": "a3",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "TEhLEaZgRReKYAt1",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Mira Kestrel",
+      "timestamp": 1796140385964,
+      "text": "↳ Repair — rolled from the offer above",
+      "card": [
+        "offerLine",
+        "forcedMoveId",
+        "forcedReading",
+        "fromOffer",
+        "bypassPacing",
+        "deferWhileBusy",
+        "sourceCard"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "VYibKiafmWtjzekF",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140387088,
+      "text": "Repair +wits (3) Action: 6 + 3 = 9 | Challenge: 1, 10 Weak Hit Gain repair points: facility 3, field 1, under fire 0. Same spend options. 🔧 Spend repair points",
+      "card": [
+        "moveResolution",
+        "resolutionId",
+        "actorId",
+        "repairPoints"
+      ],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "oxodlYljqH47Hutt",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140391349,
+      "text": "\"Hold still,\" you tell the nearest feed, in the tone you save for subordinates. The seal-gel goes on in a gray line, and the first crack closes under your thumb. The second takes longer, and the gel sets slower than the kit promised. The drive hums a half-tone lower, steadier than before, and you cannot yet say whether that counts as holding. Above you, the housing ticks once more.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "narrationText",
+        "sessionId",
+        "sessionNumber",
+        "moveId",
+        "outcome",
+        "resolutionId",
+        "matchedEntityIds",
+        "playerText",
+        "playerName",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": "repair",
+      "outcome": "weak_hit",
+      "sceneId": "sc-cb48adb4",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a4",
+      "phase": "session-1",
+      "fromPlayer": false
+    },
+    {
+      "id": "MAQvozuKapgbtTYT",
+      "authorId": "ZAwAoPJdthv4zGhp",
+      "author": "Playthrough Player",
+      "speaker": "Playthrough Player",
+      "timestamp": 1796140404750,
+      "text": "While the gel cures, I crawl out and check the cargo straps, running my hand along each one for slack or fraying.",
+      "card": [],
+      "narrator": false,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": null,
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": true
+    },
+    {
+      "id": "66edo0WGrSqrVklN",
+      "authorId": "2eRmdNub8XMx5Vy0",
+      "author": "Gamemaster",
+      "speaker": "Gamemaster",
+      "timestamp": 1796140409940,
+      "text": "You slide out from under the housing and wipe your hands on your thigh. The cargo straps run along the bulkhead in a gray row. You work down them with your palm, thumbing each buckle. Most hold. One near the aft hatch gives a finger's width of slack, its edge fraying white. Behind you, the drive hums on, and the gel has not finished setting.",
+      "card": [
+        "narratorCard",
+        "narrationCard",
+        "pacedNarrative",
+        "narrationText",
+        "playerText",
+        "playerName",
+        "actorId",
+        "suggestedMove",
+        "suggestedMoveTargetId",
+        "sessionId",
+        "matchedEntityIds",
+        "narrationId",
+        "beatShape",
+        "timestamp",
+        "sceneId"
+      ],
+      "narrator": true,
+      "vignette": null,
+      "moveId": null,
+      "outcome": null,
+      "sceneId": "sc-cb48adb4",
+      "suggestedMove": null,
+      "cannotMake": null,
+      "step": "a5",
+      "phase": "session-1",
+      "fromPlayer": false
+    }
+  ]
+}

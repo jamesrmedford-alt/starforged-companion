@@ -1,0 +1,141 @@
+[
+  {
+    "id": "e1",
+    "n": 1,
+    "session": 1,
+    "title": "Begin a Session",
+    "forced": null,
+    "status": "done",
+    "actions": 2,
+    "steps": [
+      "a1",
+      "a2"
+    ],
+    "enteredAt": "(setup)",
+    "doneAt": "a2",
+    "detail": "session 1 is open",
+    "progress": 0,
+    "sinceProgress": 2,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  },
+  {
+    "id": "e2",
+    "n": 2,
+    "session": 1,
+    "title": "Undertake an Expedition; Explore a Waypoint; Finish the Expedition",
+    "forced": null,
+    "status": "not-exercised",
+    "actions": 13,
+    "steps": [
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7",
+      "a8",
+      "a9",
+      "a10",
+      "a11",
+      "a12",
+      "a13",
+      "a14",
+      "a15"
+    ],
+    "enteredAt": "a2",
+    "doneAt": "a15",
+    "detail": "not reached in 8 actions — the formidable expedition \"Source of the clipped distress call\" stands at 1 of 10 boxes, a waypoint explored at a13 (a miss); the expedition is still open",
+    "progress": 5,
+    "sinceProgress": 8,
+    "lines": 7,
+    "linesAtProgress": 3,
+    "lastResort": true,
+    "lastResortGivenAt": 5,
+    "lastResortSpent": [
+      "a13"
+    ],
+    "named": [
+      {
+        "at": 3,
+        "step": "a7"
+      },
+      {
+        "at": 6,
+        "step": "a13"
+      }
+    ],
+    "waits": 0,
+    "rolled": [
+      {
+        "step": "a3",
+        "moveId": "undertake_an_expedition",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a6",
+        "moveId": "gather_information",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a7",
+        "moveId": "explore_a_waypoint",
+        "outcome": "miss"
+      },
+      {
+        "step": "a9",
+        "moveId": "explore_a_waypoint",
+        "outcome": "miss"
+      },
+      {
+        "step": "a11",
+        "moveId": "face_danger",
+        "outcome": "weak_hit"
+      },
+      {
+        "step": "a13",
+        "moveId": "explore_a_waypoint",
+        "outcome": "miss"
+      },
+      {
+        "step": "a15",
+        "moveId": "gather_information",
+        "outcome": "miss"
+      }
+    ],
+    "rolledAtProgress": 3,
+    "waiting": []
+  },
+  {
+    "id": "e3",
+    "n": 3,
+    "session": 1,
+    "title": "Where the journey ended",
+    "forced": null,
+    "status": "not-exercised",
+    "actions": 0,
+    "steps": [],
+    "enteredAt": "a15",
+    "doneAt": "a15",
+    "detail": "it needs beat 2, which was not done",
+    "progress": 0,
+    "sinceProgress": 0,
+    "lines": 0,
+    "linesAtProgress": 0,
+    "lastResort": false,
+    "lastResortGivenAt": null,
+    "lastResortSpent": [],
+    "named": [],
+    "waits": 0,
+    "rolled": [],
+    "rolledAtProgress": 0,
+    "waiting": []
+  }
+]

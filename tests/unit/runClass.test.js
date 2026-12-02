@@ -94,7 +94,11 @@ describe('a class kept under its old name is read by its new one', () => {
     // The long hauls kept as "pass": the sixth round's first run, and rounds 7, 8, 12 and 13.
     expect(old.filter(x => /^long-haul-live-[^/]+\/run\.json$/.test(x.where)).map(x => x.where.slice(15, -9))).toEqual(['20261125-225635', '20261126-030646', '20261126-184225', '20261128-234159', '20261129-160011']);
     for (const x of kept) expect(CLASSES, x.where).toContain(classOf(x.value));
-    expect(kept.filter(x => classOf(x.value) === 'walked').length).toBe(old.length);
+    // A run kept since the rename says "walked" itself: the first is the suite of 2026-12-01 15:27, and none is older.
+    const named = kept.filter(x => x.value === 'walked');
+    expect(kept.filter(x => classOf(x.value) === 'walked').length).toBe(old.length + named.length);
+    for (const x of named) expect(x.where.split('/')[0].replace(/^[a-z-]+-live-/, '') >= '20261201-152754', x.where).toBe(true);
+    expect(named.some(x => x.where.startsWith('suite-scenarios-live-20261201-152754/'))).toBe(true);
   });
 
   it('a kept suite\'s scenario, read from its own run.json: its result is `walked`, and the suite counts it so', () => {
