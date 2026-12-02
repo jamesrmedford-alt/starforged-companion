@@ -385,6 +385,12 @@ node scripts/fix-sensitivity.mjs e6f016e4 --md details.md
 # with no entry here (5e456118's revert deletes the module its fix added, so it is shown by injection)
 node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0dc5eb25 49303521 \
   --inject scripts/defects/i410-pc-place-state-kept.patch --md details.md
+
+# issue #415 slice 1 — a cutaway moves no one, and a closing shows its person where the record has them
+# (under the revert cutawayHeldToTheRecord.test.js only fails to load, for the export the fix added, so
+# each part of the fix is also put back into HEAD as a defect)
+node scripts/fix-sensitivity.mjs 7e024750 \
+  $(for f in scripts/defects/i415-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1848,11 +1854,26 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER ([unsaid] read in code: a button-made move's narration gives the character no words) | 794bc1f6 | revert | 10 — the draft that speaks for the character is asked again once and a82's narration is read by the check (`buttonMoveGivesNoWords.test.js`, 2), the check's score on the labelled set and the kinds each pass is asked about (`judgeMeasure.test.js`, 2; `judgeOnlyLogs.test.js`, 1; `judgeVerdictsByLine.test.js`, 2), the inventory's coded kinds and kept table (`ruleInventory.test.js`, 2), and the kept depth-2 run's judge calls (`situationsMeasure.test.js`, 1); `unsaidCheckMeasured.test.js` fails to load without the function the fix added |
 | Issue #410's verify-only round, one commit: SCENE-FIRST-BEAT-UNCOUNTED (a scene's first beat counted as its first), BOND-DOWNPLAYED-IN-AN-ANSWER (the rank said for what it is), CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT (the trigger narrowed), PLANS-DECIDED-APART (the closing paragraph for every plan DECIDE NOW lists), DEADLINE-NEVER-PASSES (the sentence out), and the four kinds cut on their measures ([scene], [place], [oracle], [dice]) | e818556c | revert | 58 — the closing paragraph and the ids it names (`decideNowNote.test.js`, 11, six of them only for the function the fix added), the dice's facts no longer returned or told (`lineCannotOverruleTheDice.test.js`, 13; `oracleTelling.test.js`, 4; `harmToldWithoutACost.test.js`, 2), the oracle follow-up's request (`oracleAnswerBindsNarration.test.js`, 5; `roundAndOracleNarrationsChecked.test.js`, `obligationsBlock.test.js`, `setPieceToldAsYou.test.js`), the scene's lines and head (`sceneTurns.test.js`, 2; `onePlace.test.js`, 2; `sceneTurnsInPlay.test.js`, `sceneObligationChecks.test.js`, `clockOpensTheSession.test.js`, `narrationSeamsRound11.test.js`, situations S9 and S19), the rank's words (`forgedBondItemMirror.test.js`, `trackToldAsBond.test.js`, `narratorPrompt.test.js`), the trigger and the kinds table (`issue410MeasuredCuts.test.js`, 4; `ruleInventory.test.js`, 4; `judgeVerdictsByLine.test.js`, 3; `judgeOnlyLogs.test.js`, `judgeShownTheJudgedView.test.js`), and situation S26's staging |
 
+### Issue #415 — what long haul 14 leaves to change: slice 1 (D6)
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| CUTAWAY-FILES-LAST-SEEN (the readers of who was where skip a cutaway's scene: last seen with, set out with, a drafted person's first place) | 7e024750 | revert | 10 — the broker last with the characters at Hollow Spire, her whereabouts and her card's line, someone only a cutaway showed, who the characters set out with, a person drafted during a cutaway (`cutawayWhereabouts.test.js`, 6); the new `[cutaway]` kind in the inventory and among the certain kinds (`ruleInventory.test.js`, 3; `judgeVerdictsByLine.test.js`, 1). `cutawayHeldToTheRecord.test.js` only fails to load there, for the export the fix added: the rows below show its tests |
+| D6: a cutaway's frame is stored as written (the guard that keeps a beat of play at the characters' place no longer blanks its where) | `scripts/defects/i415-cutaway-frame-held-to-here.patch` | inject | 2 — the frame stored through the narrator, and the guard itself |
+| D6: the closing is told the place the record has its person at (the hop from the reader to the material and the request) | `scripts/defects/i415-closing-not-told-the-place.patch` | inject | 1 — long haul 14's a45 composed from a stored record |
+| D6: the rolled zone is said to be in that place | `scripts/defects/i415-rolled-zone-in-no-place.patch` | inject | 2 — the label, and the composed closing |
+| D6: the request's sentence (`cutawayPlaceLine`) | `scripts/defects/i415-closing-sentence-dropped.patch` | inject | 3 — the sentence, the composed closing, and the asking again (a closing is held only when its request told the place) |
+| D6: the `[cutaway]` check reads the reply's "location" | `scripts/defects/i415-cutaway-check-reads-nothing.patch` | inject | 5 — round 6's a96, another recorded place, away from the place itself, the set-piece's certain line, and the asking again |
+| D6: a spot named as part of her place ("off the Hollow Spire docks") is not read as away from it | `scripts/defects/i415-part-of-the-place-read-as-away.patch` | inject | 1 — the measure's two replies |
+| D6: the narrator holds a closing told the place (the obligation's wiring) | `scripts/defects/i415-closing-place-unheld.patch` | inject | 1 — the asking again |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 slice 1 (7e024750):* under the revert, 3 new tests pass both ways, all in `cutawayWhereabouts.test.js`: the record marks the closing cutaway as the module files it (the record's shape, which the fix does not change), and two controls — the dockhand in a played scene was last with the characters at Bleakhold, and a person drafted in a played scene came into the story at that scene's place. `cutawayHeldToTheRecord.test.js` is shown by injection; 14 of its 24 tests fail with none of the seven defects. Eleven are named `control: …` or keep a case that must keep working (no recorded place: the label as it was, no sentence, a closing with no record of her; a settlement shown for itself; the kept closings that named her place; a location naming no recorded place; a short form not read; a reply with no fact block; a draft set within her place; a request that named no place; a frame naming no recorded place). The other three pin `cutawayPlaceOf`'s reading of the record, which no patch breaks: the composed closing fails when no place is handed on.
 
 *Issue #410's verify-only round (e818556c):* 11 new tests pass both ways. Seven keep a case the commit did not change: a who-vow's plan alone is told in D3's own words, stakes that promise a name still do, a record that cannot be read tells nothing, at most four answers in all, an owed answer is still returned (three in `oracleTelling.test.js`: owed by the question's words, not met from where the characters stand, nothing owed in the scene it was told in). Two are named or built as controls: a ship's fight told in the clamps asked no judge before the cut either, and S26's `control: …`. Two read kept files, which a revert of `src/` does not touch: the inventory's rows (`ruleInventory.test.js`), and the exported request against the measure's arm (`decidesPlanNote.test.js`).
 
@@ -21153,3 +21174,121 @@ Test files: `tests/unit/charactersPlaceIsTheFrames.test.js`.
 | tests/unit/charactersPlaceIsTheFrames.test.js › the filter: a player character in the scene has no place of her own in the fact block one player character is in every scene, whatever the frame's present (round 8 left her out of 40 of 68) | AssertionError: expected [ 'Mira Kestrel — location' ] to deeply equal [] |
 | tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 7: a71 then a72 leave her no place of her own, and the recap is not told one | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
 | tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 8: a87 then a91, the same — and the man at the water tap keeps his | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
+
+### 7e024750 — fix: a cutaway moves no one, and a closing shows its person where the record has them (issue #415, slice 1)
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`, `tests/unit/cutawayWhereabouts.test.js`, `tests/unit/judgeVerdictsByLine.test.js`, `tests/unit/ruleInventory.test.js`, `tests/unit/vignettePronouns.test.js`. Source restored: 8 file(s).
+
+- With the fix: 80 passed, 0 failed.
+- Without it: 10 failed (6 new; 0 only for a missing export), 1 file(s) failed to load; 48 still pass (3 new).
+- Verdict: **sensitive** — 10 assertion(s) fail without the fix; 3 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters the broker shown alone in the closing cutaway was last with the characters at Hollow Spire | AssertionError: expected { …(3) } to match object { …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters control: without the cutaway the reading is the same, so the cutaway changes nothing | AssertionError: expected { …(3) } to deeply equal { …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters her whereabouts, and the line her card carries, stay Hollow Spire | AssertionError: expected { where: 'at Bleakhold Station', …(4) } to match object { placeId: 'act-spire', …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters someone only a cutaway showed was never with the characters | AssertionError: expected { …(3) } to be null |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where who the characters set out with is read from the last played scene, not from a cutaway after it | AssertionError: expected [ 'Tamsin Okoro (she/her)', …(1) ] to deeply equal [ 'Mira Kestrel (she/her)', …(1) ] |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where a person drafted while a cutaway was under way is given no place: the cutaway was not where the characters were | AssertionError: expected 'Bleakhold Station' to be null |
+| tests/unit/judgeVerdictsByLine.test.js › D4 — the class a row declares is the class the code holds it to every certain-class kind has a check, and every floor-class kind a floor | AssertionError: expected [ 'answered', 'apparatus', …(8) ] to deeply equal [ 'answered', 'apparatus', …(9) ] |
+| tests/unit/ruleInventory.test.js › every kind of line has a row, and the row agrees with the code one row a kind, no row for a kind the code does not have | AssertionError: expected [ 'answered', 'apparatus', …(33) ] to deeply equal [ 'answered', 'apparatus', …(32) ] |
+| tests/unit/ruleInventory.test.js › every kind of line has a row, and the row agrees with the code "check" is exactly the kinds a check in code reads | AssertionError: expected [ 'answered', 'apparatus', …(15) ] to have a length of 18 but got 17 |
+| tests/unit/ruleInventory.test.js › what the kept runs show the kept table is the one the code and the runs give now | AssertionError: the kept inventory is stale: node test/ci/playwright/rule-inventory.mjs --write: expected false to be true // Object.is equality |
+
+- Failed to load: `tests/unit/cutawayHeldToTheRecord.test.js` — cutawayPlaceLine is not a function
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › the record marks the closing cutaway as the module files it its scene is begun with cause `cutaway`, at the place the characters are, and its beat is of kind `cutaway`
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters a played scene still counts: the dockhand at the berth was last with them at Bleakhold
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where control: a person drafted in a played scene came into the story at that scene's place
+
+### `scripts/defects/i415-closing-not-told-the-place.patch` — issue #415 D6 (slice 1) — the closing is composed without the place the record has its person at: composeClosingScene hands no recorded place to the material or to the request, so a person with no LAST KNOWN spot is shown at a rolled zone in no settlement, as long haul 14's a45 was ("a comms center"). The reader, the label and the sentence all still exist; only the hop between them is gone.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected { slot: 'place', …(7) } to match object { …(2) } |
+
+### `scripts/defects/i415-closing-place-unheld.patch` — issue #415 D6 (slice 1) — the closing told her place is not held to it: the narrator hands obligationsFor no cutaway, so the [cutaway] line is never a certain line of the set-piece and a reply that sets her elsewhere is not asked again. The check and its line still exist; only the wiring is gone.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-closing-sentence-dropped.patch` — issue #415 D6 (slice 1) — the closing's request no longer carries the sentence that says where the cutaway is (cutawayPlaceLine), though the recorded place is handed in.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 21 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing's material and its request say where the request carries the one sentence, after the cutaway's own line | AssertionError: expected 'CLOSING VIGNETTE — end-session cutawa…' to contain 'does not know what they are doing now…' |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected 'CLOSING VIGNETTE — end-session cutawa…' to contain 'By the record Tamsin Okoro is at Holl…' |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-cutaway-check-reads-nothing.patch` — issue #415 D6 (slice 1) — the [cutaway] check reads nothing: cutawayViolations finds no breach in any "location", so a closing told her place that sets her "on a station other than Hollow Spire" (round 6's a96) is posted as written.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 5 failed (0 only for a missing export); 19 still pass.
+- Verdict: **sensitive** — 5 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) round 6's a96 — "on a station other than Hollow Spire" — is a breach | AssertionError: expected undefined to match object { tag: 'cutaway', …(1) } |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) another recorded place, by its name or its core, is a breach | TypeError: Cannot read properties of undefined (reading 'note') |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) her place named only as the place a part of it is — "off the Hollow Spire docks" — is no breach (the measure's replies) | AssertionError: a bay away from Hollow Spire, on a relay: expected [] to deeply equal [ 'cutaway' ] |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) it is a set-piece's certain line, held with the others | AssertionError: expected [] to deeply equal [ 'cutaway' ] |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-cutaway-frame-held-to-here.patch` — issue #415 D6 (slice 1) — a cutaway's frame is held to the characters' place, as before the fix: framedAtThePlace blanks the where of a closing set at the person's recorded place ("a comms center, Hollow Spire" while the characters are at Bleakhold), so it is stored with no location and the facts told in it are filed on the characters' place (truthPlace's fallback).
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 22 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere its frame is stored as written: "a comms center, Hollow Spire" keeps its where | AssertionError: expected { location: '', …(6) } to match object { …(2) } |
+| tests/unit/cutawayHeldToTheRecord.test.js › a cutaway's frame is not held to the characters' place (sceneLifecycle.js framedAtThePlace) a beat of play's frame naming another recorded place loses its where — a cutaway's keeps it | AssertionError: expected { location: '', …(3) } to be { …(4) } // Object.is equality |
+
+### `scripts/defects/i415-part-of-the-place-read-as-away.patch` — issue #415 D6 (slice 1) — a place named as part of the person's own ("off the Hollow Spire docks") is read as away from it: cutawayViolations drops the PART_OF_THE_PLACE exception, and asks again a reply the measure read as at Hollow Spire (cutaway-place-rolled, r13 #15).
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) her place named only as the place a part of it is — "off the Hollow Spire docks" — is no breach (the measure's replies) | AssertionError: expected [ { tag: 'cutaway', …(2) } ] to deeply equal [] |
+
+### `scripts/defects/i415-rolled-zone-in-no-place.patch` — issue #415 D6 (slice 1) — a closing's rolled zone is not said to be in the place the record has its person at: rollClosingSeeds ignores `within`, and labels it "Where Tamsin Okoro is" as before the fix.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 22 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing's material and its request say where a rolled zone is said to be in the place the record has them at | AssertionError: expected 'Where Tamsin Okoro is' to be 'Where in Hollow Spire Tamsin Okoro is' // Object.is equality |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected { slot: 'place', …(7) } to match object { …(2) } |
