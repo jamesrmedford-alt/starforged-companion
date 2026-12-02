@@ -24,7 +24,9 @@
  *             (the character's speech, quoted or told, on a move pressed on a
  *             card — unsaidViolations; issue #410), and [answered] (the fact
  *             block's frame naming the one an oracle's YES put where the line
- *             goes — answeredViolations; issue #410) — a failure is re-asked
+ *             goes — answeredViolations; issue #410), [cutaway] (a closing
+ *             cutaway's "location" away from the recorded place the record has
+ *             its person at — cutawayViolations; issue #415) — a failure is re-asked
  *             once
  *   floor     a lexical minimum: [vow] (the prose shares a word with the
  *             vow's name, or says what is still not known — re-asked once);
@@ -412,6 +414,9 @@ export const CERTAIN_CHECKS = Object.freeze({
   // [answered]: the fact block's frame names the one an oracle's YES put
   // where the line goes (SURVIVOR-DROPPED). It reads the fact block alone.
   answered: (_body, sidecar, o) => answeredViolations(sidecar, o),
+  // [cutaway]: a closing cutaway's "location" against the recorded place the
+  // record has its person at (issue #415, D6). It reads the fact block alone.
+  cutaway: (_body, sidecar, o) => cutawayViolations(sidecar, o),
 });
 
 /**
@@ -458,6 +463,51 @@ export function answeredViolations(sidecar, { subject = "", one = "", known = []
   if (atPlaceIn(sidecar?.sceneFrame ?? null, words).some(e => !already.has(e))) return [];
   return [{ tag: "answered", quote: "", note: `the fact block's "present" and "remote" name no one for "${one}": the oracle put them at ${subject}, `
     + "which the line names — name them there, and show them in the prose as they are now" }];
+}
+
+/** A frame's words that put its scene away from the place they stand before ("a station other than Hollow Spire"). */
+const NOT_AT = /\b(?:other than|away from|far from|nowhere near|outside|beyond|past|off|not(?: at| on| in)?)\s+(?:the\s+)?$/i;
+
+/**
+ * After a place's name: it names a part of the place — "the Hollow Spire
+ * docks", "Hollow Spire's ring" — so the words before it are said of that
+ * part, and the scene is still within the place (issue #415's measure:
+ * "the comms center off the Hollow Spire docks", told "at Hollow Spire … a
+ * cramped room off the docks"). A word that joins or begins a clause is no part.
+ */
+const PART_OF_THE_PLACE = /^(?:['’]s\b|\s+(?!(?:and|or|but|nor|where|while|with|as|in|on|at|to|for|of|by|near|from|which|that)\b)\p{L})/iu;
+
+/**
+ * [cutaway]: does a closing cutaway's fact block set its person somewhere the
+ * record does not have them (issue #415, D6)? Two readings of its frame's
+ * "location", each certain:
+ *   - it names another recorded place, and not theirs;
+ *   - it names theirs to say the scene is not there — round 6's a96, "a
+ *     surgical bay on a station other than Hollow Spire" — and not to name a
+ *     part of it ("off the Hollow Spire docks": PART_OF_THE_PLACE).
+ * A location that names no recorded place passes: long haul 14's "a comms
+ * center" is a spot the request has already put within their place. The prose
+ * is not read — a cutaway may speak of any place. A reply with no fact block,
+ * or no "location", breaks nothing. One violation at most.
+ *
+ * @param {Object|null} sidecar — the reply's fact block
+ * @param {{ name?: string, place?: string, places?: Array<{ id?: string, name: string }> }} o — the [cutaway] line and what rides on it
+ * @returns {Array<{ tag: "cutaway", quote: string, note: string }>}
+ */
+export function cutawayViolations(sidecar, { name = "", place = "", places = [] } = {}) {
+  const location = cleanText(sidecar?.sceneFrame?.location);
+  const at = cleanText(place);
+  if (!location || !at) return [];
+  const who = cleanText(name) || "the cutaway's person";
+  const fix = `by the record ${who} is at ${at} — set the cutaway at a spot within ${at}, and name ${at} in "location"`;
+  const own = placeIn(location, [{ name: at }]);
+  if (own) {
+    return NOT_AT.test(location.slice(0, own.index)) && !PART_OF_THE_PLACE.test(location.slice(own.index + own.form.length))
+      ? [{ tag: "cutaway", quote: location, note: `the fact block's "location" puts ${who} away from ${at}; ${fix}` }]
+      : [];
+  }
+  const other = placeIn(location, (Array.isArray(places) ? places : []).filter(p => cleanText(p?.name)));
+  return other ? [{ tag: "cutaway", quote: location, note: `the fact block's "location" puts ${who} at ${other.place.name}; ${fix}` }] : [];
 }
 
 // A verb of speech said of "you": the rule's own four, and the plain ways a

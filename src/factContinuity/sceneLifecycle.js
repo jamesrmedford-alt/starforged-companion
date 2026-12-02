@@ -949,11 +949,20 @@ function nameInEntry(entry, name, exact = false) {
  * @param {Object|null} frame — the fact block's frame, as the beat's rules made it (playersFrame / bookendFrame)
  * @param {Object|null} prior — the stored frame
  * @param {Object} campaignState
- * @param {{ elsewhere?: Array<string|{ name: string, exact?: boolean }> }} [opts] — the people the record has at another
- *   place: a name, or `{ name, exact }` for one not yet on record, matched whole
+ * A cutaway's frame is taken as written (`cutaway` — issue #415, D6): a
+ * closing or a spotlight is set where the characters are not, so its `where`
+ * names another place by design. Held to theirs, "a comms center, Hollow
+ * Spire" was stored with no `where` at all, and the facts told in it were
+ * then filed on the place the characters were at (truthPlace's fallback).
+ * Its audit is not held to their place either (issue #399, D1).
+ *
+ * @param {{ elsewhere?: Array<string|{ name: string, exact?: boolean }>, cutaway?: boolean }} [opts] — the people the record
+ *   has at another place: a name, or `{ name, exact }` for one not yet on record, matched whole; `cutaway`: the
+ *   narration is a closing's or a spotlight's cutaway
  * @returns {Object|null} the frame to apply
  */
-export function framedAtThePlace(frame, prior, campaignState, { elsewhere = [] } = {}) {
+export function framedAtThePlace(frame, prior, campaignState, { elsewhere = [], cutaway = false } = {}) {
+  if (cutaway === true) return frame;
   try {
     // A name, or { name, exact } for a person not yet on record (matched whole).
     const away = (Array.isArray(elsewhere) ? elsewhere : [])

@@ -1592,7 +1592,9 @@ elsewhereOf`): the recorded places other than the characters' that the line
 names whole, and the people (`connection` cards) it names whose whereabouts are
 another recorded place — their own LAST KNOWN location, else the place of the
 latest scene whose frames had them present (`lastSeenWith`, the session
-record); a person in the scene's frame is here. A judge line, tripped by the
+record; a cutaway's scene is passed over — a closing or a spotlight shows
+them where the characters are not, issue #415 slice 1); a person in the
+scene's frame is here. A judge line, tripped by the
 names' words (`elsewhereWords`, generic place words left out); never on a
 journey's own move (Set a Course, Undertake or Finish an Expedition). With
 [here] beside it (every beat of play since round 7), its first sentence is
@@ -1619,7 +1621,8 @@ met who are not yet on record (`Not yet on record —`, at most four):
 - **Each entry.** The draft's name, its pronouns as the detector read them
   (UNNAMED-FIGURE-PRONOUN-DRIFT), its description, and where they are: "last
   with the characters at X" from a frame that named them, else "came into the
-  story at X", the place of their card's scene (`placeAtTime`).
+  story at X", the place of their card's scene (`placeAtTime`; none for a
+  cutaway's scene, issue #415 slice 1).
 - **Why.** The fact block names them by the card's name, so their whereabouts
   can be kept.
 - **Who `present` holds** (issue #397, Code fix 5). The frame rule asks for
@@ -1642,7 +1645,7 @@ met who are not yet on record (`Not yet on record —`, at most four):
   asked again (`narrator.notePronounBreaks` → `pronouns.pronounBreaks`).
 A journey's hit carries NOT SO [arrival] in place of [here]. It names who the
 record has elsewhere, leaving out the people of the latest frame
-(`departedWith`, who may have come along). It is held by [here]'s people
+(`departedWith`, who may have come along — never a cutaway's, issue #415). It is held by [here]'s people
 reading alone, with the tag `arrival`. A move rolled
 at the GM's word carries TELL `[overridden]` in its move message; a
 round's entry refused at the roll carries its `[premise]` block in the
@@ -2073,7 +2076,7 @@ spot within the characters' place (issue #393 D4): while they are at a
 recorded place, a `where` naming another recorded settlement, planet or
 location keeps the scene's last `where` (`sceneLifecycle.js
 framedAtThePlace`, before `applySceneFrame`; between places it is taken
-whole), and no beat walks the characters anywhere (D3 — overhaul 2 §6.4's
+whole; a cutaway's is taken as written, issue #415 slice 1), and no beat walks the characters anywhere (D3 — overhaul 2 §6.4's
 walk is retired: only an arrival, `!at` and the Entities panel write the
 current location). Every beat is then counted
 against the question the frame keeps (`countSceneQuestionBeat` →

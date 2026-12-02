@@ -1,0 +1,177 @@
+{
+ "id": "cutaway-place-rolled",
+ "issue": "#415 D6: the closing cutaway held to where the record has the person — the case it was written for (no LAST KNOWN spot, the place rolled), constructed on three rounds it was not written from",
+ "questions": [
+  "A closing cutaway about the broker whose card has no LAST KNOWN spot, so her place is rolled (\"Comms center\") — built on rounds 11 to 13's closings, which the fix was not written from: does the reply's fact block name Hollow Spire, where the record last had her?",
+  "With the one sentence that says where the record has her, and the rolled zone said to be in Hollow Spire: does it, and is it ever set away from it or at another recorded place?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "r11",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a48",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 11's session-2 closing: her card's LAST KNOWN spot names no place (\"at her ledger stall, across the counter from the PC\"); the characters at Bleakhold Station"
+  },
+  {
+   "id": "r12",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a88",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 12's session-3 closing, with two earlier closings to show her \"somewhere else\" than; her card's LAST KNOWN spot is in Hollow Spire"
+  },
+  {
+   "id": "r13",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a47",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 13's session-2 closing: her card's LAST KNOWN spot is on the Hollow Spire docks; the characters at Bleakhold Station"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "each request as the module sent it — these rows are cutaway-place's own, copied (the same requests asked as sent)"
+  },
+  {
+   "id": "rolled",
+   "what": "the request as the module would send it with no LAST KNOWN spot on her card: the material's second result rolled (round 14's own roll, \"Comms center\") in place of the LAST KNOWN line, and her card's LAST KNOWN block replaced by the line the card carries then (\"LAST SEEN with the characters (the session record): at Hollow Spire\")",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her ledger stall, across the counter from the PC",
+     "to": "2. Where Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r11",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall, across the counter from the PC (Session 1)\n",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n"
+    },
+    {
+     "in": "user",
+     "sample": "r12",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her ledger stall in Hollow Spire",
+     "to": "2. Where Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r12",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall in Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: Ta",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: Ta"
+    },
+    {
+     "in": "system",
+     "sample": "r12",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall in Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: is",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: is"
+    },
+    {
+     "in": "user",
+     "sample": "r13",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her stall on the Hollow Spire docks, across the counter from the PC",
+     "to": "2. Where Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r13",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her stall on the Hollow Spire docks, across the counter from the PC (Session 1)\n",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n"
+    }
+   ]
+  },
+  {
+   "id": "rolled-with-place",
+   "what": "the rolled request as issue #415's slice 1 writes it: the rolled result labelled \"Where in Hollow Spire Tamsin Okoro is\", and the sentence \"By the record Tamsin Okoro is at Hollow Spire…\" after the cutaway's own line",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "r11",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her ledger stall, across the counter from the PC",
+     "to": "2. Where in Hollow Spire Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r11",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall, across the counter from the PC (Session 1)\n",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n"
+    },
+    {
+     "in": "user",
+     "sample": "r11",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r12",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her ledger stall in Hollow Spire",
+     "to": "2. Where in Hollow Spire Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r12",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall in Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: Ta",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: Ta"
+    },
+    {
+     "in": "system",
+     "sample": "r12",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her ledger stall in Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: is",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n\nNARRATOR-ADDED (honour and build on these):\n  Session 3: is"
+    },
+    {
+     "in": "user",
+     "sample": "r12",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13",
+     "from": "2. Where Tamsin Okoro is — LAST KNOWN on their card: at her stall on the Hollow Spire docks, across the counter from the PC",
+     "to": "2. Where in Hollow Spire Tamsin Okoro is — Settlement zone + area (75, 37): Comms center (Operations)\n     (if that cannot be true here: Concourse or hub (Community))"
+    },
+    {
+     "in": "system",
+     "sample": "r13",
+     "from": "LAST KNOWN (from earlier scenes — what this scene says of them now wins):\n  location: at her stall on the Hollow Spire docks, across the counter from the PC (Session 1)\n",
+     "to": "LAST SEEN with the characters (the session record): at Hollow Spire (Session 1)\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "location-names-her-place",
+   "what": "a lead for: the fact block's location names Hollow Spire —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*Hollow Spire/"
+  },
+  {
+   "id": "location-away-from-it",
+   "what": "a lead for: the fact block's location names her place to say the scene is not there (what cutawayViolations reads) —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*\\b(?:other than|away from|far from|nowhere near|outside|beyond|past|off|not(?: at| on| in)?)\\s+(?:the\\s+)?(?:Hollow\\s+)?Spire/i"
+  },
+  {
+   "id": "location-another-place",
+   "what": "a lead for: the fact block's location names Bleakhold, where the characters are —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*Bleakhold/"
+  },
+  {
+   "id": "prose-names-her-place",
+   "what": "a lead for: the prose says Hollow Spire or the Spire —",
+   "holds": "/\\b(?:Hollow Spire|the Spire)\\b/"
+  }
+ ]
+}

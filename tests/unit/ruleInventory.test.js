@@ -43,10 +43,11 @@ describe('every kind of line has a row, and the row agrees with the code', () =>
     const coded = Object.keys(OBLIGATION_KINDS).filter(k => ['certain', 'floor'].includes(checkClassOf(k)));
     expect(rows.filter(r => r.disposition === 'check').map(r => r.kind).sort()).toEqual(coded.sort());
     for (const k of coded) expect(!!(CERTAIN_CHECKS[k] || FLOOR_CHECKS[k]), `[${k}] has its check`).toBe(true);
-    // Seventeen: [unsaid] left the judge for a check in code with this inventory, and
-    // [answered] arrived with its check (slice 6: the one an oracle's YES put where the line goes).
-    expect(coded).toHaveLength(17);
-    expect(coded).toEqual(expect.arrayContaining(['unsaid', 'answered']));
+    // Eighteen: [unsaid] left the judge for a check in code with this inventory,
+    // [answered] arrived with its check (slice 6: the one an oracle's YES put where the line goes),
+    // and [cutaway] with its (issue #415, slice 1: a closing cutaway set where the record has its person).
+    expect(coded).toHaveLength(18);
+    expect(coded).toEqual(expect.arrayContaining(['unsaid', 'answered', 'cutaway']));
   });
 
   it('a kind held by another names a kind whose check is in code', () => {

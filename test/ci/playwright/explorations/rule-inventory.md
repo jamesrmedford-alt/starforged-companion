@@ -3,7 +3,7 @@
 Made by `node test/ci/playwright/rule-inventory.mjs --write` from the code, the kept long hauls and the reviews' labels; do not edit it.
 What a reader decided for the kinds no code reads is `test/ci/playwright/rules/inventory.json` (issue #410, change 1).
 
-34 kinds of line. A check in code reads 17. Of the other 17: 1 is read by another kind's check, 10 are the only place their request says a fact, 0 say again what the request says elsewhere, 3 are kept on a measure, and 3 were sent in no kept run. 4 more were cut on a measure and are listed below.
+35 kinds of line. A check in code reads 18. Of the other 17: 1 is read by another kind's check, 10 are the only place their request says a fact, 0 say again what the request says elsewhere, 3 are kept on a measure, and 3 were sent in no kept run. 4 more were cut on a measure and are listed below.
 
 - **check** — A check in code reads the reply and asks again, or logs (class certain or floor).
 - **held-by** — No check of its own; what it tells is read by another kind's check (`by`).
@@ -67,6 +67,7 @@ Each was asked live, fifteen times an arm on at least three kept requests, with 
 | [here] | certain | code: asks again | 319 (7) | 0 |
 | [answered] | certain | code: asks again | 10 (1) | 0 |
 | [person] | certain | code: asks again | 347 (7) | 0 |
+| [cutaway] | certain | code: asks again | 0 (0) | 0 |
 | [material] | certain | code: asks again | 8 (6) | 0 |
 
 ## Sent, run by run
@@ -106,6 +107,7 @@ Each was asked live, fifteen times an arm on at least three kept requests, with 
 | [answered] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
 | [made] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | [person] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 57 | 58 | 45 | 45 | 44 | 48 | 50 |
+| [cutaway] | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | [material] | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 1 | 0 | 0 | 1 | 3 | 0 |
 
 A run before 20261125-164201 sent its lines without a kind's tag, so its row of noughts says nothing. "Breaches labelled" counts the reviews' labels

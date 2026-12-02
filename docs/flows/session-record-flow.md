@@ -188,7 +188,12 @@ telling still does.
 4. *Cutaways* — a closing vignette (`vignette_close`) and Begin's Spotlight
    Vignette (`vignette_spotlight`, issue #381 slice 3) are `cutaway` beats: told
    out of the characters' sight, never what they did (`read.js` `CUTAWAY_MODES`;
-   the recap's facts leave them out).
+   the recap's facts leave them out). Their scenes (cause `cutaway`) are no
+   one's whereabouts: `whereabouts.js` `lastSeenWith`, `departedWith` and
+   `placeAtTime` pass over them (issue #415, slice 1 — CUTAWAY-FILES-LAST-SEEN:
+   a cutaway's scene is filed with the characters' place and the cutaway's own
+   people, so a closing that showed the broker alone moved her LAST SEEN to
+   where the characters were).
 
 `hash` is FNV-1a over the corrected read: any correction changes it.
 

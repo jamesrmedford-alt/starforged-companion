@@ -749,7 +749,9 @@ kept the ship at her berth in 45 of 45 replies with it and without, and
 THE SCENE's Ship line says where she is. No line walks the characters to
 another place (issue #393 D3), and the frame's `where` is a spot within
 their place: one naming another recorded place keeps the scene's last
-`where` (D4, `sceneLifecycle.js framedAtThePlace`). A journey that leaves —
+`where` (D4, `sceneLifecycle.js framedAtThePlace`; a cutaway's frame is
+taken as written, and no reader of who was where reads a cutaway's scene —
+issue #415 slice 1). A journey that leaves —
 an expedition for another place, a Set a Course that misses — sets out: no
 current location, "between places, on the expedition …" in THE SCENE, until
 an arrival, which turns the scene as a place. Names the table changed are

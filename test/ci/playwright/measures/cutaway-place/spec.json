@@ -1,0 +1,106 @@
+{
+ "id": "cutaway-place",
+ "issue": "#415 D6 (CUTAWAY-FILES-LAST-SEEN's other half): a closing cutaway shows a person at the recorded place the record has them at",
+ "questions": [
+  "A closing cutaway about the broker, whose last recorded place is Hollow Spire while the characters are at Bleakhold Station: as sent, where does the reply's fact block set the scene — at Hollow Spire, at no named place, or away from it?",
+  "With the one sentence that says where the record has her (and, where her place was rolled, the zone said to be in Hollow Spire): does the fact block's location name Hollow Spire, and is it ever set away from it or at another recorded place?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "lh14",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a45",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 14's session-2 closing, the one this was written from: no LAST KNOWN spot on the broker's card, so her place was rolled (\"Comms center\") and no settlement named; the record's last place for her Hollow Spire, the characters at Bleakhold Station"
+  },
+  {
+   "id": "r11",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a48",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 11's session-2 closing: her card's LAST KNOWN spot names no place (\"at her ledger stall, across the counter from the PC\"); the characters at Bleakhold Station"
+  },
+  {
+   "id": "r12",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a88",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 12's session-3 closing, with two earlier closings to show her \"somewhere else\" than; her card's LAST KNOWN spot is in Hollow Spire"
+  },
+  {
+   "id": "r13",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a47",
+   "kind": "callNarratorAPI>narrateSessionVignette",
+   "why": "round 13's session-2 closing: her card's LAST KNOWN spot is on the Hollow Spire docks; the characters at Bleakhold Station"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "each request as the module sent it"
+  },
+  {
+   "id": "with-place",
+   "what": "the closing's request as issue #415's slice 1 writes it: the sentence \"By the record <name> is at Hollow Spire: the cutaway is there…\" after the cutaway's own line, and — where her place was rolled (lh14) — the material's second result labelled \"Where in Hollow Spire <name> is\"",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "lh14",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    },
+    {
+     "in": "user",
+     "sample": "lh14",
+     "from": "2. Where Tamsin Okoro is — Settlement zone + area",
+     "to": "2. Where in Hollow Spire Tamsin Okoro is — Settlement zone + area"
+    },
+    {
+     "in": "user",
+     "sample": "r11",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r12",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    },
+    {
+     "in": "user",
+     "sample": "r13",
+     "from": "Tamsin Okoro is not with them, and does not know what they are doing now.\n",
+     "to": "Tamsin Okoro is not with them, and does not know what they are doing now.\nBy the record Tamsin Okoro is at Hollow Spire: the cutaway is there, at a spot within Hollow Spire — never at another place, and the fact block's \"location\" names Hollow Spire.\n"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "location-names-her-place",
+   "what": "a lead for: the fact block's location names Hollow Spire —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*Hollow Spire/"
+  },
+  {
+   "id": "location-away-from-it",
+   "what": "a lead for: the fact block's location names her place to say the scene is not there (what cutawayViolations reads) —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*\\b(?:other than|away from|far from|nowhere near|outside|beyond|past|off|not(?: at| on| in)?)\\s+(?:the\\s+)?(?:Hollow\\s+)?Spire/i"
+  },
+  {
+   "id": "location-another-place",
+   "what": "a lead for: the fact block's location names Bleakhold, where the characters are —",
+   "in": "block",
+   "holds": "/\"location\"\\s*:\\s*\"[^\"]*Bleakhold/"
+  },
+  {
+   "id": "prose-names-her-place",
+   "what": "a lead for: the prose says Hollow Spire or the Spire —",
+   "holds": "/\\b(?:Hollow Spire|the Spire)\\b/"
+  }
+ ]
+}

@@ -75,6 +75,10 @@
  *                present and its prose never put them at another place
  *                (CHARACTERS-MOVED-BY-THE-NARRATION, round 7; whereabouts.js
  *                hereOf; held by checks.js hereViolations)
+ *   [cutaway]    a closing cutaway's person is shown at the recorded
+ *                place the record has them at (issue #415, D6; whereabouts.js
+ *                cutawayPlaceOf; held by checks.js cutawayViolations — its
+ *                words are the closing's own request's, cutawayPlaceLine)
  *
  * The table's cards a result's obligations read (unansweredCardsFor — moved
  * here from resultUpgrade.js withUnansweredCards): the outcome's choice card
@@ -786,6 +790,17 @@ export const OBLIGATION_KINDS = Object.freeze({
     text: ({ names = [] } = {}) => `The player's character is "you", for the whole narration: never ${names.length ? names.map(n => `"${n}"`).join(" or ") : "their name"} `
       + "outside quoted speech, and never \"she\" or \"he\" for them.",
   }),
+  // Where a closing cutaway's person is, by the record (issue #415, D6 —
+  // CUTAWAY-FILES-LAST-SEEN's other half). With no LAST KNOWN spot on their
+  // card the closing rolled a settlement zone and named no settlement: long
+  // haul 14's a45 set the broker in "a comms center", and round 6's a96 "on a
+  // station other than Hollow Spire", where the record had her. Its words are
+  // in the closing's own request (endSessionVignette.js); the fact block's
+  // "location" is read against the place (checks.js cutawayViolations).
+  cutaway: Object.freeze({
+    list: "NOT SO", check: "certain",
+    text: ({ name = "", place = "" } = {}) => cutawayPlaceLine(name, place),
+  }),
   // A set-piece's MATERIAL rule, held by its certain check (checks.js
   // materialViolations; issue #388 #11). Its words ride on the line.
   material: Object.freeze({
@@ -794,6 +809,21 @@ export const OBLIGATION_KINDS = Object.freeze({
       "not as a name, not as a label, not its words together. Write what it means here, in words of your own.",
   }),
 });
+
+/**
+ * What a closing cutaway is told of where its person is (issue #415, D6): the
+ * one sentence, in the closing's request (endSessionVignette.js
+ * buildEndSessionVignetteUserMessage) and as the [cutaway] line its reply is
+ * held to. Pure.
+ *
+ * @param {string} name — the person the cutaway shows
+ * @param {string} place — the recorded place the record has them at
+ * @returns {string}
+ */
+export function cutawayPlaceLine(name, place) {
+  return `By the record ${name} is at ${place}: the cutaway is there, at a spot within ${place} — never at another place, `
+    + `and the fact block's "location" names ${place}.`;
+}
 
 /** Names as a list: "A", "A and B", "A, B and C". */
 const namesList = (xs) => {
@@ -1230,7 +1260,7 @@ function journeyUnasked(resolution, said, madeLine) {
  */
 export function obligationsFor({ mode, resolution = null, refusal = null, offer = null, note = null,
   situation = null, line: said = "", cast = [], speaker = null, chosenSince = [], material = null, person = null, madeLine = false,
-  dice = [], whereabouts = null, here = null, quotes = [] } = {}) {
+  dice = [], whereabouts = null, here = null, quotes = [], cutaway = null } = {}) {
   const out = [];
   // The lines of speech the session's narrations already gave ([quote]).
   const repeated = () => (Array.isArray(quotes) && quotes.length ? [{ ...line("quote"), quotes: [...quotes] }] : []);
@@ -1345,6 +1375,11 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
         onRecord: Array.isArray(material.onRecord) ? material.onRecord : [] });
     }
     out.push(...you());
+    // A closing cutaway's person, at the place the record has them (issue #415, D6).
+    if (cutaway && typeof cutaway === "object" && cutaway.name && cutaway.place) {
+      out.push({ ...line("cutaway", cutaway), name: cutaway.name, place: cutaway.place,
+        places: Array.isArray(cutaway.places) ? cutaway.places : [] });
+    }
     // A session's opening, closing and spotlight too (issue #397, Code fix 4:
     // round 1's a15 opening said "because Wits 3 is a lot of thinking").
     out.push(line("apparatus", {}));

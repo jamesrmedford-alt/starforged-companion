@@ -43,6 +43,7 @@
     "whereabouts":  { "disposition": "held-by", "by": "here", "seen": "5 breaches labelled (rounds 6 to 9: the characters walked to another settlement; a connection present at the wrong station). [here]'s check reads all three ways it was broken: the fact block's location, its present, and the prose taking \"you\" there.", "next": "D2's measure for the line itself: it says again what [here] says, with who is elsewhere. Cut it, or fold the people into [here]'s line, if the fault rate does not move." },
     "arrival":      { "disposition": "check" },
     "here":         { "disposition": "check" },
+    "cutaway":      { "disposition": "check" },
     "person":       { "disposition": "check" },
     "material":     { "disposition": "check" }
   },

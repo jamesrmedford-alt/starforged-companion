@@ -90,10 +90,22 @@ function placeSaidIn(text, name) {
 }
 
 /**
+ * Whether a scene of the record is a cutaway's: a closing vignette's or
+ * Begin's spotlight (narrator.js narrateSessionVignette starts it with cause
+ * `cutaway`). It is told out of the characters' sight, somewhere they are
+ * not, and the record files it with the place they were at — so its frame is
+ * no one's whereabouts (issue #415, CUTAWAY-FILES-LAST-SEEN: long haul 14's
+ * closing cutaway showed the broker alone in "a comms center", and her card
+ * read "LAST SEEN with the characters: at Bleakhold Station" from then on).
+ */
+const cutawayScene = (sc) => sc?.cause === 'cutaway';
+
+/**
  * The scene the record last had a person in with the characters (D5): the
- * latest scene of every session whose frames — its first and last, each
- * beat's — name them present. Its recorded place, or null for a scene begun
- * between places. Pure over a read record (record/read.js readRecord).
+ * latest played scene of every session whose frames — its first and last,
+ * each beat's — name them present; never a cutaway's (cutawayScene). Its
+ * recorded place, or null for a scene begun between places. Pure over a read
+ * record (record/read.js readRecord).
  *
  * @param {Object} read — readRecord({ session: 'campaign' })
  * @param {string} name
@@ -110,6 +122,7 @@ export function lastSeenWith(read, name, { exact = false } = {}) {
     const beats = Array.isArray(session?.beats) ? session.beats.filter(b => !b?.removed) : [];
     for (let i = scenes.length - 1; i >= 0; i--) {
       const sc = scenes[i];
+      if (cutawayScene(sc)) continue;
       const frames = [sc?.last, ...beats.filter(b => (b.scene ?? null) === (sc?.sceneId ?? null)).map(b => b.where).reverse(), sc?.where];
       if (!frames.some(present)) continue;
       const place = sc?.place?.id ? { id: sc.place.id, type: sc.place.type ?? null, name: clean(sc.place.name) } : null;
@@ -249,8 +262,8 @@ export function pendingPeopleOf(campaignState, { entities = null, messages = und
 /**
  * Who was with the characters when they set out on a journey (PEOPLE-WAITING-
  * AT-THE-ARRIVAL — the first-session re-records' dockmaster waiting at both
- * ends of both journeys): the present of the record's latest frame, the
- * scene they left. Read at the arrival's narration, before its own frame. Each
+ * ends of both journeys): the present of the record's latest played frame,
+ * the scene they left. Read at the arrival's narration, before its own frame. Each
  * may have come along; no one else can be at the destination as they arrive.
  * Pure.
  *
@@ -265,6 +278,8 @@ export function departedWith(read) {
     const beats = Array.isArray(session?.beats) ? session.beats.filter(b => !b?.removed) : [];
     for (let i = scenes.length - 1; i >= 0; i--) {
       const sc = scenes[i];
+      // A cutaway's people were never with the characters (cutawayScene).
+      if (cutawayScene(sc)) continue;
       const frames = [sc?.last, ...beats.filter(b => (b.scene ?? null) === (sc?.sceneId ?? null)).map(b => b.where).reverse(), sc?.where];
       const frame = frames.find(f => Array.isArray(f?.present));
       if (frame) return frame.present.filter(p => typeof p === 'string' && p.trim());
@@ -277,7 +292,10 @@ export function departedWith(read) {
  * The place of the scene the record had under way at a moment — the scene
  * begun at or before it and not ended before it, in any session — for where
  * a person not yet on record came into the story (their draft card's time).
- * Null between places, before any scene, or with no record. Pure.
+ * Null between places, before any scene, with no record, or when that scene
+ * is a cutaway's: it is filed with the place the characters were at, and its
+ * people were somewhere else (cutawayScene — long haul 14 told the opening
+ * cutaway's quartermaster "came into the story at Hollow Spire"). Pure.
  *
  * @param {Object|null} read — readRecord({ session: 'campaign' })
  * @param {number|null} at
@@ -292,7 +310,7 @@ export function placeAtTime(read, at) {
       if (Number(sc?.startedAt) <= t && (sc.endedAt == null || t <= Number(sc.endedAt))) found = sc;
     }
   }
-  return clean(found?.place?.name) || null;
+  return cutawayScene(found) ? null : (clean(found?.place?.name) || null);
 }
 
 /**
@@ -367,6 +385,65 @@ function placeCore(name) {
 }
 
 /**
+ * The recorded places other than one — the settlements and planets, never a
+ * spot within it ("Hollow Spire docks" for Hollow Spire). Pure.
+ *
+ * @param {Object[]} entities — collectAllEntities
+ * @param {string|null} id — the place's id
+ * @param {string|null} name — its name (null between places: every recorded place is another)
+ * @returns {Array<{ id: string, name: string }>}
+ */
+function placesApartFrom(entities, id, name) {
+  const own = name ? placeCore(name) : '';
+  const within = (n) => {
+    if (!own) return false;
+    const core = placeCore(n);
+    return !!core && (own.includes(core) || core.includes(own));
+  };
+  const places = [];
+  for (const e of entities) {
+    const n = clean(e?.name);
+    if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === id || !n || within(n)) continue;
+    if (!places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name: n });
+  }
+  return places;
+}
+
+/**
+ * Where a closing cutaway shows a person on record (issue #415, D6): the
+ * recorded place the record has them at — their own LAST KNOWN location,
+ * else where it last had them with the characters (whereaboutsOf) — and the
+ * recorded places that are not it, for the reply's check (checks.js
+ * cutawayViolations). With no LAST KNOWN spot the closing rolled a settlement
+ * zone and said nothing of which settlement: long haul 14's a45 set the
+ * broker in "a comms center", and an earlier round's a96 "on a station other
+ * than Hollow Spire". Null for a name no person on record goes by (a threat,
+ * a faction, a draft) and for a person the record has at no recorded place.
+ * Never throws.
+ *
+ * @param {string} name — the cutaway's subject
+ * @param {Object} campaignState
+ * @param {{ read?: Object|null }} [opts] — the campaign's record (default: read here)
+ * @returns {{ name: string, place: string, placeId: string, places: Array<{ id: string, name: string }> }|null}
+ */
+export function cutawayPlaceOf(name, campaignState, { read = undefined } = {}) {
+  try {
+    const who = lower(name);
+    if (!who || !campaignState) return null;
+    const entities = collectAllEntities(campaignState);
+    const person = entities.find(e => PEOPLE_TYPES.has(e?.entityType) && lower(e.name) === who);
+    if (!person) return null;
+    const record = read === undefined ? readRecord({ session: 'campaign' }) : read;
+    const w = whereaboutsOf({ name: clean(person.name), entityId: idOf(person) }, { campaignState, read: record });
+    if (!w?.placeId || !w.placeName) return null;
+    return { name: clean(person.name), place: w.placeName, placeId: w.placeId, places: placesApartFrom(entities, w.placeId, w.placeName) };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: where the record has ${name ?? 'the cutaway\'s person'} was not read — the cutaway is not held to it:`, err?.message ?? err);
+    return null;
+  }
+}
+
+/**
  * Where the record has the characters, for a beat of play's certain [here]
  * (CHARACTERS-MOVED-BY-THE-NARRATION, the seventh live round): their place
  * (`currentLocationId`), or the expedition they are on between places; every
@@ -394,18 +471,7 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
     const here = hereId ? clean(entities.find(e => idOf(e) === hereId)?.name) || null : null;
     const way = here ? null : (clean(underway) || null);
     if (!here && !way) return null;
-    const hereCore = here ? placeCore(here) : '';
-    const within = (name) => {
-      if (!hereCore) return false;
-      const core = placeCore(name);
-      return !!core && (hereCore.includes(core) || core.includes(hereCore));
-    };
-    const places = [];
-    for (const e of entities) {
-      const name = clean(e?.name);
-      if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === hereId || !name || within(name)) continue;
-      if (!places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name });
-    }
+    const places = placesApartFrom(entities, hereId, here);
     const people = [];
     // The roster's people, and those not yet on record (whole names only).
     const named = [

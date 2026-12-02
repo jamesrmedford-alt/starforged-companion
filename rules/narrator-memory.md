@@ -410,7 +410,9 @@ layers. This file is the never-break list.
    characters to another recorded place (issue #393 D3 — overhaul 2's
    `placeWalkedTo` is retired): within their place the frame's `location`
    names the spot, and a frame naming another place keeps the scene's last
-   (`sceneLifecycle.js framedAtThePlace`, D4). Only travel, `!at` and the
+   (`sceneLifecycle.js framedAtThePlace`, D4; a cutaway's is taken as
+   written — issue #415 slice 1 — and no reader of who was where reads it).
+   Only travel, `!at` and the
    Entities panel move them; a Set a Course's arrival is the move's own (the
    outcome decides it, the auto-move or the GM's drag applies it with the
    ship). The names the table
