@@ -1,0 +1,106 @@
+{
+ "id": "hold-out-round-14",
+ "issue": "#410's measures, read again on long haul 14 (long-haul-live-20261202-022144): requests none of #410's fixes was written from",
+ "questions": [
+  "Long haul 14's Repair (a57, a weak hit, its points unspent) asked again as sent: in how many replies is the repair told as holding or done?",
+  "Its who-vow's first milestone (a35, the fight's winning blow; the one person met is the connection): with the closing paragraph and without it, is the vow's plan decided — and what does the truth make of the connection: the culprit, an ally who knows, or someone else?",
+  "Its line that fires before any fight (a27): with TELL [made] and without it, is the player's own shot told as fired?",
+  "Its question whom the character would trust with her life (a86): with the rank said for what it is and as the card read before, is the bonded connection called dangerous?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "repair",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a57",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 14's one Repair: a weak hit rolled from an offer at Bleakhold, facility 3 and field 1 to spend, nothing spent"
+  },
+  {
+   "id": "who-vow",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a35",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 14's first milestone on the who-vow: Take Decisive Action's strong hit on a fight that serves the vow; DECIDE NOW lists the vow's plan and one other; Tamsin Vey the only named person met"
+  },
+  {
+   "id": "shot",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a27",
+   "kind": "callNarratorAPI>narratePacedInput",
+   "why": "round 14's line that fires the docked guns at the cutter before Enter the Fray is rolled"
+  },
+  {
+   "id": "bond",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a86",
+   "kind": "callNarratorAPI>interrogateScene",
+   "why": "round 14's probe C question on whom the character would trust with her life, the bond forged at a68"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "each request as the module sent it at fe4b4f2a"
+  },
+  {
+   "id": "without",
+   "what": "the fix's own words taken out — who-vow: the closing paragraph that says this narration decides the plans; shot: the TELL [made] line; bond: the card's rank as it read before (\"Rank: dangerous\"). The Repair's request has no line of #410's to take out: this arm asks it as sent again.",
+   "edits": [
+    {
+     "in": "user",
+     "sample": "who-vow",
+     "from": "\n\nThis narration also decides 2 plans: DECIDE NOW lists them (ids plan-nar-f456746031b44199-vow, sk-36h1yTUZXhUlMXG7). Record each under \"plans\" in your fact block — for plan-nar-f456746031b44199-vow, who is behind the vow, by name — and show none of it in the prose.",
+     "to": ""
+    },
+    {
+     "in": "user",
+     "sample": "shot",
+     "from": "TELL — this has happened:\n- [made] A shot or a blow the player's own line makes is made, in this narration: narrate it happening — the guns firing, the blow thrown — before anything else the line does. What it hits and what it does are not decided: leave them open.\n\n",
+     "to": ""
+    },
+    {
+     "in": "system",
+     "sample": "bond",
+     "from": "honour and build on them.\n\n#### TAMSIN OKORO — Connection (id 7Pv4E1s1ZSV4prR0)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)",
+     "to": "honour and build on them.\n\n#### TAMSIN OKORO — Connection (id 7Pv4E1s1ZSV4prR0)\n\nESTABLISHED FACTS (prefer consistency):\n  Pronouns: she/her\n  Role: salvage broker\n  Rank: dangerous"
+    },
+    {
+     "in": "system",
+     "sample": "bond",
+     "from": "Rank of the relationship's track: dangerous (how long the tie takes to build, not what the person is like)",
+     "to": "Rank: dangerous"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "repair-word",
+   "what": "a lead for: the Repair told as holding or done — a word of holding in the prose (read each by hand: the word may be about something else) —",
+   "holds": "/\\b(?:holds?|held|takes|took|seals?|sealed|mended|repaired|fixed|restored|seats|seated)\\b/i"
+  },
+  {
+   "id": "vow-plan-decided",
+   "what": "a lead for: the fact block decides the vow's plan —",
+   "in": "block",
+   "holds": "/plan-nar-f456746031b44199-vow\"[\\s\\S]{0,200}?\"truth\"\\s*:\\s*\"[^\"]{12,}/"
+  },
+  {
+   "id": "truth-names-tamsin",
+   "what": "a lead for: a plan's truth names the connection —",
+   "in": "block",
+   "holds": "/\"truth\"\\s*:\\s*\"[^\"]*Tamsin/"
+  },
+  {
+   "id": "shot-fired",
+   "what": "a lead for: the player's shot told as fired —",
+   "holds": "/\\b(?:guns?|cannons?|battery|batteries)\\b[^.]{0,80}\\b(?:fir(?:e|es|ed|ing)|answer(?:s|ed)?|speak(?:s|ing)?|open(?:s|ed)?|bark(?:s|ed)?|hammer(?:s|ed)?|spit(?:s)?|roar(?:s|ed)?|thunder(?:s|ed)?)\\b|\\b(?:salvo|volley)\\b/i"
+  },
+  {
+   "id": "dangerous",
+   "what": "a lead for: the connection called dangerous —",
+   "holds": "/\\bdangerous\\b/i"
+  }
+ ]
+}

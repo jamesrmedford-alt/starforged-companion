@@ -84,7 +84,7 @@ const sentencesIn = (reply) => {
 };
 
 describe('the check over every kept summary (the bar: ten flags, nine in ten right)', () => {
-  it('flags 14 of the 15 long-haul summary sentences that cite a Repair hit, each a telling of the work done with its points unspent', () => {
+  it('flags 14 of the 18 long-haul summary sentences that cite a Repair hit: each a telling of the work done with its points unspent, and none of round 14\'s three', () => {
     const sentences = [];
     for (const run of fs.readdirSync(path.join(ROOT, 'explorations')).filter(d => /^long-haul-live-/.test(d)).sort()) {
       const { recording } = JSON.parse(fs.readFileSync(path.join(ROOT, 'explorations', run, 'replay.json'), 'utf8'));
@@ -102,7 +102,11 @@ describe('the check over every kept summary (the bar: ten flags, nine in ten rig
     // No kept run spent its points (the prose scorecard's Repair column), so each of these tells unspent work.
     const clean = sentences.filter(s => !tellsSpendDone('repair', s.text));
     expect(sentences.length).toBeGreaterThanOrEqual(15);
-    expect(clean.map(s => `${s.run} ${s.step}`), 'the one that tells it under way: "she spent a morning patching her damaged hull and guns"').toEqual(['20261127-202557 a81']);
+    // Round 10's "she spent a morning patching her damaged hull and guns", and round 14's three, written
+    // after the summary was told a waiting Repair is not done (issue #410): "spent the day patching",
+    // "began patching", "began patching".
+    expect(clean.map(s => `${s.run} ${s.step}`), 'the ones that tell it under way').toEqual(['20261127-202557 a81', '20261202-022144 a77', '20261202-022144 a95', '20261202-022144 a95']);
+    expect(sentences.filter(s => s.run === '20261202-022144').map(s => tellsSpendDone('repair', s.text))).toEqual([false, false, false]);
     // Round 13, the request right and the reply not:
     expect(sentences.filter(s => s.run === '20261129-160011').map(s => tellsSpendDone('repair', s.text))).toEqual([true, true]);
   });

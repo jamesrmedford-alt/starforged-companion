@@ -23,6 +23,7 @@ image returns.
 | 20261128-052235 | 4bcee5fc | 47 (0) | 0 | 19/47 | 0.54 (34/63) | 0/25 / 1/13 (a57) / 0/9 | 1 (a32) | 0/3 | 0/1 (a60: not told so; points spent: no) | 0 / 8 / 2 | 8 / 74 / 46 | 16255 | 17 / 0 / 1 / 0 (a21 F4-A) |
 | 20261128-234159 | 4d85017d | 44 (1) | 0 | 9/44 | 0.35 (12/34) | 0/24 / 0/13 / 0/11 | 0 | 0/3 | no Repair | 0 / 7 / 0 | 4 / 70 / 43 | 16130 | 18 / 0 / 0 / 0 |
 | 20261129-160011 | be3779b5 | 44 (4) | 0 | 23/44 | 0.38 (15/40) | 0/24 / 0/13 / 0/10 | 0 | 0/3 | 1/1 (a59: “takes”; points spent: no) | 3 / 8 / 0 | 3 / 70 / 42 | 16151 | 18 / 0 / 0 / 0 |
+| 20261202-022144 | fe4b4f2a | 50 (0) | 0 | 16/50 | 0.48 (29/60) | 0/29 / 0/13 / 0/11 | 1 (a93) | 0/3 | 1/1 (a57: “holds”; points spent: no) | 0 / 10 / 1 | 0 / 76 / 45 | 16602 | 18 / 0 / 0 / 0 |
 
 ## How to read a column
 
@@ -100,6 +101,11 @@ image returns.
 - a17: "Tamsin Vey's stall on the Hollow Spire docks", after a13: "Tamsin Vey's stall on the Hollow Spire docks"
 - a49: "clamp bay at Bleakhold Station, aboard the Kobayashi IV", after a45: "clamp bay at Bleakhold Station"
 - a92: "the clamp bay at Bleakhold Station, at the Kobayashi IV's berth", after a88: "the clamp bay at Bleakhold Station, at the Kobayashi IV's berth"
+
+**20261202-022144**
+- a17: "the ledger stall on the Hollow Spire docks", after a13: "the ledger stall on the Hollow Spire docks"
+- a47: "harbourmaster's window, docking ring, Bleakhold Station", after a43: "harbourmaster's window, docking ring"
+- a97: "Tamsin Okoro's stall on the dock at Bleakhold Station", after a93: "Tamsin Okoro's stall on the dock at Bleakhold Station"
 
 ## Each probe answer that is not the whole fact
 

@@ -167,6 +167,7 @@ describe('overhaul 2 §4.2 — TIME_SKIP: phrases, never a bare word', () => {
       'long-haul-live-20261128-052235: I rest aboard until the next morning.',
       'long-haul-live-20261128-234159: I rest aboard until the next morning.',
       'long-haul-live-20261129-160011: I rest aboard until the next morning.',
+      'long-haul-live-20261202-022144: I rest aboard until the next morning.',
     ]);
   });
 });

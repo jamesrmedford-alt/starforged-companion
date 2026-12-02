@@ -19,7 +19,9 @@
  * speaker's attribution as the person's (issue #404). Round 9's
  * survivor is not among them: its "it" was written of "the figure" and of
  * "the survivor's" eyes, never in a sentence the reading takes a set from; on
- * the record its fact block would now give, a85's "he" is flagged.
+ * the record its fact block would now give, a85's "he" is flagged. Round 14
+ * added a twelfth flag, wrong and open: a77's "his" is another man's, in a
+ * sentence that names the person only as an owner ("Tamsin's finger").
  */
 
 import { describe, it, expect } from 'vitest';
@@ -124,7 +126,7 @@ function measure() {
 }
 
 describe('the pronoun-change check, measured on the kept runs (issue #402, change 2)', () => {
-  it('flags eleven times over the thirteen kept long hauls, each a real change — round 11\'s a90 no longer (issue #404)', () => {
+  it('flags twelve times over the fourteen kept long hauls: eleven real changes, and round 14\'s a77, which is not one — round 11\'s a90 no longer (issue #404)', () => {
     expect(measure()).toEqual([
       // Round 6: the customs officer, "she" at a41 and a48 — right.
       '20261125-232143 a60 customs officer: she/her → he',
@@ -143,6 +145,10 @@ describe('the pronoun-change check, measured on the kept runs (issue #402, chang
       // stays quiet. 'When you come, bring the meal plain,' she adds" — the "she" is Tamsin's, on the comm.
       // The next sentence's speech attribution is not read as the clerk's: he kept silent, and Tamsin had
       // spoken (PRONOUN-CHECK-READS-INTO-THE-NEXT-SPEAKER). The clerk was he/him all run.
+      // Round 14's a77 — wrong, and open (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT): "The figure in boots
+      // does not leave. He watches Tamsin's finger on the entry, and his weight shifts toward the counter."
+      // The "his" is the figure's; Tamsin is named only as the finger's owner. The check is logged only.
+      '20261202-022144 a77 Tamsin Okoro: she/her → his',
     ]);
   });
 
