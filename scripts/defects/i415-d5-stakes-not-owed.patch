@@ -1,0 +1,18 @@
+Defect: issue #415 D5 (slice 4) undone where the narration is told — TELL [stakes] says "deliver the hit as stated" on a hit whose stakes only promise knowledge, as before the slice: long haul 14's a23 was told so, and its narration told neither who stripped the hauler nor what was knocking (measures/knowledge-stakes: 14 of 15 askings as sent).
+Tests: tests/unit/stakesPromiseKnowledge.test.js tests/unit/situationStakesPromiseKnowledge.test.js
+Catches: the words that ship are the words the measure asked
+Catches: its contract holds: the stakes are not filed as the dice's
+
+diff --git a/src/moves/contracts/obligations.js b/src/moves/contracts/obligations.js
+index c1df7acb..10d4824c 100644
+--- a/src/moves/contracts/obligations.js
++++ b/src/moves/contracts/obligations.js
+@@ -376,7 +376,7 @@ export const OBLIGATION_KINDS = Object.freeze({
+       const hit  = shown.some(s => s.kind === "hit");
+       const miss = shown.some(s => s.kind === "miss");
+       const priceChoice = resolution?.priceChoice ?? null;
+-      const knows = isHit(outcome) && hit ? stakesPromiseKnowledge(resolution?.stakes ?? null) : null;
++      const knows = null;
+       const asStated = knows ? "what it promises is learned in this beat" : "deliver the hit as stated";
+       const learned = knows ? ` This narration tells it outright: they learn ${knows} — said in the fiction, not hinted at, not left for later.` : "";
+       let deliver = "";

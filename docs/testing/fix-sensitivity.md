@@ -419,6 +419,17 @@ node scripts/fix-sensitivity.mjs d2e399bd \
   --inject scripts/defects/i415-d4-will-go-read-as-gone.patch \
   --inject scripts/defects/i415-d4-speech-read-as-going.patch \
   --inject scripts/defects/i415-d4-search-for-read-as-searching.patch --md details.md
+
+# issue #415 slice 4 — a hit's stakes that only promise knowledge are owed to the narration and not filed
+# (D5; under the revert three of stakesPromiseKnowledge.test.js's tests only fail to load, for the export the
+# fix added, so each part is also put back into HEAD as a defect; the last patch is the summary check's mend,
+# found by the slice's depth-2 run)
+node scripts/fix-sensitivity.mjs d79c58d2 \
+  --inject scripts/defects/i415-d5-knowledge-filed.patch \
+  --inject scripts/defects/i415-d5-stakes-not-owed.patch \
+  --inject scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch \
+  --inject scripts/defects/i415-d5-act-read-as-knowledge.patch \
+  --inject scripts/defects/i415-summary-not-so-read-as-done.patch --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1926,11 +1937,25 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | D4: going said aloud is not the line's going | `scripts/defects/i415-d4-speech-read-as-going.patch` | inject | 1 — the words read one by one |
 | D4: "search for" is looking for her, not searching her | `scripts/defects/i415-d4-search-for-read-as-searching.patch` | inject | 1 — the words read one by one |
 
+### Issue #415 — slice 4 (D5): a hit's stakes that only promise knowledge, owed and not filed
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| STAKES-HIT-FILED-UNTOLD (D5: a hit on stakes that only promise knowledge is owed to its narration, and not filed as what the dice decided) | d79c58d2 | revert | 4 — the knowledge hit decides nothing to file, and on the table files no truth of the dice (`rolledMoveResultBinds.test.js`, 2); S28's contract (`situationStakesPromiseKnowledge.test.js`); the owed words on each measured sample (`stakesPromiseKnowledge.test.js`). Three tests of `stakesPromiseKnowledge.test.js` only fail to load there, for the export the fix added (`stakesPromiseKnowledge`), so each part of the reader is also put back into HEAD as a defect |
+| REPAIR-TOLD-DONE-BY-THE-SUMMARY, its second false flag (a done-word said as not so; found by slice 4's depth-2 run) | d79c58d2 | revert | 2 — the words one by one, and every depth-2 run's summaries (`spendToldDone.test.js`) |
+| D5 undone where the record is filed (`decidedOfMove` files the knowledge hit in the stakes' words) | `scripts/defects/i415-d5-knowledge-filed.patch` | inject | 3 — the knowledge hit decided, and filed on the table (`rolledMoveResultBinds.test.js`, 2); S28's contract |
+| D5 undone where the narration is told (TELL [stakes] says "deliver the hit as stated") | `scripts/defects/i415-d5-stakes-not-owed.patch` | inject | 2 — S28's contract, and the owed words on each measured sample |
+| D5: a hit line that also promises something done is not knowledge alone | `scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch` | inject | 3 — round 8's a25 among the kept lines, the words one by one, and its line still filed (`rolledMoveResultBinds.test.js`) |
+| D5: knowledge promised after an act is not knowledge alone | `scripts/defects/i415-d5-act-read-as-knowledge.patch` | inject | 1 — the nine kept act-and-learn lines |
+| The summary check: a done-word said as not so is not done | `scripts/defects/i415-summary-not-so-read-as-done.patch` | inject | 2 — the words one by one, and every depth-2 run's summaries |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 slice 4 (d79c58d2):* under the revert, 2 new tests pass both ways. One is the setup, which reads every recording up to long haul 14 (281 distinct hit lines). The other holds situation S28's prose check, a rule in `situations/list.json` that the revert does not touch, to the 35 replies a reader read (`situationStakesPromiseKnowledge.test.js`): it tests the check, not the module, and passes either way by design.
 
 *Issue #415 slice 3 (d2e399bd):* under the revert, 4 new tests pass both ways. One is the setup, which reads the kept runs (fifteen long hauls, round 14's ten beats as the review listed them, the six lines that went to the cutter). One is named `control: …`: with no YES on the record, the line that goes aboard is told nothing. Two keep the case that must keep working, which the old reading also owed, since a line that goes to her names her: the line that goes aboard is owed the answer, in her name now (the variant's and round 12's a63, `answeredOwedWhereTheLineGoes.test.js`), and going to her by her name now or by what the correction says she is owes the same answer and nothing else (`lineCannotOverruleTheDice.test.js`).
 
@@ -21598,3 +21623,92 @@ Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
 | Fails with the defect | First failure line |
 | --- | --- |
 | tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I'll go aboard the Cinder Wren tomorrow: expected true to be false // Object.is equality |
+
+### d79c58d2 — fix: a hit's stakes that only promise knowledge are owed to the narration, not filed (issue #415, slice 4)
+
+Test files: `tests/unit/rolledMoveResultBinds.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`, `tests/unit/spendToldDone.test.js`, `tests/unit/stakesPromiseKnowledge.test.js`. Source restored: 5 file(s).
+
+- With the fix: 40 passed, 0 failed.
+- Without it: 9 failed (8 new; 3 only for a missing export); 31 still pass (2 new).
+- Verdict: **sensitive** — 6 assertion(s) fail without the fix; 2 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [ Array(1) ] to deeply equal [] |
+| (new) tests/unit/rolledMoveResultBinds.test.js › on the table: a narration files what its dice decided (narrator.js moveDiceFacts) a hit on stakes that only promise knowledge files no truth of the dice; the narration's own facts are filed as its own (issue #415, D5) | AssertionError: expected [ { id: 'tr-48b29fd5', …(17) } ] to deeply equal [] |
+| (new) tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.record.unfiled — stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (de |
+| (new) tests/unit/spendToldDone.test.js › the words that tell a Repair done a word said as not so is the work not done (the depth-2 run of 2026-12-03) | AssertionError: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.: |
+| tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | AssertionError: situations-live-20261203-054107 #4: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the fifteen kept lines that open "You learn": fourteen promise only knowledge, in their own words | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) every other kept hit line promises more than knowledge, or knowledge after an act: null | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) "You find out" is the same promise; a part after the first that leads with something done is not | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the words that ship are the words the measure asked (measures/knowledge-stakes): the [stakes] line on each sample's hit | AssertionError: r14-a23: expected 'The player saw these before rolling:\…' to contain 'This is a weak hit: what it promises …' |
+
+- New test passing with and without the fix (a control?): tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) its prose check reads the replies a reader read as the reader did: the measure's 30 of a23, and depth 2's first five on this request
+- New test passing with and without the fix (a control?): tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) reads the kept runs (setup): every recording up to long haul 14, and 281 distinct hit lines
+
+### `scripts/defects/i415-d5-knowledge-filed.patch` — issue #415 D5 (slice 4) undone where the record is filed — decidedOfMove files a hit on stakes that only promise knowledge in the stakes' own words, as before the slice: long haul 14 filed a23's "You learn who stripped the hauler and what is knocking inside" as what the dice decided, and the narration told neither.
+
+Test files: `tests/unit/rolledMoveResultBinds.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`.
+
+- On HEAD: 21 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 18 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [ Array(1) ] to deeply equal [] |
+| tests/unit/rolledMoveResultBinds.test.js › on the table: a narration files what its dice decided (narrator.js moveDiceFacts) a hit on stakes that only promise knowledge files no truth of the dice; the narration's own facts are filed as its own (issue #415, D5) | AssertionError: expected [ { id: 'tr-386276b7', …(17) } ] to deeply equal [] |
+| tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.record.unfiled — stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (de |
+
+### `scripts/defects/i415-d5-stakes-not-owed.patch` — issue #415 D5 (slice 4) undone where the narration is told — TELL [stakes] says "deliver the hit as stated" on a hit whose stakes only promise knowledge, as before the slice: long haul 14's a23 was told so, and its narration told neither who stripped the hauler nor what was knocking (measures/knowledge-stakes: 14 of 15 askings as sent).
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`.
+
+- On HEAD: 9 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.request.owed — the request carries what the hit promised as owed: this narration says who stripped the hauler and what is knocking inside (d |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the words that ship are the words the measure asked (measures/knowledge-stakes): the [stakes] line on each sample's hit | AssertionError: r14-a23: expected 'The player saw these before rolling:\…' to contain 'This is a weak hit: what it promises …' |
+
+### `scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch` — issue #415 D5 (slice 4) widened — stakesPromiseKnowledge takes a hit line that also promises something done for knowledge alone ("You learn the hauler's name, find the live beacon, and see what lodged in her stern", round 8's a25): its beacon would go unfiled, and the narration would be owed it as something learned.
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`, `tests/unit/rolledMoveResultBinds.test.js`.
+
+- On HEAD: 22 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 19 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [] to deeply equal [ Array(1) ] |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the fifteen kept lines that open "You learn": fourteen promise only knowledge, in their own words | AssertionError: You learn the hauler's name, find the live beacon, and see what lodged in her stern.: expected 'the hauler\'s name, find the live bea…' to be nu |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) "You find out" is the same promise; a part after the first that leads with something done is not | AssertionError: expected 'the code and open the vault' to be null |
+
+### `scripts/defects/i415-d5-act-read-as-knowledge.patch` — issue #415 D5 (slice 4) widened — stakesPromiseKnowledge reads knowledge promised after an act ("You pull the logs and learn who sent the cutter") as knowledge alone: the act would go unfiled, against the decision, which covers the hit lines that open "You learn" or "You find out".
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`.
+
+- On HEAD: 5 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 4 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) every other kept hit line promises more than knowledge, or knowledge after an act: null | AssertionError: expected [ …(9) ] to deeply equal [] |
+
+### `scripts/defects/i415-summary-not-so-read-as-done.patch` — the summary check's done-words read as done when said as not so, as before the mend — S20's depth-2 summary "the work went slowly, leaving the ship not yet restored" is flagged as telling the repair done (REPAIR-TOLD-DONE-BY-THE-SUMMARY), and in play it would be sent back and then replaced by the record's line.
+
+Test files: `tests/unit/spendToldDone.test.js`.
+
+- On HEAD: 14 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 12 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/spendToldDone.test.js › the words that tell a Repair done a word said as not so is the work not done (the depth-2 run of 2026-12-03) | AssertionError: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.: |
+| tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | AssertionError: situations-live-20261203-054107 #4: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, |
