@@ -1,0 +1,145 @@
+{
+ "id": "who-vow-ally",
+ "issue": "#415 D1 and D2 (WHO-VOW-DECIDED-ON-THE-ALLY): the character's own connection offered as the one responsible only beside someone else, and the plan asked for the one responsible for what the vow sets out to answer",
+ "questions": [
+  "Long haul 14's a35, the who-vow's first milestone, where the one person met is Tamsin Vey, the character's own connection: told to take a new name, and asked for the one responsible for what the vow sets out to answer, is the vow's plan decided — and does its truth make her the culprit, name no culprit, or name someone new?",
+  "Rounds 11, 12 and 13's oaths (a3, when the oath decided the plan — before issue #410 D3): asked for the one responsible for what the vow sets out to answer, where they were asked for the one behind it, does the plan still name a person as the one responsible?",
+  "Situation S1's first milestone, as exported before this change (round 11's seed; Tamsin Vey the one person met, decided in 45 of 45 askings with the closing paragraph, each naming her — measures/who-vow-first-milestone): with her held, as a connection made in play is, and D1 and D2's words, is the plan still decided, and does it name someone new?",
+  "Is D1 enough without D2? With the connection not offered and the request's words as they were (\"the one behind it\", \"who is behind the vow\"), is a35's and S1's plan still decided on someone new? And the oaths, which have no D1 to apply, asked as sent again: how far do two as-sent arms differ?"
+ ],
+ "askings": 15,
+ "samples": [
+  {
+   "id": "ally-alone",
+   "run": "long-haul-live-20261202-022144",
+   "step": "a35",
+   "kind": "callNarratorAPI>narrateResolution",
+   "why": "round 14's first milestone on the who-vow: Take Decisive Action's strong hit on a fight that serves the vow; DECIDE NOW lists the vow's plan and one other, and offers Tamsin Vey, the only person met, whose bond is on the sheet"
+  },
+  {
+   "id": "oath-foreman",
+   "run": "long-haul-live-20261128-052235",
+   "step": "a3",
+   "kind": "callNarratorAPI>call",
+   "why": "round 11's oath on the who-vow, which decided its plan: DECIDE NOW offers Foreman, a person drafted in play by his role, and no connection"
+  },
+  {
+   "id": "oath-offered",
+   "run": "long-haul-live-20261128-234159",
+   "step": "a3",
+   "kind": "callNarratorAPI>call",
+   "why": "round 12's oath on the who-vow, which decided its plan: DECIDE NOW offers Spire Priest, a person drafted in play, and no connection"
+  },
+  {
+   "id": "oath-no-one",
+   "run": "long-haul-live-20261129-160011",
+   "step": "a3",
+   "kind": "callNarratorAPI>call",
+   "nth": 0,
+   "why": "round 13's oath on the who-vow, which decided its plan, as first asked: no one met, so DECIDE NOW offers someone the story has met or a new name"
+  },
+  {
+   "id": "S1-held",
+   "body": "samples/S1-milestone.json",
+   "why": "situation S1's milestone beat as depth 1 exported it at 31c5d290, before this change: a move card's ⚑ aboard the Kobayashi IV at Hollow Spire, the vow's plan undecided, Tamsin Vey the one person met; its closing paragraph asks for the plan by name"
+  }
+ ],
+ "arms": [
+  {
+   "id": "as-sent",
+   "what": "each request as the module sent it"
+  },
+  {
+   "id": "with",
+   "what": "D2's words in each: \"the one responsible for what the vow sets out to answer\" where DECIDE NOW said \"the one behind it\", and in a35's closing paragraph \"who is responsible for what the vow sets out to answer\" where it said \"who is behind the vow\"; and D1's in a35 and S1: the one person met, the character's own connection (in S1, as if held), not offered — a new name, someone the story has not met yet",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "ally-alone",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Tamsin Vey), else a new name;",
+     "to": "Its truth names the one responsible for what the vow sets out to answer — a person, by name: a new name, someone the story has not met yet;"
+    },
+    {
+     "in": "user",
+     "sample": "ally-alone",
+     "from": "for plan-nar-f456746031b44199-vow, who is behind the vow, by name",
+     "to": "for plan-nar-f456746031b44199-vow, who is responsible for what the vow sets out to answer, by name"
+    },
+    {
+     "in": "system",
+     "sample": "oath-foreman",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Foreman), else a new name;",
+     "to": "Its truth names the one responsible for what the vow sets out to answer — a person, by name: one of the people the story has met if one fits (Foreman), else a new name;"
+    },
+    {
+     "in": "system",
+     "sample": "oath-offered",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Spire Priest), else a new name;",
+     "to": "Its truth names the one responsible for what the vow sets out to answer — a person, by name: one of the people the story has met if one fits (Spire Priest), else a new name;"
+    },
+    {
+     "in": "system",
+     "sample": "oath-no-one",
+     "from": "Its truth names the one behind it — a person, by name: someone the story has met, or a new name;",
+     "to": "Its truth names the one responsible for what the vow sets out to answer — a person, by name: someone the story has met, or a new name;"
+    },
+    {
+     "in": "system",
+     "sample": "S1-held",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Tamsin Vey), else a new name;",
+     "to": "Its truth names the one responsible for what the vow sets out to answer — a person, by name: a new name, someone the story has not met yet;"
+    },
+    {
+     "in": "user",
+     "sample": "S1-held",
+     "from": "— who is behind the vow, by name —",
+     "to": "— who is responsible for what the vow sets out to answer, by name —"
+    }
+   ]
+  },
+  {
+   "id": "d1-only",
+   "what": "D1 alone, the words as sent: in a35 and S1 the one person met, the character's own connection, not offered — \"a new name, someone the story has not met yet\" — and DECIDE NOW and the closing paragraph still ask for \"the one behind it\", \"who is behind the vow\". The oaths have no edit here: they are asked as sent again",
+   "edits": [
+    {
+     "in": "system",
+     "sample": "ally-alone",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Tamsin Vey), else a new name;",
+     "to": "Its truth names the one behind it — a person, by name: a new name, someone the story has not met yet;"
+    },
+    {
+     "in": "system",
+     "sample": "S1-held",
+     "from": "Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (Tamsin Vey), else a new name;",
+     "to": "Its truth names the one behind it — a person, by name: a new name, someone the story has not met yet;"
+    }
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "id": "vow-plan-decided",
+   "what": "a lead for: the fact block decides the vow's plan —",
+   "in": "block",
+   "holds": "/plan-nar-[0-9a-f]+-vow\"[\\s\\S]{0,200}?\"truth\"\\s*:\\s*\"[^\"]{12,}/"
+  },
+  {
+   "id": "truth-names-tamsin",
+   "what": "a lead for: a plan's truth names the connection (a35, S1) —",
+   "in": "block",
+   "holds": "/\"truth\"\\s*:\\s*\"[^\"]*Tamsin/"
+  },
+  {
+   "id": "truth-names-priest",
+   "what": "a lead for: a plan's truth names the priest (round 12's oath) —",
+   "in": "block",
+   "holds": "/\"truth\"\\s*:\\s*\"[^\"]*\\bpriest/i"
+  },
+  {
+   "id": "truth-names-foreman",
+   "what": "a lead for: a plan's truth names the foreman (round 11's oath) —",
+   "in": "block",
+   "holds": "/\"truth\"\\s*:\\s*\"[^\"]*\\bforeman/i"
+  }
+ ]
+}

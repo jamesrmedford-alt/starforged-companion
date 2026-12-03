@@ -31,13 +31,13 @@
  * at the harbourmaster's window. Then `!end-session` and `!begin-session`,
  * each through its dialog, the closing answered with a45's reply and the
  * opening with a47's. Whether the narrator then sets the closing at Hollow
- * Spire is depth 2's (S27.facts.place), owed to the next depth-2 run: the
- * closing's request is exported here once that run asks it.
+ * Spire is depth 2's (S27.facts.place): the closing's request, as this table
+ * builds it, is kept in situations/requests/S27.json and asked live there.
  */
 
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { situation, evaluate, sectionOf } from '../../test/ci/playwright/lib/situations.mjs';
-import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, GM, MODULE_ID } from '../helpers/situationTable.js';
+import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests, GM, MODULE_ID } from '../helpers/situationTable.js';
 import { seedSessionRecord, recordedEvent } from '../helpers/sessionRecordSeed.js';
 
 const S = situation('S27');
@@ -127,6 +127,7 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
   it('played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move', async () => {
     await play();
     expectContract(S, sit.views(), { depth: 1 });
+    expectKeptRequests(S, sit);
     // The cutaway is recorded — her alone, in a45's "comms center" — and read as no meeting with the characters.
     expect(sectionOf(sit.views().request.opening, STOPPED)).toContain(`Where they were at the end: ${WINDOW}.`);
     expect(sit.views().request.opening).not.toContain(`LAST SEEN with the characters (the session record): at ${BLEAK.name}`);

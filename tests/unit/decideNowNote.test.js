@@ -108,12 +108,12 @@ describe('the note for a plan that is no who-vow\'s', () => {
 
   it('a who-vow\'s plan beside others: one paragraph, the vow\'s asked for by its id', () => {
     expect(decidesPlanNote([{ id: 'sk-vow' }], ['sk-vow', 'sk-1'])).toBe('This narration also decides 2 plans: DECIDE NOW lists them (ids sk-vow, sk-1). '
-      + 'Record each under "plans" in your fact block — for sk-vow, who is behind the vow, by name — and show none of it in the prose.');
+      + 'Record each under "plans" in your fact block — for sk-vow, who is responsible for what the vow sets out to answer, by name — and show none of it in the prose.');
   });
 
-  it('a who-vow\'s plan alone is said as issue #410\'s D3 measured it, listed or not', () => {
+  it('a who-vow\'s plan alone is said as issue #410\'s D3 measured it, in issue #415 D2\'s words, listed or not', () => {
     const who = 'This narration also decides a plan: DECIDE NOW lists it (id sk-vow). Record it under "plans" in your fact block — '
-      + 'who is behind the vow, by name — and show none of it in the prose.';
+      + 'who is responsible for what the vow sets out to answer, by name — and show none of it in the prose.';
     expect(decidesPlanNote([{ id: 'sk-vow' }])).toBe(who);
     expect(decidesPlanNote([{ id: 'sk-vow' }], ['sk-vow'])).toBe(who);
   });

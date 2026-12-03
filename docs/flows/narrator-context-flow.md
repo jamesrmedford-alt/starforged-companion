@@ -1077,7 +1077,8 @@ paragraph: "This narration also decides a plan: DECIDE NOW lists it (id …).
 Record it under "plans" in your fact block, and show none of it in the
 prose." (`buildNarratorUserMessage` and `buildPacedNarrativeUserMessage`
 `opts.decideNow`, `buildRoundUserMessage` `decideNow`; a who-vow's plan keeps
-its "who is behind the vow, by name" clause — `vow-flow.md` §3b.) Said only
+its "who is responsible for what the vow sets out to answer, by name" clause —
+`vow-flow.md` §3b, issue #415 D2.) Said only
 in the system prompt, a listed plan was decided in 4 of 45 askings; with the
 paragraph, 45 of 45 (`test/ci/playwright/measures/plans-decided`). No code
 asks again for a plan that is no who-vow's. Each plan's
@@ -1095,7 +1096,13 @@ Round 8's calls add two things to it:
 - **A who-vow's culprit.** DECIDE NOW lists `extras.storyPeople` — the story's
   connection cards, then the pending drafts whose narration gave their name
   (`named`, read where they were drafted — `nameMatch.js` nameGivenIn; a draft
-  with no reading by the role test), at most eight — as the culprit to prefer.
+  with no reading by the role test), at most eight — as the culprit to prefer,
+  in `narratorPrompt.js whoVowNaming`'s words: "the one responsible for what
+  the vow sets out to answer" (issue #415 D2). The offer is
+  `storyPeople.js culpritOffer`'s: a person a player character holds a
+  connection with (a bond on the sheet) is offered only beside someone else;
+  met alone, `extras.storyPeople` is empty and `extras.storyPeopleNewOnly`
+  asks for "a new name, someone the story has not met yet" (issue #415 D1).
   Since issue #410's slice 7 that DECIDE NOW is the vow's first milestone's,
   not its oath's (the end of this doc; `vow-flow.md`).
 - **A stranger shown first.** A decided who-plan whose truth names someone not
@@ -2652,7 +2659,7 @@ canonical-GM gated.
 `vow-flow.md` has the whole of it ("A vow that asks who is decided at its first milestone"). What it changes in what a narration is sent:
 
 - **The oath** (`vow_swearing`) of a vow that asks who carries no plan request, so no DECIDE NOW for it. A vow that asks no who is asked as before.
-- **The first milestone's narration** (`move_resolution`, or a round's) carries the vow's plan request first among its requests: DECIDE NOW lists it with the people the story has met (`extras.storyPeople`).
+- **The first milestone's narration** (`move_resolution`, or a round's) carries the vow's plan request first among its requests: DECIDE NOW lists it with the people the story has met (`extras.storyPeople`; met alone, the character's own connection is not offered and the plan takes a new name — `extras.storyPeopleNewOnly`, issue #415 D1).
 - **A fulfilment of a who-vow with no plan decided** carries the request and, under UNREVEALED, THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT (`narratorPrompt.js vowEndingUndecidedLines`). `applyNarratorSidecar` adds the code's reveal for that plan (`secrets.js endingDecisionReveals`), and `revealedTruthsOf` reads the truth of a plan the same fact block decides.
 - **An undecided who-vow plan** (one filed with its rolls alone before this slice) is in `extras.unrevealed` only for a milestone on its vow, which pins it, and for the beat that ends its vow. No other beat lists it under DECIDE NOW.
 - **A session's opening vignette is sent no who-vow's plan.** `narrateSessionVignette` passes `openingVignette` for a message that opens "OPENING VIGNETTE". `buildNarratorExtras` then leaves every who-vow plan out of `extras.unrevealed` and names them in `extras.withheldPlanIds`; `buildNarratorSystemBlocks` cuts those entries from the opening's copy of the snapshot and of CHANGED SINCE THE SNAPSHOT (`withoutPlans`). The opening's snapshot is its own cache entry when a who-vow plan exists. The spotlight and the closing cutaway are sent the plans as any narration is: every active plan in the snapshot, and under UNREVEALED the ones in play — a vow's when it is the vow the scene serves, or the frame names it.

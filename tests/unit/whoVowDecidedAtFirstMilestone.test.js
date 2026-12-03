@@ -243,7 +243,7 @@ describe('on the table', () => {
       const asked = lastCall();
       const decide = sectionOf(asked.system, DECIDE);
       expect(decide).toMatch(REF);
-      expect(decide).toContain(`what is really behind the vow "${VOW}". Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (${MET}), else a new name;`);
+      expect(decide).toContain(`what is really behind the vow "${VOW}". Its truth names the one responsible for what the vow sets out to answer — a person, by name: one of the people the story has met if one fits (${MET}), else a new name;`);
       expect(decide).not.toContain('Foreman');
       expect(decide).toContain('Oracle: What is behind it — Action + Theme: ');
       // The bare [milestone] line is cut (issue #410 D2; measures/milestone-line): the request tells no line of its own.
@@ -453,7 +453,7 @@ describe('on the table', () => {
       table.replies = () => ({ prose: 'The pattern holds.', sidecar: { newTruths: [], stateChanges: [], plans: [{ id: filed.id, truth: TRUTH, clues: CLUES }] } });
       await milestone();
       const decide = sectionOf(lastCall().system, DECIDE);
-      expect(decide).toContain(`- id ${filed.id}: Vow — ${VOW}. Its truth names the one behind it — a person, by name: one of the people the story has met if one fits (${MET}), else a new name;`);
+      expect(decide).toContain(`- id ${filed.id}: Vow — ${VOW}. Its truth names the one responsible for what the vow sets out to answer — a person, by name: one of the people the story has met if one fits (${MET}), else a new name;`);
       expect(decide, 'no second plan is asked for').not.toContain('what is really behind the vow');
       expect(vowPlans()).toHaveLength(1);
       expect(vowPlans()[0]).toMatchObject({ id: filed.id, truth: TRUTH });

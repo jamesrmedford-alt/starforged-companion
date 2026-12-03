@@ -2527,6 +2527,7 @@ export function buildNarratorSystemBlocks(
     decideNowRequests    = null,
     plannedSubjects      = [],
     storyPeople          = [],
+    storyPeopleNewOnly   = false,
     strangers            = {},
     quietThread          = null,
     usedImages           = [],
@@ -2907,8 +2908,10 @@ export function buildNarratorSystemBlocks(
     const unrevealedBlock = formatUnrevealedBlock(unrevealed, {
       planRequests: Array.isArray(decideNowRequests) ? decideNowRequests : planRequests,
       plannedSubjects,
-      // A who-vow's culprit: the people met, and the strangers to be shown (VOW-WON-BY-A-STRANGER).
+      // A who-vow's culprit: the people offered (storyPeople.js culpritOffer — a new name only, where the one
+      // person met is the character's own connection), and the strangers to be shown (VOW-WON-BY-A-STRANGER).
       people: storyPeople,
+      newOnly: storyPeopleNewOnly === true,
       strangers,
       // A thread gone quiet, to be brought back with a clue (the maintainer's call after round 8).
       quiet: quietThread,
@@ -3289,7 +3292,8 @@ function vowEndingUndecidedLines(vows) {
     '',
     '### THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT',
     `The move this beat narrates fulfils ${vows.map(v => `the vow "${v.name}" (id ${v.id}, under DECIDE NOW below)`).join(' and ')},`,
-    'and who is behind it was never decided. Decide it now, as DECIDE NOW asks, and tell it in this narration:',
+    'and who is responsible for what it sets out to answer was never decided. Decide it now, as DECIDE NOW asks,',
+    'and tell it in this narration:',
     '- For this plan the rule against stating a truth outright is lifted, and so is DECIDE NOW\'s "show none of',
     '  it outright". State the truth you decide in the prose itself, in plain words a player could repeat: who',
     '  it is, by name, and what they did.',
@@ -3332,6 +3336,28 @@ function strangerLine(name) {
 }
 
 /**
+ * What a who-vow's plan request asks its truth to name, and from whom — one
+ * text for DECIDE NOW (formatUnrevealedBlock) and for the asking again
+ * (narrator.js whoPlanNamingAsk). Issue #415's D2: "the one responsible for
+ * what the vow sets out to answer", where it said "the one behind it" — read
+ * as the one who set the job, round 14's live plan was "Tamsin Vey is behind
+ * the vow. She is not a raider…": a person named, and no culprit (2 of 15
+ * askings did the same). From whom (D1, world/storyPeople.js culpritOffer):
+ * the people offered; none, because the one person met is the character's own
+ * connection — a new name only; none met at all — anyone. Pure.
+ *
+ * @param {{ met?: string[], newOnly?: boolean }} [offer]
+ * @returns {string} "names the one responsible … — a person, by name: …", with no closing stop
+ */
+export function whoVowNaming({ met = [], newOnly = false } = {}) {
+  const people = (Array.isArray(met) ? met : []).map(n => String(n ?? '').trim()).filter(Boolean);
+  const from = people.length ? `one of the people the story has met if one fits (${people.join(', ')}), else a new name`
+    : newOnly ? 'a new name, someone the story has not met yet'
+      : 'someone the story has met, or a new name';
+  return `names the one responsible for what the vow sets out to answer — a person, by name: ${from}`;
+}
+
+/**
  * [6.6] UNREVEALED — the narrative skeleton's hidden plans for this beat
  * (issue #353 "What the narrator sees"), and — with the sidecar — DECIDE NOW,
  * the plans this narration must decide: a price that revealed a new enemy
@@ -3346,7 +3372,9 @@ function strangerLine(name) {
  * @param {Object[]} skeletons — selectRelevantSkeletons' records
  * @param {{ planRequests?: Object[], plannedSubjects?: Object[], sidecar?: boolean, maxTokens?: number,
  *   coveredIds?: string[], endingSubjectIds?: string[], people?: string[], strangers?: Object<string, string>, quiet?: Object|null }} [opts] —
- *   `people`: the people the story has met, for a who-vow's DECIDE NOW to prefer as the one behind it;
+ *   `people`: the people the story has met, for a who-vow's DECIDE NOW to prefer as the one responsible —
+ *   the people storyPeople.js culpritOffer offers; `newOnly`: no one is offered because the one person met
+ *   is the character's own connection, and the plan takes a new name (issue #415, D1);
  *   `strangers`: decided who-vow plans whose truth names someone not met — id → name — each told to
  *   show that person in play before the truth is revealed (VOW-WON-BY-A-STRANGER, round 8);
  *   `quiet`: a thread gone quiet — { id, subject, scenes, clue } (skeletons.js quietestPlan) — told to come
@@ -3365,7 +3393,7 @@ function strangerLine(name) {
  *   (planSubjectName: by its id where it has one, else in the names the table uses now)
  * @returns {string} '' when there is nothing to show
  */
-export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSubjects = [], sidecar = true, maxTokens = UNREVEALED_MAX_TOKENS, coveredIds = [], endingSubjectIds = [], people = [], strangers = {}, quiet = null, nameChanges = null } = {}) {
+export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSubjects = [], sidecar = true, maxTokens = UNREVEALED_MAX_TOKENS, coveredIds = [], endingSubjectIds = [], people = [], newOnly = false, strangers = {}, quiet = null, nameChanges = null } = {}) {
   const list = (Array.isArray(skeletons) ? skeletons : []).filter(r => r && typeof r === 'object' && r.subject)
     .map(r => planNamedNow(r, nameChanges));
   const covered = new Set(Array.isArray(coveredIds) ? coveredIds : []);
@@ -3477,18 +3505,21 @@ export function formatUnrevealedBlock(skeletons, { planRequests = [], plannedSub
     );
     const rerollOf = (x) => (typeof x?.reroll === 'string' && x.reroll ? ` Re-roll: ${x.reroll}.` : '');
     // A vow that asks who is won by a name (VOW-FULFILLED-UNANSWERED): its
-    // truth names the one behind it — and a narration whose plan for it names
-    // no one is asked for it once more (narrator.js whoPlanNamingAsk; issue
-    // #402, change 4, which deleted the name drawn from the name oracle).
-    // The one behind it is one of the story's people where one fits (the
-    // maintainer's call after round 8, VOW-WON-BY-A-STRANGER), and a new one is
-    // shown in play before the truth comes out — but for a vow this beat ends
-    // (`ends`): its truth is told in this narration, so there is no "before".
-    // Since issue #410's D3 a who-vow's request is made at its first
-    // milestone, not its oath, so these people are the ones met in play.
+    // truth names the one responsible for what it sets out to answer — and a
+    // narration whose plan for it names no one is asked for it once more
+    // (narrator.js whoPlanNamingAsk; issue #402, change 4, which deleted the
+    // name drawn from the name oracle). That one is one of the story's people
+    // where one fits (the maintainer's call after round 8,
+    // VOW-WON-BY-A-STRANGER), and a new one is shown in play before the truth
+    // comes out — but for a vow this beat ends (`ends`): its truth is told in
+    // this narration, so there is no "before". Since issue #410's D3 a
+    // who-vow's request is made at its first milestone, not its oath, so these
+    // people are the ones met in play — and since issue #415's D1 the
+    // character's own connection is offered only alongside someone else
+    // (`newOnly`: met alone, a new name). The words are whoVowNaming's (D2).
     const met = (Array.isArray(people) ? people : []).map(n => String(n ?? '').trim()).filter(Boolean);
     const whoOf = (kind, name, ends = false) => (kind === 'vow' && vowAsksWho(name)
-      ? ` Its truth names the one behind it — a person, by name: ${met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name` : 'someone the story has met, or a new name'}${ends ? '.' : '; a new one is shown in play, by name, before the truth is revealed.'}`
+      ? ` Its truth ${whoVowNaming({ met, newOnly })}${ends ? '.' : '; a new one is shown in play, by name, before the truth is revealed.'}`
       : '');
     for (const q of requests) {
       const seeds = Array.isArray(q.oracleSeeds) && q.oracleSeeds.length ? ` Oracle: ${q.oracleSeeds.join('; ')}.` : '';
@@ -4140,10 +4171,11 @@ export function decidesPlanNote(decides, listed = []) {
   const ids = [...whoIds, ...rest];
   if (!ids.length) return '';
   const one = ids.length === 1;
-  // Who is behind a who-vow is asked for by name; with other plans beside it, of that one by its id.
+  // Who is responsible for what a who-vow sets out to answer is asked for by name (issue #415, D2: "who is
+  // behind the vow" was read as the one who set the job); with other plans beside it, of that one by its id.
   const asks = !whoIds.length ? ','
-    : !rest.length ? ` — who is behind ${one ? 'the' : 'its'} vow, by name —`
-      : ` — for ${whoIds.join(', ')}, who is behind the vow, by name —`;
+    : !rest.length ? ` — who is responsible for what ${one ? 'the' : 'its'} vow sets out to answer, by name —`
+      : ` — for ${whoIds.join(', ')}, who is responsible for what the vow sets out to answer, by name —`;
   return one
     ? `This narration also decides a plan: DECIDE NOW lists it (id ${ids[0]}). Record it under "plans" in your fact block${asks} and show none of it in the prose.`
     : `This narration also decides ${ids.length} plans: DECIDE NOW lists them (ids ${ids.join(', ')}). Record each under "plans" in your fact block${asks} and show none of it in the prose.`;

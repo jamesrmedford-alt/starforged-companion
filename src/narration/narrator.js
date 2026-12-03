@@ -24,6 +24,7 @@ import {
   expeditionUnderway,
   withKeptShowing,
   planSubjectName,
+  whoVowNaming,
 } from './narratorPrompt.js';
 import { resolveRelevance, collectAllEntities, resolveEntityName, wholeWordPattern, namesOneWordName } from '../context/relevanceResolver.js';
 import { isCanonicalGM, hasKeyedActiveGM } from '../multiplayer/gmGate.js';
@@ -109,7 +110,7 @@ import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, 
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
 import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts, cutawayPlaceOf } from '../factContinuity/whereabouts.js';
-import { storyPeople } from '../world/storyPeople.js';
+import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
 import { withoutPlaceClaims } from '../factContinuity/placeClaims.js';
 import { entityUnitKey, planUnitKey } from './worldSnapshot.js';
@@ -941,8 +942,12 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
   // has met, for DECIDE NOW to prefer — and each decided who-plan whose truth
   // names only a stranger, to be shown in play before it is revealed. One
   // reader says who that is (world/storyPeople.js; issue #402, change 3b).
+  // The character's own connection is offered only alongside someone else:
+  // met alone, the plan takes a new name (culpritOffer; issue #415, D1).
   const story = storyPeople(campaignState);
-  extras.storyPeople = [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED);
+  const offer = culpritOffer(story, { max: STORY_PEOPLE_LISTED });
+  extras.storyPeople = offer.met;
+  extras.storyPeopleNewOnly = offer.newOnly;
   extras.strangers = strangersOfWhoPlans(extras.unrevealed, story);
   // A who-vow's plan this beat reveals, checked before it is handed over
   // (issue #402, change 3a's R3): one culprit, someone the story has met —
@@ -5844,10 +5849,9 @@ function whoPlanNamingAsk(raw, decide, campaignState) {
     const story = storyPeople(campaignState);
     const truth = String(plan?.truth ?? '').trim();
     if (truth && truthNamesSomeone(truth, { people: story.people, exact: story.drafts, notNames: [...story.notNames, name] })) return '';
-    const met = [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED);
+    // Offered as DECIDE NOW offered them, in its words (culpritOffer, whoVowNaming; issue #415, D1 and D2).
     return `THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT (id ${id}) NAMES NO ONE. Write this narration again, with `
-      + 'its fact block, and give that plan a truth that names the one behind it — a person, by name: '
-      + (met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name.` : 'someone the story has met, or a new name.');
+      + `its fact block, and give that plan a truth that ${whoVowNaming(culpritOffer(story, { max: STORY_PEOPLE_LISTED }))}.`;
   } catch (err) {
     console.debug?.(`${MODULE_ID} | a who-vow's plan was not read for a name:`, err?.message ?? err);
     return '';
