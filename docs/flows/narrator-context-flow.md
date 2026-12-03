@@ -1560,7 +1560,8 @@ without. The dice's facts stay in ESTABLISHED LORE; that a line can still
 talk the narration out of the record is known-issues
 DICE-FACT-YIELDS-TO-THE-LINE.
 **TELL `[answered]`** (issue #410, slice 6): an oracle's YES that put someone at
-a place, owed to the beat whose line names it — "The oracle answered YES to
+a place, owed to the beat whose line goes to it (issue #415, D4: a line that
+only names the place is owed nothing) — "The oracle answered YES to
 "Is anyone left alive aboard the Cinder Wren?", and it was told so — Cinder
 Wren: has at least one survivor aboard, … It is still so. The player's line
 names Cinder Wren, where the one the answer put there is: they are in this
@@ -1582,9 +1583,11 @@ before, two kept requests showed no one in 30 askings of 30; in these words,
 'campaign' })`, its names corrected): every session's established truths of
 basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
 current scene's (`sceneId`; WHAT BINDS holds those), at most two a subject
-(DICE-LINES-UNBOUNDED) — whose subject the line names — a word of its name, or of what one
-of the record's name changes says it is ("the cutter's wreck" names the Cinder
-Wren, "raider cutter") — the latest first, at most four, and of those only
+(DICE-LINES-UNBOUNDED) — whose subject the line goes to (`whereabouts.js`
+`lineGoesTo`, issue #415 D4: a verb of going and the place in the same phrase,
+by its name or by what one of the record's name changes says it is — "I go down
+to the cutter's wreck" goes to the Cinder Wren, "raider cutter"; "I hail the
+Cinder Wren" only names her, and is owed nothing) — the latest first, at most four, and of those only
 the oracle answers owed (`answered`); it returns nothing else. A paced line, a
 typed move's narration (a move made from a card has no line, and none) and a
 Batch Mode round (its joined lines, `roundLinesOf`) carry it. The fact block's

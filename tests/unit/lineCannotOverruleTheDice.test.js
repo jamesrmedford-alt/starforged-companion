@@ -40,8 +40,10 @@
  *     talk the narration out of the record is DICE-FACT-YIELDS-TO-THE-LINE;
  *   - diceFactsOf returns only the oracle's answers owed to the beat — a YES
  *     that put someone at the place the line names, told as TELL [answered]
- *     (issue #410, slice 6; oracleTelling.test.js) — by the same reading of
- *     the line, with the same caps;
+ *     (issue #410, slice 6; oracleTelling.test.js) — with the same caps;
+ *   - and, since issue #415's D4, only to a line that goes to the place: a
+ *     line that only names it is owed nothing (whereabouts.js lineGoesTo;
+ *     answeredOwedWhereTheLineGoes.test.js);
  *   - the Lore, the snapshot and the fact block's rule are as they were.
  */
 
@@ -109,8 +111,8 @@ const OWED = { subject: 'Cinder Wren', fact: YES_TOLD,
 // diceFactsOf was "what the dice decided of what the line names": every truth
 // of the dice whose subject the line names, told as NOT SO [dice]. With that
 // line cut on its measures (issue #410 D2), it returns the oracle's answers
-// owed to the beat and no other fact — read off the line the same way, and
-// under the same caps.
+// owed to the beat and no other fact, under the same caps — and, since issue
+// #415's D4, only to a line that goes to the place, not one that names it.
 describe('what the dice decided of what the line names (diceFactsOf): the oracle\'s answers owed, and no other fact of the dice', () => {
   let journals;
   beforeEach(() => { journals = installJournalMock(); });
@@ -141,10 +143,17 @@ describe('what the dice decided of what the line names (diceFactsOf): the oracle
     expect(diceFactsOf(A77_LINE)).toEqual([OWED]);
   });
 
-  it('by her name, old or new, it is the same answer; the owed answer alone — not a41\'s truth, not colour, not a line\'s fact', async () => {
+  it('going to her by her name now or by what the correction says she is, it is the same answer; the owed answer alone — not a41\'s truth, not colour, not a line\'s fact', async () => {
     await seed([A_YES()]);
-    expect(diceFactsOf('I hail the Cinder Wren on the open channel')).toEqual([OWED]);
-    expect(diceFactsOf('I look for the raider in the docking ring')).toEqual([OWED]);
+    expect(diceFactsOf('I go aboard the Cinder Wren')).toEqual([OWED]);
+    expect(diceFactsOf('I cross to the drifting raider cutter')).toEqual([OWED]);
+  });
+
+  it('a line that only names her — hails her, looks for the raider — is owed nothing (issue #415, D4)', async () => {
+    await seed([A_YES()]);
+    // Both were owed the answer before D4, as long haul 14's ten lines were.
+    expect(diceFactsOf('I hail the Cinder Wren on the open channel')).toEqual([]);
+    expect(diceFactsOf('I look for the raider in the docking ring')).toEqual([]);
   });
 
   it('a line that names nothing an answer is owed at is told nothing', async () => {
@@ -180,7 +189,7 @@ describe('what the dice decided of what the line names (diceFactsOf): the oracle
     await seedFour([
       yesTruth('sess-4', 'tr-ship', 'Kobayashi IV', 'has a stowaway aboard, behind the coolant racks', 'Is anyone hiding aboard the Kobayashi IV?'),
     ]);
-    const line = 'I bring the Kobayashi IV about and look for the Cinder Wren';
+    const line = 'I board the Kobayashi IV and go after the Cinder Wren';
     expect(diceFactsOf(line).map(f => f.subject)).toEqual(['Kobayashi IV', 'Cinder Wren']);
     expect(diceFactsOf(line, { own: ['Mira Kestrel', 'Kobayashi IV'] })).toEqual([OWED]);
   });
@@ -206,7 +215,7 @@ describe('what the dice decided of what the line names (diceFactsOf): the oracle
       yesTruth('sess-4', `tr-${i}-a`, ship, 'has a survivor aboard, strapped into her helm chair'),
       yesTruth('sess-4', `tr-${i}-b`, ship, 'has someone hiding in her cargo hold', `Is anyone still hiding aboard the ${ship}?`),
     ]));
-    const facts = diceFactsOf('I sweep the Cinder Wren, the Dawn Harrier and the Pale Lantern for anyone left');
+    const facts = diceFactsOf('I search the Cinder Wren, board the Dawn Harrier and go aboard the Pale Lantern for anyone left');
     // Five are owed — two a ship in session 4, and session 2's of the Cinder Wren: the newest four are returned.
     expect(facts.map(f => f.subject)).toEqual(['Pale Lantern', 'Pale Lantern', 'Dawn Harrier', 'Dawn Harrier']);
     for (const f of facts) expect(f.answered, f.subject).toMatchObject({ answer: 'YES' });

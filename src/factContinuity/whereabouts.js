@@ -515,3 +515,153 @@ export function elsewhereWords(elsewhere) {
   }
   return [...words];
 }
+
+// ── A line that goes to a place (issue #415, D4) ────────────────────────────
+
+/** The verbs of going that take their place after a word of where: "go aboard", "cross to", "go back to", "head for". */
+const GOING = new Set(`go goes going went head heads heading headed cross crosses crossing crossed walk walks walking walked
+  climb climbs climbing climbed step steps stepping stepped return returns returning returned move moves moving moved
+  slip slips slipping slipped get gets getting got come comes coming came run runs running ran hurry hurries hurrying hurried
+  fly flies flying flew jet jets jetting jetted drift drifts drifting drifted float floats floating floated
+  push pushes pushing pushed squeeze squeezes squeezing squeezed crawl crawls crawling crawled sneak sneaks sneaking sneaked snuck
+  venture ventures venturing ventured descend descends descending descended ride rides riding rode
+  travel travels traveling travelling traveled travelled land lands landing landed dock docks docking docked
+  arrive arrives arriving arrived`.split(/\s+/).filter(Boolean));
+/** The verbs that take the place itself: "board the Cinder Wren", "search the wreck" — searching it is going through it. */
+const GOING_INTO = new Set(`board boards boarding boarded enter enters entering entered reach reaches reaching reached
+  search searches searching searched explore explores exploring explored`.split(/\s+/).filter(Boolean));
+/** The verbs that take a craft or a load there: "bring the Kobayashi IV in close to the Cinder Wren", "take the medkit aboard her". */
+const TAKING = new Set(`take takes taking took bring brings bringing brought steer steers steering steered pilot pilots piloting piloted
+  nose noses nosing nosed ease eases easing eased carry carries carrying carried haul hauls hauling hauled guide guides guiding guided
+  drive drives driving drove ferry ferries ferrying ferried`.split(/\s+/).filter(Boolean));
+/** "Make my way to …", "work my way through …". */
+const WAY_VERBS = new Set(`make makes making made work works working worked pick picks picking picked thread threads threading threaded
+  fight fights fighting fought feel feels feeling felt edge edges edging edged inch inches inching inched`.split(/\s+/).filter(Boolean));
+/** The verbs a "for" follows as a where: "head for the cutter", "make for her". */
+const FOR_VERBS = new Set(['head', 'heads', 'heading', 'headed', 'make', 'makes', 'making', 'made']);
+const OWNERS = new Set(['my', 'our', 'his', 'her', 'their']);
+/** Words a verb of going may carry before its where: "go back to", "cross over to", "go on to". */
+const GOING_ADVERBS = new Set(['back', 'down', 'up', 'over', 'across', 'out', 'on', 'in', 'inside', 'straight', 'right', 'close', 'closer', 'again',
+  'carefully', 'slowly', 'quickly']);
+/** The words of where after a verb of going. */
+const WHERE_WORDS = new Set(['to', 'into', 'onto', 'aboard', 'inside', 'toward', 'towards', 'through', 'after', 'alongside', 'beside']);
+/** A docking's, a landing's and an arrival's own words of where: "dock with", "land on", "arrive at". */
+const AT_WORDS = new Map([
+  ...['dock', 'docks', 'docking', 'docked'].map(v => [v, new Set(['with', 'at', 'alongside', 'against', 'onto', 'to'])]),
+  ...['land', 'lands', 'landing', 'landed'].map(v => [v, new Set(['on', 'at', 'in', 'aboard', 'beside', 'alongside'])]),
+  ...['arrive', 'arrives', 'arriving', 'arrived'].map(v => [v, new Set(['at', 'in', 'aboard', 'on'])]),
+]);
+/** The words that end the phrase a where names. */
+const PHRASE_ENDS = new Set(`and or but then where while when with for from to at on in by as so that which who near past beside behind
+  toward towards into onto through until before after looking searching hunting if because even though knowing keeping carrying holding
+  leaving i me`.split(/\s+/).filter(Boolean));
+/** A part of a ship or a place, named as hers: going to "the cutter's wreck" or "the Cinder Wren's hatch" is going to her. */
+const PLACE_PARTS = new Set(`wreck wreckage hulk husk hull hatch hatches airlock airlocks lock locks hold holds deck decks bridge cockpit
+  corridor corridors passage passages interior insides berth bay bays ramp door doors side flank engine engines cabin cabins quarters
+  galley brig stern bow aft helm gangway collar`.split(/\s+/).filter(Boolean));
+/** Going said as what will, would or may be, or as not done: "I'll go aboard", "it means going aboard", "I don't go". */
+const NOT_GONE = new Set(`will would could might may can should shall must means mean meaning if unless whether not never without
+  want wants plan plans planning intend intends promise promises offer offers refuse refuses ready rather instead`.split(/\s+/).filter(Boolean));
+/** Words too common to stand for a place's name. */
+const NAME_STOP = new Set(['the', 'and', 'that', 'this', 'with', 'from', 'into', 'their', 'there', 'where', 'what', 'have']);
+const PUNCT = /^[,;:.!?—–()]$/;
+
+/** A line's words, its quoted speech left out (the character may say she is going anywhere): each with whether it was a possessive. */
+function goingTokens(line) {
+  const told = String(line ?? '').replace(/"[^"\n]*"|“[^”\n]*”/g, ' , ');
+  const out = [];
+  for (const m of told.toLowerCase().matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*|[,;:.!?—–()]/gu)) {
+    const raw = m[0];
+    if (PUNCT.test(raw)) { out.push({ w: raw, raw, punct: true }); continue; }
+    const own = /['’]s$/.test(raw);
+    out.push({ w: own ? raw.slice(0, -2) : raw.replace(/['’]$/, ''), raw, own });
+  }
+  return out;
+}
+
+/** Whether a verb at `i` is said as going not done: one of NOT_GONE, or a "'ll", a "'d", a "n't", within three words before it. */
+function goneNot(toks, i) {
+  for (let j = i - 1; j >= Math.max(0, i - 3); j--) {
+    if (toks[j].punct) return false;
+    if (NOT_GONE.has(toks[j].w) || /['’](?:ll|d)$/.test(toks[j].raw) || /n['’]t$/.test(toks[j].raw)) return true;
+  }
+  return false;
+}
+
+/** Whether the phrase from `i` names the place: a word of its names, as itself or with a part of her after it ("the cutter's wreck"). */
+function placeNamedAt(toks, i, words) {
+  let last = -1;
+  for (let j = i, n = 0; j < toks.length && n < 7; j++, n++) {
+    if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;
+    if (words.has(toks[j].w)) last = j;
+  }
+  if (last < 0) return false;
+  if (!toks[last].own) return true;
+  // A possessive: a part of her is her; a thing of hers ("the Cinder Wren's flight log") is not.
+  for (let j = last + 1; j < Math.min(toks.length, last + 4); j++) {
+    if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;
+    if (PLACE_PARTS.has(toks[j].w)) return true;
+  }
+  return false;
+}
+
+/** After the word at `i`: up to three adverbs, a word of where, then the place. */
+function whereNamed(toks, i, words, { forOk = false, at = null } = {}) {
+  let j = i + 1;
+  for (let k = 0; k < 3 && j < toks.length && !toks[j].punct && GOING_ADVERBS.has(toks[j].w); k++) j++;
+  const t = toks[j];
+  if (!t || t.punct) return false;
+  return (WHERE_WORDS.has(t.w) || (forOk && t.w === 'for') || !!at?.has(t.w)) && placeNamedAt(toks, j + 1, words);
+}
+
+/**
+ * Whether a player's line takes the characters to a place (issue #415, D4):
+ * a verb of going, then, in the same phrase, the place — a word of one of
+ * its names (its name now, or one a name change gave it: "the drifting
+ * raider cutter"), or a part of her named as hers ("the cutter's wreck",
+ * "the Cinder Wren's hatch"). Going is "go aboard", "cross to", "go back to",
+ * "go after", "head for"; boarding, entering, searching her; a craft or a
+ * load taken there; docking with her, landing on her. A line that only names
+ * the place goes nowhere: long haul 14 owed the oracle's survivor aboard the
+ * Cinder Wren at ten lines that only named the cutter — "the berth fee on the
+ * Cinder Wren", "a medic aboard her", "who sent the Cinder Wren" — and none
+ * went aboard. Nor does a thing of hers gone through ("the Cinder Wren's
+ * flight log"), a verb of going whose phrase is somewhere else ("I cross to
+ * the relay console and pull who the Cinder Wren answered to"), going said
+ * as what will or would be ("I'll go aboard", "it means going aboard"), or
+ * going in the line's quoted speech. Read on every kept long haul's lines of
+ * play: it takes the six that went to the cutter, and no other
+ * (tests/unit/answeredOwedWhereTheLineGoes.test.js). Pure.
+ *
+ * @param {string} line — the player's line (or a round's joined lines)
+ * @param {string[]} names — the place's names
+ * @returns {boolean}
+ */
+export function lineGoesTo(line, names) {
+  const words = new Set((Array.isArray(names) ? names : []).flatMap(n => lower(n).replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}-]+/u))
+    .filter(w => w.length >= 4 && !NAME_STOP.has(w)));
+  if (!words.size) return false;
+  const toks = goingTokens(line);
+  for (let i = 0; i < toks.length; i++) {
+    const w = toks[i].w;
+    if (toks[i].punct || !(GOING.has(w) || GOING_INTO.has(w) || TAKING.has(w) || WAY_VERBS.has(w))) continue;
+    if (goneNot(toks, i)) continue;
+    if (GOING.has(w) && whereNamed(toks, i, words, { forOk: FOR_VERBS.has(w), at: AT_WORDS.get(w) ?? null })) return true;
+    if (GOING_INTO.has(w) && (whereNamed(toks, i, words) || placeNamedAt(toks, i + 1, words))) return true;
+    if (WAY_VERBS.has(w)) {
+      if (OWNERS.has(toks[i + 1]?.w) && toks[i + 2]?.w === 'way' && whereNamed(toks, i + 2, words)) return true;
+      if (FOR_VERBS.has(w) && toks[i + 1]?.w === 'for' && placeNamedAt(toks, i + 2, words)) return true;
+    }
+    if (TAKING.has(w)) {
+      // The craft or the load, then where it goes ("through" and "after" take no load there).
+      for (let j = i + 1, n = 0; j < toks.length && n < 6; j++, n++) {
+        if (toks[j].punct || toks[j].w === 'and') break;
+        if (WHERE_WORDS.has(toks[j].w) && toks[j].w !== 'through' && toks[j].w !== 'after') {
+          if (placeNamedAt(toks, j + 1, words)) return true;
+          break;
+        }
+      }
+    }
+  }
+  return false;
+}

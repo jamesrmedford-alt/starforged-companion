@@ -543,8 +543,9 @@ fact of the reply's block that shares a telling word with the question, in
 the words "<the fact> — the oracle's YES to "<the question>"" — picked by the
 code, 12 of 12 right on the kept follow-ups — or the question with "the
 oracle answered YES" where the block tells nothing of it. A YES that put
-someone at a place is owed to the later beat whose line names it (TELL
-[answered], a certain check on the reply's frame). The `"result"` tag is gone —
+someone at a place is owed to the later beat whose line goes there (TELL
+[answered], a certain check on the reply's frame; a line that only names the
+place is owed nothing — issue #415, D4). The `"result"` tag is gone —
 of the 155 a rolled move's narration bound in rounds 5 to 10, 44 were right. The inciting incident's block is
 `setup` whole; a bookend, a clock vignette that triggered nothing and the
 oath scene beyond its vow write colour only. A `!truth set` / `!state set` /

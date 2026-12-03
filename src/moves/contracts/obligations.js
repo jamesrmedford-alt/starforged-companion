@@ -59,9 +59,10 @@
  *   [made]       a shot or a blow the player's own line makes while no fight
  *                is under way (ownShotIn): made in this narration, its effect
  *                left open (issue #410; measures/players-shot-made)
- *   [answered]   the one an oracle's YES put at the place the line names,
+ *   [answered]   the one an oracle's YES put at the place the line goes to,
  *                not yet met: in this beat, named in the fact block and shown
- *                (issue #410, slice 6)
+ *                (issue #410, slice 6; a line that only names the place is
+ *                owed nothing — issue #415, D4)
  *   [material]   a set-piece's rolled words, never written as rolled — as a
  *                name, a label or together (issue #388 #11; the MATERIAL
  *                block's own rule, sceneSeeds.js formatMaterial)
@@ -741,8 +742,10 @@ export const OBLIGATION_KINDS = Object.freeze({
   // it and 6 of 45 without (test/ci/playwright/measures/dice-line,
   // dice-contradicted). The fact stays in ESTABLISHED LORE. That a line can
   // still talk the narration out of the record is DICE-FACT-YIELDS-TO-THE-LINE.
-  // The one an oracle's YES put at the place the line names (issue #410,
-  // slice 6 — SURVIVOR-DROPPED). "Is anyone left alive aboard the Cinder
+  // The one an oracle's YES put at the place the line goes to (issue #410,
+  // slice 6 — SURVIVOR-DROPPED; owed only where the line goes, not where it
+  // names the place: issue #415, D4, narrator.js diceFactsOf and
+  // whereabouts.js lineGoesTo). "Is anyone left alive aboard the Cinder
   // Wren?" — YES, and its follow-up told someone alive in there. A scene
   // later the line went back aboard, the request held "the oracle answered
   // YES" as NOT SO [dice], and the narration showed no one: 30 askings of 30

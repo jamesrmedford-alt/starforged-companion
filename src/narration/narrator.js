@@ -109,7 +109,7 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts, cutawayPlaceOf } from '../factContinuity/whereabouts.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
 import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
 import { withoutPlaceClaims } from '../factContinuity/placeClaims.js';
@@ -155,7 +155,7 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
   .filter(w => w.length >= 4 && !DICE_STOP.has(w));
 
 /**
- * The oracle's answers owed to the beat whose line names their place — what
+ * The oracle's answers owed to the beat whose line goes to their place — what
  * is left of "what the dice decided about what the player's line names"
  * (issue #389 #2, LINE-CLAIM-OVER-THE-DICE): every other fact of the dice
  * was told as NOT SO [dice], which was measured and cut (issue #410 D2 —
@@ -163,11 +163,13 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * session's record (record/read.js readRecord, in the names the table uses
  * now — a correction's old name is read as the new one), its truths of the
  * dice (basis "dice": a rolled move's delivered stakes line or an oracle's
- * answer, filed by the code — issue #402, D1), whose subject the line names:
- * by a word of its name, or of what one of the record's name changes says it
- * is — "raider cutter" for the Cinder Wren, the sixth live long haul's "the
- * cutter's wreck" — or the name of what a change says the subject is. The
- * latest first, at most DICE_FACTS_MAX, and DICE_FACTS_PER_SUBJECT a subject.
+ * answer, filed by the code — issue #402, D1), whose subject the line goes
+ * to (whereabouts.js lineGoesTo; issue #415, D4): by its name, or by what
+ * one of the record's name changes says it is — "raider cutter" for the
+ * Cinder Wren, the sixth live long haul's "the cutter's wreck" — or the name
+ * of what a change says the subject is. A line that only names it is owed
+ * nothing: long haul 14 owed the survivor at ten such lines. The latest
+ * first, at most DICE_FACTS_MAX, and DICE_FACTS_PER_SUBJECT a subject.
  * Never a player character's or the command vehicle's own (`own`: the table's
  * side is the line's to tell), nor the current scene's (`sceneId`: WHAT BINDS
  * holds them) — DICE-LINES-UNBOUNDED, round 7: [dice] rode on 22 of 44
@@ -175,10 +177,10 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * other. Never throws: a record that cannot be read tells nothing.
  *
  * An oracle's answer is kept as its follow-up told it (oracleTelling.js). A
- * YES that put someone at the place the line names, whom no narration since
- * has brought to the characters, comes back with `answered` and is told as
- * TELL [answered] (issue #410, slice 6 — answeredOwed). No other fact is
- * returned.
+ * YES that put someone at the place the line goes to, whom no narration
+ * since has brought to the characters, comes back with `answered` and is
+ * told as TELL [answered] (issue #410, slice 6 — answeredOwed). No other
+ * fact is returned.
  *
  * @param {string} line
  * @param {{ source?: Object, own?: string[], sceneId?: string|null }} [opts] — the record to read (default: the
@@ -215,7 +217,7 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (!subject || !whole) continue;
         // An oracle's answer as its follow-up told it (oracleTelling.js): a
         // YES that put someone at this place, whom no narration since has
-        // brought to the characters, is owed to the beat whose line names it.
+        // brought to the characters, is owed to the beat whose line goes there.
         const answer = toldAnswerOf(whole);
         const owed = answer ? answeredOwed({ subject, answer, beat, inOrder, newest }) : null;
         // Only such an answer is told: the rest of what the dice decided was
@@ -225,8 +227,10 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (ownKeys.has(subject.toLowerCase())) continue;
         if ((perSubject.get(subject.toLowerCase()) ?? 0) >= DICE_FACTS_PER_SUBJECT) continue;
         const also = changes.flatMap(c => (same(c?.to, subject) ? [c.about] : same(c?.about, subject) ? [c.to] : []));
-        const words = [...new Set([subject, ...also].flatMap(diceWords))];
-        if (!words.some(w => said.has(w))) continue;
+        // Owed only where the line goes (issue #415, D4): long haul 14 owed
+        // the survivor aboard the Cinder Wren at ten lines that only named
+        // the cutter, and none went aboard.
+        if (!lineGoesTo(line, [subject, ...also])) continue;
         const key = `${subject.toLowerCase()}|${fact.toLowerCase()}`;
         if (seen.has(key)) continue;
         seen.add(key);
