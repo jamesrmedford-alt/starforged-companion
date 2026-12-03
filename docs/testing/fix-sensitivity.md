@@ -430,6 +430,10 @@ node scripts/fix-sensitivity.mjs d79c58d2 \
   --inject scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch \
   --inject scripts/defects/i415-d5-act-read-as-knowledge.patch \
   --inject scripts/defects/i415-summary-not-so-read-as-done.patch --md details.md
+
+# issue #415, SIDECAR-CLOSED-FENCE-ONLY — a fact block written bare and closed with a lone fence is read whole
+# (approved 2026-12-03; the revert alone shows it: every new test that fails, fails on an assertion)
+node scripts/fix-sensitivity.mjs bb3c3bf1 --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1949,11 +1953,19 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | D5: knowledge promised after an act is not knowledge alone | `scripts/defects/i415-d5-act-read-as-knowledge.patch` | inject | 1 — the nine kept act-and-learn lines |
 | The summary check: a done-word said as not so is not done | `scripts/defects/i415-summary-not-so-read-as-done.patch` | inject | 2 — the words one by one, and every depth-2 run's summaries |
 
+### Issue #415 — SIDECAR-CLOSED-FENCE-ONLY: a bare fact block closed by a lone fence
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| SIDECAR-CLOSED-FENCE-ONLY (a fact block written bare after the prose and closed with a lone fence was lost whole, read as an opening fence with nothing after it) | bb3c3bf1 | revert | 11 — the eight kept rows of the six replies the cutaway-place measures asked, each read whole with its prose the text before it; the fence on the closing brace's own line, and one followed by spaces and a newline; a malformed block that a fence closes reports its bad JSON, not a cut-off reply (`sidecarClosedFenceOnly.test.js`) |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 SIDECAR-CLOSED-FENCE-ONLY (bb3c3bf1):* under the revert, 4 new tests pass both ways. One is the setup, which finds the six kept replies in the measures' eight rows. Three are named `control: …`: a bare block cut off mid-object with no fence is still reported cut off; a stray fence after prose with no block leaves the text as it was; a fenced block is read as before.
 
 *Issue #415 slice 4 (d79c58d2):* under the revert, 2 new tests pass both ways. One is the setup, which reads every recording up to long haul 14 (281 distinct hit lines). The other holds situation S28's prose check, a rule in `situations/list.json` that the revert does not touch, to the 35 replies a reader read (`situationStakesPromiseKnowledge.test.js`): it tests the check, not the module, and passes either way by design.
 
@@ -21712,3 +21724,30 @@ Test files: `tests/unit/spendToldDone.test.js`.
 | --- | --- |
 | tests/unit/spendToldDone.test.js › the words that tell a Repair done a word said as not so is the work not done (the depth-2 run of 2026-12-03) | AssertionError: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.: |
 | tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | AssertionError: situations-live-20261203-054107 #4: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, |
+
+### bb3c3bf1 — fix: a fact block written bare and closed with a lone fence is read whole (issue #415; SIDECAR-CLOSED-FENCE-ONLY)
+
+Test files: `tests/unit/sidecarClosedFenceOnly.test.js`. Source restored: 2 file(s).
+
+- With the fix: 15 passed, 0 failed.
+- Without it: 11 failed (11 new; 0 only for a missing export); 4 still pass (4 new).
+- Verdict: **sensitive** — 11 assertion(s) fail without the fix; 4 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 as-sent #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 with-place #5: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 with-place #8: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r12 as-sent #4: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r13 with-place #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r11 as-sent #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r12 as-sent #4: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r12 rolled #3: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence a fence on the closing brace's own line is stripped too | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence and one followed by spaces and a newline | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence a malformed block that a fence closes reports the bad JSON, not a cut-off reply | AssertionError: expected 'Sidecar opening fence found but no cl…' not to match /truncated/ |
+
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence the measures kept six such replies, in eight rows
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a bare block cut off mid-object, with no fence, is still reported cut off
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a stray fence after prose with no block leaves the text as it was
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a fenced block is read as before
