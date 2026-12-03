@@ -391,6 +391,12 @@ node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0d
 # each part of the fix is also put back into HEAD as a defect)
 node scripts/fix-sensitivity.mjs 7e024750 \
   $(for f in scripts/defects/i415-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
+# (the glob takes slice 5's two i415-s27-* patches too: they put slice 1's fix back through situation S27)
+
+# issue #415 slice 5 — situation S27 played through End and Begin: two of slice 1's defects put back
+# (slice 5 changes no src/, so it has no commit to revert)
+node scripts/fix-sensitivity.mjs --inject scripts/defects/i415-s27-cutaway-scene-read-as-met.patch \
+  --inject scripts/defects/i415-s27-closing-told-no-place.patch --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1867,6 +1873,13 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | D6: a spot named as part of her place ("off the Hollow Spire docks") is not read as away from it | `scripts/defects/i415-part-of-the-place-read-as-away.patch` | inject | 1 — the measure's two replies |
 | D6: the narrator holds a closing told the place (the obligation's wiring) | `scripts/defects/i415-closing-place-unheld.patch` | inject | 1 — the asking again |
 
+### Issue #415 — slice 5 (D7): situation S27 through the pipeline
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| CUTAWAY-FILES-LAST-SEEN through End and Begin (slice 1's reader: `lastSeenWith` passes over a cutaway's scene) | `scripts/defects/i415-s27-cutaway-scene-read-as-met.patch` | inject | 2 — S27's contract (`S27.request.lastSeen`: her card after the closing says Bleakhold Station, as a47's did), and its control (with no scene that had her with the characters, the cutaway's own frame gives her a LAST SEEN) |
+| D6: the closing is told the place the record has its person at, through End a Session | `scripts/defects/i415-s27-closing-told-no-place.patch` | inject | 1 — S27's contract (`S27.request.place`) |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
@@ -1874,6 +1887,8 @@ pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
 
 *Issue #415 slice 1 (7e024750):* under the revert, 3 new tests pass both ways, all in `cutawayWhereabouts.test.js`: the record marks the closing cutaway as the module files it (the record's shape, which the fix does not change), and two controls — the dockhand in a played scene was last with the characters at Bleakhold, and a person drafted in a played scene came into the story at that scene's place. `cutawayHeldToTheRecord.test.js` is shown by injection; 14 of its 24 tests fail with none of the seven defects. Eleven are named `control: …` or keep a case that must keep working (no recorded place: the label as it was, no sentence, a closing with no record of her; a settlement shown for itself; the kept closings that named her place; a location naming no recorded place; a short form not read; a reply with no fact block; a draft set within her place; a request that named no place; a frame naming no recorded place). The other three pin `cutawayPlaceOf`'s reading of the record, which no patch breaks: the composed closing fails when no place is handed on.
+
+*Issue #415 slice 5 (S27, no commit to revert):* with the closing told no place, 2 of S27's 3 tests pass: the setup, which reads the kept run, and the control, where the record holds no place for her to tell. With the reader put back, the control fails too: the closing's own frame gives her a LAST SEEN at the characters' place. S28's two checks are not here: they are marked known, asserted to fail as the fault shows, and slice 4's fix is what takes the marks off.
 
 *Issue #410's verify-only round (e818556c):* 11 new tests pass both ways. Seven keep a case the commit did not change: a who-vow's plan alone is told in D3's own words, stakes that promise a name still do, a record that cannot be read tells nothing, at most four answers in all, an owed answer is still returned (three in `oracleTelling.test.js`: owed by the question's words, not met from where the characters stand, nothing owed in the scene it was told in). Two are named or built as controls: a ship's fight told in the clamps asked no judge before the cut either, and S26's `control: …`. Two read kept files, which a revert of `src/` does not touch: the inventory's rows (`ruleInventory.test.js`), and the exported request against the measure's arm (`decidesPlanNote.test.js`).
 
@@ -21292,3 +21307,28 @@ Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
 | --- | --- |
 | tests/unit/cutawayHeldToTheRecord.test.js › the closing's material and its request say where a rolled zone is said to be in the place the record has them at | AssertionError: expected 'Where Tamsin Okoro is' to be 'Where in Hollow Spire Tamsin Okoro is' // Object.is equality |
 | tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected { slot: 'place', …(7) } to match object { …(2) } |
+
+### `scripts/defects/i415-s27-cutaway-scene-read-as-met.patch` — issue #415 D6 (slice 1), through the pipeline (situation S27) — the record's reader takes a cutaway's scene as a meeting again: lastSeenWith reads the closing's frame, filed with the characters' place and the cutaway's own people, so after long haul 14's a45 the broker's card says she was last with the characters at Bleakhold Station, as a47's did.
+
+Test files: `tests/unit/situationCutawayElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move | AssertionError: S27.request.lastSeen — a cutaway moves no one: after it her card still says she was last with the characters where she was. The record files a c |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) control: with no scene that had her with the characters, the closing is held to no place, and her card says nothing of where she was seen | AssertionError: expected '## NARRATOR ROLE AND VOICE\n\nYou are…' not to contain 'LAST SEEN with the characters' |
+
+### `scripts/defects/i415-s27-closing-told-no-place.patch` — issue #415 D6 (slice 1), through the pipeline (situation S27) — End a Session composes its closing without the place the record has its person at: no "By the record" sentence, and her rolled spot in no settlement, as long haul 14's a45 was told.
+
+Test files: `tests/unit/situationCutawayElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move | AssertionError: S27.request.place — the closing is told where the record has her — where the characters were last with her, not where they are now (issue #415,  |
