@@ -1860,7 +1860,10 @@ Prose + fenced JSON sidecar → `extractSidecar`
 fence used to post the raw JSON on the card and lose the turn's facts, issue
 #321 U41; the last such block wins and every one is stripped from the prose;
 unknown keys dropped; an unclosed fence's tail is stripped and parsed — a
-complete object applies, a truncated one is a parseError and is discarded; a response with
+complete object applies, a truncated one is a parseError and is discarded; a
+block written with no fence, after the prose on its own line and opening with a
+sidecar key, is the sidecar too (SIDECAR-UNFENCED), read with a lone closing
+fence off its end (SIDECAR-CLOSED-FENCE-ONLY); a response with
 **no fence at all now warns** in `applyNarratorSidecar` — the sidecar is
 mandatory, so a missing fence is a lost frame update, not a quiet no-op; and a
 reply that is its fence alone, with no prose, is no narration: its caller
