@@ -20,8 +20,9 @@
  * survivor is not among them: its "it" was written of "the figure" and of
  * "the survivor's" eyes, never in a sentence the reading takes a set from; on
  * the record its fact block would now give, a85's "he" is flagged. Round 14
- * added a twelfth flag, wrong and open: a77's "his" is another man's, in a
- * sentence that names the person only as an owner ("Tamsin's finger").
+ * added a twelfth flag, wrong: a77's "his" is another man's, in a sentence
+ * that names the person only as an owner ("Tamsin's finger") after a "he" who
+ * acts — not flagged since issue #415 D8 (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -67,6 +68,8 @@ function narrationOf(sentences) {
     open = (text.match(/["“”]/g) ?? []).length % 2 === 1; return unquoted(text); });
 }
 function at(s, ws) { let a = -1; for (const w of ws) { const m = new RegExp(`\\b${w.replace(/ /g, '\\s+')}\\b`, 'i').exec(s); if (m && (a < 0 || m.index < a)) a = m.index; } return a; }
+// Named only as an owner after a he or a she who acts: someone else's sentence (issue #415 D8).
+const ACTOR_BEFORE = /\b(?:he|she)\b/i;
 // What the prose first gives a person, read as the check reads a break.
 const GIVE = [[/\b(?:she|her|herself)\b/i, 'she/her'], [/\b(?:he|his|himself)\b/i, 'he/him'],
   [/\bit (?:says|asks|steps|waits|watches|turns|looks|knows|holds|lowers|stops|moves|speaks|answers|hauls|raises|rubs|tastes)\b/i, 'it/its']];
@@ -79,6 +82,7 @@ function givenIn(prose, name, rivals) {
   for (let i = 0; i < sentences.length; i++) {
     const here = told[i]; const a = at(here, ws);
     if (a < 0 || !clear(here)) continue;
+    if (namedAsOwner(here, ws) && ACTOR_BEFORE.test(here.slice(0, a))) continue;
     const span = [here.slice(a)];
     const next = told[i + 1] ?? '';
     if (next && clear(next) && !namedAsOwner(here, ws)) span.push(next);
@@ -126,7 +130,7 @@ function measure() {
 }
 
 describe('the pronoun-change check, measured on the kept runs (issue #402, change 2)', () => {
-  it('flags twelve times over the fourteen kept long hauls: eleven real changes, and round 14\'s a77, which is not one — round 11\'s a90 no longer (issue #404)', () => {
+  it('flags eleven times over the fourteen kept long hauls, each a real change — round 11\'s a90 no longer (issue #404), round 14\'s a77 no longer (issue #415 D8)', () => {
     expect(measure()).toEqual([
       // Round 6: the customs officer, "she" at a41 and a48 — right.
       '20261125-232143 a60 customs officer: she/her → he',
@@ -145,10 +149,9 @@ describe('the pronoun-change check, measured on the kept runs (issue #402, chang
       // stays quiet. 'When you come, bring the meal plain,' she adds" — the "she" is Tamsin's, on the comm.
       // The next sentence's speech attribution is not read as the clerk's: he kept silent, and Tamsin had
       // spoken (PRONOUN-CHECK-READS-INTO-THE-NEXT-SPEAKER). The clerk was he/him all run.
-      // Round 14's a77 — wrong, and open (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT): "The figure in boots
-      // does not leave. He watches Tamsin's finger on the entry, and his weight shifts toward the counter."
-      // The "his" is the figure's; Tamsin is named only as the finger's owner. The check is logged only.
-      '20261202-022144 a77 Tamsin Okoro: she/her → his',
+      // Round 14's a77 was flagged wrongly, and is not now: "The figure in boots does not leave. He watches
+      // Tamsin's finger on the entry, and his weight shifts toward the counter." The "his" is the figure's:
+      // Tamsin is named only as the finger's owner, after the "He" who acts (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT).
     ]);
   });
 
@@ -157,5 +160,25 @@ describe('the pronoun-change check, measured on the kept runs (issue #402, chang
     const a85 = extractSidecar(textOf(run.find(e => e.step === 'a85' && NARR.test(e.kind)))).prose;
     const breaks = pronounBreaks(a85, [{ name: 'Cutter Survivor', pronouns: 'it/its' }], { others: ['Mira Kestrel', 'Tamsin Okoro'] });
     expect(breaks.map(b => [b.found, b.quote])).toEqual([['he', '"Ask the one who wrote it down twice," he says, voice thin.']]);
+  });
+});
+
+describe('a person named only as an owner (issue #415 D8, PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT)', () => {
+  const tamsin = [{ name: 'Tamsin Okoro', pronouns: 'she/her' }];
+  const clerk = [{ name: 'customs clerk', pronouns: 'she/her' }];
+
+  it('round 14\'s a77: after the "He" who acts, the "his" is not hers', () => {
+    const a77 = 'The figure in boots does not leave. He watches Tamsin\'s finger on the entry, and his weight shifts toward the counter.';
+    expect(pronounBreaks(a77, tamsin, { others: ['Mira Kestrel'] })).toEqual([]);
+    expect(pronounBreaks('She takes Tamsin\'s slip, and his hands are steady.', tamsin)).toEqual([]);
+  });
+
+  it('round 10\'s a60: named as an owner with no one acting before, the sentence is still read', () => {
+    expect(pronounBreaks('The clerk\'s eyes drop to his slip.', clerk).map(b => b.found)).toEqual(['his']);
+    expect(pronounBreaks('Tamsin\'s stylus stops, and his eyes lift.', tamsin).map(b => b.found)).toEqual(['his']);
+  });
+
+  it('control: named as the one who acts, a "he" before her name does not shield what follows', () => {
+    expect(pronounBreaks('He waits while Tamsin counts, and his ledger stays shut.', tamsin).map(b => b.found)).toEqual(['his']);
   });
 });

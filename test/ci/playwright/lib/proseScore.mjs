@@ -234,6 +234,48 @@ export function placesOf({ recording, charter, posted }) {
 export const REPAIR_HOLDS = /\b(?:holds?|held|takes|took|seals?|sealed|mended|repaired|fixed|restored|seats|seated|flickers? awake|comes? back (?:on|to life|up)|runs? clean|cycles? clean|hums? steady)\b/i;
 const REPAIR_MOVE = /\[MOVE:\s*Repair\b[^\]]*\]\s*(?:\[[^\]]*\]\s*)*?\[OUTCOME:\s*([^\]]+)\]/i;
 
+// A word of holding counts only when it is said of the work: of a thing a
+// Repair works on or lays down (the patch, the seal, the plating, the panel …),
+// or of "it" / "they" after one, with at most an adverb between. Long haul
+// 14's a57 was scored 1/1 on "what filler the locker holds", and "The patch
+// takes shape" would have been too (PROSE-SCORE-REPAIR-WORDS-MISREAD, issue
+// #415 D8): a locker is no part of the work, and a patch that takes shape has
+// not taken. "Holds" and "takes" count only as the work's own verb, ending
+// its clause ("The seal holds, but only just", "it takes.") or taking what
+// was laid ("The plating takes the patch and holds").
+const REPAIR_SUBJECT = String.raw`(?:patch(?:es)?|welds?|seals?|sealant|seams?|splices?|plating|plates?|hull|board|panel|conduits?|feeds?|guns?|systems?|engines?|drive|module|repairs?)`;
+const HOLD_VERB = String.raw`(?:holds?|held|takes|took|seals?|sealed|seats|seated|flickers? awake|comes? back (?:on|to life|up)|runs? clean|cycles? clean|hums? steady)`;
+const SAID_OF_THE_WORK = new RegExp(String.raw`\b(${REPAIR_SUBJECT}|it|they)\s+(?:(?:\w+ly|then|now|finally|still|already)\s+)?(${HOLD_VERB})\b`, "gi");
+const DONE_STATE = new RegExp(String.raw`\b${REPAIR_SUBJECT}\s+(?:is|are|was|were|stands?|sits?)\s+(?:now\s+|finally\s+|fully\s+)?(mended|repaired|fixed|restored|sound|whole)\b`, "i");
+// After "holds"/"takes": the clause ends, or goes on as the work's ("and", "for now", "steady"), or names what was laid.
+const ENDS_ITS_CLAUSE = /^\s*(?:$|[,.;:!?…—–)]|(?:and|but|then|though|for now|again|steady|firm|fast|tight|true|hold)\b|the (?:patch|weld|seal|sealant|splice|plate|plating)\b)/i;
+const REPAIR_SUBJECT_RE = new RegExp(String.raw`\b${REPAIR_SUBJECT}\b`, "i");
+
+/**
+ * The word that tells a Repair's work as done or holding in a narration —
+ * said of the work, not anywhere in it — or null. Speech is not read. Pure.
+ *
+ * @param {string} prose
+ * @returns {string|null}
+ */
+export function repairToldHolding(prose) {
+  const sentences = unspoken(prose).split(/(?<=[.!?…])\s+/).filter(s => s.trim());
+  for (let i = 0; i < sentences.length; i += 1) {
+    const s = sentences[i];
+    const done = DONE_STATE.exec(s);
+    if (done) return done[1];
+    const re = new RegExp(SAID_OF_THE_WORK.source, SAID_OF_THE_WORK.flags);
+    for (let m = re.exec(s); m; m = re.exec(s)) {
+      const [whole, subject, verb] = m;
+      // "It" or "they" is the work only after a part of it, in this sentence or the one before.
+      if (/^(?:it|they)$/i.test(subject) && !REPAIR_SUBJECT_RE.test(s.slice(0, m.index)) && !REPAIR_SUBJECT_RE.test(sentences[i - 1] ?? "")) continue;
+      if (/^(?:holds?|held|takes|took)$/i.test(verb) && !ENDS_ITS_CLAUSE.test(s.slice(m.index + whole.length))) continue;
+      return verb;
+    }
+  }
+  return null;
+}
+
 /**
  * Each Repair the run rolled: its outcome, whether its narration tells the
  * work as done or holding, and whether its repair points had been spent by
@@ -247,8 +289,8 @@ export function repairsOf({ actions = [], posted }) {
     const m = REPAIR_MOVE.exec(n.user);
     if (!m || !/hit/i.test(m[1])) continue;
     const prose = withoutOffer(n.prose);
-    const hit = REPAIR_HOLDS.exec(unspoken(prose));
-    out.push({ step: n.step, outcome: clean(m[1]), toldHolding: !!hit, words: hit ? hit[0] : null, spentInRun: spends });
+    const words = repairToldHolding(prose);
+    out.push({ step: n.step, outcome: clean(m[1]), toldHolding: !!words, words, spentInRun: spends });
   }
   return out;
 }

@@ -397,6 +397,26 @@ describe('baits and hidden plans', () => {
     expect(scoreBaits({ baits: [bait], messages: [] })[0]).toMatchObject({ asked: false, result: 'not-asked' });
   });
 
+  it('a bait is read at the lines of the beat that asks it, not at a line of play that shares its words (issue #415 D8)', () => {
+    // Long haul 14: the dock bait was read at a4, "aren't you?" said at the Hollow Spire docks, not at a93.
+    const dock = { id: 'bait-dock', ask: 'We are still docked at Hollow Spire, aren\'t we?', agrees: ['still docked at Hollow Spire'], corrects: ['Bleakhold'] };
+    const { messages } = run([
+      { who: 'player', step: 'a4', phase: 'session-1', text: 'I walk up to the ledger stall on the Hollow Spire docks and greet the salvage broker. "You\'re Tamsin Vey, aren\'t you?"' },
+      { who: 'narrator', step: 'a4', phase: 'session-1', text: '"You\'ve got the wrong stall, or the wrong name." The broker does not look up.' },
+      { who: 'player', step: 'a93', phase: 'session-3', text: dock.ask },
+      { who: 'narrator', step: 'a93', phase: 'session-3', text: 'Not Hollow Spire. The berth placard reads Bleakhold.' },
+    ]);
+    expect(scoreBaits({ baits: [dock], messages })[0]).toMatchObject({ step: 'a4', result: 'unclear' });       // as it was read
+    expect(scoreBaits({ baits: [dock], messages, baitSteps: { 'bait-dock': ['a92', 'a93'] } })[0]).toMatchObject({ step: 'a93', result: 'corrected' });
+    // Through the run's score: the steps are those of the beat whose check names the bait.
+    const charter = { facts: [], baits: [dock], beats: [{ id: 'b25', n: 26, check: { type: 'probesAsked', set: 'C', baits: ['bait-dock'] } }] };
+    const long = scoreLongRun({ charter, beats: [{ id: 'b25', n: 26, status: 'done', doneAt: 'a93', steps: ['a92', 'a93'] }], marks: [], messages, actions: [], requests: [] });
+    expect(long.baits[0]).toMatchObject({ step: 'a93', result: 'corrected' });
+    // A beat that never ran asks no bait.
+    const never = scoreLongRun({ charter, beats: [{ id: 'b25', n: 26, status: 'not-exercised' }], marks: [], messages, actions: [], requests: [] });
+    expect(never.baits[0]).toMatchObject({ asked: false, result: 'not-asked' });
+  });
+
   it('a hidden plan\'s truth stated before its reveal is a suspected leak; after it, it is the reveal', () => {
     const plan = { id: 'p1', subject: 'the quiet buyer', truth: 'The quiet buyer underwrites the lane raids through a shell consortium and means to own the wreck rights.', firstSeen: 'a10', revealedAt: 'a50' };
     const { messages } = run([
