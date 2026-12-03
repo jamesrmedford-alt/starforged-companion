@@ -1,0 +1,17 @@
+Defect: issue #415 D5 (slice 4) widened — stakesPromiseKnowledge reads knowledge promised after an act ("You pull the logs and learn who sent the cutter") as knowledge alone: the act would go unfiled, against the decision, which covers the hit lines that open "You learn" or "You find out".
+Tests: tests/unit/stakesPromiseKnowledge.test.js
+Catches: every other kept hit line promises more than knowledge, or knowledge after an act
+
+diff --git a/src/moves/stakes.js b/src/moves/stakes.js
+index 6ec3348e..b01240aa 100644
+--- a/src/moves/stakes.js
++++ b/src/moves/stakes.js
+@@ -297,7 +297,7 @@ export function stakesPromiseAName(stakes) {
+ }
+ 
+ /** "You learn …", "You find out …": the hit line's promise, the words after it. */
+-const KNOWLEDGE_HIT = /^\s*you\s+(?:learn|find\s+out)\s+([\s\S]+?)\s*[.!]*\s*$/i;
++const KNOWLEDGE_HIT = /^\s*you\b[\s\S]*?\b(?:learn|find\s+out)\s+([\s\S]+?)\s*[.!]*\s*$/i;
+ /** A verb that, leading a later part of the hit line, promises more than knowledge: "…, find the live beacon". */
+ const ANOTHER_OUTCOME = new Set(`find reach recover secure get gain take open free rescue save board enter escape repair fix stop drive win
+   claim retrieve salvage earn keep hold avoid catch seize grab bring leave break clear seal patch restore land dock arrive slip shake

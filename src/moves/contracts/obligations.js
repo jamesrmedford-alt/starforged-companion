@@ -59,9 +59,10 @@
  *   [made]       a shot or a blow the player's own line makes while no fight
  *                is under way (ownShotIn): made in this narration, its effect
  *                left open (issue #410; measures/players-shot-made)
- *   [answered]   the one an oracle's YES put at the place the line names,
+ *   [answered]   the one an oracle's YES put at the place the line goes to,
  *                not yet met: in this beat, named in the fact block and shown
- *                (issue #410, slice 6)
+ *                (issue #410, slice 6; a line that only names the place is
+ *                owed nothing — issue #415, D4)
  *   [material]   a set-piece's rolled words, never written as rolled — as a
  *                name, a label or together (issue #388 #11; the MATERIAL
  *                block's own rule, sceneSeeds.js formatMaterial)
@@ -75,6 +76,10 @@
  *                present and its prose never put them at another place
  *                (CHARACTERS-MOVED-BY-THE-NARRATION, round 7; whereabouts.js
  *                hereOf; held by checks.js hereViolations)
+ *   [cutaway]    a closing cutaway's person is shown at the recorded
+ *                place the record has them at (issue #415, D6; whereabouts.js
+ *                cutawayPlaceOf; held by checks.js cutawayViolations — its
+ *                words are the closing's own request's, cutawayPlaceLine)
  *
  * The table's cards a result's obligations read (unansweredCardsFor — moved
  * here from resultUpgrade.js withUnansweredCards): the outcome's choice card
@@ -86,7 +91,7 @@
 
 import { moveDisplayName } from "../../system/i18n.js";
 import { MOVES } from "../../schemas.js";
-import { stakesShown, stakesLine } from "../stakes.js";
+import { stakesShown, stakesLine, stakesPromiseKnowledge } from "../stakes.js";
 import { findThresholdCard } from "../combatThreshold.js";
 import { contractFor } from "./table.js";
 import { instructionFaults, SPEND_EFFECTS, WEAK_HIT_COST_CLAUSE } from "./blockCheck.js";
@@ -358,6 +363,12 @@ export const OBLIGATION_KINDS = Object.freeze({
     // `noCost`, `spend`: the block check's mends (blockCheck.js; issue #402,
     // change 3a) — R1, a weak hit whose outcome names no cost; R2, a hit whose
     // effect waits on the player's spend.
+    // A hit on stakes that only promise knowledge (issue #415, D5 —
+    // STAKES-HIT-FILED-UNTOLD) is owed what they learn: "deliver the hit as
+    // stated" gave long haul 14's a23 a narration that told neither who
+    // stripped the hauler nor what knocked inside, and the stakes are no
+    // longer filed as the dice's (provenance.js decidedOfMove). Measured
+    // (test/ci/playwright/measures/knowledge-stakes, read by hand).
     text: ({ resolution, noCost = false, spend = null }) => {
       const shown = stakesShown(resolution?.stakes ?? null);
       const outcome = resolution?.outcome ?? null;
@@ -365,6 +376,9 @@ export const OBLIGATION_KINDS = Object.freeze({
       const hit  = shown.some(s => s.kind === "hit");
       const miss = shown.some(s => s.kind === "miss");
       const priceChoice = resolution?.priceChoice ?? null;
+      const knows = isHit(outcome) && hit ? stakesPromiseKnowledge(resolution?.stakes ?? null) : null;
+      const asStated = knows ? "what it promises is learned in this beat" : "deliver the hit as stated";
+      const learned = knows ? ` This narration tells it outright: they learn ${knows} — said in the fiction, not hinted at, not left for later.` : "";
       let deliver = "";
       if (isHit(outcome) && hit && spend) {
         deliver = `This is a ${outcome === "strong_hit" ? "strong" : "weak"} hit: it gives ${spend.gives}, and the player has not spent them. `
@@ -372,10 +386,10 @@ export const OBLIGATION_KINDS = Object.freeze({
       } else if (isHit(outcome) && hit && fightNotBegun(resolution?.fightOffer)) {
         deliver = `This is a ${outcome === "strong_hit" ? "strong" : "weak"} hit: the hit as stated is the opening this roll has won — ` +
           "where it puts them — not a blow already struck. The [fight] line says how far the narration goes.";
-      } else if (outcome === "strong_hit" && hit) deliver = "This is a strong hit: deliver the hit as stated.";
-      else if (outcome === "weak_hit" && hit && resolution?.openChoice) deliver = "This is a weak hit: deliver the hit as stated. Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.";
-      else if (outcome === "weak_hit" && hit && noCost) deliver = "This is a weak hit: deliver the hit as stated. The move outcome names no cost or complication, and none is added.";
-      else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: deliver the hit as stated, ${WEAK_HIT_COST_CLAUSE}.`;
+      } else if (outcome === "strong_hit" && hit) deliver = `This is a strong hit: ${asStated}.${learned}`;
+      else if (outcome === "weak_hit" && hit && resolution?.openChoice) deliver = `This is a weak hit: ${asStated}.${learned} Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.`;
+      else if (outcome === "weak_hit" && hit && noCost) deliver = `This is a weak hit: ${asStated}.${learned} The move outcome names no cost or complication, and none is added.`;
+      else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: ${asStated}, ${WEAK_HIT_COST_CLAUSE}.${learned}`;
       else if (outcome === "miss" && miss && priceChoiceOpen(priceChoice)) deliver = `This is ${priceAlternative(priceChoice).miss}: the stated miss is the price it offers, not a price paid — the [price] line says where it stands.`;
       else if (outcome === "miss" && miss) deliver = `This is a miss: deliver the miss as stated — it is what this miss costs.${missLands(resolution?.stakes)}`;
       else if (outcome === "miss") deliver = "This is a miss: the hit did not come. Its cost is the move outcome's, not a stated one.";
@@ -737,8 +751,10 @@ export const OBLIGATION_KINDS = Object.freeze({
   // it and 6 of 45 without (test/ci/playwright/measures/dice-line,
   // dice-contradicted). The fact stays in ESTABLISHED LORE. That a line can
   // still talk the narration out of the record is DICE-FACT-YIELDS-TO-THE-LINE.
-  // The one an oracle's YES put at the place the line names (issue #410,
-  // slice 6 — SURVIVOR-DROPPED). "Is anyone left alive aboard the Cinder
+  // The one an oracle's YES put at the place the line goes to (issue #410,
+  // slice 6 — SURVIVOR-DROPPED; owed only where the line goes, not where it
+  // names the place: issue #415, D4, narrator.js diceFactsOf and
+  // whereabouts.js lineGoesTo). "Is anyone left alive aboard the Cinder
   // Wren?" — YES, and its follow-up told someone alive in there. A scene
   // later the line went back aboard, the request held "the oracle answered
   // YES" as NOT SO [dice], and the narration showed no one: 30 askings of 30
@@ -786,6 +802,17 @@ export const OBLIGATION_KINDS = Object.freeze({
     text: ({ names = [] } = {}) => `The player's character is "you", for the whole narration: never ${names.length ? names.map(n => `"${n}"`).join(" or ") : "their name"} `
       + "outside quoted speech, and never \"she\" or \"he\" for them.",
   }),
+  // Where a closing cutaway's person is, by the record (issue #415, D6 —
+  // CUTAWAY-FILES-LAST-SEEN's other half). With no LAST KNOWN spot on their
+  // card the closing rolled a settlement zone and named no settlement: long
+  // haul 14's a45 set the broker in "a comms center", and round 6's a96 "on a
+  // station other than Hollow Spire", where the record had her. Its words are
+  // in the closing's own request (endSessionVignette.js); the fact block's
+  // "location" is read against the place (checks.js cutawayViolations).
+  cutaway: Object.freeze({
+    list: "NOT SO", check: "certain",
+    text: ({ name = "", place = "" } = {}) => cutawayPlaceLine(name, place),
+  }),
   // A set-piece's MATERIAL rule, held by its certain check (checks.js
   // materialViolations; issue #388 #11). Its words ride on the line.
   material: Object.freeze({
@@ -794,6 +821,21 @@ export const OBLIGATION_KINDS = Object.freeze({
       "not as a name, not as a label, not its words together. Write what it means here, in words of your own.",
   }),
 });
+
+/**
+ * What a closing cutaway is told of where its person is (issue #415, D6): the
+ * one sentence, in the closing's request (endSessionVignette.js
+ * buildEndSessionVignetteUserMessage) and as the [cutaway] line its reply is
+ * held to. Pure.
+ *
+ * @param {string} name — the person the cutaway shows
+ * @param {string} place — the recorded place the record has them at
+ * @returns {string}
+ */
+export function cutawayPlaceLine(name, place) {
+  return `By the record ${name} is at ${place}: the cutaway is there, at a spot within ${place} — never at another place, `
+    + `and the fact block's "location" names ${place}.`;
+}
 
 /** Names as a list: "A", "A and B", "A, B and C". */
 const namesList = (xs) => {
@@ -1230,7 +1272,7 @@ function journeyUnasked(resolution, said, madeLine) {
  */
 export function obligationsFor({ mode, resolution = null, refusal = null, offer = null, note = null,
   situation = null, line: said = "", cast = [], speaker = null, chosenSince = [], material = null, person = null, madeLine = false,
-  dice = [], whereabouts = null, here = null, quotes = [] } = {}) {
+  dice = [], whereabouts = null, here = null, quotes = [], cutaway = null } = {}) {
   const out = [];
   // The lines of speech the session's narrations already gave ([quote]).
   const repeated = () => (Array.isArray(quotes) && quotes.length ? [{ ...line("quote"), quotes: [...quotes] }] : []);
@@ -1345,6 +1387,11 @@ export function obligationsFor({ mode, resolution = null, refusal = null, offer 
         onRecord: Array.isArray(material.onRecord) ? material.onRecord : [] });
     }
     out.push(...you());
+    // A closing cutaway's person, at the place the record has them (issue #415, D6).
+    if (cutaway && typeof cutaway === "object" && cutaway.name && cutaway.place) {
+      out.push({ ...line("cutaway", cutaway), name: cutaway.name, place: cutaway.place,
+        places: Array.isArray(cutaway.places) ? cutaway.places : [] });
+    }
     // A session's opening, closing and spotlight too (issue #397, Code fix 4:
     // round 1's a15 opening said "because Wits 3 is a lot of thinking").
     out.push(line("apparatus", {}));

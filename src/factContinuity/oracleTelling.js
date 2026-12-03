@@ -12,7 +12,9 @@
  *
  * What moved it, 29 of 30: the follow-up's own statement of the answer kept
  * as what the dice decided, and the beat whose line names that place told
- * that the one the answer put there is in it — named in the fact block's
+ * that the one the answer put there is in it (since issue #415's D4, only a
+ * beat whose line goes there: narrator.js diceFactsOf, whereabouts.js
+ * lineGoesTo) — named in the fact block's
  * "present" or "remote", and shown. The fact block names them in 29 of those
  * 30, so a check in code holds the reply that does not
  * (moves/contracts/checks.js answeredViolations).

@@ -69,6 +69,18 @@ describe('the words that tell a Repair done', () => {
     ]) expect(tellsSpendDone('repair', begun), begun).toBe(false);
   });
 
+  it('a word said as not so is the work not done (the depth-2 run of 2026-12-03)', () => {
+    for (const notSo of [
+      'Mira Kestrel set about repairing the Kobayashi IV\'s fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.',
+      'The hull was never repaired.',
+      'The conduit had not been fixed.',
+      'The plating is not fully restored.',
+      'The patch hasn\'t held.',
+    ]) expect(tellsSpendDone('repair', notSo), notSo).toBe(false);
+    // Done, and something else not so, is still done.
+    expect(tellsSpendDone('repair', 'She patched the hull, though the ship is not yet restored.')).toBe(true);
+  });
+
   it('a move with no such words flags nothing', () => {
     expect(tellsSpendDone('face_danger', 'She repaired it.')).toBe(false);
   });
@@ -84,7 +96,7 @@ const sentencesIn = (reply) => {
 };
 
 describe('the check over every kept summary (the bar: ten flags, nine in ten right)', () => {
-  it('flags 14 of the 15 long-haul summary sentences that cite a Repair hit, each a telling of the work done with its points unspent', () => {
+  it('flags 15 of the 20 long-haul summary sentences that cite a Repair hit: each a telling of the work done with its points unspent, none of round 14\'s three, and round 15\'s first draft, asked again', () => {
     const sentences = [];
     for (const run of fs.readdirSync(path.join(ROOT, 'explorations')).filter(d => /^long-haul-live-/.test(d)).sort()) {
       const { recording } = JSON.parse(fs.readFileSync(path.join(ROOT, 'explorations', run, 'replay.json'), 'utf8'));
@@ -102,7 +114,16 @@ describe('the check over every kept summary (the bar: ten flags, nine in ten rig
     // No kept run spent its points (the prose scorecard's Repair column), so each of these tells unspent work.
     const clean = sentences.filter(s => !tellsSpendDone('repair', s.text));
     expect(sentences.length).toBeGreaterThanOrEqual(15);
-    expect(clean.map(s => `${s.run} ${s.step}`), 'the one that tells it under way: "she spent a morning patching her damaged hull and guns"').toEqual(['20261127-202557 a81']);
+    // Round 10's "she spent a morning patching her damaged hull and guns", and round 14's three, written
+    // after the summary was told a waiting Repair is not done (issue #410): "spent the day patching",
+    // "began patching", "began patching".
+    expect(clean.map(s => `${s.run} ${s.step}`), 'the ones that tell it under way').toEqual(['20261127-202557 a81', '20261202-022144 a77', '20261202-022144 a95', '20261202-022144 a95', '20261203-064940 a95']);
+    expect(sentences.filter(s => s.run === '20261202-022144').map(s => tellsSpendDone('repair', s.text))).toEqual([false, false, false]);
+    // Round 15 (2026-12-03), the check live: a95's summary first wrote "then repaired the Kobayashi IV's
+    // damaged dorsal seam", was asked again with the record's line, and the summary kept says "then began
+    // repairing" (narrator.js, the rolling summary's re-ask). Its points were never spent (a60).
+    expect(sentences.filter(s => s.run === '20261203-064940').map(s => [s.step, tellsSpendDone('repair', s.text)])).toEqual([['a95', true], ['a95', false]]);
+    expect(sentences.filter(s => s.run === '20261203-064940').map(s => s.text.match(/(?:began )?repair\w*/)[0])).toEqual(['repaired', 'began repairing']);
     // Round 13, the request right and the reply not:
     expect(sentences.filter(s => s.run === '20261129-160011').map(s => tellsSpendDone('repair', s.text))).toEqual([true, true]);
   });

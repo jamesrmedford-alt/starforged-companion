@@ -1,0 +1,17 @@
+Defect: issue #415 D4 (slice 3) — lineGoesTo reads a thing of hers as her: going through "the Cinder Wren's flight log" is read as going to the Cinder Wren, as a part of her ("the cutter's wreck") is.
+Tests: tests/unit/answeredOwedWhereTheLineGoes.test.js
+Catches: the going, read word by word
+
+diff --git a/src/factContinuity/whereabouts.js b/src/factContinuity/whereabouts.js
+index 304e6b4c..cc60fe0b 100644
+--- a/src/factContinuity/whereabouts.js
++++ b/src/factContinuity/whereabouts.js
+@@ -596,7 +596,7 @@ function placeNamedAt(toks, i, words) {
+     if (words.has(toks[j].w)) last = j;
+   }
+   if (last < 0) return false;
+-  if (!toks[last].own) return true;
++  return true;
+   // A possessive: a part of her is her; a thing of hers ("the Cinder Wren's flight log") is not.
+   for (let j = last + 1; j < Math.min(toks.length, last + 4); j++) {
+     if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;

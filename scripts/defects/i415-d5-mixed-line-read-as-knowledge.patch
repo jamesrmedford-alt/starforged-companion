@@ -1,0 +1,17 @@
+Defect: issue #415 D5 (slice 4) widened — stakesPromiseKnowledge takes a hit line that also promises something done for knowledge alone ("You learn the hauler's name, find the live beacon, and see what lodged in her stern", round 8's a25): its beacon would go unfiled, and the narration would be owed it as something learned.
+Tests: tests/unit/stakesPromiseKnowledge.test.js tests/unit/rolledMoveResultBinds.test.js
+Catches: fourteen promise only knowledge, in their own words
+Catches: is the same promise; a part after the first that leads with something done is not
+
+diff --git a/src/moves/stakes.js b/src/moves/stakes.js
+index 6ec3348e..5cfa1690 100644
+--- a/src/moves/stakes.js
++++ b/src/moves/stakes.js
+@@ -327,7 +327,6 @@ export function stakesPromiseKnowledge(stakes) {
+   if (!m) return null;
+   const what = m[1].trim();
+   const parts = what.split(/\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+/i);
+-  if (parts.slice(1).some(p => ANOTHER_OUTCOME.has(p.split(/\s+/)[0]?.toLowerCase()))) return null;
+   return what || null;
+ }
+ 

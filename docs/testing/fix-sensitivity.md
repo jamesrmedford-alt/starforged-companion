@@ -385,6 +385,55 @@ node scripts/fix-sensitivity.mjs e6f016e4 --md details.md
 # with no entry here (5e456118's revert deletes the module its fix added, so it is shown by injection)
 node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0dc5eb25 49303521 \
   --inject scripts/defects/i410-pc-place-state-kept.patch --md details.md
+
+# issue #415 slice 1 — a cutaway moves no one, and a closing shows its person where the record has them
+# (under the revert cutawayHeldToTheRecord.test.js only fails to load, for the export the fix added, so
+# each part of the fix is also put back into HEAD as a defect)
+node scripts/fix-sensitivity.mjs 7e024750 \
+  $(for f in scripts/defects/i415-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
+# (the glob takes the later slices' i415-* patches too: slice 5's two i415-s27-*, which put slice 1's fix
+# back through situation S27, slice 2's seven and slice 3's five)
+
+# issue #415 slice 5 — situation S27 played through End and Begin: two of slice 1's defects put back
+# (slice 5 changes no src/, so it has no commit to revert)
+node scripts/fix-sensitivity.mjs --inject scripts/defects/i415-s27-cutaway-scene-read-as-met.patch \
+  --inject scripts/defects/i415-s27-closing-told-no-place.patch --md details.md
+
+# issue #415 slice 2 — who is behind a who-vow (D1: the character's own connection only beside someone
+# else met; D2: "the one responsible for what the vow sets out to answer")
+node scripts/fix-sensitivity.mjs ef3092fe \
+  --inject scripts/defects/i415-held-connection-offered-alone.patch \
+  --inject scripts/defects/i415-held-read-from-no-sheet.patch \
+  --inject scripts/defects/i415-severed-bond-held.patch \
+  --inject scripts/defects/i415-unkeyed-bond-not-held.patch \
+  --inject scripts/defects/i415-reask-offers-the-old-list.patch \
+  --inject scripts/defects/i415-new-only-not-sent.patch \
+  --inject scripts/defects/i415-d2-behind-it.patch --md details.md
+
+# issue #415 slice 3 — an oracle's answer about someone at a place is owed only to a line that goes there
+# (D4; under the revert four of answeredOwedWhereTheLineGoes.test.js's tests only fail to load, for the
+# export the fix added, so each part of the reader is also put back into HEAD as a defect)
+node scripts/fix-sensitivity.mjs d2e399bd \
+  --inject scripts/defects/i415-d4-owed-on-a-mention.patch \
+  --inject scripts/defects/i415-d4-thing-of-hers-goes.patch \
+  --inject scripts/defects/i415-d4-will-go-read-as-gone.patch \
+  --inject scripts/defects/i415-d4-speech-read-as-going.patch \
+  --inject scripts/defects/i415-d4-search-for-read-as-searching.patch --md details.md
+
+# issue #415 slice 4 — a hit's stakes that only promise knowledge are owed to the narration and not filed
+# (D5; under the revert three of stakesPromiseKnowledge.test.js's tests only fail to load, for the export the
+# fix added, so each part is also put back into HEAD as a defect; the last patch is the summary check's mend,
+# found by the slice's depth-2 run)
+node scripts/fix-sensitivity.mjs d79c58d2 \
+  --inject scripts/defects/i415-d5-knowledge-filed.patch \
+  --inject scripts/defects/i415-d5-stakes-not-owed.patch \
+  --inject scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch \
+  --inject scripts/defects/i415-d5-act-read-as-knowledge.patch \
+  --inject scripts/defects/i415-summary-not-so-read-as-done.patch --md details.md
+
+# issue #415, SIDECAR-CLOSED-FENCE-ONLY — a fact block written bare and closed with a lone fence is read whole
+# (approved 2026-12-03; the revert alone shows it: every new test that fails, fails on an assertion)
+node scripts/fix-sensitivity.mjs bb3c3bf1 --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1848,11 +1897,85 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | BUTTON-ROLL-SPEAKS-FOR-THE-CHARACTER ([unsaid] read in code: a button-made move's narration gives the character no words) | 794bc1f6 | revert | 10 — the draft that speaks for the character is asked again once and a82's narration is read by the check (`buttonMoveGivesNoWords.test.js`, 2), the check's score on the labelled set and the kinds each pass is asked about (`judgeMeasure.test.js`, 2; `judgeOnlyLogs.test.js`, 1; `judgeVerdictsByLine.test.js`, 2), the inventory's coded kinds and kept table (`ruleInventory.test.js`, 2), and the kept depth-2 run's judge calls (`situationsMeasure.test.js`, 1); `unsaidCheckMeasured.test.js` fails to load without the function the fix added |
 | Issue #410's verify-only round, one commit: SCENE-FIRST-BEAT-UNCOUNTED (a scene's first beat counted as its first), BOND-DOWNPLAYED-IN-AN-ANSWER (the rank said for what it is), CLUE-NAMES-SOMEONE-THE-PLAN-DOES-NOT (the trigger narrowed), PLANS-DECIDED-APART (the closing paragraph for every plan DECIDE NOW lists), DEADLINE-NEVER-PASSES (the sentence out), and the four kinds cut on their measures ([scene], [place], [oracle], [dice]) | e818556c | revert | 58 — the closing paragraph and the ids it names (`decideNowNote.test.js`, 11, six of them only for the function the fix added), the dice's facts no longer returned or told (`lineCannotOverruleTheDice.test.js`, 13; `oracleTelling.test.js`, 4; `harmToldWithoutACost.test.js`, 2), the oracle follow-up's request (`oracleAnswerBindsNarration.test.js`, 5; `roundAndOracleNarrationsChecked.test.js`, `obligationsBlock.test.js`, `setPieceToldAsYou.test.js`), the scene's lines and head (`sceneTurns.test.js`, 2; `onePlace.test.js`, 2; `sceneTurnsInPlay.test.js`, `sceneObligationChecks.test.js`, `clockOpensTheSession.test.js`, `narrationSeamsRound11.test.js`, situations S9 and S19), the rank's words (`forgedBondItemMirror.test.js`, `trackToldAsBond.test.js`, `narratorPrompt.test.js`), the trigger and the kinds table (`issue410MeasuredCuts.test.js`, 4; `ruleInventory.test.js`, 4; `judgeVerdictsByLine.test.js`, 3; `judgeOnlyLogs.test.js`, `judgeShownTheJudgedView.test.js`), and situation S26's staging |
 
+### Issue #415 — what long haul 14 leaves to change: slice 1 (D6)
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| CUTAWAY-FILES-LAST-SEEN (the readers of who was where skip a cutaway's scene: last seen with, set out with, a drafted person's first place) | 7e024750 | revert | 10 — the broker last with the characters at Hollow Spire, her whereabouts and her card's line, someone only a cutaway showed, who the characters set out with, a person drafted during a cutaway (`cutawayWhereabouts.test.js`, 6); the new `[cutaway]` kind in the inventory and among the certain kinds (`ruleInventory.test.js`, 3; `judgeVerdictsByLine.test.js`, 1). `cutawayHeldToTheRecord.test.js` only fails to load there, for the export the fix added: the rows below show its tests |
+| D6: a cutaway's frame is stored as written (the guard that keeps a beat of play at the characters' place no longer blanks its where) | `scripts/defects/i415-cutaway-frame-held-to-here.patch` | inject | 2 — the frame stored through the narrator, and the guard itself |
+| D6: the closing is told the place the record has its person at (the hop from the reader to the material and the request) | `scripts/defects/i415-closing-not-told-the-place.patch` | inject | 1 — long haul 14's a45 composed from a stored record |
+| D6: the rolled zone is said to be in that place | `scripts/defects/i415-rolled-zone-in-no-place.patch` | inject | 2 — the label, and the composed closing |
+| D6: the request's sentence (`cutawayPlaceLine`) | `scripts/defects/i415-closing-sentence-dropped.patch` | inject | 3 — the sentence, the composed closing, and the asking again (a closing is held only when its request told the place) |
+| D6: the `[cutaway]` check reads the reply's "location" | `scripts/defects/i415-cutaway-check-reads-nothing.patch` | inject | 5 — round 6's a96, another recorded place, away from the place itself, the set-piece's certain line, and the asking again |
+| D6: a spot named as part of her place ("off the Hollow Spire docks") is not read as away from it | `scripts/defects/i415-part-of-the-place-read-as-away.patch` | inject | 1 — the measure's two replies |
+| D6: the narrator holds a closing told the place (the obligation's wiring) | `scripts/defects/i415-closing-place-unheld.patch` | inject | 1 — the asking again |
+
+### Issue #415 — slice 5 (D7): situation S27 through the pipeline
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| CUTAWAY-FILES-LAST-SEEN through End and Begin (slice 1's reader: `lastSeenWith` passes over a cutaway's scene) | `scripts/defects/i415-s27-cutaway-scene-read-as-met.patch` | inject | 2 — S27's contract (`S27.request.lastSeen`: her card after the closing says Bleakhold Station, as a47's did), and its control (with no scene that had her with the characters, the cutaway's own frame gives her a LAST SEEN) |
+| D6: the closing is told the place the record has its person at, through End a Session | `scripts/defects/i415-s27-closing-told-no-place.patch` | inject | 1 — S27's contract (`S27.request.place`) |
+
+### Issue #415 — slice 2 (D1, D2): who is behind a who-vow
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| WHO-VOW-DECIDED-ON-THE-ALLY (D1: the character's own connection is offered as the one behind a who-vow only beside someone else met; D2: the request asks for "the one responsible for what the vow sets out to answer") | ef3092fe | revert | 13 — situation S29 through the pipeline: she is not offered and the plan takes a new name, a plan that names no one asked again for a new name, a bond made on the sheet by hand matched by her name (`situationWhoVowAllyAlone.test.js`, 3); D2's words in DECIDE NOW, the closing paragraph and the asking again (`decideNowNote.test.js`, 2; `decidesPlanNote.test.js`, 4; `whoVowCulpritFromTheStory.test.js`, 1; `whoVowDecidedAtFirstMilestone.test.js`, 2; `whoVowNamesSomeone.test.js`, 1). `whoVowHeldConnection.test.js` fails there only for the exports the fix added (8): the rows below show its tests |
+| D1: who is offered (`culpritOffer`: the connection held, met alone, is not offered) | `scripts/defects/i415-held-connection-offered-alone.patch` | inject | 5 — S29's contract, its asking again and the bond made by hand (`situationWhoVowAllyAlone.test.js`, 3); the offer, and DECIDE NOW built from it (`whoVowHeldConnection.test.js`, 2) |
+| D1: who is held (the sheet read into the story's people: `connectionHeld`) | `scripts/defects/i415-held-read-from-no-sheet.patch` | inject | 3 — S29's contract, its asking again and the bond made by hand |
+| D1: a severed bond is not held | `scripts/defects/i415-severed-bond-held.patch` | inject | 1 — S29's control: a person only recorded, or a bond severed, is offered alone as before |
+| D1: a bond made by hand, keyed to no record, is found by her name | `scripts/defects/i415-unkeyed-bond-not-held.patch` | inject | 1 — S29's bond made by hand |
+| D1: the vow-ending asking again (`whoPlanNamingAsk`) offers what DECIDE NOW offers | `scripts/defects/i415-reask-offers-the-old-list.patch` | inject | 1 — S29's asking again |
+| D1: the narrator hands DECIDE NOW the offer's `newOnly` | `scripts/defects/i415-new-only-not-sent.patch` | inject | 2 — S29's contract and the bond made by hand |
+| D2: "the one responsible for what the vow sets out to answer" (`whoVowNaming`) | `scripts/defects/i415-d2-behind-it.patch` | inject | 4 — S29's contract and its asking again; the words, and DECIDE NOW (`whoVowHeldConnection.test.js`, 2) |
+
+### Issue #415 — slice 3 (D4): an oracle's answer owed only to a line that goes to the place
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| ANSWERED-OWED-ON-A-MENTION (D4: an oracle's answer about someone at a place is owed when the player's line goes to the place, not when it names it) | d2e399bd | revert | 2 — round 14's ten beats are owed nothing (`answeredOwedWhereTheLineGoes.test.js`), and a line that only names her, hailing her or looking for the raider, is owed nothing (`lineCannotOverruleTheDice.test.js`). Four tests of `answeredOwedWhereTheLineGoes.test.js` only fail to load there, for the export the fix added (`lineGoesTo`), so each part of the reader is also put back into HEAD as a defect |
+| D4 undone where it is decided (`diceFactsOf` owes the answer to any line that names a word of its place) | `scripts/defects/i415-d4-owed-on-a-mention.patch` | inject | 2 — round 14's ten beats, and the line that only names her |
+| D4: a thing of hers is not her place (going through "the Cinder Wren's flight log" goes nowhere; a part of her, "the cutter's wreck", is her) | `scripts/defects/i415-d4-thing-of-hers-goes.patch` | inject | 2 — the kept long hauls' lines (round 11's a75, "I go through the Cinder Wren's flight log and the clerk's slate on the dock", read as a seventh line that went), and the words read one by one |
+| D4: going said as what will or would be, or as not done, goes nowhere yet | `scripts/defects/i415-d4-will-go-read-as-gone.patch` | inject | 1 — the words read one by one |
+| D4: going said aloud is not the line's going | `scripts/defects/i415-d4-speech-read-as-going.patch` | inject | 1 — the words read one by one |
+| D4: "search for" is looking for her, not searching her | `scripts/defects/i415-d4-search-for-read-as-searching.patch` | inject | 1 — the words read one by one |
+
+### Issue #415 — slice 4 (D5): a hit's stakes that only promise knowledge, owed and not filed
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| STAKES-HIT-FILED-UNTOLD (D5: a hit on stakes that only promise knowledge is owed to its narration, and not filed as what the dice decided) | d79c58d2 | revert | 4 — the knowledge hit decides nothing to file, and on the table files no truth of the dice (`rolledMoveResultBinds.test.js`, 2); S28's contract (`situationStakesPromiseKnowledge.test.js`); the owed words on each measured sample (`stakesPromiseKnowledge.test.js`). Three tests of `stakesPromiseKnowledge.test.js` only fail to load there, for the export the fix added (`stakesPromiseKnowledge`), so each part of the reader is also put back into HEAD as a defect |
+| REPAIR-TOLD-DONE-BY-THE-SUMMARY, its second false flag (a done-word said as not so; found by slice 4's depth-2 run) | d79c58d2 | revert | 2 — the words one by one, and every depth-2 run's summaries (`spendToldDone.test.js`) |
+| D5 undone where the record is filed (`decidedOfMove` files the knowledge hit in the stakes' words) | `scripts/defects/i415-d5-knowledge-filed.patch` | inject | 3 — the knowledge hit decided, and filed on the table (`rolledMoveResultBinds.test.js`, 2); S28's contract |
+| D5 undone where the narration is told (TELL [stakes] says "deliver the hit as stated") | `scripts/defects/i415-d5-stakes-not-owed.patch` | inject | 2 — S28's contract, and the owed words on each measured sample |
+| D5: a hit line that also promises something done is not knowledge alone | `scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch` | inject | 3 — round 8's a25 among the kept lines, the words one by one, and its line still filed (`rolledMoveResultBinds.test.js`) |
+| D5: knowledge promised after an act is not knowledge alone | `scripts/defects/i415-d5-act-read-as-knowledge.patch` | inject | 1 — the nine kept act-and-learn lines |
+| The summary check: a done-word said as not so is not done | `scripts/defects/i415-summary-not-so-read-as-done.patch` | inject | 2 — the words one by one, and every depth-2 run's summaries |
+
+### Issue #415 — SIDECAR-CLOSED-FENCE-ONLY: a bare fact block closed by a lone fence
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| SIDECAR-CLOSED-FENCE-ONLY (a fact block written bare after the prose and closed with a lone fence was lost whole, read as an opening fence with nothing after it) | bb3c3bf1 | revert | 11 — the eight kept rows of the six replies the cutaway-place measures asked, each read whole with its prose the text before it; the fence on the closing brace's own line, and one followed by spaces and a newline; a malformed block that a fence closes reports its bad JSON, not a cut-off reply (`sidecarClosedFenceOnly.test.js`) |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 SIDECAR-CLOSED-FENCE-ONLY (bb3c3bf1):* under the revert, 4 new tests pass both ways. One is the setup, which finds the six kept replies in the measures' eight rows. Three are named `control: …`: a bare block cut off mid-object with no fence is still reported cut off; a stray fence after prose with no block leaves the text as it was; a fenced block is read as before.
+
+*Issue #415 slice 4 (d79c58d2):* under the revert, 2 new tests pass both ways. One is the setup, which reads every recording up to long haul 14 (281 distinct hit lines). The other holds situation S28's prose check, a rule in `situations/list.json` that the revert does not touch, to the 35 replies a reader read (`situationStakesPromiseKnowledge.test.js`): it tests the check, not the module, and passes either way by design.
+
+*Issue #415 slice 3 (d2e399bd):* under the revert, 4 new tests pass both ways. One is the setup, which reads the kept runs (fifteen long hauls, round 14's ten beats as the review listed them, the six lines that went to the cutter). One is named `control: …`: with no YES on the record, the line that goes aboard is told nothing. Two keep the case that must keep working, which the old reading also owed, since a line that goes to her names her: the line that goes aboard is owed the answer, in her name now (the variant's and round 12's a63, `answeredOwedWhereTheLineGoes.test.js`), and going to her by her name now or by what the correction says she is owes the same answer and nothing else (`lineCannotOverruleTheDice.test.js`).
+
+*Issue #415 slice 2 (ef3092fe):* under the revert, 5 new tests pass both ways. Three are S29's: the setup, which reads the kept run (round 14's a35 offered the one person met, the character's own connection, and its plan named her and no culprit), and two named `control: …` (with someone else met she is offered beside them; a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before). One is a control in `whoVowHeldConnection.test.js`: a vow that asks no who is asked for no one. One reads kept files, which a revert of `src/` does not touch: the request S1 exports against the measure's arm (`decidesPlanNote.test.js`).
+
+*Issue #415 slice 1 (7e024750):* under the revert, 3 new tests pass both ways, all in `cutawayWhereabouts.test.js`: the record marks the closing cutaway as the module files it (the record's shape, which the fix does not change), and two controls — the dockhand in a played scene was last with the characters at Bleakhold, and a person drafted in a played scene came into the story at that scene's place. `cutawayHeldToTheRecord.test.js` is shown by injection; 14 of its 24 tests fail with none of the seven defects. Eleven are named `control: …` or keep a case that must keep working (no recorded place: the label as it was, no sentence, a closing with no record of her; a settlement shown for itself; the kept closings that named her place; a location naming no recorded place; a short form not read; a reply with no fact block; a draft set within her place; a request that named no place; a frame naming no recorded place). The other three pin `cutawayPlaceOf`'s reading of the record, which no patch breaks: the composed closing fails when no place is handed on.
+
+*Issue #415 slice 5 (S27, no commit to revert):* with the closing told no place, 2 of S27's 3 tests pass: the setup, which reads the kept run, and the control, where the record holds no place for her to tell. With the reader put back, the control fails too: the closing's own frame gives her a LAST SEEN at the characters' place. S28's two checks are not here: they are marked known, asserted to fail as the fault shows, and slice 4's fix is what takes the marks off.
 
 *Issue #410's verify-only round (e818556c):* 11 new tests pass both ways. Seven keep a case the commit did not change: a who-vow's plan alone is told in D3's own words, stakes that promise a name still do, a record that cannot be read tells nothing, at most four answers in all, an owed answer is still returned (three in `oracleTelling.test.js`: owed by the question's words, not met from where the characters stand, nothing owed in the scene it was told in). Two are named or built as controls: a ship's fight told in the clamps asked no judge before the cut either, and S26's `control: …`. Two read kept files, which a revert of `src/` does not touch: the inventory's rows (`ruleInventory.test.js`), and the exported request against the measure's arm (`decidesPlanNote.test.js`).
 
@@ -21153,3 +21276,478 @@ Test files: `tests/unit/charactersPlaceIsTheFrames.test.js`.
 | tests/unit/charactersPlaceIsTheFrames.test.js › the filter: a player character in the scene has no place of her own in the fact block one player character is in every scene, whatever the frame's present (round 8 left her out of 40 of 68) | AssertionError: expected [ 'Mira Kestrel — location' ] to deeply equal [] |
 | tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 7: a71 then a72 leave her no place of her own, and the recap is not told one | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
 | tests/unit/charactersPlaceIsTheFrames.test.js › the recorded replies, through the narrator (explorations: rounds 7 and 8) round 8: a87 then a91, the same — and the man at the water tap keeps his | AssertionError: expected [ { attribute: 'location', …(5) } ] to deeply equal [] |
+
+### 7e024750 — fix: a cutaway moves no one, and a closing shows its person where the record has them (issue #415, slice 1)
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`, `tests/unit/cutawayWhereabouts.test.js`, `tests/unit/judgeVerdictsByLine.test.js`, `tests/unit/ruleInventory.test.js`, `tests/unit/vignettePronouns.test.js`. Source restored: 8 file(s).
+
+- With the fix: 80 passed, 0 failed.
+- Without it: 10 failed (6 new; 0 only for a missing export), 1 file(s) failed to load; 48 still pass (3 new).
+- Verdict: **sensitive** — 10 assertion(s) fail without the fix; 3 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters the broker shown alone in the closing cutaway was last with the characters at Hollow Spire | AssertionError: expected { …(3) } to match object { …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters control: without the cutaway the reading is the same, so the cutaway changes nothing | AssertionError: expected { …(3) } to deeply equal { …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters her whereabouts, and the line her card carries, stay Hollow Spire | AssertionError: expected { where: 'at Bleakhold Station', …(4) } to match object { placeId: 'act-spire', …(3) } |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters someone only a cutaway showed was never with the characters | AssertionError: expected { …(3) } to be null |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where who the characters set out with is read from the last played scene, not from a cutaway after it | AssertionError: expected [ 'Tamsin Okoro (she/her)', …(1) ] to deeply equal [ 'Mira Kestrel (she/her)', …(1) ] |
+| (new) tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where a person drafted while a cutaway was under way is given no place: the cutaway was not where the characters were | AssertionError: expected 'Bleakhold Station' to be null |
+| tests/unit/judgeVerdictsByLine.test.js › D4 — the class a row declares is the class the code holds it to every certain-class kind has a check, and every floor-class kind a floor | AssertionError: expected [ 'answered', 'apparatus', …(8) ] to deeply equal [ 'answered', 'apparatus', …(9) ] |
+| tests/unit/ruleInventory.test.js › every kind of line has a row, and the row agrees with the code one row a kind, no row for a kind the code does not have | AssertionError: expected [ 'answered', 'apparatus', …(33) ] to deeply equal [ 'answered', 'apparatus', …(32) ] |
+| tests/unit/ruleInventory.test.js › every kind of line has a row, and the row agrees with the code "check" is exactly the kinds a check in code reads | AssertionError: expected [ 'answered', 'apparatus', …(15) ] to have a length of 18 but got 17 |
+| tests/unit/ruleInventory.test.js › what the kept runs show the kept table is the one the code and the runs give now | AssertionError: the kept inventory is stale: node test/ci/playwright/rule-inventory.mjs --write: expected false to be true // Object.is equality |
+
+- Failed to load: `tests/unit/cutawayHeldToTheRecord.test.js` — cutawayPlaceLine is not a function
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › the record marks the closing cutaway as the module files it its scene is begun with cause `cutaway`, at the place the characters are, and its beat is of kind `cutaway`
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: where the record last had a person with the characters a played scene still counts: the dockhand at the berth was last with them at Bleakhold
+- New test passing with and without the fix (a control?): tests/unit/cutawayWhereabouts.test.js › a cutaway moves no one: the two other readers of who was where control: a person drafted in a played scene came into the story at that scene's place
+
+### `scripts/defects/i415-closing-not-told-the-place.patch` — issue #415 D6 (slice 1) — the closing is composed without the place the record has its person at: composeClosingScene hands no recorded place to the material or to the request, so a person with no LAST KNOWN spot is shown at a rolled zone in no settlement, as long haul 14's a45 was ("a comms center"). The reader, the label and the sentence all still exist; only the hop between them is gone.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected { slot: 'place', …(7) } to match object { …(2) } |
+
+### `scripts/defects/i415-closing-place-unheld.patch` — issue #415 D6 (slice 1) — the closing told her place is not held to it: the narrator hands obligationsFor no cutaway, so the [cutaway] line is never a certain line of the set-piece and a reply that sets her elsewhere is not asked again. The check and its line still exist; only the wiring is gone.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-closing-sentence-dropped.patch` — issue #415 D6 (slice 1) — the closing's request no longer carries the sentence that says where the cutaway is (cutawayPlaceLine), though the recorded place is handed in.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 21 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing's material and its request say where the request carries the one sentence, after the cutaway's own line | AssertionError: expected 'CLOSING VIGNETTE — end-session cutawa…' to contain 'does not know what they are doing now…' |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected 'CLOSING VIGNETTE — end-session cutawa…' to contain 'By the record Tamsin Okoro is at Holl…' |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-cutaway-check-reads-nothing.patch` — issue #415 D6 (slice 1) — the [cutaway] check reads nothing: cutawayViolations finds no breach in any "location", so a closing told her place that sets her "on a station other than Hollow Spire" (round 6's a96) is posted as written.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 5 failed (0 only for a missing export); 19 still pass.
+- Verdict: **sensitive** — 5 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) round 6's a96 — "on a station other than Hollow Spire" — is a breach | AssertionError: expected undefined to match object { tag: 'cutaway', …(1) } |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) another recorded place, by its name or its core, is a breach | TypeError: Cannot read properties of undefined (reading 'note') |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) her place named only as the place a part of it is — "off the Hollow Spire docks" — is no breach (the measure's replies) | AssertionError: a bay away from Hollow Spire, on a relay: expected [] to deeply equal [ 'cutaway' ] |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) it is a set-piece's certain line, held with the others | AssertionError: expected [] to deeply equal [ 'cutaway' ] |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere "on a station other than Hollow Spire" is not posted: the second draft is | AssertionError: expected [ 'narrator:narrateSessionVignette' ] to deeply equal [ …(2) ] |
+
+### `scripts/defects/i415-cutaway-frame-held-to-here.patch` — issue #415 D6 (slice 1) — a cutaway's frame is held to the characters' place, as before the fix: framedAtThePlace blanks the where of a closing set at the person's recorded place ("a comms center, Hollow Spire" while the characters are at Bleakhold), so it is stored with no location and the facts told in it are filed on the characters' place (truthPlace's fallback).
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 22 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › a closing told her place is asked once more when its fact block sets her elsewhere its frame is stored as written: "a comms center, Hollow Spire" keeps its where | AssertionError: expected { location: '', …(6) } to match object { …(2) } |
+| tests/unit/cutawayHeldToTheRecord.test.js › a cutaway's frame is not held to the characters' place (sceneLifecycle.js framedAtThePlace) a beat of play's frame naming another recorded place loses its where — a cutaway's keeps it | AssertionError: expected { location: '', …(3) } to be { …(4) } // Object.is equality |
+
+### `scripts/defects/i415-part-of-the-place-read-as-away.patch` — issue #415 D6 (slice 1) — a place named as part of the person's own ("off the Hollow Spire docks") is read as away from it: cutawayViolations drops the PART_OF_THE_PLACE exception, and asks again a reply the measure read as at Hollow Spire (cutaway-place-rolled, r13 #15).
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 23 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the reply's "location" is read against the place (cutawayViolations) her place named only as the place a part of it is — "off the Hollow Spire docks" — is no breach (the measure's replies) | AssertionError: expected [ { tag: 'cutaway', …(2) } ] to deeply equal [] |
+
+### `scripts/defects/i415-rolled-zone-in-no-place.patch` — issue #415 D6 (slice 1) — a closing's rolled zone is not said to be in the place the record has its person at: rollClosingSeeds ignores `within`, and labels it "Where Tamsin Okoro is" as before the fix.
+
+Test files: `tests/unit/cutawayHeldToTheRecord.test.js`.
+
+- On HEAD: 24 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 22 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing's material and its request say where a rolled zone is said to be in the place the record has them at | AssertionError: expected 'Where Tamsin Okoro is' to be 'Where in Hollow Spire Tamsin Okoro is' // Object.is equality |
+| tests/unit/cutawayHeldToTheRecord.test.js › the closing is composed with her place, from the stored record (composeClosingScene) long haul 14's a45: her spot is rolled in Hollow Spire, and the request says the cutaway is there | AssertionError: expected { slot: 'place', …(7) } to match object { …(2) } |
+
+### `scripts/defects/i415-s27-cutaway-scene-read-as-met.patch` — issue #415 D6 (slice 1), through the pipeline (situation S27) — the record's reader takes a cutaway's scene as a meeting again: lastSeenWith reads the closing's frame, filed with the characters' place and the cutaway's own people, so after long haul 14's a45 the broker's card says she was last with the characters at Bleakhold Station, as a47's did.
+
+Test files: `tests/unit/situationCutawayElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 1 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move | AssertionError: S27.request.lastSeen — a cutaway moves no one: after it her card still says she was last with the characters where she was. The record files a c |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) control: with no scene that had her with the characters, the closing is held to no place, and her card says nothing of where she was seen | AssertionError: expected '## NARRATOR ROLE AND VOICE\n\nYou are…' not to contain 'LAST SEEN with the characters' |
+
+### `scripts/defects/i415-s27-closing-told-no-place.patch` — issue #415 D6 (slice 1), through the pipeline (situation S27) — End a Session composes its closing without the place the record has its person at: no "By the record" sentence, and her rolled spot in no settlement, as long haul 14's a45 was told.
+
+Test files: `tests/unit/situationCutawayElsewhere.test.js`.
+
+- On HEAD: 3 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 2 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move | AssertionError: S27.request.place — the closing is told where the record has her — where the characters were last with her, not where they are now (issue #415,  |
+
+### ef3092fe — fix: the character's own connection, met alone, is not offered as a who-vow's culprit (issue #415, slice 2)
+
+Test files: `tests/unit/decideNowNote.test.js`, `tests/unit/decidesPlanNote.test.js`, `tests/unit/situationCutawayElsewhere.test.js`, `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowCulpritFromTheStory.test.js`, `tests/unit/whoVowDecidedAtFirstMilestone.test.js`, `tests/unit/whoVowHeldConnection.test.js`, `tests/unit/whoVowNamesSomeone.test.js`. Source restored: 5 file(s).
+
+- With the fix: 85 passed, 0 failed.
+- Without it: 21 failed (12 new; 8 only for a missing export); 64 still pass (5 new).
+- Verdict: **sensitive** — 13 assertion(s) fail without the fix; 5 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| tests/unit/decideNowNote.test.js › the note for a plan that is no who-vow's a who-vow's plan beside others: one paragraph, the vow's asked for by its id | AssertionError: expected 'This narration also decides 2 plans: …' to be 'This narration also decides 2 plans: …' // Object.is equality |
+| (new) tests/unit/decideNowNote.test.js › the note for a plan that is no who-vow's a who-vow's plan alone is said as issue #410's D3 measured it, in issue #415 D2's words, listed or not | AssertionError: expected 'This narration also decides a plan: D…' to be 'This narration also decides a plan: D…' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › the note names the plan by the id DECIDE NOW lists it under | AssertionError: expected 'This narration also decides a plan: D…' to be 'This narration also decides a plan: D…' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › the note names each of several, a round's | AssertionError: expected 'This narration also decides 2 plans: …' to be 'This narration also decides 2 plans: …' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › where it is said: last a move's request ends with it | AssertionError: expected false to be true // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › where it is said: last a round's request ends with it | AssertionError: expected false to be true // Object.is equality |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+| tests/unit/whoVowCulpritFromTheStory.test.js › the one behind a who-vow: one met, or a stranger shown first DECIDE NOW lists the people met for a who-vow, and prefers them | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one responsible f…' |
+| tests/unit/whoVowDecidedAtFirstMilestone.test.js › on the table the first milestone decides it its request carries the plan under DECIDE NOW, offering the person met in play and not the flashback's draft — and no clue | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/whoVowDecidedAtFirstMilestone.test.js › on the table a plan of the vow filed earlier with its rolls alone is not listed under DECIDE NOW on a beat of play, though its vow is the scene's — a milestone on the vow decides it | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain '- id sk-ahiyuRQUYxX1MKlb: Vow — Find …' |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, held: no one is offered, and the plan takes a new name | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, not held — a person only recorded — is offered, as before | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) beside someone else — a person drafted in play, or another connection held — both are offered | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) no one met: no one offered, and nothing held to keep out | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the listing cap shortens the offer, not who is met: two met, one listed, is no one met alone | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) says it the same way whoever is offered | TypeError: (0 , whoVowNaming) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with someone else met beside her: both are offered | TypeError: (0 , culpritOffer) is not a function |
+| tests/unit/whoVowNamesSomeone.test.js › DECIDE NOW tells a who-vow's plan to name the one behind it a vow request that asks who is told; one that does not is not | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one responsible f…' |
+
+- New test passing with and without the fix (a control?): tests/unit/decidesPlanNote.test.js › the measure it was built on the request situation S1 exports is the measured arm's — less the bare [milestone] line, with the connection's rank said and with D2's words, each changed since on a measure of its own
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) reads the kept run (setup): a35 offered the one person met, the character's own connection, and its plan named her and no culprit
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: with someone else met — a person drafted in play, by name — she is offered beside them
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before
+- New test passing with and without the fix (a control?): tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) a vow that asks no who is asked for no one
+
+### `scripts/defects/i415-held-connection-offered-alone.patch` — issue #415 D1 (slice 2) undone where it is decided — culpritOffer offers the people met whoever they are, so the character's own connection, the one person met, is offered alone, as round 14's a35 offered Tamsin Vey.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowHeldConnection.test.js`.
+
+- On HEAD: 15 passed, 0 failed.
+- With the defect: 5 failed (0 only for a missing export); 10 still pass.
+- Verdict: **sensitive** — 5 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+| tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, held: no one is offered, and the plan takes a new name | AssertionError: expected { met: [ 'Tamsin Vey' ], …(1) } to deeply equal { met: [], newOnly: true } |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- id plan-nar-1-vow: Vow — what is re…' |
+
+### `scripts/defects/i415-held-read-from-no-sheet.patch` — issue #415 D1 (slice 2) — storyPeople reads no sheet: no recorded person is held, so the connection the character holds a bond with is offered alone as a person only recorded is.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 3 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+
+### `scripts/defects/i415-severed-bond-held.patch` — issue #415 D1 (slice 2) — connectionHeld counts a severed bond (`lost`) as held, so a connection the character has lost is kept out of the offer.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before | AssertionError: {"lost":true}: expected [] to deeply equal [ 'Tamsin Vey' ] |
+
+### `scripts/defects/i415-unkeyed-bond-not-held.patch` — issue #415 D1 (slice 2) — connectionHeld finds a bond by the record's id alone, so a bond made on the sheet by hand, keyed to no record, is not read as held.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+
+### `scripts/defects/i415-reask-offers-the-old-list.patch` — issue #415 D1 (slice 2) — the vow-ending re-ask (whoPlanNamingAsk) offers every person met, as before the slice, while DECIDE NOW offers no one: the plan asked again is offered the connection alone.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+
+### `scripts/defects/i415-new-only-not-sent.patch` — issue #415 D1 (slice 2) — the narrator does not hand DECIDE NOW the offer's `newOnly`: with the connection kept out, the request says "someone the story has met, or a new name", not that the plan takes a new name.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 4 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'a person, by name: a new name, someon…' |
+
+### `scripts/defects/i415-d2-behind-it.patch` — issue #415 D2 (slice 2) undone — whoVowNaming asks for "the one behind it", as the request did before the slice: read as whoever set the job, round 14's plan named the connection and no culprit.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowHeldConnection.test.js`.
+
+- On HEAD: 15 passed, 0 failed.
+- With the defect: 4 failed (0 only for a missing export); 11 still pass.
+- Verdict: **sensitive** — 4 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) says it the same way whoever is offered | AssertionError: expected 'names the one behind it — a person, b…' to be 'names the one responsible for what th…' // Object.is equality |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- id plan-nar-1-vow: Vow — what is re…' |
+
+### d2e399bd — fix: an oracle's answer about someone at a place is owed only to a line that goes there (issue #415, slice 3)
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`, `tests/unit/lineCannotOverruleTheDice.test.js`. Source restored: 5 file(s).
+
+- With the fix: 29 passed, 0 failed.
+- Without it: 6 failed (6 new; 4 only for a missing export); 23 still pass (4 new).
+- Verdict: **sensitive** — 2 assertion(s) fail without the fix; 4 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) round 14's ten beats: none of their lines goes to the cutter — each only names her | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) every kept long haul's lines of play: the six that went to the cutter go, and no other line does | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the boarding variant's line goes to the cutter (issue #415, D7 — b23c) | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | TypeError: (0 , lineGoesTo) is not a function |
+| (new) tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it round 14's ten beats are owed nothing — a60's "a medic aboard her" among them | AssertionError: a53: What is the raider cutter called?: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+| (new) tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice a line that only names her — hails her, looks for the raider — is owed nothing (issue #415, D4) | AssertionError: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) reads the kept runs (setup): fifteen long hauls, and round 14's ten beats as the review listed them
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it the line that goes aboard is owed the answer, in her name now: the variant's, and round 12's a63
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it control: with no YES on the record, the line that goes aboard is told nothing — the premise is the answer's
+- New test passing with and without the fix (a control?): tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice going to her by her name now or by what the correction says she is, it is the same answer; the owed answer alone — not a41's truth, not colour, not a line's fact
+
+### `scripts/defects/i415-d4-owed-on-a-mention.patch` — issue #415 D4 (slice 3) undone where it is decided — diceFactsOf owes an oracle's answer to any line that names a word of its place, as before the slice: long haul 14 owed the survivor aboard the Cinder Wren at ten lines that only named the cutter.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`, `tests/unit/lineCannotOverruleTheDice.test.js`.
+
+- On HEAD: 29 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 27 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it round 14's ten beats are owed nothing — a60's "a medic aboard her" among them | AssertionError: a53: What is the raider cutter called?: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+| tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice a line that only names her — hails her, looks for the raider — is owed nothing (issue #415, D4) | AssertionError: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+
+### `scripts/defects/i415-d4-search-for-read-as-searching.patch` — issue #415 D4 (slice 3) — lineGoesTo lets a phrase begin on a word that ends one: "I search for the Cinder Wren" is read as searching her, so going to her.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I search for the Cinder Wren: expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-speech-read-as-going.patch` — issue #415 D4 (slice 3) — lineGoesTo reads the line's quoted speech as its going: the character telling Tamsin "I am going aboard the Cinder Wren" is read as going there.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I tell Tamsin: "I am going aboard the Cinder Wren.": expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-thing-of-hers-goes.patch` — issue #415 D4 (slice 3) — lineGoesTo reads a thing of hers as her: going through "the Cinder Wren's flight log" is read as going to the Cinder Wren, as a part of her ("the cutter's wreck") is.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 6 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) every kept long haul's lines of play: the six that went to the cutter go, and no other line does | AssertionError: expected [ …(7) ] to deeply equal [ …(6) ] |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I go through the Cinder Wren's flight log and the clerk's slate on the dock: expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-will-go-read-as-gone.patch` — issue #415 D4 (slice 3) — lineGoesTo reads going said as what will or would be, or as not done, as going: "I'll go aboard the Cinder Wren tomorrow", "even though it means going aboard her dark hull".
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I'll go aboard the Cinder Wren tomorrow: expected true to be false // Object.is equality |
+
+### d79c58d2 — fix: a hit's stakes that only promise knowledge are owed to the narration, not filed (issue #415, slice 4)
+
+Test files: `tests/unit/rolledMoveResultBinds.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`, `tests/unit/spendToldDone.test.js`, `tests/unit/stakesPromiseKnowledge.test.js`. Source restored: 5 file(s).
+
+- With the fix: 40 passed, 0 failed.
+- Without it: 9 failed (8 new; 3 only for a missing export); 31 still pass (2 new).
+- Verdict: **sensitive** — 6 assertion(s) fail without the fix; 2 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [ Array(1) ] to deeply equal [] |
+| (new) tests/unit/rolledMoveResultBinds.test.js › on the table: a narration files what its dice decided (narrator.js moveDiceFacts) a hit on stakes that only promise knowledge files no truth of the dice; the narration's own facts are filed as its own (issue #415, D5) | AssertionError: expected [ { id: 'tr-48b29fd5', …(17) } ] to deeply equal [] |
+| (new) tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.record.unfiled — stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (de |
+| (new) tests/unit/spendToldDone.test.js › the words that tell a Repair done a word said as not so is the work not done (the depth-2 run of 2026-12-03) | AssertionError: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.: |
+| tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | AssertionError: situations-live-20261203-054107 #4: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the fifteen kept lines that open "You learn": fourteen promise only knowledge, in their own words | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) every other kept hit line promises more than knowledge, or knowledge after an act: null | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) (API) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) "You find out" is the same promise; a part after the first that leads with something done is not | TypeError: (0 , stakesPromiseKnowledge) is not a function |
+| (new) tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the words that ship are the words the measure asked (measures/knowledge-stakes): the [stakes] line on each sample's hit | AssertionError: r14-a23: expected 'The player saw these before rolling:\…' to contain 'This is a weak hit: what it promises …' |
+
+- New test passing with and without the fix (a control?): tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) its prose check reads the replies a reader read as the reader did: the measure's 30 of a23, and depth 2's first five on this request
+- New test passing with and without the fix (a control?): tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) reads the kept runs (setup): every recording up to long haul 14, and 281 distinct hit lines
+
+### `scripts/defects/i415-d5-knowledge-filed.patch` — issue #415 D5 (slice 4) undone where the record is filed — decidedOfMove files a hit on stakes that only promise knowledge in the stakes' own words, as before the slice: long haul 14 filed a23's "You learn who stripped the hauler and what is knocking inside" as what the dice decided, and the narration told neither.
+
+Test files: `tests/unit/rolledMoveResultBinds.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`.
+
+- On HEAD: 21 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 18 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [ Array(1) ] to deeply equal [] |
+| tests/unit/rolledMoveResultBinds.test.js › on the table: a narration files what its dice decided (narrator.js moveDiceFacts) a hit on stakes that only promise knowledge files no truth of the dice; the narration's own facts are filed as its own (issue #415, D5) | AssertionError: expected [ { id: 'tr-386276b7', …(17) } ] to deeply equal [] |
+| tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.record.unfiled — stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (de |
+
+### `scripts/defects/i415-d5-stakes-not-owed.patch` — issue #415 D5 (slice 4) undone where the narration is told — TELL [stakes] says "deliver the hit as stated" on a hit whose stakes only promise knowledge, as before the slice: long haul 14's a23 was told so, and its narration told neither who stripped the hauler nor what was knocking (measures/knowledge-stakes: 14 of 15 askings as sent).
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`, `tests/unit/situationStakesPromiseKnowledge.test.js`.
+
+- On HEAD: 9 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationStakesPromiseKnowledge.test.js › S28 — A hit on stakes that promise knowledge (issue #405, depth 1) played through the pipeline, its contract holds: the stakes are not filed as the dice's, and TELL owes who stripped the hauler and what is knocking inside | AssertionError: S28.request.owed — the request carries what the hit promised as owed: this narration says who stripped the hauler and what is knocking inside (d |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the words that ship are the words the measure asked (measures/knowledge-stakes): the [stakes] line on each sample's hit | AssertionError: r14-a23: expected 'The player saw these before rolling:\…' to contain 'This is a weak hit: what it promises …' |
+
+### `scripts/defects/i415-d5-mixed-line-read-as-knowledge.patch` — issue #415 D5 (slice 4) widened — stakesPromiseKnowledge takes a hit line that also promises something done for knowledge alone ("You learn the hauler's name, find the live beacon, and see what lodged in her stern", round 8's a25): its beacon would go unfiled, and the narration would be owed it as something learned.
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`, `tests/unit/rolledMoveResultBinds.test.js`.
+
+- On HEAD: 22 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 19 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/rolledMoveResultBinds.test.js › what a rolled move decided: the stakes line its outcome delivered (decidedOfMove) a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration's (issue #415, D5 — STAKES-HIT-FILED-UNTOLD) | AssertionError: expected [] to deeply equal [ Array(1) ] |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) the fifteen kept lines that open "You learn": fourteen promise only knowledge, in their own words | AssertionError: You learn the hauler's name, find the live beacon, and see what lodged in her stern.: expected 'the hauler\'s name, find the live bea…' to be nu |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) "You find out" is the same promise; a part after the first that leads with something done is not | AssertionError: expected 'the code and open the vault' to be null |
+
+### `scripts/defects/i415-d5-act-read-as-knowledge.patch` — issue #415 D5 (slice 4) widened — stakesPromiseKnowledge reads knowledge promised after an act ("You pull the logs and learn who sent the cutter") as knowledge alone: the act would go unfiled, against the decision, which covers the hit lines that open "You learn" or "You find out".
+
+Test files: `tests/unit/stakesPromiseKnowledge.test.js`.
+
+- On HEAD: 5 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 4 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/stakesPromiseKnowledge.test.js › stakesPromiseKnowledge — what a hit promises they learn, when that is all it promises (issue #415, D5) every other kept hit line promises more than knowledge, or knowledge after an act: null | AssertionError: expected [ …(9) ] to deeply equal [] |
+
+### `scripts/defects/i415-summary-not-so-read-as-done.patch` — the summary check's done-words read as done when said as not so, as before the mend — S20's depth-2 summary "the work went slowly, leaving the ship not yet restored" is flagged as telling the repair done (REPAIR-TOLD-DONE-BY-THE-SUMMARY), and in play it would be sent back and then replaced by the record's line.
+
+Test files: `tests/unit/spendToldDone.test.js`.
+
+- On HEAD: 14 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 12 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/spendToldDone.test.js › the words that tell a Repair done a word said as not so is the work not done (the depth-2 run of 2026-12-03) | AssertionError: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.: |
+| tests/unit/spendToldDone.test.js › the check over every kept summary (the bar: ten flags, nine in ten right) flags none of the depth-2 summaries, which tell the work begun | AssertionError: situations-live-20261203-054107 #4: Mira Kestrel set about repairing the Kobayashi IV's fire-damaged hull and systems, and the work went slowly, |
+
+### bb3c3bf1 — fix: a fact block written bare and closed with a lone fence is read whole (issue #415; SIDECAR-CLOSED-FENCE-ONLY)
+
+Test files: `tests/unit/sidecarClosedFenceOnly.test.js`. Source restored: 2 file(s).
+
+- With the fix: 15 passed, 0 failed.
+- Without it: 11 failed (11 new; 0 only for a missing export); 4 still pass (4 new).
+- Verdict: **sensitive** — 11 assertion(s) fail without the fix; 4 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 as-sent #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 with-place #5: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r11 with-place #8: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r12 as-sent #4: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place r13 with-place #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r11 as-sent #10: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r12 as-sent #4: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence cutaway-place-rolled r12 rolled #3: the block is read whole, and the prose is the text before it | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence a fence on the closing brace's own line is stripped too | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence and one followed by spaces and a newline | AssertionError: expected Error: Sidecar opening fence found but no… to be null |
+| (new) tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence a malformed block that a fence closes reports the bad JSON, not a cut-off reply | AssertionError: expected 'Sidecar opening fence found but no cl…' not to match /truncated/ |
+
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence the measures kept six such replies, in eight rows
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a bare block cut off mid-object, with no fence, is still reported cut off
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a stray fence after prose with no block leaves the text as it was
+- New test passing with and without the fix (a control?): tests/unit/sidecarClosedFenceOnly.test.js › SIDECAR-CLOSED-FENCE-ONLY — a bare block closed by a lone fence control: a fenced block is read as before

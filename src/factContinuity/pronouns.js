@@ -232,6 +232,8 @@ const SPEECH_VERB = '(?:says|said|adds|added|asks|asked|replies|replied|answers|
 const ATTRIBUTION = new RegExp(`\\b(?:she|he)\\s+${SPEECH_VERB}\\b|\\b${SPEECH_VERB}\\s+(?:she|he)\\b`, 'gi');
 /** A quote said by someone named: `"…," Tamsin says` or `Tamsin says, "…"`. */
 const SAID_BY = new RegExp(`["”]\\s*,?\\s*(\\p{Lu}[\\p{L}'’-]+)\\s+${SPEECH_VERB}\\b|\\b(\\p{Lu}[\\p{L}'’-]+)\\s+${SPEECH_VERB}\\s*,?\\s*["“]`, 'gu');
+/** A he or a she before a person named only as an owner: the sentence's subject, someone else. */
+const ACTOR_BEFORE = /\b(?:he|she)\b/i;
 /** The person kept silent in their own sentence: the next one's speech is not theirs. */
 const SILENT = /\b(?:stays|stay|stayed|keeps|kept)\s+(?:quiet|silent)\b|\bsays? nothing\b|\bsaid nothing\b|\bdoes not answer\b|\bdoesn['’]t answer\b|\bwithout a word\b/i;
 
@@ -301,6 +303,13 @@ export function pronounBreaks(prose, people, { others = [] } = {}) {
       const here = told[i];
       const at = mentionAt(here, words);
       if (at < 0 || !clear(here)) continue;
+      // Named only as an owner, after a he or a she who acts: that one is the
+      // sentence's subject, and what follows is theirs — round 14's a77, "He
+      // watches Tamsin's finger on the entry, and his weight shifts toward the
+      // counter", the figure's weight (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT,
+      // issue #415 D8). Named as an owner with no one before — round 10's a60,
+      // "The clerk's eyes drop to his slip" — is still read.
+      if (namedAsOwner(here, words) && ACTOR_BEFORE.test(here.slice(0, at))) continue;
       // After the name in its own sentence; then the next, while it names no
       // one else — from a sentence where they act, not one that names what is theirs.
       const span = [{ s: here.slice(at), quote: sentences[i], own: true }];

@@ -112,10 +112,12 @@ export function extractSidecar(rawText) {
     }
   }
 
-  // No fence at all: a sidecar object the model wrote bare after the prose
+  // No fenced block: a sidecar object the model wrote bare after the prose
   // showed on the card as prose, and its facts were lost (known-issues
   // SIDECAR-UNFENCED). A trailing object on its own line that opens with a
-  // sidecar key is the sidecar — complete, or cut off (a parseError).
+  // sidecar key is the sidecar — complete, or cut off (a parseError). One
+  // the model closed with a lone ``` and never opened is read with that
+  // fence off its end (SIDECAR-CLOSED-FENCE-ONLY).
   if (!blocks.length) {
     const bare = trailingBareSidecar(rawText);
     if (bare) blocks.push(bare);
@@ -152,10 +154,17 @@ export function extractSidecar(rawText) {
 // A line that opens a bare sidecar object: `{` and, first, one of its keys.
 const BARE_SIDECAR_START = /(^|\n)[ \t]*\{\s*"(?:newTruths|stateChanges|sceneFrame|plans|openQuestions|reveals|countdown|newThreats|builtFrom)"\s*:/g;
 
+// A lone ``` ending a block written bare: the model closed a fence it never
+// opened (known-issues SIDECAR-CLOSED-FENCE-ONLY — 6 of 210 replies the
+// measures cutaway-place and cutaway-place-rolled asked, each read before as
+// cut off, its frame and facts dropped).
+const LONE_CLOSING_FENCE = /\s*```[ \t]*$/u;
+
 /**
  * The sidecar object written with no fence: the first line, from the end of
  * the text back, that opens with a sidecar key and runs to the end of the
- * reply. `closed` when it parses whole; otherwise it was cut off.
+ * reply, a lone closing fence off its end. `closed` when it parses whole, or
+ * when such a fence closes it; otherwise it was cut off.
  *
  * @param {string} rawText
  * @returns {{ start: number, end: number, body: string, closed: boolean }|null}
@@ -163,7 +172,7 @@ const BARE_SIDECAR_START = /(^|\n)[ \t]*\{\s*"(?:newTruths|stateChanges|sceneFra
 function trailingBareSidecar(rawText) {
   const starts = [...rawText.matchAll(BARE_SIDECAR_START)].map(m => m.index + m[1].length);
   for (const start of starts) {
-    const body = rawText.slice(start).trim();
+    const { body } = bareBody(rawText, start);
     let parsed = null;
     try {
       parsed = JSON.parse(body);
@@ -174,10 +183,19 @@ function trailingBareSidecar(rawText) {
       return { start, end: rawText.length, body, closed: true };
     }
   }
-  // None parses to the end: the last one is a sidecar cut off mid-object.
+  // None parses to the end: the last one is a sidecar cut off mid-object —
+  // or, closed by a fence, one the model wrote malformed.
   if (!starts.length) return null;
   const start = starts[starts.length - 1];
-  return { start, end: rawText.length, body: rawText.slice(start).trim(), closed: false };
+  const { body, fenced } = bareBody(rawText, start);
+  return { start, end: rawText.length, body, closed: fenced };
+}
+
+/** A bare block's text from `start`, a lone closing fence off its end, and whether one was. */
+function bareBody(rawText, start) {
+  const tail = rawText.slice(start).trim();
+  const body = tail.replace(LONE_CLOSING_FENCE, '');
+  return { body, fenced: body !== tail };
 }
 
 /** True when a fence body is a JSON object (parsed or not). */

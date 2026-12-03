@@ -1,0 +1,17 @@
+Defect: issue #415 D4 (slice 3) — lineGoesTo reads going said as what will or would be, or as not done, as going: "I'll go aboard the Cinder Wren tomorrow", "even though it means going aboard her dark hull".
+Tests: tests/unit/answeredOwedWhereTheLineGoes.test.js
+Catches: the going, read word by word
+
+diff --git a/src/factContinuity/whereabouts.js b/src/factContinuity/whereabouts.js
+index 304e6b4c..23a5a29e 100644
+--- a/src/factContinuity/whereabouts.js
++++ b/src/factContinuity/whereabouts.js
+@@ -645,7 +645,7 @@ export function lineGoesTo(line, names) {
+   for (let i = 0; i < toks.length; i++) {
+     const w = toks[i].w;
+     if (toks[i].punct || !(GOING.has(w) || GOING_INTO.has(w) || TAKING.has(w) || WAY_VERBS.has(w))) continue;
+-    if (goneNot(toks, i)) continue;
++    if (goneNot(toks, i) && false) continue;
+     if (GOING.has(w) && whereNamed(toks, i, words, { forOk: FOR_VERBS.has(w), at: AT_WORDS.get(w) ?? null })) return true;
+     if (GOING_INTO.has(w) && (whereNamed(toks, i, words) || placeNamedAt(toks, i + 1, words))) return true;
+     if (WAY_VERBS.has(w)) {

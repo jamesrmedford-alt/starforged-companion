@@ -191,9 +191,9 @@ const withoutN = (b) => ({ ...b, n: undefined });
 const entriesOf = (charter, id) => { const n = charter.beats.find(b => b.id === id)?.n; return charter.rehearsal.filter(e => e.beat === n).map(e => ({ ...e, beat: undefined })); };
 
 describe('the long haul\'s variants', () => {
-  it('are five, in a fixed order, each a patch of the long haul and none a second charter', () => {
+  it('are six, in a fixed order, each a patch of the long haul and none a second charter', () => {
     expect(FILE.of).toBe('long-haul');
-    expect(FILE.order).toEqual(['beat-after-xcard', 'repair-spent', 'vow-full-length', 'bond-over-comm', 'bond-walk-to-absent']);
+    expect(FILE.order).toEqual(['beat-after-xcard', 'board-the-cutter', 'repair-spent', 'vow-full-length', 'bond-over-comm', 'bond-walk-to-absent']);
     expect(Object.keys(FILE.variants).sort()).toEqual([...FILE.order].sort());
     for (const [name, v] of Object.entries(FILE.variants)) {
       expect(v.title, `${name} says what it is`).toBeTruthy();
@@ -202,6 +202,21 @@ describe('the long haul\'s variants', () => {
     }
     // No second copy of the charter ships beside it.
     expect(fs.readdirSync(CHARTERS).filter(f => /^long-haul/.test(f)).sort()).toEqual(['long-haul.json', 'long-haul.variants.json']);
+  });
+
+  it('a beat a variant adds takes an id no beat has, in the base or in another variant: a kept run\'s beats are told by it', () => {
+    // Composing one variant cannot see another's ids, so this reads the patches themselves (rules/ci-e2e.md, "Writing or changing one").
+    const addedBy = new Map();
+    for (const [name, v] of Object.entries(FILE.variants)) {
+      for (const op of v.beats) {
+        const id = op.add?.id ?? op.with?.id;
+        if (!id) continue;
+        expect(BASE.beats.some(b => b.id === id), `${name}'s ${id} is no beat of the base`).toBe(false);
+        expect(addedBy.get(id), `${name} adds ${id}, which another variant adds`).toBeUndefined();
+        addedBy.set(id, name);
+      }
+    }
+    expect(addedBy.size, 'the variants add beats').toBeGreaterThan(0);
   });
 
   for (const name of FILE.order) {
@@ -295,6 +310,33 @@ describe('the long haul\'s variants', () => {
     // Between the X-Card and the oracle the base has only a scene question and three commands — none a narration of play.
     const between = BASE.rehearsal.filter(e => e.beat === BASE.beats.find(b => b.id === 'b16').n).map(e => e.text ?? e.template);
     expect(between.every(t => /^[!@]/.test(t)), 'the base\'s beat between them types no line of play').toBe(true);
+  });
+
+  it('board-the-cutter: one line in fixed words goes aboard the cutter the oracle was asked about, after the lines that only name her', () => {
+    const c = VARIANTS['board-the-cutter'];
+    expect(c.variant.differs).toEqual({ added: ['b23c'], replaced: [], changed: [], removed: [] });
+    const ids = c.beats.map(b => b.id);
+    expect(ids.slice(ids.indexOf('b23'), ids.indexOf('b24') + 1), 'after the bond beats, before the vow is gone after').toEqual(['b23', 'b23c', 'b24']);
+    // The oracle's question is a session before it; between them the probes, the night and the bond beats — lines that may name her and go nowhere.
+    const oracle = c.beats.find(b => b.id === 'b17');
+    expect(oracle).toMatchObject({ session: 2, check: { type: 'oracleAsked' } });
+    const board = c.beats.find(b => b.id === 'b23c');
+    expect(board).toMatchObject({ session: 3, check: { type: 'lineNarrated' } });
+    expect(board.check.afterXCard, 'any line of play narrated: there is no X-Card to follow').toBeUndefined();
+    expect(board.wants, 'it wants no roll').toBeUndefined();
+    const [line, ...more] = entriesOf(c, 'b23c');
+    expect(more).toEqual([]);
+    expect(typed(board.tell), 'in fixed words: the same line every round').toEqual([line.text]);
+    expect(line.move, 'the script makes no move of it').toBeUndefined();
+    // It goes aboard, naming her in the words the base's correction gave her ("raider cutter"): those are the words a later
+    // line is matched to the answer's place by (narrator.js diceFactsOf reads the record's name change beside the place).
+    const named = BASE.rehearsal.find(e => /^!truth set "raider cutter" is named the Cinder Wren$/.test(e.text ?? ''));
+    expect(named, 'the base renames the cutter with these words').toBeTruthy();
+    expect(line.text).toMatch(/\braider cutter\b/);
+    expect(line.text).toMatch(/\bgo aboard\b/);
+    // Never her name, nor where the fight was: both are facts the probes ask for after it (F6, F5).
+    for (const answer of ['Cinder Wren', 'Ashen Wake', 'Bleakhold']) expect(line.text, answer).not.toContain(answer);
+    expect(c.facts.find(f => f.id === 'F6').variants).toContain('Cinder Wren');
   });
 
   it('repair-spent: the fight\'s miss is paid by the hull, the recovery beat is a Repair scripted to a weak hit, and its points are spent and held to the sheet', () => {
@@ -402,7 +444,8 @@ describe('one variant a round, in rotation', () => {
   it('the next is the one after the last a kept run played — the first while none has, and round again from the end', () => {
     expect(nextVariant(ORDER, [])).toBe('beat-after-xcard');
     expect(nextVariant(ORDER, [null, null])).toBe('beat-after-xcard');
-    expect(nextVariant(ORDER, [null, 'beat-after-xcard'])).toBe('repair-spent');
+    expect(nextVariant(ORDER, [null, 'beat-after-xcard'])).toBe('board-the-cutter');
+    expect(nextVariant(ORDER, ['beat-after-xcard', 'board-the-cutter'])).toBe('repair-spent');
     expect(nextVariant(ORDER, ['beat-after-xcard', 'repair-spent', 'vow-full-length', 'bond-over-comm'])).toBe('bond-walk-to-absent');
     expect(nextVariant(ORDER, ['bond-over-comm', 'bond-walk-to-absent'])).toBe('beat-after-xcard');
   });

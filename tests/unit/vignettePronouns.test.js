@@ -14,7 +14,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // End-session vignette — NPC connection pronouns (finding R)
 // ---------------------------------------------------------------------------
 
-vi.mock("../../src/entities/connection.js", () => ({
+// Partial: the closing reads where the record has its person (issue #415,
+// whereabouts.js), whose imports read the module's other exports at load.
+vi.mock("../../src/entities/connection.js", async (importOriginal) => ({
+  ...(await importOriginal()),
   listConnections: vi.fn(),
 }));
 vi.mock("../../src/world/worldJournal.js", () => ({

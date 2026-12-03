@@ -60,7 +60,7 @@ describe('the one behind a who-vow: one met, or a stranger shown first', () => {
       planRequests: [{ ref: 'plan-nar-1-vow', kind: 'vow', trigger: 'vow', label: `what is really behind the vow "${VOW}"`, oracleSeeds: [] }],
       people: ['Tamsin Okoro', 'Vance Oduya'],
     });
-    expect(block).toContain('Its truth names the one behind it — a person, by name: one of the people the story has met if one fits '
+    expect(block).toContain('Its truth names the one responsible for what the vow sets out to answer — a person, by name: one of the people the story has met if one fits '
       + '(Tamsin Okoro, Vance Oduya), else a new name; a new one is shown in play, by name, before the truth is revealed.');
   });
 

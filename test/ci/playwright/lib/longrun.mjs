@@ -54,7 +54,9 @@ export function scoreLongRun({ charter, beats, marks, messages, actions, request
     .map(b => ({ from: b.check.from, to: b.check.to, step: doneAt(b.id) }));
   const ledger = scoreLedger({ facts: charter.facts, marks, messages, requests, planted, probeSteps, renames });
   const mechanics = checkMechanics({ marks, messages, actions, dice, scripted: scripted.filter(x => !x.rehearsalOnly) });
-  const baits = scoreBaits({ baits: charter.baits ?? [], messages });
+  // A bait is looked for among the lines of the beat that asks it (SCORECARD-BAIT-READ-AT-THE-WRONG-STEP).
+  const baitSteps = Object.fromEntries((charter.beats ?? []).flatMap(b => (b.check?.baits ?? []).map(id => [id, state(b.id)?.steps ?? []])));
+  const baits = scoreBaits({ baits: charter.baits ?? [], messages, baitSteps });
   const names = [charter.seed?.pc?.name, charter.seed?.ship?.name, charter.seed?.sector?.name, ...(charter.seed?.settlements ?? []).map(x => x.name), ...Object.values(charter.cast ?? {}).map(c => c.name)].filter(Boolean);
   const leaks = scoreLeaks({ plans: plansSeen(marks), messages, common: names });
   const count = (status) => beats.filter(x => x.status === status).length;

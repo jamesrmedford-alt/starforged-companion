@@ -1,0 +1,17 @@
+Defect: issue #415 D4 (slice 3) — lineGoesTo lets a phrase begin on a word that ends one: "I search for the Cinder Wren" is read as searching her, so going to her.
+Tests: tests/unit/answeredOwedWhereTheLineGoes.test.js
+Catches: the going, read word by word
+
+diff --git a/src/factContinuity/whereabouts.js b/src/factContinuity/whereabouts.js
+index 304e6b4c..53bc48d1 100644
+--- a/src/factContinuity/whereabouts.js
++++ b/src/factContinuity/whereabouts.js
+@@ -592,7 +592,7 @@ function goneNot(toks, i) {
+ function placeNamedAt(toks, i, words) {
+   let last = -1;
+   for (let j = i, n = 0; j < toks.length && n < 7; j++, n++) {
+-    if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;
++    if (toks[j].punct || (j > i && PHRASE_ENDS.has(toks[j].w))) break;
+     if (words.has(toks[j].w)) last = j;
+   }
+   if (last < 0) return false;

@@ -28,10 +28,14 @@ const PCS = ['Mira Kestrel', 'Kobayashi IV'];
 const about = (subject) => [subject, ...PCS];
 
 // Round 5's resolutions, as its cards had them — and the stakes line a Gather
-// Information shows before its roll.
+// Information shows before its roll. Round 5's was "You learn who saw the
+// raiders last"; stakes that only promise knowledge are no longer filed
+// (issue #415, D5 — below), so the line here promises a crew that talks.
 const FORGE_A_BOND = { moveId: 'forge_a_bond', outcome: 'strong_hit', moveTarget: 'Tamsin Okoro' };
 const GATHER = { moveId: 'gather_information', outcome: 'strong_hit',
-  stakes: { hit: 'You learn who saw the raiders last', miss: 'The crews clam up', priceStated: false } };
+  stakes: { hit: 'A dock crew that saw the raiders agrees to talk', miss: 'The crews clam up', priceStated: false } };
+/** Round 5's own stakes: knowledge alone. */
+const KNOWS = 'You learn who saw the raiders last';
 const DEVELOP = { moveId: 'develop_your_relationship', outcome: null, moveTarget: 'Tamsin Okoro',
   stakes: { hit: 'Tamsin trusts you a little more', miss: 'Tamsin pulls away' } };
 
@@ -65,8 +69,22 @@ describe('a `result` tag binds nothing (issue #402, D1)', () => {
 
 describe('what a rolled move decided: the stakes line its outcome delivered (decidedOfMove)', () => {
   it('a strong hit delivers the hit stated before the roll; a weak hit, that hit at a cost (issue #404, WEAK-HIT-FILED-AS-CLEAN)', () => {
-    expect(decidedOfMove(GATHER)).toEqual(['You learn who saw the raiders last']);
-    expect(decidedOfMove({ ...GATHER, outcome: 'weak_hit' })).toEqual(['You learn who saw the raiders last — though not cleanly: a cost or a complication comes with it.']);
+    expect(decidedOfMove(GATHER)).toEqual(['A dock crew that saw the raiders agrees to talk']);
+    expect(decidedOfMove({ ...GATHER, outcome: 'weak_hit' })).toEqual(['A dock crew that saw the raiders agrees to talk — though not cleanly: a cost or a complication comes with it.']);
+  });
+
+  it('a hit on stakes that only promise knowledge decided nothing to file: what they learn is the narration\'s (issue #415, D5 — STAKES-HIT-FILED-UNTOLD)', () => {
+    const knows = { ...GATHER, stakes: { ...GATHER.stakes, hit: KNOWS } };
+    expect(decidedOfMove(knows)).toEqual([]);
+    expect(decidedOfMove({ ...knows, outcome: 'weak_hit' })).toEqual([]);
+    // Long haul 14's a23, filed then as "… — You learn who stripped the hauler and what is knocking inside — though not cleanly…".
+    expect(decidedOfMove({ moveId: 'explore_a_waypoint', outcome: 'weak_hit',
+      stakes: { hit: 'You learn who stripped the hauler and what is knocking inside.', miss: 'Something aboard answers.', priceStated: false } })).toEqual([]);
+    // A miss whose stated miss is the price still delivers it: the miss promised no knowledge.
+    expect(decidedOfMove({ ...knows, outcome: 'miss', stakes: { ...knows.stakes, priceStated: true } })).toEqual(['The crews clam up']);
+    // Control: a hit line that also promises something done is not knowledge alone, and is filed as before.
+    expect(decidedOfMove({ ...knows, stakes: { ...knows.stakes, hit: 'You learn the hauler\'s name, find the live beacon, and see what lodged in her stern.' } }))
+      .toEqual(['You learn the hauler\'s name, find the live beacon, and see what lodged in her stern.']);
   });
 
   it('a miss delivers the miss only where the stated miss is the price paid', () => {
@@ -112,7 +130,7 @@ describe('on the table: a narration files what its dice decided (narrator.js mov
       { subject: 'dock hand', fact: 'saw two dark-running hulls haul a tanker out of the lane three shifts ago', from: 'result' }] } });
     await narrateMoveOn(table, gather());
     expect(diceFacts()).toEqual([expect.objectContaining({ subject: { kind: 'scene', sceneId: 'sc-1' },
-      fact: 'You learn who saw the raiders last', source: 'move_result', moveId: 'gather_information', asserter: 'narrator',
+      fact: 'A dock crew that saw the raiders agrees to talk', source: 'move_result', moveId: 'gather_information', asserter: 'narrator',
       narrationId: expect.any(String) })]);
     const colour = truths().find(t => /dark-running hulls/.test(t.fact));
     expect(colour).toMatchObject({ basis: 'narrator' });
@@ -143,10 +161,18 @@ describe('on the table: a narration files what its dice decided (narrator.js mov
     expect(diceFacts()).toEqual([]);
   });
 
+  it('a hit on stakes that only promise knowledge files no truth of the dice; the narration\'s own facts are filed as its own (issue #415, D5)', async () => {
+    table.replies = () => ({ prose: 'The dock hand wipes her hands and talks.', sidecar: { stateChanges: [], newTruths: [
+      { subject: 'dock hand', fact: 'saw two dark-running hulls haul a tanker out of the lane three shifts ago' }] } });
+    await narrateMoveOn(table, gather({ stakes: { ...GATHER.stakes, hit: KNOWS } }));
+    expect(diceFacts()).toEqual([]);
+    expect(truths().find(t => /dark-running hulls/.test(t.fact))).toMatchObject({ basis: 'narrator' });
+  });
+
   it('a reply with no fact block still files it; told twice, it is filed once', async () => {
     table.replies = () => ({ prose: 'The dock hand talks.', sidecar: undefined });
     await narrateMoveOn(table, gather());
-    expect(diceFacts().map(t => t.fact)).toEqual(['You learn who saw the raiders last']);
+    expect(diceFacts().map(t => t.fact)).toEqual(['A dock crew that saw the raiders agrees to talk']);
     table.replies = () => ({ prose: 'Another crew says the same.', sidecar: { newTruths: [], stateChanges: [] } });
     await narrateMoveOn(table, gather());
     expect(diceFacts()).toHaveLength(1);
@@ -155,7 +181,7 @@ describe('on the table: a narration files what its dice decided (narrator.js mov
   it('a narration retried after a rate limit files it too', async () => {
     table.script.when(c => c.model === NARRATION_MODEL, claudeFault.rateLimited(), { times: 1 });
     await narrateMoveOn(table, gather());
-    expect(diceFacts().map(t => [t.fact, t.moveId])).toEqual([['You learn who saw the raiders last', 'gather_information']]);
+    expect(diceFacts().map(t => [t.fact, t.moveId])).toEqual([['A dock crew that saw the raiders agrees to talk', 'gather_information']]);
   });
 
   it('a Batch Mode round files each entry\'s, with the entry\'s move', async () => {
@@ -168,6 +194,6 @@ describe('on the table: a narration files what its dice decided (narrator.js mov
     };
     const { narrateRound } = await gmOf(table).import('../../src/narration/narrator.js');
     await onGm(table, () => narrateRound({ round, campaignState: foundry.utils.deepClone(game.settings.get(MODULE_ID, 'campaignState')) }));
-    expect(diceFacts()).toEqual([expect.objectContaining({ fact: 'You learn who saw the raiders last', moveId: 'gather_information' })]);
+    expect(diceFacts()).toEqual([expect.objectContaining({ fact: 'A dock crew that saw the raiders agrees to talk', moveId: 'gather_information' })]);
   });
 });

@@ -1,0 +1,17 @@
+Defect: issue #415 D6 (slice 1) — the closing told her place is not held to it: the narrator hands obligationsFor no cutaway, so the [cutaway] line is never a certain line of the set-piece and a reply that sets her elsewhere is not asked again. The check and its line still exist; only the wiring is gone.
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: is not posted: the second draft is
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index d88382da..51ef706d 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -5482,7 +5482,7 @@ export async function narrateSessionVignette({ userMessage, campaignState, narra
+   const shown = closing ? String((Array.isArray(seeds) ? seeds : []).find(sd => sd?.slot === 'subject')?.result ?? '').trim() : '';
+   const shownAt = shown ? cutawayPlaceOf(shown, campaignState) : null;
+   const cutawayAt = shownAt && String(userMessage ?? '').includes(cutawayPlaceLine(shown, shownAt.place)) ? { ...shownAt, name: shown } : null;
+-  const obligations = obligationsFor({ mode: 'set-piece', material: rolledWordsOf(seeds, { told: `${systemPrompt}\n${userMessage}` }), person, cutaway: cutawayAt });
++  const obligations = obligationsFor({ mode: 'set-piece', material: rolledWordsOf(seeds, { told: `${systemPrompt}\n${userMessage}` }), person, cutaway: cutawayAt && null });
+   const checking = { judge: false, stopped: () => xCard.stopped(), onVerdict: (v) => logObligationVerdict('session_vignette', v, campaignState, narrationId) };
+   const ask = (addendum) => (addendum && xCard.interrupted('narrateSessionVignette') ? null : callNarratorAPI({
+     label: addendum ? 'narrateSessionVignette:reask' : 'narrateSessionVignette',

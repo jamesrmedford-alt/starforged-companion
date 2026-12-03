@@ -1,0 +1,17 @@
+Defect: issue #415 D1 (slice 2) — connectionHeld finds a bond by the record's id alone, so a bond made on the sheet by hand, keyed to no record, is not read as held.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js
+Catches: a bond made on the sheet by hand, with no key, is matched by her name
+
+diff --git a/src/character/actorBridge.js b/src/character/actorBridge.js
+index d6ea0424..5cd4ee26 100644
+--- a/src/character/actorBridge.js
++++ b/src/character/actorBridge.js
+@@ -1989,7 +1989,7 @@ function bondItemsFor({ connectionId = null, name = null } = {}) {
+  */
+ export function connectionHeld({ connectionId = null, name = null } = {}) {
+   try {
+-    return bondItemsFor({ connectionId, name }).some(({ item }) => item.flags?.[MODULE_ID]?.lost !== true);
++    return bondItemsFor({ connectionId, name: null }).some(({ item }) => item.flags?.[MODULE_ID]?.lost !== true);
+   } catch (err) {
+     console.debug?.(`${MODULE_ID} | connectionHeld: the sheets were not read:`, err?.message ?? err);
+     return false;

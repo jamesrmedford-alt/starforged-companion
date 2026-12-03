@@ -1,0 +1,18 @@
+Defect: issue #415 D4 (slice 3) undone where it is decided — diceFactsOf owes an oracle's answer to any line that names a word of its place, as before the slice: long haul 14 owed the survivor aboard the Cinder Wren at ten lines that only named the cutter.
+Tests: tests/unit/answeredOwedWhereTheLineGoes.test.js tests/unit/lineCannotOverruleTheDice.test.js
+Catches: round 14's ten beats are owed nothing
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index dddbfbe1..a9553eea 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -230,7 +230,8 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
+         // Owed only where the line goes (issue #415, D4): long haul 14 owed
+         // the survivor aboard the Cinder Wren at ten lines that only named
+         // the cutter, and none went aboard.
+-        if (!lineGoesTo(line, [subject, ...also])) continue;
++        const words = [...new Set([subject, ...also].flatMap(diceWords))];
++        if (!words.some(w => said.has(w))) continue;
+         const key = `${subject.toLowerCase()}|${fact.toLowerCase()}`;
+         if (seen.has(key)) continue;
+         seen.add(key);

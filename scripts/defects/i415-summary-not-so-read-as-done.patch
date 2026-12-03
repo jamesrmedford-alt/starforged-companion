@@ -1,0 +1,18 @@
+Defect: the summary check's done-words read as done when said as not so, as before the mend — S20's depth-2 summary "the work went slowly, leaving the ship not yet restored" is flagged as telling the repair done (REPAIR-TOLD-DONE-BY-THE-SUMMARY), and in play it would be sent back and then replaced by the record's line.
+Tests: tests/unit/spendToldDone.test.js
+Catches: a word said as not so is the work not done
+Catches: flags none of the depth-2 summaries
+
+diff --git a/src/record/phrasing.js b/src/record/phrasing.js
+index f5a87404..db00bd2c 100644
+--- a/src/record/phrasing.js
++++ b/src/record/phrasing.js
+@@ -110,7 +110,7 @@ export function waitsOnSpend(move) {
+ const NOT_SO = String.raw`(?<!\b(?:not|never)\s+(?:yet\s+|quite\s+|fully\s+)?(?:been\s+)?|n't\s+(?:yet\s+)?(?:been\s+)?)`;
+ const SPEND_TOLD_DONE = Object.freeze({
+   repair: [
+-    new RegExp(String.raw`${NOT_SO}\b(?:repaired|mended|restored|fixed|patched)\b`, 'i'),
++    new RegExp(String.raw`\b(?:repaired|mended|restored|fixed|patched)\b`, 'i'),
+     new RegExp(String.raw`\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}${NOT_SO}\b(?:held|holds|took(?! (?:[\w-]+ ){0,2}(?:hits?|damage|fire|rounds?|shots?|bolts?|beating|brunt)\b)|came back|comes back)\b`, 'i'),
+   ],
+ });

@@ -223,24 +223,30 @@ export function chooseSeed(slot, label, pool, options, draw = drawDie) {
  *
  *   1. who or where it shows — the subject's seed, handed in (its die drawn);
  *   2. where they are — their card's LAST KNOWN location (no die), else a
- *      settlement zone and its area; for a settlement, where in it;
+ *      settlement zone and its area, said to be in the recorded place the
+ *      record has them at (`within` — issue #415, D6: rolled with no place
+ *      named, long haul 14's closing set the broker in "a comms center" and
+ *      an earlier round's "on a station other than Hollow Spire"); for a
+ *      settlement, where in it;
  *   3. what they are busy with — Action + Theme;
  *   4. the thing in hand, or close by — Descriptor + Focus.
  *
- * @param {{ subject: Object, lastKnown?: string }} scene
+ * @param {{ subject: Object, lastKnown?: string, within?: string }} scene — `within`: the recorded place the record
+ *   has the person at (whereabouts.js cutawayPlaceOf)
  * @param {(faces: number) => number} [draw]
  * @returns {Object[]} the seeds
  */
-export function rollClosingSeeds({ subject = null, lastKnown = "" } = {}, draw = drawDie) {
+export function rollClosingSeeds({ subject = null, lastKnown = "", within = "" } = {}, draw = drawDie) {
   if (!subject?.result) return [];
   const name  = subject.result;
   const place = subject.kind === "settlement";
   const known = place ? "" : String(lastKnown ?? "").trim();
+  const at    = place ? "" : String(within ?? "").trim();
   return [
     subject,
     known
       ? recordSeed("place", `Where ${name} is`, "LAST KNOWN on their card", known)
-      : made(() => placeSeed("place", place ? `Where in ${name}` : `Where ${name} is`, "derelict_zone_settlement", "Settlement zone + area", draw)),
+      : made(() => placeSeed("place", place ? `Where in ${name}` : at ? `Where in ${at} ${name} is` : `Where ${name} is`, "derelict_zone_settlement", "Settlement zone + area", draw)),
     made(() => pairSeed("busy", place ? "What someone there is busy with" : `What ${name} is busy with`, ["action", "theme"], draw)),
     made(() => pairSeed("thing", place ? "One thing there" : "The thing in hand, or close by", ["descriptor", "focus"], draw)),
   ].filter(Boolean);

@@ -1,0 +1,17 @@
+Defect: issue #415 D6 (slice 1) — the closing is composed without the place the record has its person at: composeClosingScene hands no recorded place to the material or to the request, so a person with no LAST KNOWN spot is shown at a rolled zone in no settlement, as long haul 14's a45 was ("a comms center"). The reader, the label and the sentence all still exist; only the hop between them is gone.
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: long haul 14's a45: her spot is rolled in Hollow Spire
+
+diff --git a/src/session/endSessionVignette.js b/src/session/endSessionVignette.js
+index 20779b0d..a9738dda 100644
+--- a/src/session/endSessionVignette.js
++++ b/src/session/endSessionVignette.js
+@@ -216,7 +216,7 @@ export function composeClosingScene(campaignState, { connectionFocus = "", frame
+   const withThem = presentIn(frame).some(n => wholeWordsFit(n, option.name));
+   // The recorded place the record has them at (issue #415, D6): the cutaway
+   // is there. None for a threat, a settlement, or a person at no recorded place.
+-  const recordedAt = withThem ? "" : (cutawayPlaceOf(option.name, campaignState)?.place ?? "");
++  const recordedAt = withThem ? "" : ((cutawayPlaceOf(option.name, campaignState)?.place ?? "") && "");
+   const seeds = rollClosingSeeds({ subject: seed, lastKnown: withThem ? "" : option.lastKnown, within: recordedAt }, draw);
+   const userMessage = buildEndSessionVignetteUserMessage(option, campaignState, {
+     seeds, charactersAt: frame?.location ?? "", account: factBlockWritten(), recordedAt,

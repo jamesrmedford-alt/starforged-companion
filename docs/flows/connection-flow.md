@@ -868,5 +868,5 @@ summary lives in the `known-issues.md` table and the code.
 
 ### Issue #404 (2026-11-28)
 
-- **Where a person is (`whereabouts.js whereaboutsOf`).** A last-known text that names no recorded place falls back to the place the record last had them with the characters (`lastSeenWith`), so the place-check sees them there (CONNECTION-WITH-NO-PLACE).
+- **Where a person is (`whereabouts.js whereaboutsOf`).** A last-known text that names no recorded place falls back to the place the record last had them with the characters (`lastSeenWith`), so the place-check sees them there (CONNECTION-WITH-NO-PLACE). A cutaway that showed them is not such a place (issue #415, slice 1): a closing or a spotlight shows them where the characters are not, and a closing cutaway is told the place `whereaboutsOf` gives them and held to it (NOT SO [cutaway]).
 - **A quiet thread is brought back only where its person can appear.** `quietestPlan`'s `canAppear` passes over an npcAgenda whose person `hereOf` puts elsewhere.

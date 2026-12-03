@@ -1,0 +1,18 @@
+Defect: issue #415 D6 (slice 1) — the closing's request no longer carries the sentence that says where the cutaway is (cutawayPlaceLine), though the recorded place is handed in.
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: the request carries the one sentence, after the cutaway's own line
+Catches: long haul 14's a45: her spot is rolled in Hollow Spire
+
+diff --git a/src/session/endSessionVignette.js b/src/session/endSessionVignette.js
+index 20779b0d..3021ac88 100644
+--- a/src/session/endSessionVignette.js
++++ b/src/session/endSessionVignette.js
+@@ -280,7 +280,7 @@ export function buildEndSessionVignetteUserMessage(subject, campaignState, { ear
+       : `A cutaway to ${name}, somewhere the characters are NOT: the world going on without them. ${name} is not with them, and does not know what they are doing now.`,
+     // Where the record has them (issue #415, D6): "somewhere else" below is
+     // another spot within that place, never another place.
+-    ...(heldAt ? [cutawayPlaceLine(name, heldAt)] : []),
++    ...(heldAt && false ? [cutawayPlaceLine(name, heldAt)] : []),
+     "The audience knows what this means to the campaign; the prose does not need to remind them.",
+     ...(material ? ["", material] : []),
+     ...(earlierBlock ? ["", earlierBlock] : []),

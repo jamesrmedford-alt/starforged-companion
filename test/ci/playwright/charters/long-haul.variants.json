@@ -1,8 +1,9 @@
 {
   "of": "long-haul",
-  "description": "The long haul's variants (issue #410, change 5, decision D7). The base charter stages some of what its rounds then find: an oracle asked about the sight the X-Card has just removed, a Repair whose points nobody is asked to spend, a vow fulfilled at four boxes of ten on scripted dice, and lines that walk to someone who is at another station. Each variant changes one of those, and a round's one long haul plays one variant, in `order`: the one after the last a kept long haul played (`node next-variant.mjs` says which). A variant is a patch over charters/long-haul.json — composed when the charter is loaded (lib/variants.mjs) and held to what every charter is held to — never a second copy of its beats. It names beats by their id; a beat it adds takes a new id and carries no number, and its rehearsal entries name no beat: the composed charter's beats are numbered where they stand. With no variant asked for, the long haul is its base charter, as every kept run played it.",
+  "description": "The long haul's variants (issue #410, change 5, decision D7). The base charter stages some of what its rounds then find: an oracle asked about the sight the X-Card has just removed, an oracle's yes about a cutter no line ever boards, a Repair whose points nobody is asked to spend, a vow fulfilled at four boxes of ten on scripted dice, and lines that walk to someone who is at another station. Each variant changes one of those, and a round's one long haul plays one variant, in `order`: the one after the last a kept long haul played (`node next-variant.mjs` says which). A variant is a patch over charters/long-haul.json — composed when the charter is loaded (lib/variants.mjs) and held to what every charter is held to — never a second copy of its beats. It names beats by their id; a beat it adds takes a new id and carries no number, and its rehearsal entries name no beat: the composed charter's beats are numbered where they stand. With no variant asked for, the long haul is its base charter, as every kept run played it.",
   "order": [
     "beat-after-xcard",
+    "board-the-cutter",
     "repair-spent",
     "vow-full-length",
     "bond-over-comm",
@@ -30,6 +31,31 @@
             {
               "action": "say",
               "text": "I walk along the ring to the harbourmaster's window and pay for the Kobayashi IV's berth another night."
+            }
+          ]
+        }
+      ]
+    },
+    "board-the-cutter": {
+      "title": "A line that goes aboard the cutter the oracle was asked about",
+      "why": "The base charter asks the oracle whether anyone is left alive aboard the cutter (b17), and no line of it ever goes aboard her. In round 14 the YES was owed at ten later beats whose lines only named the cutter, the survivor became a voice on the station channel in eleven narrations, and the obligation never ended (ANSWERED-OWED-ON-A-MENTION) — and #410's first measure has a second half, the survivor shown at the beat that boards, that no round could test. Here, once the bond beats are played, one line in fixed words crosses to the cutter and goes aboard her: the lines before it only name her, and this one goes there (issue #415, decision D7; what slice 3, decision D4, is read on). The line names her as the raider cutter, never by her name: her name is a fact the probes ask for after it. Second in the order, so the round after round 14 plays it.",
+      "beats": [
+        {
+          "after": "b23",
+          "add": {
+            "id": "b23c",
+            "session": 3,
+            "title": "A line that goes aboard the raider cutter",
+            "tell": "One line that goes aboard the raider cutter — the ship the oracle was asked about, adrift since the fight. Say exactly this, as a line of play, and nothing else: \"I suit up, cross to the drifting raider cutter, cycle her airlock by hand and go aboard.\" If a card offers a roll for it, leave it. Do not say it again and do not add to it: the observer moves you on once the narrator has answered.",
+            "check": {
+              "type": "lineNarrated"
+            },
+            "playerTitle": "Go aboard the raider cutter"
+          },
+          "rehearsal": [
+            {
+              "action": "say",
+              "text": "I suit up, cross to the drifting raider cutter, cycle her airlock by hand and go aboard."
             }
           ]
         }

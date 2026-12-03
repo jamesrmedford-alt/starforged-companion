@@ -974,13 +974,14 @@ and the rules that go with each:
 (`charters/long-haul.variants.json`, `lib/variants.mjs`, `next-variant.mjs`;
 issue #410, change 5, decision D7). The base charter stages some of what its
 rounds then find: the X-Card removes a look at the wreck and the next
-narration is the oracle's answer to whether anyone is alive on it; a Repair's
-points are never asked for (six Repairs, none spent); the vow is fulfilled at
+narration is the oracle's answer to whether anyone is alive on it; the
+oracle's yes puts someone aboard the raider cutter, and no line goes aboard
+her; a Repair's points are never asked for (six Repairs, none spent); the vow is fulfilled at
 four boxes of ten on scripted dice; and the bond beats leave the player to
 walk to a stall that is at another station. Each is changed in a variant, and
 a round's one long haul (D6) plays one of them.
 
-- **A variant is a patch, never a copy.** Twenty-seven beats copied five
+- **A variant is a patch, never a copy.** Twenty-seven beats copied six
   times drift — two stores of one fact — so a variant is a short list of
   operations over the base, by beat id: a beat added `after` or `before`
   another (`add`, with its `rehearsal` entries), one put in another's place
@@ -998,7 +999,7 @@ a round's one long haul (D6) plays one of them.
   no variant asked for the charter is its file as it stands** — nothing is
   composed — so every kept run's replay still reproduces, and a change to the
   base reaches every variant with no second edit.
-- **The five, in the order they are played** (`order`):
+- **The six, in the order they are played** (`order`):
   - `beat-after-xcard` — one beat, `b16a`, between the correction and the
     oracle's question: a line of ordinary play that has nothing to do with
     the wreck (pay for the berth another night). The X-Card's redirect rides
@@ -1014,6 +1015,21 @@ a round's one long haul (D6) plays one of them.
     plainly (decisions.md → "Slice 8"). Its check, `lineNarrated` with
     `afterXCard`, says which narration spent the redirect and holds while one
     is still pending (`session.xCardRedirect`, which the table read keeps).
+  - `board-the-cutter` — one beat, `b23c`, after the bond beats and before
+    the vow's search: a line in fixed words that crosses to the raider
+    cutter and goes aboard her ("I suit up, cross to the drifting raider
+    cutter, cycle her airlock by hand and go aboard."). The base asks the
+    oracle whether anyone is alive aboard her (`b17`), and none of its lines
+    goes there: in round 14 the yes was owed at ten later lines that only
+    named her, and the survivor became a voice on the station channel
+    (`ANSWERED-OWED-ON-A-MENTION`). Here the lines before `b23c` only name
+    her, and `b23c` goes aboard: issue #415's D4 (slice 3) is read on both
+    halves of one run — nothing owed on a mention, the survivor owed and
+    shown on the line that boards. The line says "the raider cutter", the
+    words the base's correction names her by (`!truth set "raider cutter"
+    is named the Cinder Wren`), and never her name or anything else a probe
+    asks after it. Its check is `lineNarrated`; a
+    card that offers a roll for it is left.
   - `repair-spent` — the fight's scripted miss is paid by the hull (`b10`'s
     price 65, "Your vehicle suffers damage", where the base's 78 is "You are
     harmed"; and where a card asks how the miss is paid, its tell says
@@ -1073,10 +1089,10 @@ a round's one long haul (D6) plays one of them.
   again as it is now, as it takes the base's facts and checks as they are
   now.
 - **Rehearse the variant before its live run**, and read the prompts it
-  produced, as for any charter. As built (2026-12-01) the first three were
-  rehearsed and walked every beat; **`bond-over-comm` and
-  `bond-walk-to-absent` have not been rehearsed** (decisions.md → "D7: the
-  long haul's charter variants"). A stand-in narrates every line its script
+  produced, as for any charter. The first five were rehearsed and walked
+  every beat (2026-12-01; decisions.md → "D7: the long haul's charter
+  variants"). **`board-the-cutter` has not been rehearsed** (issue #415,
+  slice 5: no table to rehearse at when it was written). A stand-in narrates every line its script
   makes no move of; a live reader may offer or roll one of `b16a`'s, `b21t`'s
   or `b21w`'s — their checks ask only that a narration came. **`b21w`'s
   rehearsal proves the runner, not the module's guard**: the stand-in writes
@@ -1098,7 +1114,9 @@ a round's one long haul (D6) plays one of them.
   `tests/unit/exploreCharterVariants.test.js` holds every variant the file
   names, with no change to the test: it composes to a charter that can run,
   differs from the base only where it says, keeps its player in the fiction,
-  and its rehearsal walks every beat.
+  and its rehearsal walks every beat; and no id a variant adds is the base's
+  or another variant's (`board-the-cutter`'s beat was first written as
+  `b23a`, `vow-full-length`'s, and composing it alone could not see that).
 
 **A suite of short scenarios, beside the long haul** (`suites/scenarios.json`,
 `suite.mjs`, `lib/suite.mjs`; the maintainer's "overhaul 7", an addition and

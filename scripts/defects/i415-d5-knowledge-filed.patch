@@ -1,0 +1,17 @@
+Defect: issue #415 D5 (slice 4) undone where the record is filed — decidedOfMove files a hit on stakes that only promise knowledge in the stakes' own words, as before the slice: long haul 14 filed a23's "You learn who stripped the hauler and what is knocking inside" as what the dice decided, and the narration told neither.
+Tests: tests/unit/rolledMoveResultBinds.test.js tests/unit/situationStakesPromiseKnowledge.test.js
+Catches: a hit on stakes that only promise knowledge decided nothing to file
+Catches: a hit on stakes that only promise knowledge files no truth of the dice
+
+diff --git a/src/factContinuity/provenance.js b/src/factContinuity/provenance.js
+index 0e22f59d..56c3c632 100644
+--- a/src/factContinuity/provenance.js
++++ b/src/factContinuity/provenance.js
+@@ -352,7 +352,6 @@ export function decidedOfMove(resolution) {
+   // 11's won fight was filed "a fight decided", and its recap said "the fight
+   // was nonetheless decided". The outcome's own words are the dice's.
+   if (!stakes?.hit && !stakes?.miss && FIGHT_ENDS.has(resolution?.moveId)) return [FIGHT_END[outcome]].filter(Boolean);
+-  if ((outcome === 'strong_hit' || outcome === 'weak_hit') && stakesPromiseKnowledge(stakes)) return [];
+   const delivered = outcome === 'strong_hit' ? stakes?.hit
+     : outcome === 'weak_hit' ? (typeof stakes?.hit === 'string' && stakes.hit.trim() ? atACost(stakes.hit) : null)
+       : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);

@@ -1,0 +1,17 @@
+Defect: issue #415 D1 (slice 2) — storyPeople reads no sheet: no recorded person is held, so the connection the character holds a bond with is offered alone as a person only recorded is.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js
+Catches: its contract holds: she is not offered
+Catches: a bond made on the sheet by hand, with no key, is matched by her name
+
+diff --git a/src/world/storyPeople.js b/src/world/storyPeople.js
+index 59a3b73f..dcf6f038 100644
+--- a/src/world/storyPeople.js
++++ b/src/world/storyPeople.js
+@@ -92,7 +92,6 @@ export function storyPeople(campaignState, { entities = null } = {}) {
+     if (!name) continue;
+     if (!PERSON_TYPES.has(e?.entityType)) { notNames.push(name); continue; }
+     people.push(name);
+-    if (connectionHeld({ connectionId: e?._id || null, name })) held.push(name);
+   }
+   let drafts = [];
+   try {

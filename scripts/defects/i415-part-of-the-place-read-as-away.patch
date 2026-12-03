@@ -1,0 +1,17 @@
+Defect: issue #415 D6 (slice 1) — a place named as part of the person's own ("off the Hollow Spire docks") is read as away from it: cutawayViolations drops the PART_OF_THE_PLACE exception, and asks again a reply the measure read as at Hollow Spire (cutaway-place-rolled, r13 #15).
+Tests: tests/unit/cutawayHeldToTheRecord.test.js
+Catches: her place named only as the place a part of it is
+
+diff --git a/src/moves/contracts/checks.js b/src/moves/contracts/checks.js
+index c784d631..357a56e2 100644
+--- a/src/moves/contracts/checks.js
++++ b/src/moves/contracts/checks.js
+@@ -502,7 +502,7 @@ export function cutawayViolations(sidecar, { name = "", place = "", places = []
+   const fix = `by the record ${who} is at ${at} — set the cutaway at a spot within ${at}, and name ${at} in "location"`;
+   const own = placeIn(location, [{ name: at }]);
+   if (own) {
+-    return NOT_AT.test(location.slice(0, own.index)) && !PART_OF_THE_PLACE.test(location.slice(own.index + own.form.length))
++    return NOT_AT.test(location.slice(0, own.index)) && !(PART_OF_THE_PLACE.test(location.slice(own.index + own.form.length)) && false)
+       ? [{ tag: "cutaway", quote: location, note: `the fact block's "location" puts ${who} away from ${at}; ${fix}` }]
+       : [];
+   }

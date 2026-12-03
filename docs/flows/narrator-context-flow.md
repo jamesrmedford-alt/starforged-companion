@@ -53,6 +53,13 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   and miss lines the Confirm dialog showed (`resolution.stakes`,
   `moves/stakes.js` `stakesShown`) and which one this outcome delivers
   (issue #353 R1; a burn's or an improvement's re-narration carries them).
+  A hit on stakes that only promise knowledge ("You learn …" —
+  `stakes.js` `stakesPromiseKnowledge`; issue #415 D5,
+  STAKES-HIT-FILED-UNTOLD) is owed what they learn: "what it promises is
+  learned in this beat" in place of "deliver the hit as stated", then "This
+  narration tells it outright: they learn <the hit line's words> — said in
+  the fiction, not hinted at, not left for later." (measured:
+  `test/ci/playwright/measures/knowledge-stakes`).
   The miss line is
   shown, and narrated as "what this miss costs", only when it is the price:
   `priceStated`, false for a move whose miss pays no price — Enter the
@@ -1077,7 +1084,8 @@ paragraph: "This narration also decides a plan: DECIDE NOW lists it (id …).
 Record it under "plans" in your fact block, and show none of it in the
 prose." (`buildNarratorUserMessage` and `buildPacedNarrativeUserMessage`
 `opts.decideNow`, `buildRoundUserMessage` `decideNow`; a who-vow's plan keeps
-its "who is behind the vow, by name" clause — `vow-flow.md` §3b.) Said only
+its "who is responsible for what the vow sets out to answer, by name" clause —
+`vow-flow.md` §3b, issue #415 D2.) Said only
 in the system prompt, a listed plan was decided in 4 of 45 askings; with the
 paragraph, 45 of 45 (`test/ci/playwright/measures/plans-decided`). No code
 asks again for a plan that is no who-vow's. Each plan's
@@ -1095,7 +1103,13 @@ Round 8's calls add two things to it:
 - **A who-vow's culprit.** DECIDE NOW lists `extras.storyPeople` — the story's
   connection cards, then the pending drafts whose narration gave their name
   (`named`, read where they were drafted — `nameMatch.js` nameGivenIn; a draft
-  with no reading by the role test), at most eight — as the culprit to prefer.
+  with no reading by the role test), at most eight — as the culprit to prefer,
+  in `narratorPrompt.js whoVowNaming`'s words: "the one responsible for what
+  the vow sets out to answer" (issue #415 D2). The offer is
+  `storyPeople.js culpritOffer`'s: a person a player character holds a
+  connection with (a bond on the sheet) is offered only beside someone else;
+  met alone, `extras.storyPeople` is empty and `extras.storyPeopleNewOnly`
+  asks for "a new name, someone the story has not met yet" (issue #415 D1).
   Since issue #410's slice 7 that DECIDE NOW is the vow's first milestone's,
   not its oath's (the end of this doc; `vow-flow.md`).
 - **A stranger shown first.** A decided who-plan whose truth names someone not
@@ -1553,7 +1567,8 @@ without. The dice's facts stay in ESTABLISHED LORE; that a line can still
 talk the narration out of the record is known-issues
 DICE-FACT-YIELDS-TO-THE-LINE.
 **TELL `[answered]`** (issue #410, slice 6): an oracle's YES that put someone at
-a place, owed to the beat whose line names it — "The oracle answered YES to
+a place, owed to the beat whose line goes to it (issue #415, D4: a line that
+only names the place is owed nothing) — "The oracle answered YES to
 "Is anyone left alive aboard the Cinder Wren?", and it was told so — Cinder
 Wren: has at least one survivor aboard, … It is still so. The player's line
 names Cinder Wren, where the one the answer put there is: they are in this
@@ -1575,9 +1590,11 @@ before, two kept requests showed no one in 30 askings of 30; in these words,
 'campaign' })`, its names corrected): every session's established truths of
 basis `dice` — never a PC's or the command vehicle's own (`own`), nor the
 current scene's (`sceneId`; WHAT BINDS holds those), at most two a subject
-(DICE-LINES-UNBOUNDED) — whose subject the line names — a word of its name, or of what one
-of the record's name changes says it is ("the cutter's wreck" names the Cinder
-Wren, "raider cutter") — the latest first, at most four, and of those only
+(DICE-LINES-UNBOUNDED) — whose subject the line goes to (`whereabouts.js`
+`lineGoesTo`, issue #415 D4: a verb of going and the place in the same phrase,
+by its name or by what one of the record's name changes says it is — "I go down
+to the cutter's wreck" goes to the Cinder Wren, "raider cutter"; "I hail the
+Cinder Wren" only names her, and is owed nothing) — the latest first, at most four, and of those only
 the oracle answers owed (`answered`); it returns nothing else. A paced line, a
 typed move's narration (a move made from a card has no line, and none) and a
 Batch Mode round (its joined lines, `roundLinesOf`) carry it. The fact block's
@@ -1592,7 +1609,9 @@ elsewhereOf`): the recorded places other than the characters' that the line
 names whole, and the people (`connection` cards) it names whose whereabouts are
 another recorded place — their own LAST KNOWN location, else the place of the
 latest scene whose frames had them present (`lastSeenWith`, the session
-record); a person in the scene's frame is here. A judge line, tripped by the
+record; a cutaway's scene is passed over — a closing or a spotlight shows
+them where the characters are not, issue #415 slice 1); a person in the
+scene's frame is here. A judge line, tripped by the
 names' words (`elsewhereWords`, generic place words left out); never on a
 journey's own move (Set a Course, Undertake or Finish an Expedition). With
 [here] beside it (every beat of play since round 7), its first sentence is
@@ -1619,7 +1638,8 @@ met who are not yet on record (`Not yet on record —`, at most four):
 - **Each entry.** The draft's name, its pronouns as the detector read them
   (UNNAMED-FIGURE-PRONOUN-DRIFT), its description, and where they are: "last
   with the characters at X" from a frame that named them, else "came into the
-  story at X", the place of their card's scene (`placeAtTime`).
+  story at X", the place of their card's scene (`placeAtTime`; none for a
+  cutaway's scene, issue #415 slice 1).
 - **Why.** The fact block names them by the card's name, so their whereabouts
   can be kept.
 - **Who `present` holds** (issue #397, Code fix 5). The frame rule asks for
@@ -1642,7 +1662,7 @@ met who are not yet on record (`Not yet on record —`, at most four):
   asked again (`narrator.notePronounBreaks` → `pronouns.pronounBreaks`).
 A journey's hit carries NOT SO [arrival] in place of [here]. It names who the
 record has elsewhere, leaving out the people of the latest frame
-(`departedWith`, who may have come along). It is held by [here]'s people
+(`departedWith`, who may have come along — never a cutaway's, issue #415). It is held by [here]'s people
 reading alone, with the tag `arrival`. A move rolled
 at the GM's word carries TELL `[overridden]` in its move message; a
 round's entry refused at the roll carries its `[premise]` block in the
@@ -1840,7 +1860,10 @@ Prose + fenced JSON sidecar → `extractSidecar`
 fence used to post the raw JSON on the card and lose the turn's facts, issue
 #321 U41; the last such block wins and every one is stripped from the prose;
 unknown keys dropped; an unclosed fence's tail is stripped and parsed — a
-complete object applies, a truncated one is a parseError and is discarded; a response with
+complete object applies, a truncated one is a parseError and is discarded; a
+block written with no fence, after the prose on its own line and opening with a
+sidecar key, is the sidecar too (SIDECAR-UNFENCED), read with a lone closing
+fence off its end (SIDECAR-CLOSED-FENCE-ONLY); a response with
 **no fence at all now warns** in `applyNarratorSidecar` — the sidecar is
 mandatory, so a missing fence is a lost frame update, not a quiet no-op; and a
 reply that is its fence alone, with no prose, is no narration: its caller
@@ -2073,7 +2096,7 @@ spot within the characters' place (issue #393 D4): while they are at a
 recorded place, a `where` naming another recorded settlement, planet or
 location keeps the scene's last `where` (`sceneLifecycle.js
 framedAtThePlace`, before `applySceneFrame`; between places it is taken
-whole), and no beat walks the characters anywhere (D3 — overhaul 2 §6.4's
+whole; a cutaway's is taken as written, issue #415 slice 1), and no beat walks the characters anywhere (D3 — overhaul 2 §6.4's
 walk is retired: only an arrival, `!at` and the Entities panel write the
 current location). Every beat is then counted
 against the question the frame keeps (`countSceneQuestionBeat` →
@@ -2306,7 +2329,9 @@ the answer files the question with "the oracle answered YES", as before. So is a
 narration's `ctx.decidedFacts` (`narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove` — the hit on a strong or a weak hit, the miss
 where `priceStated`, none for a Repair hit before its spend or a move with
-no roll; a round's entries each theirs) are filed the same way, about the
+no roll, and none for a hit on stakes that only promise knowledge, whose
+narration's telling is filed as its own (issue #415, D5); a round's entries
+each theirs) are filed the same way, about the
 move's target (else the scene), with the move's id — and a narrator's
 `result` tag binds nothing — for section [3b]
 (the retired assembler's RECENT ORACLES section went with the module, 2026-07
@@ -2649,7 +2674,7 @@ canonical-GM gated.
 `vow-flow.md` has the whole of it ("A vow that asks who is decided at its first milestone"). What it changes in what a narration is sent:
 
 - **The oath** (`vow_swearing`) of a vow that asks who carries no plan request, so no DECIDE NOW for it. A vow that asks no who is asked as before.
-- **The first milestone's narration** (`move_resolution`, or a round's) carries the vow's plan request first among its requests: DECIDE NOW lists it with the people the story has met (`extras.storyPeople`).
+- **The first milestone's narration** (`move_resolution`, or a round's) carries the vow's plan request first among its requests: DECIDE NOW lists it with the people the story has met (`extras.storyPeople`; met alone, the character's own connection is not offered and the plan takes a new name — `extras.storyPeopleNewOnly`, issue #415 D1).
 - **A fulfilment of a who-vow with no plan decided** carries the request and, under UNREVEALED, THIS BEAT ENDS A VOW — DECIDE IT AND TELL IT (`narratorPrompt.js vowEndingUndecidedLines`). `applyNarratorSidecar` adds the code's reveal for that plan (`secrets.js endingDecisionReveals`), and `revealedTruthsOf` reads the truth of a plan the same fact block decides.
 - **An undecided who-vow plan** (one filed with its rolls alone before this slice) is in `extras.unrevealed` only for a milestone on its vow, which pins it, and for the beat that ends its vow. No other beat lists it under DECIDE NOW.
 - **A session's opening vignette is sent no who-vow's plan.** `narrateSessionVignette` passes `openingVignette` for a message that opens "OPENING VIGNETTE". `buildNarratorExtras` then leaves every who-vow plan out of `extras.unrevealed` and names them in `extras.withheldPlanIds`; `buildNarratorSystemBlocks` cuts those entries from the opening's copy of the snapshot and of CHANGED SINCE THE SNAPSHOT (`withoutPlans`). The opening's snapshot is its own cache entry when a who-vow plan exists. The spotlight and the closing cutaway are sent the plans as any narration is: every active plan in the snapshot, and under UNREVEALED the ones in play — a vow's when it is the vow the scene serves, or the frame names it.

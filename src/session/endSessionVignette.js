@@ -51,6 +51,8 @@ import { proseToHtml } from "../audio/segments.js";
 import { earlierVignettes, formatEarlierVignettes } from "./vignetteHistory.js";
 import { connectionsInPlay, namedThreats, sectorSettlements } from "./sceneRecords.js";
 import { drawDie, chooseSeed, recordSeed, rollClosingSeeds, formatMaterial, seedsForFlags, factBlockWritten } from "./sceneSeeds.js";
+import { cutawayPlaceOf } from "../factContinuity/whereabouts.js";
+import { cutawayPlaceLine } from "../moves/contracts/obligations.js";
 
 const MODULE_ID = "starforged-companion";
 
@@ -212,9 +214,12 @@ export function composeClosingScene(campaignState, { connectionFocus = "", frame
   // Their LAST KNOWN place — unless the scene just ended had them with the
   // characters: that place is where the characters are, so it is rolled.
   const withThem = presentIn(frame).some(n => wholeWordsFit(n, option.name));
-  const seeds = rollClosingSeeds({ subject: seed, lastKnown: withThem ? "" : option.lastKnown }, draw);
+  // The recorded place the record has them at (issue #415, D6): the cutaway
+  // is there. None for a threat, a settlement, or a person at no recorded place.
+  const recordedAt = withThem ? "" : (cutawayPlaceOf(option.name, campaignState)?.place ?? "");
+  const seeds = rollClosingSeeds({ subject: seed, lastKnown: withThem ? "" : option.lastKnown, within: recordedAt }, draw);
   const userMessage = buildEndSessionVignetteUserMessage(option, campaignState, {
-    seeds, charactersAt: frame?.location ?? "", account: factBlockWritten(),
+    seeds, charactersAt: frame?.location ?? "", account: factBlockWritten(), recordedAt,
   });
   return { userMessage, seeds, subject: option };
 }
@@ -228,20 +233,23 @@ export function composeClosingScene(campaignState, { connectionFocus = "", frame
  *
  * @param {{ kind: string, name: string, hint?: string }} subject
  * @param {Object} campaignState
- * @param {{ earlier?: Array|null, seeds?: Object[]|null, charactersAt?: string, account?: boolean }} [opts] —
+ * @param {{ earlier?: Array|null, seeds?: Object[]|null, charactersAt?: string, account?: boolean, recordedAt?: string }} [opts] —
  *   `earlier`: the earlier closings, else read from the chat; `seeds`: the
  *   scene's material; `charactersAt`: where the session's last scene had the
  *   characters (its frame's Where); `account`: false when the narration
- *   writes no fact block
+ *   writes no fact block; `recordedAt`: the recorded place the record has a
+ *   person at (whereabouts.js cutawayPlaceOf) — the cutaway is there (issue
+ *   #415, D6; held by checks.js cutawayViolations)
  * @returns {string}
  */
-export function buildEndSessionVignetteUserMessage(subject, campaignState, { earlier = null, seeds = null, charactersAt = "", account = true } = {}) {
+export function buildEndSessionVignetteUserMessage(subject, campaignState, { earlier = null, seeds = null, charactersAt = "", account = true, recordedAt = "" } = {}) {
   const sectorName = campaignState?.sectors?.find?.(s => s?.id === campaignState?.activeSectorId)?.name
                  ?? "an unspecified sector";
   const name  = clean(subject?.name) || "someone the campaign knows";
   const place = subject?.kind === "settlement";
   const hint  = clean(subject?.hint);
   const where = clean(charactersAt);
+  const heldAt = place ? "" : clean(recordedAt);
   const material = formatMaterial(seeds, { account });
 
   // What the earlier closings showed, as already used (issue #377 item 5,
@@ -270,6 +278,9 @@ export function buildEndSessionVignetteUserMessage(subject, campaignState, { ear
     place
       ? `A cutaway to ${name}, away from the characters: the place going on without them, and someone there at something small. Nobody in it knows what the characters are doing now.`
       : `A cutaway to ${name}, somewhere the characters are NOT: the world going on without them. ${name} is not with them, and does not know what they are doing now.`,
+    // Where the record has them (issue #415, D6): "somewhere else" below is
+    // another spot within that place, never another place.
+    ...(heldAt ? [cutawayPlaceLine(name, heldAt)] : []),
     "The audience knows what this means to the campaign; the prose does not need to remind them.",
     ...(material ? ["", material] : []),
     ...(earlierBlock ? ["", earlierBlock] : []),

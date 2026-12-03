@@ -25,11 +25,16 @@
  * fix 1; skeletons.js personMetIn). The names that are no person's — places,
  * ships, factions, creatures, the player characters and their command
  * vehicle — are `notNames`: never the one a plan names.
+ *
+ * A recorded person a player character holds a connection with — a bond on
+ * the character's sheet (actorBridge.js connectionHeld) — is `held` as well.
+ * A who-vow's plan request offers such a person only alongside someone else
+ * (culpritOffer; issue #415, D1).
  */
 
 import { collectAllEntities } from '../context/relevanceResolver.js';
 import { pendingPeopleOf } from '../factContinuity/whereabouts.js';
-import { getPlayerActors } from '../character/actorBridge.js';
+import { getPlayerActors, connectionHeld } from '../character/actorBridge.js';
 import { getCommandVehicle } from '../entities/ship.js';
 
 const MODULE_ID = 'starforged-companion';
@@ -70,19 +75,24 @@ export function namedByRole(name, description = '') {
  *
  * @param {Object|null} campaignState
  * @param {{ entities?: Object[]|null }} [opts] — the roster, when the caller has read it
- * @returns {{ people: string[], drafts: string[], notNames: string[] }} — `people`: the recorded
- *   connections; `drafts`: the pending drafts of people, none of them a recorded name;
- *   `notNames`: every other name the story holds
+ * @returns {{ people: string[], drafts: string[], notNames: string[], held: string[] }} — `people`: the
+ *   recorded connections; `drafts`: the pending drafts of people, none of them a recorded name;
+ *   `notNames`: every other name the story holds; `held`: the recorded people a player character
+ *   holds a connection with, each also in `people`
  */
 export function storyPeople(campaignState, { entities = null } = {}) {
   const people = [];
   const notNames = [];
+  const held = [];
   let roster = [];
   try { roster = Array.isArray(entities) ? entities : collectAllEntities(campaignState ?? {}); }
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the story's roster was not read:`, err?.message ?? err); }
   for (const e of roster) {
     const name = String(e?.name ?? '').trim();
-    if (name) (PERSON_TYPES.has(e?.entityType) ? people : notNames).push(name);
+    if (!name) continue;
+    if (!PERSON_TYPES.has(e?.entityType)) { notNames.push(name); continue; }
+    people.push(name);
+    if (connectionHeld({ connectionId: e?._id || null, name })) held.push(name);
   }
   let drafts = [];
   try {
@@ -109,5 +119,27 @@ export function storyPeople(campaignState, { entities = null } = {}) {
   catch (err) { console.debug?.(`${MODULE_ID} | storyPeople: the command vehicle was not read:`, err?.message ?? err); }
   const recorded = uniq(people);
   const known = new Set(recorded.map(n => n.toLowerCase()));
-  return { people: recorded, drafts: uniq(drafts).filter(n => !known.has(n.toLowerCase())), notNames: uniq(notNames) };
+  return { people: recorded, drafts: uniq(drafts).filter(n => !known.has(n.toLowerCase())), notNames: uniq(notNames), held: uniq(held) };
+}
+
+/**
+ * Whom a who-vow's plan request offers as the one responsible for what the
+ * vow sets out to answer (issue #415, D1): the people the story has met — its
+ * recorded people, then its drafts, at most `max` — save that one a player
+ * character holds a connection with is offered only alongside someone else.
+ * Met alone, no one is offered, and the plan takes a new name (`newOnly`):
+ * with the character's connection the only person met, round 14's request
+ * (a35) made her the culprit in 10 of 15 askings, and the live run's plan
+ * named her and no culprit (measures/hold-out-round-14). Two people met are
+ * both offered, whoever holds them. Pure.
+ *
+ * @param {{ people?: string[], drafts?: string[], held?: string[] }|null} story — storyPeople's
+ * @param {{ max?: number }} [opts]
+ * @returns {{ met: string[], newOnly: boolean }} — `met`: the people offered; `newOnly`: the one
+ *   person met is held, and the plan takes a new name
+ */
+export function culpritOffer(story, { max = Infinity } = {}) {
+  const met = uniq([...(story?.people ?? []), ...(story?.drafts ?? [])]);
+  const held = new Set(uniq(story?.held ?? []).map(n => n.toLowerCase()));
+  return met.length === 1 && held.has(met[0].toLowerCase()) ? { met: [], newOnly: true } : { met: met.slice(0, max), newOnly: false };
 }

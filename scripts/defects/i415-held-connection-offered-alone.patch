@@ -1,0 +1,18 @@
+Defect: issue #415 D1 (slice 2) undone where it is decided — culpritOffer offers the people met whoever they are, so the character's own connection, the one person met, is offered alone, as round 14's a35 offered Tamsin Vey.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js tests/unit/whoVowHeldConnection.test.js
+Catches: its contract holds: she is not offered
+Catches: a plan that names no one is asked for once more
+Catches: the one person met, held: no one is offered
+Catches: DECIDE NOW, with the connection the one person met
+
+diff --git a/src/world/storyPeople.js b/src/world/storyPeople.js
+index 59a3b73f..5cd7ddd3 100644
+--- a/src/world/storyPeople.js
++++ b/src/world/storyPeople.js
+@@ -141,5 +141,5 @@ export function storyPeople(campaignState, { entities = null } = {}) {
+ export function culpritOffer(story, { max = Infinity } = {}) {
+   const met = uniq([...(story?.people ?? []), ...(story?.drafts ?? [])]);
+   const held = new Set(uniq(story?.held ?? []).map(n => n.toLowerCase()));
+-  return met.length === 1 && held.has(met[0].toLowerCase()) ? { met: [], newOnly: true } : { met: met.slice(0, max), newOnly: false };
++  return held.size < 0 ? { met: [], newOnly: true } : { met: met.slice(0, max), newOnly: false };
+ }

@@ -296,6 +296,41 @@ export function stakesPromiseAName(stakes) {
   return /\bnames?\b/i.test(String(stakes?.hit ?? "").replace(NAMES_NO_PERSON, ""));
 }
 
+/** "You learn …", "You find out …": the hit line's promise, the words after it. */
+const KNOWLEDGE_HIT = /^\s*you\s+(?:learn|find\s+out)\s+([\s\S]+?)\s*[.!]*\s*$/i;
+/** A verb that, leading a later part of the hit line, promises more than knowledge: "…, find the live beacon". */
+const ANOTHER_OUTCOME = new Set(`find reach recover secure get gain take open free rescue save board enter escape repair fix stop drive win
+  claim retrieve salvage earn keep hold avoid catch seize grab bring leave break clear seal patch restore land dock arrive slip shake
+  pull haul lose cut track make`.split(/\s+/).filter(Boolean));
+
+/**
+ * What a stated hit promises the characters learn, when that is all it
+ * promises (issue #415, D5 — STAKES-HIT-FILED-UNTOLD): "You learn who
+ * stripped the hauler and what is knocking inside." gives "who stripped the
+ * hauler and what is knocking inside". Long haul 14's a23 was a weak hit on
+ * those stakes; its narration told neither, and the record filed the stakes'
+ * own words as what the dice decided. Such a hit is not filed
+ * (provenance.js decidedOfMove), and its narration is told to say what they
+ * learn (obligations.js [stakes]). A hit line that also promises something
+ * done — "You learn the hauler's name, find the live beacon, and see what
+ * lodged in her stern" — is not knowledge alone: null, as for every other
+ * hit line, knowledge promised after an act ("You pull the logs and learn
+ * who sent the cutter") among them. Read on every hit line kept up to long
+ * haul 14: fourteen of the fifteen that open "You learn" promise only that
+ * (stakesPromiseKnowledge.test.js). Pure.
+ *
+ * @param {Object|null} stakes — the interpretation's (normaliseStakes')
+ * @returns {string|null} what they learn, in the hit line's words
+ */
+export function stakesPromiseKnowledge(stakes) {
+  const m = KNOWLEDGE_HIT.exec(String(stakes?.hit ?? ""));
+  if (!m) return null;
+  const what = m[1].trim();
+  const parts = what.split(/\s*,\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+/i);
+  if (parts.slice(1).some(p => ANOTHER_OUTCOME.has(p.split(/\s+/)[0]?.toLowerCase()))) return null;
+  return what || null;
+}
+
 /** The lines a dialog shows: the hit, and the miss when it is the price. Empty for no stakes. */
 export function stakesShown(stakes) {
   if (!stakes) return [];

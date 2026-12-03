@@ -1,0 +1,37 @@
+[
+  {
+    "id": "CULPRIT-OFFER-COUNTS-AN-ABSENT-DRAFT",
+    "title": "The who-vow's plan, decided at its first milestone (a39, the fight's winning blow), was offered \"one of the people the story has met if one fits (Tamsin Vey, Ilse), else a new name\". Ilse is the character's missing sister: never met, known only by her compass, and a pending draft from a11's entity card. Counted as a second person met, she let #415 D1's rule (\"a connection only alongside others\") offer the sole connection, and the plan made her the culprit: \"Tamsin Vey is the one responsible. She sells the raiders the dock manifests…\". The fulfilment (a82) told it. Traced: `culpritOffer` (src/world/storyPeople.js) counts the story's people and its pending drafts alike as met.",
+    "situation": "S29"
+  },
+  {
+    "id": "LINKED-VOW-SERVES-ITS-CULPRIT",
+    "title": "The vow was linked to the connection (beat 3), and its plan made her the culprit. At the fulfilment (a82) the table posted \"Your vow served Tamsin Okoro, and you already share a bond: no progress is marked. Roll Develop Your Relationship\", and a83's roll gave \"Your bond with Tamsin Okoro holds — take +2 momentum\", in the beat after the vow exposed her as the raiders' informant. Nothing in the fulfilment reads whether the vow's answer is the person it is linked to.",
+    "situation": "S3"
+  },
+  {
+    "id": "CLUE-ASKED-OF-SOMEONE-ABSENT",
+    "title": "a79's milestone asked for the plan's clue c2, \"She flinches whenever the raiders' ship is named.\" ([clue], \"Show this in the beat\"), while the character was alone in the cutter's cabin and the broker was not in the scene. The narration showed something else, told as seen before: the dispatch order's mark \"matches the hatch-seal stamp you saw on Tamsin's ledger, down to the same hooked tail\". No narration or request before a79 holds a stamp on her ledger. The record marked c2 revealed, and the fulfilment (a82) rests its answer on that stamp.",
+    "situation": "S2"
+  },
+  {
+    "id": "REVEAL-UNBOUND-AFTER-A-RENAME",
+    "title": "The fulfilment's reveal (a82) gave a truth of the renamed broker, \"Tamsin Okoro — sold the raiders the dock manifests…\". The plan's truth still read \"Tamsin Vey is the one responsible\" (PLAN-TRUTH-KEEPS-OLD-NAME, in 17 narrator requests from a63 to a82), so the reveal's fact did not match the revealed truth by name and was filed as colour, not as the GM's. Session 3's binding facts end at a78. The recap (a84) says \"You then fulfilled the vow to find who is raiding the lanes\" and never says who, and the vow's Lore entry, filed at the reveal, reads \"Tamsin Vey is the one responsible\". Traced: `namedInATruth` (narrator.js) matches a fact's subject by its whole name against the revealed truth's words.",
+    "situation": "S3"
+  },
+  {
+    "id": "CLOCK-ADVANCE-LOST-AT-BEGIN",
+    "title": "Session 2's Begin (a17) rolled the campaign clock \"Cinder Expanse raiders\" YES (d100=46), its card \"1/6\" with no not-saved note, and its vignette was asked \"has advanced to 1/6\". The opening's request at the same step, and every request after it to a48, held \"Campaign: Cinder Expanse raiders — 0/6\". Session 3's Begin (a50) rolled YES again and advanced it \"to 1/6\"; a97's made it 2/6. Three YES rolls, two segments. Read, not traced: a campaignState write between the clock's write and the opening's read carried the clocks from before the advance.",
+    "situation": "S10"
+  },
+  {
+    "id": "CUTAWAY-SEEN-BY-THE-CHARACTER",
+    "title": "The session-1 spotlight cutaway (a2) showed the raider captain, away from the characters, reading Hollow Spire's dock manifest. The vow's narration (a3) then gave the character that knowledge: \"You know where to start: the dock manifest at Hollow Spire, and whoever has been reading it.\" Nothing the character saw or heard had told her.",
+    "situation": "none: add one"
+  },
+  {
+    "id": "STAKES-KNOWLEDGE-PART-FILED",
+    "title": "a78's Gather Information was rolled on \"On a hit: You pull the core and find a record naming who sent the Cinder Wren out.\" and came up a weak hit. The narration found the record and told \"The name beneath it is half burned out\". The record filed the stakes whole as the dice's (\"Cinder Wren's data core — You pull the core and find a record naming who sent the Cinder Wren out — though not cleanly\"), and the recap (a84) told \"found a record naming who sent the Cinder Wren out\". As #415 D5 decided: only stakes that promise knowledge alone are held back, and this line promises an act as well.",
+    "situation": "S28"
+  }
+]

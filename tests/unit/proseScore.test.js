@@ -20,7 +20,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import {
   proseScoreOf, postedNarrations, nameChangesOf, namesAfterChange, placesOf, repairsOf, cardsOf, characterNames,
-  probeAnswersOf, proseScorecardDoc, REPAIR_HOLDS,
+  probeAnswersOf, proseScorecardDoc, REPAIR_HOLDS, repairToldHolding,
 } from '../../test/ci/playwright/lib/proseScore.mjs';
 import { keptLongHauls, scoreOfKeptRun, KEPT_SCORECARD } from '../../test/ci/playwright/prose-score.mjs';
 
@@ -141,6 +141,24 @@ describe('the prose scorecard — each measure on a small run', () => {
     ]);
     expect(repairsOf({ posted, actions: [{ action: 'click', label: '🔧 Spend repair points' }] })[0].spentInRun).toBe(1);
     expect(REPAIR_HOLDS.test('the board flickers awake')).toBe(true);
+  });
+
+  it('repairs: a word of holding counts only said of the work (issue #415 D8, PROSE-SCORE-REPAIR-WORDS-MISREAD)', () => {
+    // Long haul 14's a57, scored 1/1 on "holds": the locker holds filler, and a patch taking shape has not taken.
+    expect(repairToldHolding('You work the scored plating with a borrowed clamp and what filler the locker holds. The patch takes shape slowly, '
+      + 'and you do not yet know how far it will carry. The seal-cutter sputters out again and you set it aside.')).toBeNull();
+    expect(repairToldHolding('The hull took hits on the run in.')).toBeNull();
+    expect(repairToldHolding('You seat the seal\'s edge and work it flat.')).toBeNull();
+    // The kept rounds' six told so, each on the word said of the work.
+    expect(repairToldHolding('You seat the seal\'s edge. The seal holds, but only just.')).toBe('holds');
+    expect(repairToldHolding('You do. The patch takes. The scored plating seals flush.')).toBe('takes');
+    expect(repairToldHolding('You hammer the first buckle flat and seat the sealant. It holds.')).toBe('holds');
+    expect(repairToldHolding('The plating seats and the weld takes.')).toBe('seats');
+    expect(repairToldHolding('The plating takes the patch and holds.')).toBe('takes');
+    expect(repairToldHolding('The work is slow and the patch is not pretty, but it takes.')).toBe('takes');
+    expect(repairToldHolding('One patch is sound.')).toBe('sound');
+    // "It" with no part of the work before it is not the work.
+    expect(repairToldHolding('The clerk waits. It holds.')).toBeNull();
   });
 
   it('cards: counted in the transcript', () => {

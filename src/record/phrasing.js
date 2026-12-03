@@ -104,11 +104,14 @@ export function waitsOnSpend(move) {
  * begun (spendToldDone.test.js reads both from the kept runs). "Took" is the
  * patch taking, never the berth that "took hits": the depth-2 run of
  * 2026-12-01 had "patching the plating … where the berth took hits" flagged.
+ * A word said as not so is the work not done: the depth-2 run of 2026-12-03
+ * had "the work went slowly, leaving the ship not yet restored" flagged.
  */
+const NOT_SO = String.raw`(?<!\b(?:not|never)\s+(?:yet\s+|quite\s+|fully\s+)?(?:been\s+)?|n't\s+(?:yet\s+)?(?:been\s+)?)`;
 const SPEND_TOLD_DONE = Object.freeze({
   repair: [
-    /\b(?:repaired|mended|restored|fixed|patched)\b/i,
-    /\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}\b(?:held|holds|took(?! (?:[\w-]+ ){0,2}(?:hits?|damage|fire|rounds?|shots?|bolts?|beating|brunt)\b)|came back|comes back)\b/i,
+    new RegExp(String.raw`${NOT_SO}\b(?:repaired|mended|restored|fixed|patched)\b`, 'i'),
+    new RegExp(String.raw`\b(?:patch(?:es)?|weld|seal(?:ant)?|plating|plate|hull|board|panel|conduit|feed|systems?|guns?|repairs?)\b[^.;]{0,60}${NOT_SO}\b(?:held|holds|took(?! (?:[\w-]+ ){0,2}(?:hits?|damage|fire|rounds?|shots?|bolts?|beating|brunt)\b)|came back|comes back)\b`, 'i'),
   ],
 });
 

@@ -405,7 +405,8 @@ describe('D4 — the class a row declares is the class the code holds it to', ()
     const floor = Object.entries(OBLIGATION_KINDS).filter(([, r]) => r.check === 'floor').map(([k]) => k).sort();
     // [unsaid]: the character's speech on a move pressed on a card — a judge's until issue #410.
     // [answered]: the one an oracle's YES put where the line goes, named in the fact block (issue #410, slice 6).
-    expect(certain).toEqual(['answered', 'apparatus', 'arrival', 'here', 'match', 'material', 'person', 'quote', 'sheet', 'unsaid']);
+    // [cutaway]: a closing cutaway's location against where the record has its person (issue #415, slice 1).
+    expect(certain).toEqual(['answered', 'apparatus', 'arrival', 'cutaway', 'here', 'match', 'material', 'person', 'quote', 'sheet', 'unsaid']);
     expect(Object.keys(CERTAIN_CHECKS).sort()).toEqual(certain);
     // [clue], [culprit] and [escalation]: a vow's plan played toward (issue #402, change 4) — logged floors.
     expect(floor).toEqual(['chosen', 'chosen-since', 'clue', 'culprit', 'escalation', 'letgo', 'vow']);

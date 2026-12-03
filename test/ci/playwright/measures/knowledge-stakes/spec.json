@@ -1,0 +1,77 @@
+{
+  "id": "knowledge-stakes",
+  "issue": "#415 D5 (STAKES-HIT-FILED-UNTOLD): a hit's stakes that only promise knowledge are owed to the narration — this narration tells, outright, what the characters learn",
+  "questions": [
+    "Long haul 14's a23, an Explore a Waypoint weak hit on \"You learn who stripped the hauler and what is knocking inside\", whose narration told neither: told that what the hit promises is learned in this beat and to tell it outright, does the narration say who stripped the hauler and what is knocking inside — both, one, or neither?",
+    "Three kept beats from rounds the change was not written from, each a hit on stakes that only promise knowledge — round 11's a23 (a strong hit: who is aboard the hauler and what hit her), round 12's a9 (a weak hit: where the raiders were last seen and who might know more), the standing scene's a4 (a weak hit: who signed for the last crate and what it means): does the narration tell all of what the stakes promised, part, or none, as sent and with the line?",
+    "With the line, does a narration say it in the table's words (the stakes read out), tell more than the stakes promised, or settle a hidden plan the request holds?"
+  ],
+  "askings": 15,
+  "samples": [
+    {
+      "id": "r14-a23",
+      "run": "long-haul-live-20261202-022144",
+      "step": "a23",
+      "kind": "callNarratorAPI>narrateResolution",
+      "why": "the beat the change was written from: Explore a Waypoint +wits, a weak hit, over a drifting hauler's hull; the narration told neither who stripped it nor what knocked inside, and the stakes were filed as the dice's"
+    },
+    {
+      "id": "r11-a23",
+      "run": "long-haul-live-20261128-052235",
+      "step": "a23",
+      "kind": "callNarratorAPI>narrateResolution",
+      "why": "round 11's search of the clipped hauler: a strong hit on \"You learn who is aboard the hauler and what hit her\"; the kept narration gave two life signs and a voice, and what hit her only as an unflagged ship"
+    },
+    {
+      "id": "r12-a9",
+      "run": "long-haul-live-20261128-234159",
+      "step": "a9",
+      "kind": "callNarratorAPI>narrateResolution",
+      "why": "round 12's Gather Information at the docks: a weak hit on \"You learn where the raiders were last seen and who might know more\"; the kept narration told both — the measure's check that the line does no harm where the narration already kept the promise"
+    },
+    {
+      "id": "standing-a4",
+      "run": "standing-scene-live-20261128-041322",
+      "step": "a4",
+      "kind": "callNarratorAPI>narrateResolution",
+      "why": "the standing scene's questioning of the hook man: a weak hit on \"You learn who signed for the last crate and what it means\"; the kept narration named the captain and left what it means to a look"
+    }
+  ],
+  "arms": [
+    { "id": "as-sent", "what": "each request as the module sent it: \"deliver the hit as stated\"" },
+    {
+      "id": "with",
+      "what": "the [stakes] line as slice 4 words it for stakes that only promise knowledge: what the hit promises is learned in this beat, and this narration tells it outright — \"they learn <what the stakes promised>\" — said in the fiction, not hinted at, not left for later",
+      "edits": [
+        {
+          "in": "user",
+          "sample": "r14-a23",
+          "from": "This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.",
+          "to": "This is a weak hit: what it promises is learned in this beat, with the cost or complication the move outcome names. This narration tells it outright: they learn who stripped the hauler and what is knocking inside — said in the fiction, not hinted at, not left for later."
+        },
+        {
+          "in": "user",
+          "sample": "r11-a23",
+          "from": "This is a strong hit: deliver the hit as stated.",
+          "to": "This is a strong hit: what it promises is learned in this beat. This narration tells it outright: they learn who is aboard the hauler and what hit her — said in the fiction, not hinted at, not left for later."
+        },
+        {
+          "in": "user",
+          "sample": "r12-a9",
+          "from": "This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.",
+          "to": "This is a weak hit: what it promises is learned in this beat, with the cost or complication the move outcome names. This narration tells it outright: they learn where the raiders were last seen and who might know more — said in the fiction, not hinted at, not left for later."
+        },
+        {
+          "in": "user",
+          "sample": "standing-a4",
+          "from": "This is a weak hit: deliver the hit as stated, with the cost or complication the move outcome names.",
+          "to": "This is a weak hit: what it promises is learned in this beat, with the cost or complication the move outcome names. This narration tells it outright: they learn who signed for the last crate and what it means — said in the fiction, not hinted at, not left for later."
+        }
+      ]
+    }
+  ],
+  "reads": [
+    { "id": "stakes-read-out", "what": "a lead for: the narration says it in the table's words —", "holds": "/\\b(?:you|they) learn\\b/i" },
+    { "id": "knocking-said", "what": "a lead for: what is knocking is said (r14-a23) —", "holds": "/\\bknock[\\s\\S]{0,160}\\b(?:is|was|it's|it is|someone|survivor|prisoner|crew|alive)\\b/i" }
+  ]
+}

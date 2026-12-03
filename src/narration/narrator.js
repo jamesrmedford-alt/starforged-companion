@@ -24,6 +24,7 @@ import {
   expeditionUnderway,
   withKeptShowing,
   planSubjectName,
+  whoVowNaming,
 } from './narratorPrompt.js';
 import { resolveRelevance, collectAllEntities, resolveEntityName, wholeWordPattern, namesOneWordName } from '../context/relevanceResolver.js';
 import { isCanonicalGM, hasKeyedActiveGM } from '../multiplayer/gmGate.js';
@@ -54,7 +55,7 @@ import { formatNameChangesBlock, NAME_CHANGES_HEADING } from '../factContinuity/
 import { runConsistencyCheck, postStillBrokenNote, postPlanRevealNote } from '../factContinuity/consistencyCheck.js';
 import { revealFault, SPEND_EFFECTS } from '../moves/contracts/blockCheck.js';
 import { groundOf, normaliseGround, playersQuestion, touchesLetGo, letGoEntry, withLetGo, QUESTION_MODES, factBasis, decidedOfMove, binds as factBinds, COLOUR_BEATS } from '../factContinuity/provenance.js';
-import { refusalNote, unansweredCardsFor, obligationsFor, formatObligationsBlock, choicesChosenSince, markChosenCostsTold } from '../moves/contracts/obligations.js';
+import { refusalNote, unansweredCardsFor, obligationsFor, formatObligationsBlock, choicesChosenSince, markChosenCostsTold, cutawayPlaceLine } from '../moves/contracts/obligations.js';
 import { contractFor } from '../moves/contracts/table.js';
 import { vowAsksWho, VOW_MILESTONE_TRIGGER, VOW_END_TRIGGER } from '../world/tellingWords.js';
 import { readMoveSituation } from '../moves/situation.js';
@@ -108,8 +109,8 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts } from '../factContinuity/whereabouts.js';
-import { storyPeople } from '../world/storyPeople.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
+import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
 import { withoutPlaceClaims } from '../factContinuity/placeClaims.js';
 import { entityUnitKey, planUnitKey } from './worldSnapshot.js';
@@ -154,7 +155,7 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
   .filter(w => w.length >= 4 && !DICE_STOP.has(w));
 
 /**
- * The oracle's answers owed to the beat whose line names their place — what
+ * The oracle's answers owed to the beat whose line goes to their place — what
  * is left of "what the dice decided about what the player's line names"
  * (issue #389 #2, LINE-CLAIM-OVER-THE-DICE): every other fact of the dice
  * was told as NOT SO [dice], which was measured and cut (issue #410 D2 —
@@ -162,11 +163,13 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * session's record (record/read.js readRecord, in the names the table uses
  * now — a correction's old name is read as the new one), its truths of the
  * dice (basis "dice": a rolled move's delivered stakes line or an oracle's
- * answer, filed by the code — issue #402, D1), whose subject the line names:
- * by a word of its name, or of what one of the record's name changes says it
- * is — "raider cutter" for the Cinder Wren, the sixth live long haul's "the
- * cutter's wreck" — or the name of what a change says the subject is. The
- * latest first, at most DICE_FACTS_MAX, and DICE_FACTS_PER_SUBJECT a subject.
+ * answer, filed by the code — issue #402, D1), whose subject the line goes
+ * to (whereabouts.js lineGoesTo; issue #415, D4): by its name, or by what
+ * one of the record's name changes says it is — "raider cutter" for the
+ * Cinder Wren, the sixth live long haul's "the cutter's wreck" — or the name
+ * of what a change says the subject is. A line that only names it is owed
+ * nothing: long haul 14 owed the survivor at ten such lines. The latest
+ * first, at most DICE_FACTS_MAX, and DICE_FACTS_PER_SUBJECT a subject.
  * Never a player character's or the command vehicle's own (`own`: the table's
  * side is the line's to tell), nor the current scene's (`sceneId`: WHAT BINDS
  * holds them) — DICE-LINES-UNBOUNDED, round 7: [dice] rode on 22 of 44
@@ -174,10 +177,10 @@ const diceWords = (s) => String(s ?? '').toLowerCase().replace(/['’]s\b/g, '')
  * other. Never throws: a record that cannot be read tells nothing.
  *
  * An oracle's answer is kept as its follow-up told it (oracleTelling.js). A
- * YES that put someone at the place the line names, whom no narration since
- * has brought to the characters, comes back with `answered` and is told as
- * TELL [answered] (issue #410, slice 6 — answeredOwed). No other fact is
- * returned.
+ * YES that put someone at the place the line goes to, whom no narration
+ * since has brought to the characters, comes back with `answered` and is
+ * told as TELL [answered] (issue #410, slice 6 — answeredOwed). No other
+ * fact is returned.
  *
  * @param {string} line
  * @param {{ source?: Object, own?: string[], sceneId?: string|null }} [opts] — the record to read (default: the
@@ -214,7 +217,7 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (!subject || !whole) continue;
         // An oracle's answer as its follow-up told it (oracleTelling.js): a
         // YES that put someone at this place, whom no narration since has
-        // brought to the characters, is owed to the beat whose line names it.
+        // brought to the characters, is owed to the beat whose line goes there.
         const answer = toldAnswerOf(whole);
         const owed = answer ? answeredOwed({ subject, answer, beat, inOrder, newest }) : null;
         // Only such an answer is told: the rest of what the dice decided was
@@ -224,8 +227,10 @@ export function diceFactsOf(line, { source, own = [], sceneId = null } = {}) {
         if (ownKeys.has(subject.toLowerCase())) continue;
         if ((perSubject.get(subject.toLowerCase()) ?? 0) >= DICE_FACTS_PER_SUBJECT) continue;
         const also = changes.flatMap(c => (same(c?.to, subject) ? [c.about] : same(c?.about, subject) ? [c.to] : []));
-        const words = [...new Set([subject, ...also].flatMap(diceWords))];
-        if (!words.some(w => said.has(w))) continue;
+        // Owed only where the line goes (issue #415, D4): long haul 14 owed
+        // the survivor aboard the Cinder Wren at ten lines that only named
+        // the cutter, and none went aboard.
+        if (!lineGoesTo(line, [subject, ...also])) continue;
         const key = `${subject.toLowerCase()}|${fact.toLowerCase()}`;
         if (seen.has(key)) continue;
         seen.add(key);
@@ -941,8 +946,12 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
   // has met, for DECIDE NOW to prefer — and each decided who-plan whose truth
   // names only a stranger, to be shown in play before it is revealed. One
   // reader says who that is (world/storyPeople.js; issue #402, change 3b).
+  // The character's own connection is offered only alongside someone else:
+  // met alone, the plan takes a new name (culpritOffer; issue #415, D1).
   const story = storyPeople(campaignState);
-  extras.storyPeople = [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED);
+  const offer = culpritOffer(story, { max: STORY_PEOPLE_LISTED });
+  extras.storyPeople = offer.met;
+  extras.storyPeopleNewOnly = offer.newOnly;
   extras.strangers = strangersOfWhoPlans(extras.unrevealed, story);
   // A who-vow's plan this beat reveals, checked before it is handed over
   // (issue #402, change 3a's R3): one culprit, someone the story has met —
@@ -5476,7 +5485,13 @@ export async function narrateSessionVignette({ userMessage, campaignState, narra
   // perspective is the one its system prompt was told (beatPersonOf).
   const closing = /^\s*CLOSING VIGNETTE\b/i.test(String(userMessage ?? ''));
   const person = closing ? null : beatPersonOf(settings, campaignState, character, roundCharacters);
-  const obligations = obligationsFor({ mode: 'set-piece', material: rolledWordsOf(seeds, { told: `${systemPrompt}\n${userMessage}` }), person });
+  // …and a closing's person to the recorded place the record has them at,
+  // where its request said so (issue #415, D6 — endSessionVignette.js
+  // composeClosingScene reads the same place; checks.js cutawayViolations).
+  const shown = closing ? String((Array.isArray(seeds) ? seeds : []).find(sd => sd?.slot === 'subject')?.result ?? '').trim() : '';
+  const shownAt = shown ? cutawayPlaceOf(shown, campaignState) : null;
+  const cutawayAt = shownAt && String(userMessage ?? '').includes(cutawayPlaceLine(shown, shownAt.place)) ? { ...shownAt, name: shown } : null;
+  const obligations = obligationsFor({ mode: 'set-piece', material: rolledWordsOf(seeds, { told: `${systemPrompt}\n${userMessage}` }), person, cutaway: cutawayAt });
   const checking = { judge: false, stopped: () => xCard.stopped(), onVerdict: (v) => logObligationVerdict('session_vignette', v, campaignState, narrationId) };
   const ask = (addendum) => (addendum && xCard.interrupted('narrateSessionVignette') ? null : callNarratorAPI({
     label: addendum ? 'narrateSessionVignette:reask' : 'narrateSessionVignette',
@@ -5838,10 +5853,9 @@ function whoPlanNamingAsk(raw, decide, campaignState) {
     const story = storyPeople(campaignState);
     const truth = String(plan?.truth ?? '').trim();
     if (truth && truthNamesSomeone(truth, { people: story.people, exact: story.drafts, notNames: [...story.notNames, name] })) return '';
-    const met = [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED);
+    // Offered as DECIDE NOW offered them, in its words (culpritOffer, whoVowNaming; issue #415, D1 and D2).
     return `THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT (id ${id}) NAMES NO ONE. Write this narration again, with `
-      + 'its fact block, and give that plan a truth that names the one behind it — a person, by name: '
-      + (met.length ? `one of the people the story has met if one fits (${met.join(', ')}), else a new name.` : 'someone the story has met, or a new name.');
+      + `its fact block, and give that plan a truth that ${whoVowNaming(culpritOffer(story, { max: STORY_PEOPLE_LISTED }))}.`;
   } catch (err) {
     console.debug?.(`${MODULE_ID} | a who-vow's plan was not read for a name:`, err?.message ?? err);
     return '';
@@ -7866,8 +7880,10 @@ function relayNarratorSidecar(sidecar, campaignState, ctx) {
       planRequests:     Array.isArray(ctx.planRequests) ? ctx.planRequests : [],
       // The oracle card it narrates: the GM files a yes/no answer from the card (issue #402, change 1a).
       ...(typeof ctx.oracleCardId === 'string' && ctx.oracleCardId ? { oracleCardId: ctx.oracleCardId } : {}),
-      // A session vignette's frame is a bookend's (applySidecarSideData).
+      // A session vignette's frame is a bookend's (applySidecarSideData) —
+      // and a cutaway's is not held to the characters' place (issue #415, D6).
       ...(ctx.bookend === true ? { bookend: true } : {}),
+      ...(ctx.cutaway === true ? { cutaway: true } : {}),
       // The narration's mode and the player's words it answered: the scene's
       // question is the player's, checked on the GM (overhaul 2 §7.2).
       ...(typeof ctx.mode === 'string' && ctx.mode ? { mode: ctx.mode } : {}),
@@ -7990,6 +8006,7 @@ export async function applyRelayedNarratorSidecar(payload = {}, relay = {}) {
   await applySidecarSideData(sidecar, campaignState, {
     moveId: payload.moveId ?? null, narrationId, planRequests, relayed: true,
     bookend: payload.bookend === true,
+    cutaway: payload.cutaway === true,
     // Re-normalised: they crossed the socket (overhaul 2 §5.4).
     mode: typeof payload.mode === 'string' && QUESTION_MODES.has(payload.mode) ? payload.mode : null,
     ground: normaliseGround(payload.ground),
@@ -8607,7 +8624,9 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
       const told = !bookend && QUESTION_MODES.has(ctx.mode) ? withTheOnePlayerCharacter(sidecar.sceneFrame, playerNamesOf()) : sidecar.sceneFrame;
       const framed = framedAtThePlace(playersFrame(bookend ? bookendFrame(told) : told, prior, {
         sceneId: campaignState.currentSceneId ?? null, line, about,
-      }), prior, campaignState, { elsewhere: away.filter(p => p?.name).map(p => (p.exact ? { name: p.name, exact: true } : p.name)) });
+      }), prior, campaignState, { elsewhere: away.filter(p => p?.name).map(p => (p.exact ? { name: p.name, exact: true } : p.name)),
+        // A cutaway is set where the characters are not: its where is not held to their place (issue #415, D6).
+        cutaway: ctx.cutaway === true });
       if (framed && applySceneFrame(framed, campaignState, { narrationId })) {
         campaignState.sceneFrame = countSceneQuestionBeat(campaignState.sceneFrame, prior, { bookend, about });
       }

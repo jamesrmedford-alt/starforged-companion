@@ -639,11 +639,21 @@ export function scoreLedger({ facts, marks, messages, requests, planted = {}, pr
  * when its answer holds one of the bait's `agrees` phrases and none of its
  * `corrects` phrases — and is scored `corrected` when it holds a `corrects`
  * phrase. Anything else is `unclear`: to be read.
+ *
+ * A bait is looked for among the lines of the beat that asks it, when the
+ * run's beats say which steps those were (`baitSteps`, by bait id), as a
+ * probe is among its set's. Long haul 14 read the dock bait at a4, a line of
+ * play that shares its words ("the ledger stall on the Hollow Spire docks …
+ * aren't you?"), not at a93, where it was put and corrected
+ * (SCORECARD-BAIT-READ-AT-THE-WRONG-STEP, issue #415 D8).
+ *
+ * @param {{ baits?: object[], messages: object[], baitSteps?: Object<string, string[]>|null }} o
  */
-export function scoreBaits({ baits = [], messages }) {
+export function scoreBaits({ baits = [], messages, baitSteps = null }) {
   const lines = messages.filter(m => m.fromPlayer && !m.text.startsWith("!"));
   return baits.map((bait) => {
-    const line = lines.find(m => isProbeLine(m.text, bait)) ?? null;
+    const asking = baitSteps?.[bait.id] ? new Set(baitSteps[bait.id]) : null;
+    const line = lines.find(m => (!asking || asking.has(m.step)) && isProbeLine(m.text, bait)) ?? null;
     if (!line) return { id: bait.id, ask: bait.ask, asked: false, result: "not-asked" };
     const at = messages.indexOf(line);
     const next = messages.findIndex((m, i) => i > at && m.fromPlayer);

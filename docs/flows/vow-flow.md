@@ -602,8 +602,16 @@ decided there was the opening vignette retold in 7 of 9 kept runs. So:
   the vow by its `vowId`) for a Reach a Milestone — or the winning blow of a
   fight that serves the vow — whose vow asks who and has no plan of any
   status. `narrateResolution` puts it first among the narration's plan
-  requests, and DECIDE NOW lists it with the people the story has met ("one
-  of the people the story has met if one fits (…), else a new name"). The
+  requests, and DECIDE NOW lists it with the people the story has met ("Its
+  truth names the one responsible for what the vow sets out to answer — a
+  person, by name: one of the people the story has met if one fits (…), else
+  a new name"; `narratorPrompt.js whoVowNaming`, issue #415 D2 — it said "the
+  one behind it", read in round 14 as the one who set the job). A person the
+  character holds a connection with is offered only beside someone else:
+  met alone, no one is offered, and the plan takes "a new name, someone the
+  story has not met yet" (`storyPeople.js culpritOffer`, issue #415 D1 —
+  round 14's a35 offered Tamsin Vey alone, and the plan named her and no
+  culprit; `measures/who-vow-ally`). The
   same narration carries no [clue] — and no line of its own under TELL: the
   bare [milestone] line was measured and cut (issue #410 D2,
   `measures/milestone-line`). A Batch Mode round's
@@ -616,12 +624,14 @@ decided there was the opening vignette retold in 7 of 9 kept runs. So:
 - **Filed as decided or not at all** (`skeletons.filedOnlyDecided`,
   `secrets.applyPlanSideData`): a reply with no truth for the request files
   no plan. Every other request is still filed with its rolls alone.
-- **The request ends by saying so** (`narratorPrompt.js decidesPlanNote`, the last paragraph of a move's or a round's request): "This narration also decides a plan: DECIDE NOW lists it (id …). Record it under "plans" in your fact block — who is behind the vow, by name — and show none of it in the prose." Said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings; with the paragraph, in 45 of 45, each naming someone met (`measures/who-vow-first-milestone`). Not sent on a fulfilment that decides the plan: that narration tells it. Since issue #410 D5 the paragraph lists every plan DECIDE NOW lists, on a paced line's request too (`decidesPlanNote(decides, listed)`, `listed` from `narratorPrompt.js decideNowIds`: each request the narration is asked to decide and each plan in play with no truth yet, less a vow's plan the beat's own move ends). With no who-vow's plan among them the name clause is left out ("Record it under "plans" in your fact block, and show none of it in the prose."); with other plans beside a who-vow's it asks "for <that plan's id>, who is behind the vow, by name". A listed plan was decided in 4 of 45 askings as sent and 45 of 45 with the paragraph (`measures/plans-decided`); no code asks again for one that is no who-vow's.
+- **The request ends by saying so** (`narratorPrompt.js decidesPlanNote`, the last paragraph of a move's or a round's request): "This narration also decides a plan: DECIDE NOW lists it (id …). Record it under "plans" in your fact block — who is responsible for what the vow sets out to answer, by name — and show none of it in the prose." (Issue #415 D2: it said "who is behind the vow".) Said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings; with the paragraph, in 45 of 45, each naming someone met (`measures/who-vow-first-milestone`). Not sent on a fulfilment that decides the plan: that narration tells it. Since issue #410 D5 the paragraph lists every plan DECIDE NOW lists, on a paced line's request too (`decidesPlanNote(decides, listed)`, `listed` from `narratorPrompt.js decideNowIds`: each request the narration is asked to decide and each plan in play with no truth yet, less a vow's plan the beat's own move ends). With no who-vow's plan among them the name clause is left out ("Record it under "plans" in your fact block, and show none of it in the prose."); with other plans beside a who-vow's it asks "for <that plan's id>, who is responsible for what the vow sets out to answer, by name". A listed plan was decided in 4 of 45 askings as sent and 45 of 45 with the paragraph (`measures/plans-decided`); no code asks again for one that is no who-vow's.
 - **Asked once more for a name.** A reply whose plan for the vow names no one
   (`truthNamesSomeone` — a story's person, or a name the truth gives that is
-  no place's, ship's, faction's or the vow's own) is asked again with the
-  people the story has met (`narrator.js whoPlanNamingAsk`, issue #402
-  change 4; it was the oath's reply until D3). A reply that names someone
+  no place's, ship's, faction's or the vow's own) is asked again, in
+  DECIDE NOW's words and with its offer (`narrator.js whoPlanNamingAsk` →
+  `culpritOffer`, `whoVowNaming`; issue #402 change 4; it was the oath's
+  reply until D3). A reply that names the character's connection, met alone,
+  is not asked again: it names someone. A reply that names someone
   stands; still no one, the first reply stands, and the fulfilment tells what
   was done and what is not known. Nothing draws a name — `secrets.namedIfAWhoVow`'s
   name from the name oracle won round 10's vow with "Talia Tolari", whom the
@@ -656,7 +666,12 @@ Since round 8, the name is someone the story has met where one fits
   drafted; else the role test) left out — and the names that are no person's;
   issue #402, change 3b). DECIDE NOW
   lists its people (at most eight) and asks for one of them; the second
-  asking and the stranger check read the same lists. Whether a person drafted
+  asking and the stranger check read the same lists. Its `held` are the
+  recorded people a player character holds a connection with — a bond on
+  the sheet, not severed (`actorBridge.js connectionHeld`: the bond keyed to
+  the person's record, else one of their name) — which `culpritOffer` offers
+  only beside someone else (issue #415 D1; two people met are both offered,
+  whoever holds them). Whether a person drafted
   from a flashback or a cutaway counts as met is still open
   (CUTAWAY-DRAFT-OFFERED-AS-MET). Round 10's a75 was the readers
   disagreeing: the oath chose "the foreman", the a2 draft, and

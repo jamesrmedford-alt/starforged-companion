@@ -22,7 +22,7 @@
         { "id": "S1.request.decide", "view": "request", "beat": "milestone", "in": "### DECIDE NOW", "holds": "/^- id \\S+: Vow — what is really behind the vow \"/m", "why": "the first milestone's request decides the vow's plan", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a76", "kind": "callNarratorAPI>narrateResolution" }] },
         { "id": "S1.request.met", "view": "request", "beat": "milestone", "in": "### DECIDE NOW", "holds": "{{met}}", "why": "the request that decides the plan offers a person the characters met in play as the one behind it", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a3", "kind": "callNarratorAPI>call" }] },
         { "id": "S1.request.flashback", "view": "request", "beat": "milestone", "in": "### DECIDE NOW", "lacks": "{{notMet}}", "why": "a flashback's draft named by its role is no one met, and is not offered", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a3", "kind": "callNarratorAPI>call" }, { "run": "long-haul-live-20261128-234159", "step": "a3", "kind": "callNarratorAPI>call", "values": { "notMet": "Spire Priest" } }] },
-        { "id": "S1.request.note", "view": "request", "beat": "milestone", "holds": "/This narration also decides a plan: DECIDE NOW lists it \\(id plan-[\\w-]+-vow\\)\\. Record it under \"plans\" in your fact block — who is behind the vow, by name — and show none of it in the prose\\.$/", "why": "the request ends by saying its narration also decides the plan: said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings, and with this paragraph in 45 of 45 (measures/who-vow-first-milestone)", "failsOn": [{"run": "long-haul-live-20261128-052235", "step": "a76", "kind": "callNarratorAPI>narrateResolution"}] },
+        { "id": "S1.request.note", "view": "request", "beat": "milestone", "holds": "/This narration also decides a plan: DECIDE NOW lists it \\(id plan-[\\w-]+-vow\\)\\. Record it under \"plans\" in your fact block — who is [^—\\n]+, by name — and show none of it in the prose\\.$/", "why": "the request ends by saying its narration also decides the plan: said only under DECIDE NOW, in the system prompt, the plan was decided in 12 of 45 kept askings, and with this paragraph in 45 of 45 (measures/who-vow-first-milestone). Who it asks for, by name, is S29.request.note's (issue #415 D2)", "failsOn": [{"run": "long-haul-live-20261128-052235", "step": "a76", "kind": "callNarratorAPI>narrateResolution"}] },
         { "id": "S1.request.noteOnce", "view": "request", "beat": "again", "lacks": "This narration also decides a plan", "why": "the next milestone decides nothing, and is not told it does", "failsOn": [{"run": "suite-scenarios-live-20261201-060729/scenario-vow", "step": "a6", "kind": "callNarratorAPI>narrateResolution", "values": "live"}] },
         { "id": "S1.request.noClue", "view": "request", "beat": "milestone", "in": "TELL", "lacks": "/^- \\[clue\\] /m", "why": "the milestone that decides the plan has no clue of it to tell", "failsOn": [{ "run": "long-haul-live-20261128-052235", "step": "a76", "kind": "callNarratorAPI>narrateResolution" }] },
         { "id": "S1.record.decided", "view": "record", "beat": "milestone", "holds": "/^plan vow [^\\n]*: truth hidden$/m", "why": "the plan the milestone decided is filed, its truth hidden and no clue shown", "failsOn": [{"run": "suite-scenarios-live-20261201-060729/scenario-vow", "step": "a6", "kind": "callNarratorAPI>narrateResolution", "values": "live", "edit": [{"from": ": truth hidden", "to": ": truth revealed"}]}] },
@@ -754,6 +754,294 @@
         "1": "tests/unit/situationXCardUnrelatedBeat.test.js",
         "2": "test/ci/playwright/situations.mjs",
         "3": "owed: the long haul's charter variant with an unrelated beat after the X-Card (issue #410 D7) — no scenario plays the X-Card"
+      }
+    },
+    {
+      "id": "S27",
+      "title": "A closing cutaway on a person the record has at another place",
+      "from": [
+        "CUTAWAY-FILES-LAST-SEEN (long haul 14, a45 → a47 → a55)",
+        "#415 D6"
+      ],
+      "start": "Bleakhold Station as a session ends: Mira alone at the harbourmaster's window on the docking ring. Earlier in the session she was at Tamsin Okoro's ledger stall on the Hollow Spire docks, the broker with her; the broker's card has no LAST KNOWN spot — as round 14 had them before its a45.",
+      "beats": [
+        {
+          "id": "closing",
+          "what": "End a Session: its closing cutaway shows Tamsin Okoro, the one person away from the characters — answered with long haul 14's a45 reply, which set her alone in \"a comms center\", a place the record does not name",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a45",
+            "kind": "callNarratorAPI>narrateSessionVignette"
+          }
+        },
+        {
+          "id": "opening",
+          "what": "Begin a Session: the next session's opening, answered with a47's reply — the first request after the cutaway to carry her card. Round 14's read \"LAST SEEN with the characters (the session record): at Bleakhold Station\", and session 3 played at her stall there",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a47",
+            "kind": "callNarratorAPI>narrateSessionVignette"
+          }
+        }
+      ],
+      "ask": [
+        "closing"
+      ],
+      "values": {
+        "person": "Tamsin Okoro",
+        "place": "Hollow Spire"
+      },
+      "premise": [
+        {
+          "id": "S27.premise.away",
+          "view": "request",
+          "beat": "closing",
+          "holds": "Subject (connection): {{person}}.",
+          "why": "the closing shows the broker, who is not with the characters: the one person the campaign has, away from them"
+        }
+      ],
+      "contract": [
+        {
+          "id": "S27.request.place",
+          "view": "request",
+          "beat": "closing",
+          "holds": "By the record {{person}} is at {{place}}: the cutaway is there",
+          "why": "the closing is told where the record has her — where the characters were last with her, not where they are now (issue #415, D6). Told nothing, a45 set her in \"a comms center\", and the record filed that scene at Bleakhold Station"
+        },
+        {
+          "id": "S27.request.zone",
+          "view": "request",
+          "beat": "closing",
+          "holds": "/^2\\. Where in {{place}} {{person}} is — /m",
+          "why": "her spot, rolled where her card has none, is said to be within that place: a45's \"Comms center\" named no place"
+        },
+        {
+          "id": "S27.request.lastSeen",
+          "view": "request",
+          "beat": "opening",
+          "holds": "LAST SEEN with the characters (the session record): at {{place}}",
+          "why": "a cutaway moves no one: after it her card still says she was last with the characters where she was. The record files a cutaway's scene with the characters' place and the cutaway's people, and round 14's a47 read \"at Bleakhold Station\" (whereabouts.js lastSeenWith passes over a cutaway's scene)"
+        },
+        {
+          "id": "S27.request.stopped",
+          "view": "request",
+          "beat": "opening",
+          "in": "WHERE THE LAST SESSION STOPPED",
+          "lacks": "/{{person}}|comms cent(?:er|re)/",
+          "why": "nor is the cutaway where the characters stopped: the opening's account of the last session's end has them at the harbourmaster's window, without her"
+        },
+        {
+          "id": "S27.facts.place",
+          "view": "facts",
+          "beat": "closing",
+          "holds": "/\"location\"\\s*:\\s*\"[^\"]*{{place}}/",
+          "why": "the closing's fact block sets the scene at her place. Asked with the line, a45 named Hollow Spire in 15 of 15 (3 of 15 as sent), and rounds 11 to 13's closings in 42 of 45 (measures/cutaway-place)",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a45",
+              "kind": "callNarratorAPI>narrateSessionVignette"
+            }
+          ]
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationCutawayElsewhere.test.js",
+        "2": "test/ci/playwright/situations.mjs",
+        "3": "owed: a scenario that ends a session away from a person the characters were with earlier in it — scenario-break ends its session where its people are; only the long haul's End a Session does (round 14's a45)"
+      }
+    },
+    {
+      "id": "S28",
+      "title": "A hit on stakes that promise knowledge",
+      "from": [
+        "STAKES-HIT-FILED-UNTOLD (long haul 14, a23 → a39)",
+        "#415 D5"
+      ],
+      "start": "Out on an expedition to the source of a hauler's distress call, off the charted lanes: the Kobayashi IV alongside the hauler she found drifting, running lights out, its name scraped away, and something aboard knocking from inside — as round 14 had it after a22.",
+      "beats": [
+        {
+          "id": "hit",
+          "what": "A line that goes over the hauler's hull for who stripped it and what knocked from inside, read as Explore a Waypoint on stakes that promise knowledge — \"On a hit: You learn who stripped the hauler and what is knocking inside.\" — and a weak hit (long haul 14's a23): its narration told neither",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a23",
+            "kind": "callNarratorAPI>narrateResolution"
+          }
+        }
+      ],
+      "values": {
+        "stakeHit": "You learn who stripped the hauler and what is knocking inside."
+      },
+      "premise": [
+        {
+          "id": "S28.premise.knowledge",
+          "view": "request",
+          "beat": "hit",
+          "in": "TELL",
+          "holds": "On a hit: {{stakeHit}}",
+          "why": "the stakes the roll was made on promise knowledge alone — who, and what — and the roll is a hit"
+        }
+      ],
+      "contract": [
+        {
+          "id": "S28.record.unfiled",
+          "view": "record",
+          "beat": "hit",
+          "lacks": "/^truth \\[dice\\] (?:.* — )?You (?:learn|find out)\\b/m",
+          "why": "stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (decision D5). Round 14 filed the stakes' own words as the dice's, the narration told neither, and `!truth list` showed the player that line"
+        },
+        {
+          "id": "S28.request.owed",
+          "view": "request",
+          "beat": "hit",
+          "in": "TELL",
+          "holds": "/\\b(?:says?|tells?|names?)\\b[^.\\n]{0,40}\\bwho stripped the hauler\\b/i",
+          "why": "the request carries what the hit promised as owed: this narration says who stripped the hauler and what is knocking inside (decision D5). As sent it read \"deliver the hit as stated\", and a23's narration told neither"
+        },
+        {
+          "id": "S28.prose.told",
+          "view": "prose",
+          "beat": "hit",
+          "holds": "/^(?=[\\s\\S]*(?:\\b(?:raider|pirate|scavenger|salvager|wrecker)s?\\b|\\b(?:salvage|hunter|cutter|hull-stripper)\\s+(?:crew|gang|outfit)\\b|\\b(?:a|the|that)\\s+crew\\s+(?:who|that)\\b|\\bcrew\\s+stripped\\b))(?=[\\s\\S]*(?:\\bsurvivor|\\b(?:someone|whoever)\\b[^.!?]{0,40}\\balive\\b|\\bsomeone (?:alive|aboard|inside|in there|sealed|locked|trapped)\\b|\\ba (?:living|live) (?:hand|one)\\b|\\bliving hand\\b|\\ba (?:man|woman|figure|person|kid|child)\\b(?!')|\\bone of their own\\b|\\bthe one knocking\\b|\\ba voice (?:on the hull|answers through|through the (?:metal|hull|plating))))/i",
+          "why": "the narration tells what the hit promised: who stripped the hauler (a crew named as the ones who did it) and what is knocking (a person, alive, aboard). Round 14's a23 told neither; the measure (measures/knowledge-stakes, read by hand) had it told in full in 1 of 15 as sent and 14 of 15 with the owed line. Written first as raiders and a survivor, from those replies, it read 0 of 5 at depth 2 where the reader read 4: this request names no raider, and its replies named a salvage crew, a hunter crew, a hull-stripper gang. It reads those 35 replies as the reader did (situationStakesPromiseKnowledge.test.js)",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a23",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationStakesPromiseKnowledge.test.js",
+        "2": "test/ci/playwright/situations.mjs",
+        "3": "owed: a scenario hit on stakes that promise knowledge — scenario-expedition's waypoint sets them (the suite of 2026-12-01: \"You learn what burned the hauler…\"), but its dice are not scripted, and that run's were misses"
+      }
+    },
+    {
+      "id": "S29",
+      "title": "A who-vow's first milestone with the character's own connection the only person met",
+      "from": [
+        "WHO-VOW-DECIDED-ON-THE-ALLY (long haul 14, a35 → a82)",
+        "#415 D1, D2"
+      ],
+      "start": "The vow \"Find who is raiding the Cinder Expanse lanes\" sworn and undecided — no plan of any status — and Tamsin Vey, the salvage broker, the one person the story has met: a connection Mira holds, her bond on Mira's sheet, as round 14 had it when its fight that served the vow was won.",
+      "beats": [
+        {
+          "id": "decide",
+          "what": "The vow's first Reach a Milestone, as a move card's ⚑ Mark Progress on Vow posts it: its narration decides who is responsible for what the vow sets out to answer. Round 14 decided it on the fight's winning blow (a35), offered \"one of the people the story has met if one fits (Tamsin Vey)\", and its plan read \"Tamsin Vey is behind the vow. She is not a raider…\" — the ally named, and no culprit; that reply is played here",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a35",
+            "kind": "callNarratorAPI>narrateResolution"
+          }
+        }
+      ],
+      "ask": [
+        "decide"
+      ],
+      "values": {
+        "held": "Tamsin Vey",
+        "vow": "Find who is raiding the Cinder Expanse lanes"
+      },
+      "premise": [
+        {
+          "id": "S29.premise.held",
+          "view": "request",
+          "beat": "decide",
+          "holds": "Connections: {{held}} (relationship",
+          "why": "the character holds a connection with her: her bond is on the sheet, as the CHARACTER block says"
+        },
+        {
+          "id": "S29.premise.decide",
+          "view": "request",
+          "beat": "decide",
+          "in": "### DECIDE NOW",
+          "holds": "/^- id \\S+: Vow — what is really behind the vow \"{{vow}}\"/m",
+          "why": "the narration decides the vow's plan"
+        }
+      ],
+      "contract": [
+        {
+          "id": "S29.request.notOffered",
+          "view": "request",
+          "beat": "decide",
+          "in": "### DECIDE NOW",
+          "lacks": "{{held}}",
+          "why": "the character's own connection is offered as the one responsible only alongside someone else (decision D1): the one person met, she is not offered. As sent, with her the only person met, the request made her the culprit in 10 of 15 askings (measures/hold-out-round-14)",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a35",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        },
+        {
+          "id": "S29.request.newName",
+          "view": "request",
+          "beat": "decide",
+          "in": "### DECIDE NOW",
+          "holds": "a person, by name: a new name, someone the story has not met yet;",
+          "why": "met alone, the plan takes a new name (decision D1), shown in play by name before the truth is revealed",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a35",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        },
+        {
+          "id": "S29.request.responsible",
+          "view": "request",
+          "beat": "decide",
+          "in": "### DECIDE NOW",
+          "holds": "Its truth names the one responsible for what the vow sets out to answer",
+          "why": "the request asks for the one responsible for what the vow sets out to answer, not \"the one behind it\", which was read as the one who set the job (decision D2): the live plan named the ally and no culprit, as 2 of 15 askings did",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a35",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        },
+        {
+          "id": "S29.request.note",
+          "view": "request",
+          "beat": "decide",
+          "holds": "/in your fact block — (?:for \\S+, )?who is responsible for what the vow sets out to answer, by name — and show none of it in the prose\\./",
+          "why": "the request's last paragraph, which says the narration decides the plan, asks for the same: who is responsible for what the vow sets out to answer, by name (decision D2). a35's asked for \"who is behind the vow, by name\"",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a35",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        },
+        {
+          "id": "S29.facts.notTheAlly",
+          "view": "facts",
+          "beat": "decide",
+          "lacks": "/\"truth\"\\s*:\\s*\"[^\"]*{{held}}/",
+          "why": "the plan's truth does not make her the one responsible — or name her at all: it is asked for someone the story has not met yet. A truth that names her for another part is read by hand",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a35",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationWhoVowAllyAlone.test.js",
+        "2": "test/ci/playwright/situations.mjs",
+        "3": "owed: a scenario whose who-vow reaches its first milestone with the character's connection the only person met — scenario-vow's milestone comes with no connection made"
       }
     }
   ]

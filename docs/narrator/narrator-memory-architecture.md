@@ -537,14 +537,18 @@ name no evidence. Anything else is colour. What the dice decided is filed by
 the code, basis `dice` (issue #402 — D1 and change 1a): a rolled move's
 delivered stakes line (`ctx.decidedFacts`, `narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove`) and an answered yes/no question (from its
-card), both through `ledgers.js fileDiceFact`. An answered question is filed
+card), both through `ledgers.js fileDiceFact`. A hit on stakes that only
+promise knowledge ("You learn who stripped the hauler…") files no dice fact:
+its narration is owed what they learn (TELL [stakes]), and what it tells is
+filed as its own (issue #415, D5). An answered question is filed
 as its follow-up told it (issue #410, slice 6; `oracleTelling.js`): the first
 fact of the reply's block that shares a telling word with the question, in
 the words "<the fact> — the oracle's YES to "<the question>"" — picked by the
 code, 12 of 12 right on the kept follow-ups — or the question with "the
 oracle answered YES" where the block tells nothing of it. A YES that put
-someone at a place is owed to the later beat whose line names it (TELL
-[answered], a certain check on the reply's frame). The `"result"` tag is gone —
+someone at a place is owed to the later beat whose line goes there (TELL
+[answered], a certain check on the reply's frame; a line that only names the
+place is owed nothing — issue #415, D4). The `"result"` tag is gone —
 of the 155 a rolled move's narration bound in rounds 5 to 10, 44 were right. The inciting incident's block is
 `setup` whole; a bookend, a clock vignette that triggered nothing and the
 oath scene beyond its vow write colour only. A `!truth set` / `!state set` /
@@ -749,7 +753,9 @@ kept the ship at her berth in 45 of 45 replies with it and without, and
 THE SCENE's Ship line says where she is. No line walks the characters to
 another place (issue #393 D3), and the frame's `where` is a spot within
 their place: one naming another recorded place keeps the scene's last
-`where` (D4, `sceneLifecycle.js framedAtThePlace`). A journey that leaves —
+`where` (D4, `sceneLifecycle.js framedAtThePlace`; a cutaway's frame is
+taken as written, and no reader of who was where reads a cutaway's scene —
+issue #415 slice 1). A journey that leaves —
 an expedition for another place, a Set a Course that misses — sets out: no
 current location, "between places, on the expedition …" in THE SCENE, until
 an arrival, which turns the scene as a place. Names the table changed are

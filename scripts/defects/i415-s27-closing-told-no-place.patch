@@ -1,0 +1,17 @@
+Defect: issue #415 D6 (slice 1), through the pipeline (situation S27) — End a Session composes its closing without the place the record has its person at: no "By the record" sentence, and her rolled spot in no settlement, as long haul 14's a45 was told.
+Tests: tests/unit/situationCutawayElsewhere.test.js
+Catches: its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move
+
+diff --git a/src/session/endSessionVignette.js b/src/session/endSessionVignette.js
+index 20779b0d..a9738dda 100644
+--- a/src/session/endSessionVignette.js
++++ b/src/session/endSessionVignette.js
+@@ -216,7 +216,7 @@ export function composeClosingScene(campaignState, { connectionFocus = "", frame
+   const withThem = presentIn(frame).some(n => wholeWordsFit(n, option.name));
+   // The recorded place the record has them at (issue #415, D6): the cutaway
+   // is there. None for a threat, a settlement, or a person at no recorded place.
+-  const recordedAt = withThem ? "" : (cutawayPlaceOf(option.name, campaignState)?.place ?? "");
++  const recordedAt = withThem ? "" : ((cutawayPlaceOf(option.name, campaignState)?.place ?? "") && "");
+   const seeds = rollClosingSeeds({ subject: seed, lastKnown: withThem ? "" : option.lastKnown, within: recordedAt }, draw);
+   const userMessage = buildEndSessionVignetteUserMessage(option, campaignState, {
+     seeds, charactersAt: frame?.location ?? "", account: factBlockWritten(), recordedAt,

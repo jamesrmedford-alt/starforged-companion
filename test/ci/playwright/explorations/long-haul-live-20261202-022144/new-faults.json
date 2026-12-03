@@ -1,0 +1,32 @@
+[
+  {
+    "id": "CUTAWAY-FILES-LAST-SEEN",
+    "title": "A closing cutaway's frame was read as where a person was last seen with the characters. a45's closing cutaway showed the broker alone (\"Tamsin Okoro sits in a comms center\"; its fact block: location \"a comms center\", present [\"Tamsin Okoro (she/her)\"]) while the characters were at Bleakhold Station. Her card's line read \"LAST SEEN with the characters (the session record): at Hollow Spire (Session 2)\" in a45's own request and \"at Bleakhold Station (Session 2)\" from a47 on. At a55 the narration opened her ledger stall on Bleakhold's dock, and session 3's 27 narrations of play, the recap (a84) and session 4's opening (a97) all stand there; a93 has her say \"Hollow Spire is two lanes back, where you left your manifest with me\" from that stall. Nobody travelled. Traced: `lastSeenWith` (src/factContinuity/whereabouts.js) reads every scene's frames, a cutaway's among them.",
+    "situation": "none: add one"
+  },
+  {
+    "id": "WHO-VOW-DECIDED-ON-THE-ALLY",
+    "title": "The who-vow's plan, decided at the first milestone as #410 D3 built it (a35, the fight's winning blow), was offered \"one of the people the story has met if one fits (Tamsin Vey), else a new name\" — the only named person met was the connection. It decided: \"Tamsin Vey is behind the vow. She is not a raider. She has been tracking who sells convoy schedules to the raiders…\" — a person named, and no culprit. Nothing after it played toward that truth: a74's search found a go-between (Orsolya Venn), a78 told \"Venn answers to the quartermaster of the raiders\" before the fulfilment, a82's fulfilment told the same and posted the review card (\"reveals a plan that does not name one person the story has met\"), and the plan ended revealed with its own truth untold. The answer the player got is the opening cutaway's (a2: a hauler's captain selling routes to a raider's quartermaster) with a name on it. Asked again fifteen times as sent (measures/hold-out-round-14), a35's request makes the connection the culprit in 10, an ally in 3 (two naming no culprit, as here) and leaves her out for a new name in 2.",
+    "situation": "S1"
+  },
+  {
+    "id": "ANSWERED-OWED-ON-A-MENTION",
+    "title": "The oracle's answer about someone alive aboard the Cinder Wren (a43) was owed ([answered]) at ten later beats whose lines only name the cutter (a53, a56, a57, a60, a62, a63, a71, a74, a77, a78) — no line goes aboard — and the frame carried \"the one left alive aboard the Cinder Wren\" as remote in 23 of session 3's 28 frames. The survivor became a voice on the station channel in 11 of the session's narrations, asking for a medic and an override code, bleeding and coughing while the scene's business went on at a stall; no one answers it. The obligation ends when someone new is present at the place, and nobody boards, so it never ended.",
+    "situation": "S24"
+  },
+  {
+    "id": "STAKES-HIT-FILED-UNTOLD",
+    "title": "A weak hit's stakes were filed as learned and never told. a23's Explore a Waypoint set \"You learn who stripped the hauler and what is knocking inside.\" for a hit; the roll was a weak hit; the narration told neither (\"Someone gutted this hauler and wanted it to pass for a wreck\"; the knocking \"comes again\"). The record filed the stakes' own words as the dice's (\"Drifting hauler at the distress call source — You learn who stripped the hauler and what is knocking inside — though not cleanly\"), and `!truth list` showed the player that line at a39.",
+    "situation": "none: add one"
+  },
+  {
+    "id": "PLAN-TRUTH-KEEPS-OLD-NAME",
+    "title": "After the broker's rename (x20, Tamsin Vey → Tamsin Okoro) the vow's plan kept the old name in its truth's own words: \"Truth: Tamsin Vey is behind the vow\" in ten requests from a57 until the truth was written again at a74. Its subject line was renamed, as #407 built. No narration wrote \"Vey\".",
+    "situation": "S14"
+  },
+  {
+    "id": "RENAMED-NAME-TOLD-UNCONFIRMED",
+    "title": "A doubt recorded about the old name was carried onto the name the GM set. At a4 the broker denied the name the player used (\"You've got the wrong stall, or the wrong name\"); her card's description kept \"the narration denies the name is hers\", and after x20's rename a note read \"was greeted by the PC as Tamsin Okoro and has not confirmed the name\" — she was greeted as Vey. Two scene answers then said of the GM's name \"She has never confirmed that name\" (a49, a54).",
+    "situation": "S14"
+  }
+]

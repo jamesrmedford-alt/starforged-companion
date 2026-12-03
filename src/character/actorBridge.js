@@ -1976,6 +1976,27 @@ function bondItemsFor({ connectionId = null, name = null } = {}) {
 }
 
 /**
+ * Whether a player character holds a connection with this person: a bond Item
+ * on their sheet for the person's record, found as bondItemsFor finds it, and
+ * not severed (`lost`, setBondItemLost). FOLDER-002: the connection is that
+ * Item and the card is a person, so someone recorded by Confirm, with no bond
+ * on anyone's sheet, is met and not held. A who-vow's plan request offers a
+ * held person only alongside someone else (storyPeople.js culpritOffer; issue
+ * #415, D1). False when the sheets cannot be read. Never throws.
+ *
+ * @param {{ connectionId?: string|null, name?: string|null }} keys — the record's `_id`, and its name
+ * @returns {boolean}
+ */
+export function connectionHeld({ connectionId = null, name = null } = {}) {
+  try {
+    return bondItemsFor({ connectionId, name }).some(({ item }) => item.flags?.[MODULE_ID]?.lost !== true);
+  } catch (err) {
+    console.debug?.(`${MODULE_ID} | connectionHeld: the sheets were not read:`, err?.message ?? err);
+    return false;
+  }
+}
+
+/**
  * Mirror a connection's relationship progress onto each PC's bond Item so the
  * vendor sheet's Connections tab shows the same track (BOND-ITEM-MIRROR fix —
  * the item was seeded at 0 and never advanced while the entity record moved).

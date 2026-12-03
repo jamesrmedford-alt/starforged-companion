@@ -90,10 +90,22 @@ function placeSaidIn(text, name) {
 }
 
 /**
+ * Whether a scene of the record is a cutaway's: a closing vignette's or
+ * Begin's spotlight (narrator.js narrateSessionVignette starts it with cause
+ * `cutaway`). It is told out of the characters' sight, somewhere they are
+ * not, and the record files it with the place they were at — so its frame is
+ * no one's whereabouts (issue #415, CUTAWAY-FILES-LAST-SEEN: long haul 14's
+ * closing cutaway showed the broker alone in "a comms center", and her card
+ * read "LAST SEEN with the characters: at Bleakhold Station" from then on).
+ */
+const cutawayScene = (sc) => sc?.cause === 'cutaway';
+
+/**
  * The scene the record last had a person in with the characters (D5): the
- * latest scene of every session whose frames — its first and last, each
- * beat's — name them present. Its recorded place, or null for a scene begun
- * between places. Pure over a read record (record/read.js readRecord).
+ * latest played scene of every session whose frames — its first and last,
+ * each beat's — name them present; never a cutaway's (cutawayScene). Its
+ * recorded place, or null for a scene begun between places. Pure over a read
+ * record (record/read.js readRecord).
  *
  * @param {Object} read — readRecord({ session: 'campaign' })
  * @param {string} name
@@ -110,6 +122,7 @@ export function lastSeenWith(read, name, { exact = false } = {}) {
     const beats = Array.isArray(session?.beats) ? session.beats.filter(b => !b?.removed) : [];
     for (let i = scenes.length - 1; i >= 0; i--) {
       const sc = scenes[i];
+      if (cutawayScene(sc)) continue;
       const frames = [sc?.last, ...beats.filter(b => (b.scene ?? null) === (sc?.sceneId ?? null)).map(b => b.where).reverse(), sc?.where];
       if (!frames.some(present)) continue;
       const place = sc?.place?.id ? { id: sc.place.id, type: sc.place.type ?? null, name: clean(sc.place.name) } : null;
@@ -249,8 +262,8 @@ export function pendingPeopleOf(campaignState, { entities = null, messages = und
 /**
  * Who was with the characters when they set out on a journey (PEOPLE-WAITING-
  * AT-THE-ARRIVAL — the first-session re-records' dockmaster waiting at both
- * ends of both journeys): the present of the record's latest frame, the
- * scene they left. Read at the arrival's narration, before its own frame. Each
+ * ends of both journeys): the present of the record's latest played frame,
+ * the scene they left. Read at the arrival's narration, before its own frame. Each
  * may have come along; no one else can be at the destination as they arrive.
  * Pure.
  *
@@ -265,6 +278,8 @@ export function departedWith(read) {
     const beats = Array.isArray(session?.beats) ? session.beats.filter(b => !b?.removed) : [];
     for (let i = scenes.length - 1; i >= 0; i--) {
       const sc = scenes[i];
+      // A cutaway's people were never with the characters (cutawayScene).
+      if (cutawayScene(sc)) continue;
       const frames = [sc?.last, ...beats.filter(b => (b.scene ?? null) === (sc?.sceneId ?? null)).map(b => b.where).reverse(), sc?.where];
       const frame = frames.find(f => Array.isArray(f?.present));
       if (frame) return frame.present.filter(p => typeof p === 'string' && p.trim());
@@ -277,7 +292,10 @@ export function departedWith(read) {
  * The place of the scene the record had under way at a moment — the scene
  * begun at or before it and not ended before it, in any session — for where
  * a person not yet on record came into the story (their draft card's time).
- * Null between places, before any scene, or with no record. Pure.
+ * Null between places, before any scene, with no record, or when that scene
+ * is a cutaway's: it is filed with the place the characters were at, and its
+ * people were somewhere else (cutawayScene — long haul 14 told the opening
+ * cutaway's quartermaster "came into the story at Hollow Spire"). Pure.
  *
  * @param {Object|null} read — readRecord({ session: 'campaign' })
  * @param {number|null} at
@@ -292,7 +310,7 @@ export function placeAtTime(read, at) {
       if (Number(sc?.startedAt) <= t && (sc.endedAt == null || t <= Number(sc.endedAt))) found = sc;
     }
   }
-  return clean(found?.place?.name) || null;
+  return cutawayScene(found) ? null : (clean(found?.place?.name) || null);
 }
 
 /**
@@ -367,6 +385,65 @@ function placeCore(name) {
 }
 
 /**
+ * The recorded places other than one — the settlements and planets, never a
+ * spot within it ("Hollow Spire docks" for Hollow Spire). Pure.
+ *
+ * @param {Object[]} entities — collectAllEntities
+ * @param {string|null} id — the place's id
+ * @param {string|null} name — its name (null between places: every recorded place is another)
+ * @returns {Array<{ id: string, name: string }>}
+ */
+function placesApartFrom(entities, id, name) {
+  const own = name ? placeCore(name) : '';
+  const within = (n) => {
+    if (!own) return false;
+    const core = placeCore(n);
+    return !!core && (own.includes(core) || core.includes(own));
+  };
+  const places = [];
+  for (const e of entities) {
+    const n = clean(e?.name);
+    if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === id || !n || within(n)) continue;
+    if (!places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name: n });
+  }
+  return places;
+}
+
+/**
+ * Where a closing cutaway shows a person on record (issue #415, D6): the
+ * recorded place the record has them at — their own LAST KNOWN location,
+ * else where it last had them with the characters (whereaboutsOf) — and the
+ * recorded places that are not it, for the reply's check (checks.js
+ * cutawayViolations). With no LAST KNOWN spot the closing rolled a settlement
+ * zone and said nothing of which settlement: long haul 14's a45 set the
+ * broker in "a comms center", and an earlier round's a96 "on a station other
+ * than Hollow Spire". Null for a name no person on record goes by (a threat,
+ * a faction, a draft) and for a person the record has at no recorded place.
+ * Never throws.
+ *
+ * @param {string} name — the cutaway's subject
+ * @param {Object} campaignState
+ * @param {{ read?: Object|null }} [opts] — the campaign's record (default: read here)
+ * @returns {{ name: string, place: string, placeId: string, places: Array<{ id: string, name: string }> }|null}
+ */
+export function cutawayPlaceOf(name, campaignState, { read = undefined } = {}) {
+  try {
+    const who = lower(name);
+    if (!who || !campaignState) return null;
+    const entities = collectAllEntities(campaignState);
+    const person = entities.find(e => PEOPLE_TYPES.has(e?.entityType) && lower(e.name) === who);
+    if (!person) return null;
+    const record = read === undefined ? readRecord({ session: 'campaign' }) : read;
+    const w = whereaboutsOf({ name: clean(person.name), entityId: idOf(person) }, { campaignState, read: record });
+    if (!w?.placeId || !w.placeName) return null;
+    return { name: clean(person.name), place: w.placeName, placeId: w.placeId, places: placesApartFrom(entities, w.placeId, w.placeName) };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: where the record has ${name ?? 'the cutaway\'s person'} was not read — the cutaway is not held to it:`, err?.message ?? err);
+    return null;
+  }
+}
+
+/**
  * Where the record has the characters, for a beat of play's certain [here]
  * (CHARACTERS-MOVED-BY-THE-NARRATION, the seventh live round): their place
  * (`currentLocationId`), or the expedition they are on between places; every
@@ -394,18 +471,7 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
     const here = hereId ? clean(entities.find(e => idOf(e) === hereId)?.name) || null : null;
     const way = here ? null : (clean(underway) || null);
     if (!here && !way) return null;
-    const hereCore = here ? placeCore(here) : '';
-    const within = (name) => {
-      if (!hereCore) return false;
-      const core = placeCore(name);
-      return !!core && (hereCore.includes(core) || core.includes(hereCore));
-    };
-    const places = [];
-    for (const e of entities) {
-      const name = clean(e?.name);
-      if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === hereId || !name || within(name)) continue;
-      if (!places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name });
-    }
+    const places = placesApartFrom(entities, hereId, here);
     const people = [];
     // The roster's people, and those not yet on record (whole names only).
     const named = [
@@ -448,4 +514,154 @@ export function elsewhereWords(elsewhere) {
     for (const w of lower(p?.name).split(/[^\p{L}\p{N}-]+/u)) if (w.length >= 3 && !(p?.exact && (GENERIC_PERSON_WORDS.has(w) || GENERIC_PLACE_WORDS.has(w)))) add(w);
   }
   return [...words];
+}
+
+// ── A line that goes to a place (issue #415, D4) ────────────────────────────
+
+/** The verbs of going that take their place after a word of where: "go aboard", "cross to", "go back to", "head for". */
+const GOING = new Set(`go goes going went head heads heading headed cross crosses crossing crossed walk walks walking walked
+  climb climbs climbing climbed step steps stepping stepped return returns returning returned move moves moving moved
+  slip slips slipping slipped get gets getting got come comes coming came run runs running ran hurry hurries hurrying hurried
+  fly flies flying flew jet jets jetting jetted drift drifts drifting drifted float floats floating floated
+  push pushes pushing pushed squeeze squeezes squeezing squeezed crawl crawls crawling crawled sneak sneaks sneaking sneaked snuck
+  venture ventures venturing ventured descend descends descending descended ride rides riding rode
+  travel travels traveling travelling traveled travelled land lands landing landed dock docks docking docked
+  arrive arrives arriving arrived`.split(/\s+/).filter(Boolean));
+/** The verbs that take the place itself: "board the Cinder Wren", "search the wreck" — searching it is going through it. */
+const GOING_INTO = new Set(`board boards boarding boarded enter enters entering entered reach reaches reaching reached
+  search searches searching searched explore explores exploring explored`.split(/\s+/).filter(Boolean));
+/** The verbs that take a craft or a load there: "bring the Kobayashi IV in close to the Cinder Wren", "take the medkit aboard her". */
+const TAKING = new Set(`take takes taking took bring brings bringing brought steer steers steering steered pilot pilots piloting piloted
+  nose noses nosing nosed ease eases easing eased carry carries carrying carried haul hauls hauling hauled guide guides guiding guided
+  drive drives driving drove ferry ferries ferrying ferried`.split(/\s+/).filter(Boolean));
+/** "Make my way to …", "work my way through …". */
+const WAY_VERBS = new Set(`make makes making made work works working worked pick picks picking picked thread threads threading threaded
+  fight fights fighting fought feel feels feeling felt edge edges edging edged inch inches inching inched`.split(/\s+/).filter(Boolean));
+/** The verbs a "for" follows as a where: "head for the cutter", "make for her". */
+const FOR_VERBS = new Set(['head', 'heads', 'heading', 'headed', 'make', 'makes', 'making', 'made']);
+const OWNERS = new Set(['my', 'our', 'his', 'her', 'their']);
+/** Words a verb of going may carry before its where: "go back to", "cross over to", "go on to". */
+const GOING_ADVERBS = new Set(['back', 'down', 'up', 'over', 'across', 'out', 'on', 'in', 'inside', 'straight', 'right', 'close', 'closer', 'again',
+  'carefully', 'slowly', 'quickly']);
+/** The words of where after a verb of going. */
+const WHERE_WORDS = new Set(['to', 'into', 'onto', 'aboard', 'inside', 'toward', 'towards', 'through', 'after', 'alongside', 'beside']);
+/** A docking's, a landing's and an arrival's own words of where: "dock with", "land on", "arrive at". */
+const AT_WORDS = new Map([
+  ...['dock', 'docks', 'docking', 'docked'].map(v => [v, new Set(['with', 'at', 'alongside', 'against', 'onto', 'to'])]),
+  ...['land', 'lands', 'landing', 'landed'].map(v => [v, new Set(['on', 'at', 'in', 'aboard', 'beside', 'alongside'])]),
+  ...['arrive', 'arrives', 'arriving', 'arrived'].map(v => [v, new Set(['at', 'in', 'aboard', 'on'])]),
+]);
+/** The words that end the phrase a where names. */
+const PHRASE_ENDS = new Set(`and or but then where while when with for from to at on in by as so that which who near past beside behind
+  toward towards into onto through until before after looking searching hunting if because even though knowing keeping carrying holding
+  leaving i me`.split(/\s+/).filter(Boolean));
+/** A part of a ship or a place, named as hers: going to "the cutter's wreck" or "the Cinder Wren's hatch" is going to her. */
+const PLACE_PARTS = new Set(`wreck wreckage hulk husk hull hatch hatches airlock airlocks lock locks hold holds deck decks bridge cockpit
+  corridor corridors passage passages interior insides berth bay bays ramp door doors side flank engine engines cabin cabins quarters
+  galley brig stern bow aft helm gangway collar`.split(/\s+/).filter(Boolean));
+/** Going said as what will, would or may be, or as not done: "I'll go aboard", "it means going aboard", "I don't go". */
+const NOT_GONE = new Set(`will would could might may can should shall must means mean meaning if unless whether not never without
+  want wants plan plans planning intend intends promise promises offer offers refuse refuses ready rather instead`.split(/\s+/).filter(Boolean));
+/** Words too common to stand for a place's name. */
+const NAME_STOP = new Set(['the', 'and', 'that', 'this', 'with', 'from', 'into', 'their', 'there', 'where', 'what', 'have']);
+const PUNCT = /^[,;:.!?—–()]$/;
+
+/** A line's words, its quoted speech left out (the character may say she is going anywhere): each with whether it was a possessive. */
+function goingTokens(line) {
+  const told = String(line ?? '').replace(/"[^"\n]*"|“[^”\n]*”/g, ' , ');
+  const out = [];
+  for (const m of told.toLowerCase().matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*|[,;:.!?—–()]/gu)) {
+    const raw = m[0];
+    if (PUNCT.test(raw)) { out.push({ w: raw, raw, punct: true }); continue; }
+    const own = /['’]s$/.test(raw);
+    out.push({ w: own ? raw.slice(0, -2) : raw.replace(/['’]$/, ''), raw, own });
+  }
+  return out;
+}
+
+/** Whether a verb at `i` is said as going not done: one of NOT_GONE, or a "'ll", a "'d", a "n't", within three words before it. */
+function goneNot(toks, i) {
+  for (let j = i - 1; j >= Math.max(0, i - 3); j--) {
+    if (toks[j].punct) return false;
+    if (NOT_GONE.has(toks[j].w) || /['’](?:ll|d)$/.test(toks[j].raw) || /n['’]t$/.test(toks[j].raw)) return true;
+  }
+  return false;
+}
+
+/** Whether the phrase from `i` names the place: a word of its names, as itself or with a part of her after it ("the cutter's wreck"). */
+function placeNamedAt(toks, i, words) {
+  let last = -1;
+  for (let j = i, n = 0; j < toks.length && n < 7; j++, n++) {
+    if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;
+    if (words.has(toks[j].w)) last = j;
+  }
+  if (last < 0) return false;
+  if (!toks[last].own) return true;
+  // A possessive: a part of her is her; a thing of hers ("the Cinder Wren's flight log") is not.
+  for (let j = last + 1; j < Math.min(toks.length, last + 4); j++) {
+    if (toks[j].punct || PHRASE_ENDS.has(toks[j].w)) break;
+    if (PLACE_PARTS.has(toks[j].w)) return true;
+  }
+  return false;
+}
+
+/** After the word at `i`: up to three adverbs, a word of where, then the place. */
+function whereNamed(toks, i, words, { forOk = false, at = null } = {}) {
+  let j = i + 1;
+  for (let k = 0; k < 3 && j < toks.length && !toks[j].punct && GOING_ADVERBS.has(toks[j].w); k++) j++;
+  const t = toks[j];
+  if (!t || t.punct) return false;
+  return (WHERE_WORDS.has(t.w) || (forOk && t.w === 'for') || !!at?.has(t.w)) && placeNamedAt(toks, j + 1, words);
+}
+
+/**
+ * Whether a player's line takes the characters to a place (issue #415, D4):
+ * a verb of going, then, in the same phrase, the place — a word of one of
+ * its names (its name now, or one a name change gave it: "the drifting
+ * raider cutter"), or a part of her named as hers ("the cutter's wreck",
+ * "the Cinder Wren's hatch"). Going is "go aboard", "cross to", "go back to",
+ * "go after", "head for"; boarding, entering, searching her; a craft or a
+ * load taken there; docking with her, landing on her. A line that only names
+ * the place goes nowhere: long haul 14 owed the oracle's survivor aboard the
+ * Cinder Wren at ten lines that only named the cutter — "the berth fee on the
+ * Cinder Wren", "a medic aboard her", "who sent the Cinder Wren" — and none
+ * went aboard. Nor does a thing of hers gone through ("the Cinder Wren's
+ * flight log"), a verb of going whose phrase is somewhere else ("I cross to
+ * the relay console and pull who the Cinder Wren answered to"), going said
+ * as what will or would be ("I'll go aboard", "it means going aboard"), or
+ * going in the line's quoted speech. Read on every kept long haul's lines of
+ * play: it takes the six that went to the cutter, and no other
+ * (tests/unit/answeredOwedWhereTheLineGoes.test.js). Pure.
+ *
+ * @param {string} line — the player's line (or a round's joined lines)
+ * @param {string[]} names — the place's names
+ * @returns {boolean}
+ */
+export function lineGoesTo(line, names) {
+  const words = new Set((Array.isArray(names) ? names : []).flatMap(n => lower(n).replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}-]+/u))
+    .filter(w => w.length >= 4 && !NAME_STOP.has(w)));
+  if (!words.size) return false;
+  const toks = goingTokens(line);
+  for (let i = 0; i < toks.length; i++) {
+    const w = toks[i].w;
+    if (toks[i].punct || !(GOING.has(w) || GOING_INTO.has(w) || TAKING.has(w) || WAY_VERBS.has(w))) continue;
+    if (goneNot(toks, i)) continue;
+    if (GOING.has(w) && whereNamed(toks, i, words, { forOk: FOR_VERBS.has(w), at: AT_WORDS.get(w) ?? null })) return true;
+    if (GOING_INTO.has(w) && (whereNamed(toks, i, words) || placeNamedAt(toks, i + 1, words))) return true;
+    if (WAY_VERBS.has(w)) {
+      if (OWNERS.has(toks[i + 1]?.w) && toks[i + 2]?.w === 'way' && whereNamed(toks, i + 2, words)) return true;
+      if (FOR_VERBS.has(w) && toks[i + 1]?.w === 'for' && placeNamedAt(toks, i + 2, words)) return true;
+    }
+    if (TAKING.has(w)) {
+      // The craft or the load, then where it goes ("through" and "after" take no load there).
+      for (let j = i + 1, n = 0; j < toks.length && n < 6; j++, n++) {
+        if (toks[j].punct || toks[j].w === 'and') break;
+        if (WHERE_WORDS.has(toks[j].w) && toks[j].w !== 'through' && toks[j].w !== 'after') {
+          if (placeNamedAt(toks, j + 1, words)) return true;
+          break;
+        }
+      }
+    }
+  }
+  return false;
 }
