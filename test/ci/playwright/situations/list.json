@@ -755,6 +755,160 @@
         "2": "test/ci/playwright/situations.mjs",
         "3": "owed: the long haul's charter variant with an unrelated beat after the X-Card (issue #410 D7) — no scenario plays the X-Card"
       }
+    },
+    {
+      "id": "S27",
+      "title": "A closing cutaway on a person the record has at another place",
+      "from": [
+        "CUTAWAY-FILES-LAST-SEEN (long haul 14, a45 → a47 → a55)",
+        "#415 D6"
+      ],
+      "start": "Bleakhold Station as a session ends: Mira alone at the harbourmaster's window on the docking ring. Earlier in the session she was at Tamsin Okoro's ledger stall on the Hollow Spire docks, the broker with her; the broker's card has no LAST KNOWN spot — as round 14 had them before its a45.",
+      "beats": [
+        {
+          "id": "closing",
+          "what": "End a Session: its closing cutaway shows Tamsin Okoro, the one person away from the characters — answered with long haul 14's a45 reply, which set her alone in \"a comms center\", a place the record does not name",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a45",
+            "kind": "callNarratorAPI>narrateSessionVignette"
+          }
+        },
+        {
+          "id": "opening",
+          "what": "Begin a Session: the next session's opening, answered with a47's reply — the first request after the cutaway to carry her card. Round 14's read \"LAST SEEN with the characters (the session record): at Bleakhold Station\", and session 3 played at her stall there",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a47",
+            "kind": "callNarratorAPI>narrateSessionVignette"
+          }
+        }
+      ],
+      "ask": [
+        "closing"
+      ],
+      "values": {
+        "person": "Tamsin Okoro",
+        "place": "Hollow Spire"
+      },
+      "premise": [
+        {
+          "id": "S27.premise.away",
+          "view": "request",
+          "beat": "closing",
+          "holds": "Subject (connection): {{person}}.",
+          "why": "the closing shows the broker, who is not with the characters: the one person the campaign has, away from them"
+        }
+      ],
+      "contract": [
+        {
+          "id": "S27.request.place",
+          "view": "request",
+          "beat": "closing",
+          "holds": "By the record {{person}} is at {{place}}: the cutaway is there",
+          "why": "the closing is told where the record has her — where the characters were last with her, not where they are now (issue #415, D6). Told nothing, a45 set her in \"a comms center\", and the record filed that scene at Bleakhold Station"
+        },
+        {
+          "id": "S27.request.zone",
+          "view": "request",
+          "beat": "closing",
+          "holds": "/^2\\. Where in {{place}} {{person}} is — /m",
+          "why": "her spot, rolled where her card has none, is said to be within that place: a45's \"Comms center\" named no place"
+        },
+        {
+          "id": "S27.request.lastSeen",
+          "view": "request",
+          "beat": "opening",
+          "holds": "LAST SEEN with the characters (the session record): at {{place}}",
+          "why": "a cutaway moves no one: after it her card still says she was last with the characters where she was. The record files a cutaway's scene with the characters' place and the cutaway's people, and round 14's a47 read \"at Bleakhold Station\" (whereabouts.js lastSeenWith passes over a cutaway's scene)"
+        },
+        {
+          "id": "S27.request.stopped",
+          "view": "request",
+          "beat": "opening",
+          "in": "WHERE THE LAST SESSION STOPPED",
+          "lacks": "/{{person}}|comms cent(?:er|re)/",
+          "why": "nor is the cutaway where the characters stopped: the opening's account of the last session's end has them at the harbourmaster's window, without her"
+        },
+        {
+          "id": "S27.facts.place",
+          "view": "facts",
+          "beat": "closing",
+          "holds": "/\"location\"\\s*:\\s*\"[^\"]*{{place}}/",
+          "why": "the closing's fact block sets the scene at her place. Asked with the line, a45 named Hollow Spire in 15 of 15 (3 of 15 as sent), and rounds 11 to 13's closings in 42 of 45 (measures/cutaway-place)",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a45",
+              "kind": "callNarratorAPI>narrateSessionVignette"
+            }
+          ]
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationCutawayElsewhere.test.js",
+        "2": "owed: the next depth-2 run asks it — added after the round's (situations-live-20261201-141624); issue #415's slice 2 changes requests depth 2 asks, and its run is the next",
+        "3": "owed: a scenario that ends a session away from a person the characters were with earlier in it — scenario-break ends its session where its people are; only the long haul's End a Session does (round 14's a45)"
+      }
+    },
+    {
+      "id": "S28",
+      "title": "A hit on stakes that promise knowledge",
+      "from": [
+        "STAKES-HIT-FILED-UNTOLD (long haul 14, a23 → a39)",
+        "#415 D5"
+      ],
+      "start": "Out on an expedition to the source of a hauler's distress call, off the charted lanes: the Kobayashi IV alongside the hauler she found drifting, running lights out, its name scraped away, and something aboard knocking from inside — as round 14 had it after a22.",
+      "beats": [
+        {
+          "id": "hit",
+          "what": "A line that goes over the hauler's hull for who stripped it and what knocked from inside, read as Explore a Waypoint on stakes that promise knowledge — \"On a hit: You learn who stripped the hauler and what is knocking inside.\" — and a weak hit (long haul 14's a23): its narration told neither",
+          "kept": {
+            "run": "long-haul-live-20261202-022144",
+            "step": "a23",
+            "kind": "callNarratorAPI>narrateResolution"
+          }
+        }
+      ],
+      "values": {
+        "stakeHit": "You learn who stripped the hauler and what is knocking inside."
+      },
+      "premise": [
+        {
+          "id": "S28.premise.knowledge",
+          "view": "request",
+          "beat": "hit",
+          "in": "TELL",
+          "holds": "On a hit: {{stakeHit}}",
+          "why": "the stakes the roll was made on promise knowledge alone — who, and what — and the roll is a hit"
+        }
+      ],
+      "contract": [
+        {
+          "id": "S28.record.unfiled",
+          "view": "record",
+          "beat": "hit",
+          "lacks": "/^truth \\[dice\\] (?:.* — )?You (?:learn|find out)\\b/m",
+          "known": "STAKES-HIT-FILED-UNTOLD",
+          "knownShows": "record@hit holds",
+          "why": "stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (decision D5). Round 14 filed the stakes' own words as the dice's, the narration told neither, and `!truth list` showed the player that line"
+        },
+        {
+          "id": "S28.request.owed",
+          "view": "request",
+          "beat": "hit",
+          "in": "TELL",
+          "holds": "/\\b(?:says?|tells?|names?)\\b[^.\\n]{0,40}\\bwho stripped the hauler\\b/i",
+          "known": "STAKES-HIT-FILED-UNTOLD",
+          "knownShows": "request@hit (TELL) does not hold",
+          "why": "the request carries what the hit promised as owed: this narration says who stripped the hauler and what is knocking inside (decision D5). As sent it read \"deliver the hit as stated\", and a23's narration told neither"
+        }
+      ],
+      "depths": {
+        "1": "tests/unit/situationStakesPromiseKnowledge.test.js",
+        "2": "owed: slice 4 of issue #415 — the line that owes the stakes is its to write, and its measure (#410 D5's floor, read by hand) asks this beat first",
+        "3": "owed: a scenario hit on stakes that promise knowledge — scenario-expedition's waypoint sets them (the suite of 2026-12-01: \"You learn what burned the hauler…\"), but its dice are not scripted, and that run's were misses"
+      }
     }
   ]
 }

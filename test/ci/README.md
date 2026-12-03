@@ -259,8 +259,9 @@ EXPLORE_CHARTER=long-haul EXPLORE_VARIANT=repair-spent ./scripts/cloud.sh explor
 ```
 
 **The long haul's variants** (`charters/long-haul.variants.json`; issue #410,
-D7): `beat-after-xcard`, `repair-spent`, `vow-full-length`, `bond-over-comm`
-and `bond-walk-to-absent` — each a small patch over the charter, composed when
+D7, and issue #415, D7): `beat-after-xcard`, `board-the-cutter`,
+`repair-spent`, `vow-full-length`, `bond-over-comm` and `bond-walk-to-absent`
+— each a small patch over the charter, composed when
 it is loaded, never a copy of its beats. A round's one long haul plays one,
 in that order: the one after the last a kept long haul played
 (`next-variant.mjs` says which; `--name` prints the name alone). With no
