@@ -53,6 +53,13 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   and miss lines the Confirm dialog showed (`resolution.stakes`,
   `moves/stakes.js` `stakesShown`) and which one this outcome delivers
   (issue #353 R1; a burn's or an improvement's re-narration carries them).
+  A hit on stakes that only promise knowledge ("You learn …" —
+  `stakes.js` `stakesPromiseKnowledge`; issue #415 D5,
+  STAKES-HIT-FILED-UNTOLD) is owed what they learn: "what it promises is
+  learned in this beat" in place of "deliver the hit as stated", then "This
+  narration tells it outright: they learn <the hit line's words> — said in
+  the fiction, not hinted at, not left for later." (measured:
+  `test/ci/playwright/measures/knowledge-stakes`).
   The miss line is
   shown, and narrated as "what this miss costs", only when it is the price:
   `priceStated`, false for a move whose miss pays no price — Enter the
@@ -2319,7 +2326,9 @@ the answer files the question with "the oracle answered YES", as before. So is a
 narration's `ctx.decidedFacts` (`narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove` — the hit on a strong or a weak hit, the miss
 where `priceStated`, none for a Repair hit before its spend or a move with
-no roll; a round's entries each theirs) are filed the same way, about the
+no roll, and none for a hit on stakes that only promise knowledge, whose
+narration's telling is filed as its own (issue #415, D5); a round's entries
+each theirs) are filed the same way, about the
 move's target (else the scene), with the move's id — and a narrator's
 `result` tag binds nothing — for section [3b]
 (the retired assembler's RECENT ORACLES section went with the module, 2026-07

@@ -537,7 +537,10 @@ name no evidence. Anything else is colour. What the dice decided is filed by
 the code, basis `dice` (issue #402 — D1 and change 1a): a rolled move's
 delivered stakes line (`ctx.decidedFacts`, `narrator.js moveDiceFacts` over
 `provenance.js decidedOfMove`) and an answered yes/no question (from its
-card), both through `ledgers.js fileDiceFact`. An answered question is filed
+card), both through `ledgers.js fileDiceFact`. A hit on stakes that only
+promise knowledge ("You learn who stripped the hauler…") files no dice fact:
+its narration is owed what they learn (TELL [stakes]), and what it tells is
+filed as its own (issue #415, D5). An answered question is filed
 as its follow-up told it (issue #410, slice 6; `oracleTelling.js`): the first
 fact of the reply's block that shares a telling word with the question, in
 the words "<the fact> — the oracle's YES to "<the question>"" — picked by the

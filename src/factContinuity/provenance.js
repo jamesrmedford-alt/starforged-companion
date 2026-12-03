@@ -34,6 +34,7 @@
  */
 
 import { tellingStems } from '../world/tellingWords.js';
+import { stakesPromiseKnowledge } from '../moves/stakes.js';
 
 /** How many let-go questions a scene's frame keeps, the newest first to stay. */
 const LET_GO_MAX = 4;
@@ -330,9 +331,15 @@ export function inColourWindow(entry, window) {
  * strong or a weak hit, the miss on a miss where the stated miss is the
  * price paid (`priceStated`; a miss that pays none, Enter the Fray's bad
  * spot, delivered no stated miss) — in the words the player saw. A move with
- * no roll decided nothing (rolledMove); nor one with no stakes line. The
- * caller files each as a truth the dice decided, stamped with the narration
- * that told it (narrator.js applySidecarSideData). Pure.
+ * no roll decided nothing (rolledMove); nor one with no stakes line. Nor a
+ * hit whose stakes only promise knowledge ("You learn who stripped the
+ * hauler and what is knocking inside" — stakes.js stakesPromiseKnowledge):
+ * what the characters learn is the narration's to tell, and what it tells is
+ * filed as its own (issue #415, D5 — STAKES-HIT-FILED-UNTOLD: long haul 14
+ * filed those words as the dice's, the narration told neither, and
+ * `!truth list` showed the player the line). The caller files each as a
+ * truth the dice decided, stamped with the narration that told it
+ * (narrator.js applySidecarSideData). Pure.
  *
  * @param {Object|null} resolution — a move's (or a round entry's input)
  * @returns {string[]}
@@ -345,6 +352,7 @@ export function decidedOfMove(resolution) {
   // 11's won fight was filed "a fight decided", and its recap said "the fight
   // was nonetheless decided". The outcome's own words are the dice's.
   if (!stakes?.hit && !stakes?.miss && FIGHT_ENDS.has(resolution?.moveId)) return [FIGHT_END[outcome]].filter(Boolean);
+  if ((outcome === 'strong_hit' || outcome === 'weak_hit') && stakesPromiseKnowledge(stakes)) return [];
   const delivered = outcome === 'strong_hit' ? stakes?.hit
     : outcome === 'weak_hit' ? (typeof stakes?.hit === 'string' && stakes.hit.trim() ? atACost(stakes.hit) : null)
       : (outcome === 'miss' && stakes?.priceStated === true ? stakes?.miss : null);

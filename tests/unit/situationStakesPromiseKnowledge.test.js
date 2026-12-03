@@ -20,9 +20,14 @@
  * stakes without reading the narration).
  *
  * Decision D5: stakes that only promise knowledge are not filed as a fact,
- * and the request carries them as something this narration must tell. Both
- * checks are marked known until issue #415's slice 4 is built: each is
- * asserted to fail still, as the fault shows, and the fix takes the marks off.
+ * and the request carries them as something this narration must tell. Built
+ * by issue #415's slice 4 (provenance.js decidedOfMove, stakes.js
+ * stakesPromiseKnowledge, obligations.js [stakes]): the marks the two checks
+ * carried until then are off, and the contract holds. Its prose check
+ * (S28.prose.told: the narration says who stripped the hauler and what is
+ * knocking) is asked at depth 2, on the request this test keeps, and is held
+ * here to the replies a reader read: the measure's thirty of a23 and depth
+ * 2's first five.
  *
  * Played here: the expedition under way and the hauler found (as a22 left
  * it), then a23's line with its recorded reading, its dice (3 + wits 3 = 6
@@ -32,7 +37,8 @@
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { situation, evaluate, sectionOf } from '../../test/ci/playwright/lib/situations.mjs';
-import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract } from '../helpers/situationTable.js';
+import { replyViews, replyTextOf } from '../../test/ci/playwright/lib/situationsAsk.mjs';
+import { bootSituationTable, SituationTable, keptReply, keptRun, expectContract, expectKeptRequests } from '../helpers/situationTable.js';
 import { actionDice } from '../helpers/scriptedDice.js';
 
 const S = situation('S28');
@@ -42,7 +48,7 @@ const exchange = (step, kind) => keptRun(RUN).exchanges.find(e => e.step === ste
 const lineOf = (step) => /PLAYER LINE\n"([\s\S]*)"\s*$/.exec(String(exchange(step, 'readLine')?.user ?? ''))?.[1] ?? '';
 const proseOf = (text) => String(text ?? '').split('```')[0].trim();
 const check = (id) => S.contract.find(c => c.id === id);
-/** As round 14 filed it, and as the record has it still. */
+/** As round 14 filed it: the stakes' own words, as the dice's. */
 const FILED = `truth [dice] Drifting hauler at the distress call source — ${S.values.stakeHit.replace(/\.$/, '')} — though not cleanly: a cost or a complication comes with it.`;
 
 let table;
@@ -85,11 +91,33 @@ describe(`${S.id} — ${S.title} (issue #405, depth 1)`, () => {
     expect(listed?.text).toContain(FILED.replace(/^truth \[dice\] /, ''));
   });
 
-  it('played through the pipeline, its contract is read: both checks fail as STAKES-HIT-FILED-UNTOLD shows, until slice 4', async () => {
+  it('its prose check reads the replies a reader read as the reader did: the measure\'s 30 of a23, and depth 2\'s first five on this request', () => {
+    const told = (text) => evaluate(check('S28.prose.told'), { prose: { hit: replyViews(text).prose } }, S.values).ok;
+    // measures/knowledge-stakes/reading.md: a23's promise told in full in 1 of 15 as sent (#3) and 14 of 15 with the owed line (all but #6).
+    const rows = readFileSync(new URL('../../test/ci/playwright/measures/knowledge-stakes/rows.jsonl', import.meta.url), 'utf8')
+      .split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(r => r.sample === 'r14-a23');
+    expect(rows).toHaveLength(30);
+    expect(rows.filter(r => told(r.reply)).map(r => `${r.arm} #${r.n}`).sort())
+      .toEqual(['as-sent #3', ...[1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(n => `with #${n}`)].sort());
+    // Depth 2's first asking (situations-live-20261203-054107): this request names no raider, and its replies
+    // named a salvage crew, a hunter crew, a hull-stripper gang. Four told the promise in full; the fifth named
+    // the crew, and of the knocking said only "What knocks is alive". The rule written from the measure's replies
+    // (raiders and a survivor) read none of the five.
+    const asked = JSON.parse(readFileSync(new URL('../../test/ci/playwright/situations/runs/situations-live-20261203-054107/askings.json', import.meta.url), 'utf8'))
+      .askings.filter(a => a.situation === 'S28' && a.beat === 'hit').sort((a, b) => a.n - b.n);
+    expect(asked.map(a => told(replyTextOf(a.reply)))).toEqual([true, true, true, true, false]);
+  });
+
+  it('played through the pipeline, its contract holds: the stakes are not filed as the dice\'s, and TELL owes who stripped the hauler and what is knocking inside', async () => {
     await play();
     expectContract(S, sit.views(), { depth: 1 });
-    // What the fault is, as the record holds it: the stakes' words filed as the dice's.
-    expect(String(sit.views().record.hit).split('\n')).toContain(FILED);
+    const record = String(sit.views().record.hit).split('\n');
+    expect(record).not.toContain(FILED);
+    // What the narration told is filed as its own: a23's fact block, by its words.
+    expect(record.some(l => /^truth \[(?!dice\])[^\]]+\] .*welded shut from the outside/.test(l)), record.join('\n')).toBe(true);
+    expect(sectionOf(sit.request('hit'), 'TELL')).toContain('This is a weak hit: what it promises is learned in this beat, with the cost or complication the move outcome names. '
+      + 'This narration tells it outright: they learn who stripped the hauler and what is knocking inside — said in the fiction, not hinted at, not left for later.');
+    expectKeptRequests(S, sit);
   }, 60_000);
 
   it('control: a hit on stakes that promise no knowledge is filed as the dice decided it — the record check reads the knowledge form only', async () => {

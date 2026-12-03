@@ -91,7 +91,7 @@
 
 import { moveDisplayName } from "../../system/i18n.js";
 import { MOVES } from "../../schemas.js";
-import { stakesShown, stakesLine } from "../stakes.js";
+import { stakesShown, stakesLine, stakesPromiseKnowledge } from "../stakes.js";
 import { findThresholdCard } from "../combatThreshold.js";
 import { contractFor } from "./table.js";
 import { instructionFaults, SPEND_EFFECTS, WEAK_HIT_COST_CLAUSE } from "./blockCheck.js";
@@ -363,6 +363,12 @@ export const OBLIGATION_KINDS = Object.freeze({
     // `noCost`, `spend`: the block check's mends (blockCheck.js; issue #402,
     // change 3a) — R1, a weak hit whose outcome names no cost; R2, a hit whose
     // effect waits on the player's spend.
+    // A hit on stakes that only promise knowledge (issue #415, D5 —
+    // STAKES-HIT-FILED-UNTOLD) is owed what they learn: "deliver the hit as
+    // stated" gave long haul 14's a23 a narration that told neither who
+    // stripped the hauler nor what knocked inside, and the stakes are no
+    // longer filed as the dice's (provenance.js decidedOfMove). Measured
+    // (test/ci/playwright/measures/knowledge-stakes, read by hand).
     text: ({ resolution, noCost = false, spend = null }) => {
       const shown = stakesShown(resolution?.stakes ?? null);
       const outcome = resolution?.outcome ?? null;
@@ -370,6 +376,9 @@ export const OBLIGATION_KINDS = Object.freeze({
       const hit  = shown.some(s => s.kind === "hit");
       const miss = shown.some(s => s.kind === "miss");
       const priceChoice = resolution?.priceChoice ?? null;
+      const knows = isHit(outcome) && hit ? stakesPromiseKnowledge(resolution?.stakes ?? null) : null;
+      const asStated = knows ? "what it promises is learned in this beat" : "deliver the hit as stated";
+      const learned = knows ? ` This narration tells it outright: they learn ${knows} — said in the fiction, not hinted at, not left for later.` : "";
       let deliver = "";
       if (isHit(outcome) && hit && spend) {
         deliver = `This is a ${outcome === "strong_hit" ? "strong" : "weak"} hit: it gives ${spend.gives}, and the player has not spent them. `
@@ -377,10 +386,10 @@ export const OBLIGATION_KINDS = Object.freeze({
       } else if (isHit(outcome) && hit && fightNotBegun(resolution?.fightOffer)) {
         deliver = `This is a ${outcome === "strong_hit" ? "strong" : "weak"} hit: the hit as stated is the opening this roll has won — ` +
           "where it puts them — not a blow already struck. The [fight] line says how far the narration goes.";
-      } else if (outcome === "strong_hit" && hit) deliver = "This is a strong hit: deliver the hit as stated.";
-      else if (outcome === "weak_hit" && hit && resolution?.openChoice) deliver = "This is a weak hit: deliver the hit as stated. Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.";
-      else if (outcome === "weak_hit" && hit && noCost) deliver = "This is a weak hit: deliver the hit as stated. The move outcome names no cost or complication, and none is added.";
-      else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: deliver the hit as stated, ${WEAK_HIT_COST_CLAUSE}.`;
+      } else if (outcome === "strong_hit" && hit) deliver = `This is a strong hit: ${asStated}.${learned}`;
+      else if (outcome === "weak_hit" && hit && resolution?.openChoice) deliver = `This is a weak hit: ${asStated}.${learned} Its cost is the player's choice, and is not chosen yet — the [cost] line says how to leave it.`;
+      else if (outcome === "weak_hit" && hit && noCost) deliver = `This is a weak hit: ${asStated}.${learned} The move outcome names no cost or complication, and none is added.`;
+      else if (outcome === "weak_hit" && hit) deliver = `This is a weak hit: ${asStated}, ${WEAK_HIT_COST_CLAUSE}.${learned}`;
       else if (outcome === "miss" && miss && priceChoiceOpen(priceChoice)) deliver = `This is ${priceAlternative(priceChoice).miss}: the stated miss is the price it offers, not a price paid — the [price] line says where it stands.`;
       else if (outcome === "miss" && miss) deliver = `This is a miss: deliver the miss as stated — it is what this miss costs.${missLands(resolution?.stakes)}`;
       else if (outcome === "miss") deliver = "This is a miss: the hit did not come. Its cost is the move outcome's, not a stated one.";

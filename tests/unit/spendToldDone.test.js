@@ -69,6 +69,18 @@ describe('the words that tell a Repair done', () => {
     ]) expect(tellsSpendDone('repair', begun), begun).toBe(false);
   });
 
+  it('a word said as not so is the work not done (the depth-2 run of 2026-12-03)', () => {
+    for (const notSo of [
+      'Mira Kestrel set about repairing the Kobayashi IV\'s fire-damaged hull and systems, and the work went slowly, leaving the ship not yet restored.',
+      'The hull was never repaired.',
+      'The conduit had not been fixed.',
+      'The plating is not fully restored.',
+      'The patch hasn\'t held.',
+    ]) expect(tellsSpendDone('repair', notSo), notSo).toBe(false);
+    // Done, and something else not so, is still done.
+    expect(tellsSpendDone('repair', 'She patched the hull, though the ship is not yet restored.')).toBe(true);
+  });
+
   it('a move with no such words flags nothing', () => {
     expect(tellsSpendDone('face_danger', 'She repaired it.')).toBe(false);
   });

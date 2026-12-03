@@ -889,8 +889,6 @@
           "view": "record",
           "beat": "hit",
           "lacks": "/^truth \\[dice\\] (?:.* — )?You (?:learn|find out)\\b/m",
-          "known": "STAKES-HIT-FILED-UNTOLD",
-          "knownShows": "record@hit holds",
           "why": "stakes that only promise knowledge are not filed as what the dice decided; what the narration tells is filed as its own (decision D5). Round 14 filed the stakes' own words as the dice's, the narration told neither, and `!truth list` showed the player that line"
         },
         {
@@ -899,14 +897,26 @@
           "beat": "hit",
           "in": "TELL",
           "holds": "/\\b(?:says?|tells?|names?)\\b[^.\\n]{0,40}\\bwho stripped the hauler\\b/i",
-          "known": "STAKES-HIT-FILED-UNTOLD",
-          "knownShows": "request@hit (TELL) does not hold",
           "why": "the request carries what the hit promised as owed: this narration says who stripped the hauler and what is knocking inside (decision D5). As sent it read \"deliver the hit as stated\", and a23's narration told neither"
+        },
+        {
+          "id": "S28.prose.told",
+          "view": "prose",
+          "beat": "hit",
+          "holds": "/^(?=[\\s\\S]*(?:\\b(?:raider|pirate|scavenger|salvager|wrecker)s?\\b|\\b(?:salvage|hunter|cutter|hull-stripper)\\s+(?:crew|gang|outfit)\\b|\\b(?:a|the|that)\\s+crew\\s+(?:who|that)\\b|\\bcrew\\s+stripped\\b))(?=[\\s\\S]*(?:\\bsurvivor|\\b(?:someone|whoever)\\b[^.!?]{0,40}\\balive\\b|\\bsomeone (?:alive|aboard|inside|in there|sealed|locked|trapped)\\b|\\ba (?:living|live) (?:hand|one)\\b|\\bliving hand\\b|\\ba (?:man|woman|figure|person|kid|child)\\b(?!')|\\bone of their own\\b|\\bthe one knocking\\b|\\ba voice (?:on the hull|answers through|through the (?:metal|hull|plating))))/i",
+          "why": "the narration tells what the hit promised: who stripped the hauler (a crew named as the ones who did it) and what is knocking (a person, alive, aboard). Round 14's a23 told neither; the measure (measures/knowledge-stakes, read by hand) had it told in full in 1 of 15 as sent and 14 of 15 with the owed line. Written first as raiders and a survivor, from those replies, it read 0 of 5 at depth 2 where the reader read 4: this request names no raider, and its replies named a salvage crew, a hunter crew, a hull-stripper gang. It reads those 35 replies as the reader did (situationStakesPromiseKnowledge.test.js)",
+          "failsOn": [
+            {
+              "run": "long-haul-live-20261202-022144",
+              "step": "a23",
+              "kind": "callNarratorAPI>narrateResolution"
+            }
+          ]
         }
       ],
       "depths": {
         "1": "tests/unit/situationStakesPromiseKnowledge.test.js",
-        "2": "owed: slice 4 of issue #415 — the line that owes the stakes is its to write, and its measure (#410 D5's floor, read by hand) asks this beat first",
+        "2": "test/ci/playwright/situations.mjs",
         "3": "owed: a scenario hit on stakes that promise knowledge — scenario-expedition's waypoint sets them (the suite of 2026-12-01: \"You learn what burned the hauler…\"), but its dice are not scripted, and that run's were misses"
       }
     },
