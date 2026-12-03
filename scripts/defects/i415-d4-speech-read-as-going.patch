@@ -1,0 +1,17 @@
+Defect: issue #415 D4 (slice 3) — lineGoesTo reads the line's quoted speech as its going: the character telling Tamsin "I am going aboard the Cinder Wren" is read as going there.
+Tests: tests/unit/answeredOwedWhereTheLineGoes.test.js
+Catches: the going, read word by word
+
+diff --git a/src/factContinuity/whereabouts.js b/src/factContinuity/whereabouts.js
+index 304e6b4c..4b5e7319 100644
+--- a/src/factContinuity/whereabouts.js
++++ b/src/factContinuity/whereabouts.js
+@@ -568,7 +568,7 @@ const PUNCT = /^[,;:.!?—–()]$/;
+ 
+ /** A line's words, its quoted speech left out (the character may say she is going anywhere): each with whether it was a possessive. */
+ function goingTokens(line) {
+-  const told = String(line ?? '').replace(/"[^"\n]*"|“[^”\n]*”/g, ' , ');
++  const told = String(line ?? '');
+   const out = [];
+   for (const m of told.toLowerCase().matchAll(/[\p{L}\p{N}][\p{L}\p{N}'’-]*|[,;:.!?—–()]/gu)) {
+     const raw = m[0];

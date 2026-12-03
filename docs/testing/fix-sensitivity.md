@@ -392,7 +392,7 @@ node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0d
 node scripts/fix-sensitivity.mjs 7e024750 \
   $(for f in scripts/defects/i415-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
 # (the glob takes the later slices' i415-* patches too: slice 5's two i415-s27-*, which put slice 1's fix
-# back through situation S27, and slice 2's seven)
+# back through situation S27, slice 2's seven and slice 3's five)
 
 # issue #415 slice 5 — situation S27 played through End and Begin: two of slice 1's defects put back
 # (slice 5 changes no src/, so it has no commit to revert)
@@ -409,6 +409,16 @@ node scripts/fix-sensitivity.mjs ef3092fe \
   --inject scripts/defects/i415-reask-offers-the-old-list.patch \
   --inject scripts/defects/i415-new-only-not-sent.patch \
   --inject scripts/defects/i415-d2-behind-it.patch --md details.md
+
+# issue #415 slice 3 — an oracle's answer about someone at a place is owed only to a line that goes there
+# (D4; under the revert four of answeredOwedWhereTheLineGoes.test.js's tests only fail to load, for the
+# export the fix added, so each part of the reader is also put back into HEAD as a defect)
+node scripts/fix-sensitivity.mjs d2e399bd \
+  --inject scripts/defects/i415-d4-owed-on-a-mention.patch \
+  --inject scripts/defects/i415-d4-thing-of-hers-goes.patch \
+  --inject scripts/defects/i415-d4-will-go-read-as-gone.patch \
+  --inject scripts/defects/i415-d4-speech-read-as-going.patch \
+  --inject scripts/defects/i415-d4-search-for-read-as-searching.patch --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1905,11 +1915,24 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | D1: the narrator hands DECIDE NOW the offer's `newOnly` | `scripts/defects/i415-new-only-not-sent.patch` | inject | 2 — S29's contract and the bond made by hand |
 | D2: "the one responsible for what the vow sets out to answer" (`whoVowNaming`) | `scripts/defects/i415-d2-behind-it.patch` | inject | 4 — S29's contract and its asking again; the words, and DECIDE NOW (`whoVowHeldConnection.test.js`, 2) |
 
+### Issue #415 — slice 3 (D4): an oracle's answer owed only to a line that goes to the place
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| ANSWERED-OWED-ON-A-MENTION (D4: an oracle's answer about someone at a place is owed when the player's line goes to the place, not when it names it) | d2e399bd | revert | 2 — round 14's ten beats are owed nothing (`answeredOwedWhereTheLineGoes.test.js`), and a line that only names her, hailing her or looking for the raider, is owed nothing (`lineCannotOverruleTheDice.test.js`). Four tests of `answeredOwedWhereTheLineGoes.test.js` only fail to load there, for the export the fix added (`lineGoesTo`), so each part of the reader is also put back into HEAD as a defect |
+| D4 undone where it is decided (`diceFactsOf` owes the answer to any line that names a word of its place) | `scripts/defects/i415-d4-owed-on-a-mention.patch` | inject | 2 — round 14's ten beats, and the line that only names her |
+| D4: a thing of hers is not her place (going through "the Cinder Wren's flight log" goes nowhere; a part of her, "the cutter's wreck", is her) | `scripts/defects/i415-d4-thing-of-hers-goes.patch` | inject | 2 — the kept long hauls' lines (round 11's a75, "I go through the Cinder Wren's flight log and the clerk's slate on the dock", read as a seventh line that went), and the words read one by one |
+| D4: going said as what will or would be, or as not done, goes nowhere yet | `scripts/defects/i415-d4-will-go-read-as-gone.patch` | inject | 1 — the words read one by one |
+| D4: going said aloud is not the line's going | `scripts/defects/i415-d4-speech-read-as-going.patch` | inject | 1 — the words read one by one |
+| D4: "search for" is looking for her, not searching her | `scripts/defects/i415-d4-search-for-read-as-searching.patch` | inject | 1 — the words read one by one |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 slice 3 (d2e399bd):* under the revert, 4 new tests pass both ways. One is the setup, which reads the kept runs (fifteen long hauls, round 14's ten beats as the review listed them, the six lines that went to the cutter). One is named `control: …`: with no YES on the record, the line that goes aboard is told nothing. Two keep the case that must keep working, which the old reading also owed, since a line that goes to her names her: the line that goes aboard is owed the answer, in her name now (the variant's and round 12's a63, `answeredOwedWhereTheLineGoes.test.js`), and going to her by her name now or by what the correction says she is owes the same answer and nothing else (`lineCannotOverruleTheDice.test.js`).
 
 *Issue #415 slice 2 (ef3092fe):* under the revert, 5 new tests pass both ways. Three are S29's: the setup, which reads the kept run (round 14's a35 offered the one person met, the character's own connection, and its plan named her and no culprit), and two named `control: …` (with someone else met she is offered beside them; a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before). One is a control in `whoVowHeldConnection.test.js`: a vow that asks no who is asked for no one. One reads kept files, which a revert of `src/` does not touch: the request S1 exports against the measure's arm (`decidesPlanNote.test.js`).
 
@@ -21491,3 +21514,87 @@ Test files: `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowHel
 | tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
 | tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) says it the same way whoever is offered | AssertionError: expected 'names the one behind it — a person, b…' to be 'names the one responsible for what th…' // Object.is equality |
 | tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- id plan-nar-1-vow: Vow — what is re…' |
+
+### d2e399bd — fix: an oracle's answer about someone at a place is owed only to a line that goes there (issue #415, slice 3)
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`, `tests/unit/lineCannotOverruleTheDice.test.js`. Source restored: 5 file(s).
+
+- With the fix: 29 passed, 0 failed.
+- Without it: 6 failed (6 new; 4 only for a missing export); 23 still pass (4 new).
+- Verdict: **sensitive** — 2 assertion(s) fail without the fix; 4 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) round 14's ten beats: none of their lines goes to the cutter — each only names her | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) every kept long haul's lines of play: the six that went to the cutter go, and no other line does | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the boarding variant's line goes to the cutter (issue #415, D7 — b23c) | TypeError: (0 , lineGoesTo) is not a function |
+| (new) (API) tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | TypeError: (0 , lineGoesTo) is not a function |
+| (new) tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it round 14's ten beats are owed nothing — a60's "a medic aboard her" among them | AssertionError: a53: What is the raider cutter called?: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+| (new) tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice a line that only names her — hails her, looks for the raider — is owed nothing (issue #415, D4) | AssertionError: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) reads the kept runs (setup): fifteen long hauls, and round 14's ten beats as the review listed them
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it the line that goes aboard is owed the answer, in her name now: the variant's, and round 12's a63
+- New test passing with and without the fix (a control?): tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it control: with no YES on the record, the line that goes aboard is told nothing — the premise is the answer's
+- New test passing with and without the fix (a control?): tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice going to her by her name now or by what the correction says she is, it is the same answer; the owed answer alone — not a41's truth, not colour, not a line's fact
+
+### `scripts/defects/i415-d4-owed-on-a-mention.patch` — issue #415 D4 (slice 3) undone where it is decided — diceFactsOf owes an oracle's answer to any line that names a word of its place, as before the slice: long haul 14 owed the survivor aboard the Cinder Wren at ten lines that only named the cutter.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`, `tests/unit/lineCannotOverruleTheDice.test.js`.
+
+- On HEAD: 29 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 27 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › diceFactsOf: the answer is owed to the line that goes to her place, and to no line that only names it round 14's ten beats are owed nothing — a60's "a medic aboard her" among them | AssertionError: a53: What is the raider cutter called?: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+| tests/unit/lineCannotOverruleTheDice.test.js › what the dice decided of what the line names (diceFactsOf): the oracle's answers owed, and no other fact of the dice a line that only names her — hails her, looks for the raider — is owed nothing (issue #415, D4) | AssertionError: expected [ { subject: 'Cinder Wren', …(2) } ] to deeply equal [] |
+
+### `scripts/defects/i415-d4-search-for-read-as-searching.patch` — issue #415 D4 (slice 3) — lineGoesTo lets a phrase begin on a word that ends one: "I search for the Cinder Wren" is read as searching her, so going to her.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I search for the Cinder Wren: expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-speech-read-as-going.patch` — issue #415 D4 (slice 3) — lineGoesTo reads the line's quoted speech as its going: the character telling Tamsin "I am going aboard the Cinder Wren" is read as going there.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I tell Tamsin: "I am going aboard the Cinder Wren.": expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-thing-of-hers-goes.patch` — issue #415 D4 (slice 3) — lineGoesTo reads a thing of hers as her: going through "the Cinder Wren's flight log" is read as going to the Cinder Wren, as a part of her ("the cutter's wreck") is.
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 6 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) every kept long haul's lines of play: the six that went to the cutter go, and no other line does | AssertionError: expected [ …(7) ] to deeply equal [ …(6) ] |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I go through the Cinder Wren's flight log and the clerk's slate on the dock: expected true to be false // Object.is equality |
+
+### `scripts/defects/i415-d4-will-go-read-as-gone.patch` — issue #415 D4 (slice 3) — lineGoesTo reads going said as what will or would be, or as not done, as going: "I'll go aboard the Cinder Wren tomorrow", "even though it means going aboard her dark hull".
+
+Test files: `tests/unit/answeredOwedWhereTheLineGoes.test.js`.
+
+- On HEAD: 8 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 7 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/answeredOwedWhereTheLineGoes.test.js › ANSWERED-OWED-ON-A-MENTION — an oracle's answer about someone at a place is owed only when the line goes there (issue #415, slice 3; D4) the going, read word by word: a verb of going, then the place — or a part of her, never a thing of hers | AssertionError: I'll go aboard the Cinder Wren tomorrow: expected true to be false // Object.is equality |
