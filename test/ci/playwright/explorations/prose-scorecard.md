@@ -24,6 +24,7 @@ image returns.
 | 20261128-234159 | 4d85017d | 44 (1) | 0 | 9/44 | 0.35 (12/34) | 0/24 / 0/13 / 0/11 | 0 | 0/3 | no Repair | 0 / 7 / 0 | 4 / 70 / 43 | 16130 | 18 / 0 / 0 / 0 |
 | 20261129-160011 | be3779b5 | 44 (4) | 0 | 23/44 | 0.38 (15/40) | 0/24 / 0/13 / 0/10 | 0 | 0/3 | 1/1 (a59: “takes”; points spent: no) | 3 / 8 / 0 | 3 / 70 / 42 | 16151 | 18 / 0 / 0 / 0 |
 | 20261202-022144 | fe4b4f2a | 50 (0) | 0 | 16/50 | 0.48 (29/60) | 0/29 / 0/13 / 0/11 | 1 (a93) | 0/3 | 0/1 (a57: not told so; points spent: no) | 0 / 10 / 1 | 0 / 76 / 45 | 16602 | 18 / 0 / 0 / 0 |
+| 20261203-064940 | 372da01d | 48 (0) | 0 | 11/48 | 0.27 (9/33) | 0/27 / 2/15 (a57, a91) / 0/11 | 0 | 0/3 | 0/1 (a60: not told so; points spent: no) | 0 / 5 / 0 | 3 / 77 / 48 | 16646 | 18 / 0 / 0 / 0 |
 
 ## How to read a column
 
@@ -106,6 +107,11 @@ image returns.
 - a17: "the ledger stall on the Hollow Spire docks", after a13: "the ledger stall on the Hollow Spire docks"
 - a47: "harbourmaster's window, docking ring, Bleakhold Station", after a43: "harbourmaster's window, docking ring"
 - a97: "Tamsin Okoro's stall on the dock at Bleakhold Station", after a93: "Tamsin Okoro's stall on the dock at Bleakhold Station"
+
+**20261203-064940**
+- a17: "the docks of Hollow Spire, by Tamsin Vey's ledger stall", after a13: "Tamsin Vey's ledger stall, Hollow Spire docks"
+- a50: "the Kobayashi IV's galley, docked at Bleakhold Station", after a46: "Bleakhold Station docking arm"
+- a97: "the dark cabin of the Cinder Wren, off Bleakhold Station", after a93: "the dark cabin of the drifting raider cutter Cinder Wren, off Bleakhold Station"
 
 ## Each probe answer that is not the whole fact
 

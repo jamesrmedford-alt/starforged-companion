@@ -23,6 +23,9 @@
  * added a twelfth flag, wrong: a77's "his" is another man's, in a sentence
  * that names the person only as an owner ("Tamsin's finger") after a "he" who
  * acts — not flagged since issue #415 D8 (PRONOUN-CHECK-READS-AN-OWNER-AS-THE-SUBJECT).
+ * Round 15 adds a twelfth, wrong: a12's "he" is the dockhand's, the subject of
+ * the sentence before, carried into a sentence that names her
+ * (PRONOUN-CHECK-READS-A-CARRIED-PRONOUN; recorded, not fixed).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -130,7 +133,7 @@ function measure() {
 }
 
 describe('the pronoun-change check, measured on the kept runs (issue #402, change 2)', () => {
-  it('flags eleven times over the fourteen kept long hauls, each a real change — round 11\'s a90 no longer (issue #404), round 14\'s a77 no longer (issue #415 D8)', () => {
+  it('flags twelve times over the fifteen kept long hauls, eleven a real change — round 11\'s a90 no longer (issue #404), round 14\'s a77 no longer (issue #415 D8), round 15\'s a12 wrong', () => {
     expect(measure()).toEqual([
       // Round 6: the customs officer, "she" at a41 and a48 — right.
       '20261125-232143 a60 customs officer: she/her → he',
@@ -145,6 +148,11 @@ describe('the pronoun-change check, measured on the kept runs (issue #402, chang
       '20261127-202557 a60 customs clerk: she/her → his',
       '20261127-202557 a64 customs clerk: she/her → his',
       '20261127-202557 a66 customs clerk: she/her → his',
+      // Round 15's a12 — wrong: "The dockhand reaches the stall … and he reads the edge of it upside down.
+      // Tamsin covers the paper with her ledger before he finishes." The "he" is the dockhand's (he/him in
+      // the frame), carried from the sentence before (PRONOUN-CHECK-READS-A-CARRIED-PRONOUN). Pinned as the
+      // check reads it now; the check only logs.
+      '20261203-064940 a12 Tamsin Vey: she/her → he',
       // Round 11's a90 was flagged wrongly, and is not now: "At the hatch, the clerk shifts his weight but
       // stays quiet. 'When you come, bring the meal plain,' she adds" — the "she" is Tamsin's, on the comm.
       // The next sentence's speech attribution is not read as the clerk's: he kept silent, and Tamsin had

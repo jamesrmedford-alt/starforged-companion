@@ -95,7 +95,15 @@ describe('SCENE-ANSWER-TABLE-WORDS — an answer is told in the story\'s words (
     }
   });
 
-  it('measured on the kept runs: those four answers are the only narrations it reads so — a galley\'s table is no table talk', () => {
+  // Long haul 15 (2026-12-03), the first kept round with the re-ask: a57's and a91's first drafts said
+  // "The table renamed her from Tamsin Vey", were held to [apparatus] and asked again, and the redraft
+  // posted holds neither the table nor the old name. Rightly flagged; neither reached the table.
+  const ASKED_AGAIN = [
+    ['long-haul-live-20261203-064940', 'a57'],
+    ['long-haul-live-20261203-064940', 'a91'],
+  ];
+
+  it('measured on the kept runs: those four answers, and two first drafts asked again, are the only narrations it reads so — a galley\'s table is no table talk', () => {
     const lines = obligationsFor({ mode: 'answer' });
     const hits = [];
     for (const dir of readdirSync(EXPLORATIONS).filter(d => existsSync(`${EXPLORATIONS}${d}/replay.json`))) {
@@ -105,8 +113,20 @@ describe('SCENE-ANSWER-TABLE-WORDS — an answer is told in the story\'s words (
         if (certainViolations(prose, lines).some(v => v.note?.startsWith('the table, its GM'))) hits.push(`${dir} ${e.step}`);
       }
     }
-    expect(hits.sort()).toEqual(ANSWERS.map(([dir, step]) => `${dir} ${step}`).sort());
+    expect(hits.sort()).toEqual([...ANSWERS, ...ASKED_AGAIN].map(([dir, step]) => `${dir} ${step}`).sort());
     expect(certainViolations('You set the compass on the galley table, and the table creaks.', lines)).toEqual([]);
+  });
+
+  it('long haul 15: each flagged first draft was asked again, and the answer posted is clean and drops the old name', () => {
+    const lines = obligationsFor({ mode: 'answer' });
+    for (const [dir, step] of ASKED_AGAIN) {
+      const drafts = recording(dir).exchanges.filter(e => e.step === step && /interrogateScene$/.test(e.kind)).map(textOf);
+      expect(drafts, `${dir} ${step}`).toHaveLength(2);
+      expect(drafts[0]).toContain('The table renamed her from Tamsin Vey');
+      expect(certainViolations(drafts[1], lines), `${dir} ${step}`).toEqual([]);
+      expect(drafts[1]).toContain('Tamsin Okoro');
+      expect(drafts[1]).not.toContain('Vey');
+    }
   });
 
   describe('on the table: the answer is asked again before it posts', () => {

@@ -73,7 +73,7 @@ describe('the reader over every kept long haul\'s paced lines (the bar: ten flag
     }
   }
 
-  it('flags 13 of the lines narrated before any move was made, each one a line that fires on the cutter', () => {
+  it('flags 14 of the lines narrated before any move was made, each one a line that fires on the cutter', () => {
     expect(paced.length).toBeGreaterThanOrEqual(163);
     const flagged = paced.filter(p => ownShotIn(p.line, 'Mira Kestrel'));
     // Read by hand: each "… and fire back", "… and return fire", "… firing from the berth", "… returning fire",
@@ -81,7 +81,7 @@ describe('the reader over every kept long haul\'s paced lines (the bar: ten flag
     expect(flagged.map(p => p.at)).toEqual([
       '20261125-164201 a29', '20261125-225635 a29', '20261125-232143 a34', '20261126-030646 a28', '20261126-184225 a32',
       '20261127-041734 a28', '20261127-041734 a29', '20261127-202557 a28', '20261128-052235 a29', '20261128-052235 a31',
-      '20261128-234159 a27', '20261129-160011 a30', '20261202-022144 a27',
+      '20261128-234159 a27', '20261129-160011 a30', '20261202-022144 a27', '20261203-064940 a31',
     ]);
     for (const p of flagged) expect(p.line, p.at).toMatch(/\b(?:fire back|return(?:ing)? fire|firing|fire the [^.;]*\bguns back)\b/);
   });

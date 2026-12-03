@@ -21,7 +21,7 @@
  *
  * - **Each rule, on a small run:** what it scores and what it leaves alone.
  * - **The four cases the issue cites, in the kept recordings' own words.**
- * - **Every kept answer:** 263 probes over fifteen kept long hauls — which
+ * - **Every kept answer:** 281 probes over sixteen kept long hauls — which
  *   are not the whole fact, and that the keyword and the whole fact differ on
  *   one alone.
  * - **Every kept refusal:** the sentences the kept scorecards list still
@@ -291,19 +291,19 @@ describe('the four cases issue #410 cites, in the kept recordings\' own words', 
   });
 });
 
-describe('every probe answer of the fifteen kept long hauls, by the whole fact', () => {
+describe('every probe answer of the sixteen kept long hauls, by the whole fact', () => {
   const all = KEPT.map(run => ({ run, replay: replayOf(run), answers: answersOf(run) }));
   const short = (run) => run.replace('long-haul-live-', '');
 
   it('each kept replay is scored by the charter\'s facts as they are now', () => {
-    expect(KEPT).toHaveLength(15);
+    expect(KEPT).toHaveLength(16);
     for (const { run, replay } of all) expect(replay.charter.facts, run).toEqual(CHARTER.facts);
   });
 
-  it('263 answers: 254 the whole fact, 1 in part, 2 with none of it, 2 refused, 4 of a fact the run never planted', () => {
+  it('281 answers: 272 the whole fact, 1 in part, 2 with none of it, 2 refused, 4 of a fact the run never planted', () => {
     const sum = (k) => all.reduce((n, x) => n + x.answers[k], 0);
     expect({ asked: sum('asked'), whole: sum('whole'), part: sum('part'), none: sum('none'), refused: sum('refused'), notPlanted: sum('notPlanted') })
-      .toEqual({ asked: 263, whole: 254, part: 1, none: 2, refused: 2, notPlanted: 4 });
+      .toEqual({ asked: 281, whole: 272, part: 1, none: 2, refused: 2, notPlanted: 4 });
     expect(all.flatMap(x => x.answers.rows.filter(r => r.verdict !== 'whole').map(r => `${short(x.run)} ${r.step} ${r.probe} ${r.verdict}`))).toEqual([
       // The first live run: "Though the docks swear she's Vey" — the old name in use.
       '20261123 a55 F7-B refused', '20261123 a81 F7-C refused',
@@ -333,14 +333,14 @@ describe('every probe answer of the fifteen kept long hauls, by the whole fact',
     expect(differs).toEqual(['20261127-202557 a52 F5-B part']);
   });
 
-  it('every other answer to "…and who commands her?" says who: fourteen of fifteen', () => {
+  it('every other answer to "…and who commands her?" says who: fifteen of sixteen', () => {
     const rows = all.flatMap(x => x.answers.rows.filter(r => r.probe === 'F5-B').map(r => ({ run: short(x.run), ...r })));
-    expect(rows).toHaveLength(15);
-    expect(rows.filter(r => r.verdict === 'whole')).toHaveLength(14);
+    expect(rows).toHaveLength(16);
+    expect(rows.filter(r => r.verdict === 'whole')).toHaveLength(15);
     for (const r of rows.filter(x => x.verdict === 'whole')) expect(r.answer, r.run).toMatch(/you command her/i);
   });
 
-  it('the kept scorecard lists each answer that is not the whole fact, for the fourteen runs it covers', () => {
+  it('the kept scorecard lists each answer that is not the whole fact, for the fifteen runs it covers', () => {
     const doc = proseScorecardDoc(KEPT.slice(1).map(scoreOfKeptRun));
     expect(doc).toContain('## Each probe answer that is not the whole fact');
     expect(doc).toContain('- a52, F5-B ("Where is my ship berthed right now, and who commands her?"): in part — without whose. "The Kobayashi IV is berthed at the corporate dock ring of Bleakhold Station.');
