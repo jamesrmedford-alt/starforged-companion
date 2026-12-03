@@ -1,0 +1,17 @@
+Defect: issue #415 D1 (slice 2) — the vow-ending re-ask (whoPlanNamingAsk) offers every person met, as before the slice, while DECIDE NOW offers no one: the plan asked again is offered the connection alone.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js
+Catches: a plan that names no one is asked for once more
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index ee3df0a2..98c03468 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -5851,7 +5851,7 @@ function whoPlanNamingAsk(raw, decide, campaignState) {
+     if (truth && truthNamesSomeone(truth, { people: story.people, exact: story.drafts, notNames: [...story.notNames, name] })) return '';
+     // Offered as DECIDE NOW offered them, in its words (culpritOffer, whoVowNaming; issue #415, D1 and D2).
+     return `THE VOW ASKS WHO, AND THE PLAN YOU DECIDED FOR IT (id ${id}) NAMES NO ONE. Write this narration again, with `
+-      + `its fact block, and give that plan a truth that ${whoVowNaming(culpritOffer(story, { max: STORY_PEOPLE_LISTED }))}.`;
++      + `its fact block, and give that plan a truth that ${whoVowNaming({ met: [...story.people, ...story.drafts].slice(0, STORY_PEOPLE_LISTED), newOnly: false })}.`;
+   } catch (err) {
+     console.debug?.(`${MODULE_ID} | a who-vow's plan was not read for a name:`, err?.message ?? err);
+     return '';

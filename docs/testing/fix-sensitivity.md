@@ -391,12 +391,24 @@ node scripts/fix-sensitivity.mjs 1e6b7312 a34748b9 e88eb272 db00c92a 95908251 0d
 # each part of the fix is also put back into HEAD as a defect)
 node scripts/fix-sensitivity.mjs 7e024750 \
   $(for f in scripts/defects/i415-*.patch; do printf -- '--inject %s ' "$f"; done) --md details.md
-# (the glob takes slice 5's two i415-s27-* patches too: they put slice 1's fix back through situation S27)
+# (the glob takes the later slices' i415-* patches too: slice 5's two i415-s27-*, which put slice 1's fix
+# back through situation S27, and slice 2's seven)
 
 # issue #415 slice 5 — situation S27 played through End and Begin: two of slice 1's defects put back
 # (slice 5 changes no src/, so it has no commit to revert)
 node scripts/fix-sensitivity.mjs --inject scripts/defects/i415-s27-cutaway-scene-read-as-met.patch \
   --inject scripts/defects/i415-s27-closing-told-no-place.patch --md details.md
+
+# issue #415 slice 2 — who is behind a who-vow (D1: the character's own connection only beside someone
+# else met; D2: "the one responsible for what the vow sets out to answer")
+node scripts/fix-sensitivity.mjs ef3092fe \
+  --inject scripts/defects/i415-held-connection-offered-alone.patch \
+  --inject scripts/defects/i415-held-read-from-no-sheet.patch \
+  --inject scripts/defects/i415-severed-bond-held.patch \
+  --inject scripts/defects/i415-unkeyed-bond-not-held.patch \
+  --inject scripts/defects/i415-reask-offers-the-old-list.patch \
+  --inject scripts/defects/i415-new-only-not-sent.patch \
+  --inject scripts/defects/i415-d2-behind-it.patch --md details.md
 ```
 
 Exit code 0 means every entry below is sensitive. Each check runs in a
@@ -1880,11 +1892,26 @@ SITE-LADDER-WHOLE-WORD-FIRST-MATCH and SHIP-SEED-SENTENCE-INITIAL-CAPITAL.
 | CUTAWAY-FILES-LAST-SEEN through End and Begin (slice 1's reader: `lastSeenWith` passes over a cutaway's scene) | `scripts/defects/i415-s27-cutaway-scene-read-as-met.patch` | inject | 2 — S27's contract (`S27.request.lastSeen`: her card after the closing says Bleakhold Station, as a47's did), and its control (with no scene that had her with the characters, the cutaway's own frame gives her a LAST SEEN) |
 | D6: the closing is told the place the record has its person at, through End a Session | `scripts/defects/i415-s27-closing-told-no-place.patch` | inject | 1 — S27's contract (`S27.request.place`) |
 
+### Issue #415 — slice 2 (D1, D2): who is behind a who-vow
+
+| Finding | Fix | Shown by | Assertions that fail without the fix |
+| --- | --- | --- | --- |
+| WHO-VOW-DECIDED-ON-THE-ALLY (D1: the character's own connection is offered as the one behind a who-vow only beside someone else met; D2: the request asks for "the one responsible for what the vow sets out to answer") | ef3092fe | revert | 13 — situation S29 through the pipeline: she is not offered and the plan takes a new name, a plan that names no one asked again for a new name, a bond made on the sheet by hand matched by her name (`situationWhoVowAllyAlone.test.js`, 3); D2's words in DECIDE NOW, the closing paragraph and the asking again (`decideNowNote.test.js`, 2; `decidesPlanNote.test.js`, 4; `whoVowCulpritFromTheStory.test.js`, 1; `whoVowDecidedAtFirstMilestone.test.js`, 2; `whoVowNamesSomeone.test.js`, 1). `whoVowHeldConnection.test.js` fails there only for the exports the fix added (8): the rows below show its tests |
+| D1: who is offered (`culpritOffer`: the connection held, met alone, is not offered) | `scripts/defects/i415-held-connection-offered-alone.patch` | inject | 5 — S29's contract, its asking again and the bond made by hand (`situationWhoVowAllyAlone.test.js`, 3); the offer, and DECIDE NOW built from it (`whoVowHeldConnection.test.js`, 2) |
+| D1: who is held (the sheet read into the story's people: `connectionHeld`) | `scripts/defects/i415-held-read-from-no-sheet.patch` | inject | 3 — S29's contract, its asking again and the bond made by hand |
+| D1: a severed bond is not held | `scripts/defects/i415-severed-bond-held.patch` | inject | 1 — S29's control: a person only recorded, or a bond severed, is offered alone as before |
+| D1: a bond made by hand, keyed to no record, is found by her name | `scripts/defects/i415-unkeyed-bond-not-held.patch` | inject | 1 — S29's bond made by hand |
+| D1: the vow-ending asking again (`whoPlanNamingAsk`) offers what DECIDE NOW offers | `scripts/defects/i415-reask-offers-the-old-list.patch` | inject | 1 — S29's asking again |
+| D1: the narrator hands DECIDE NOW the offer's `newOnly` | `scripts/defects/i415-new-only-not-sent.patch` | inject | 2 — S29's contract and the bond made by hand |
+| D2: "the one responsible for what the vow sets out to answer" (`whoVowNaming`) | `scripts/defects/i415-d2-behind-it.patch` | inject | 4 — S29's contract and its asking again; the words, and DECIDE NOW (`whoVowHeldConnection.test.js`, 2) |
+
 ## Controls: new tests that pass with and without the fix
 
 A fix's tests include controls — the case that must keep working — which
 pass either way by design. The script lists every new test that passed both
 ways; each was read and is a control:
+
+*Issue #415 slice 2 (ef3092fe):* under the revert, 5 new tests pass both ways. Three are S29's: the setup, which reads the kept run (round 14's a35 offered the one person met, the character's own connection, and its plan named her and no culprit), and two named `control: …` (with someone else met she is offered beside them; a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before). One is a control in `whoVowHeldConnection.test.js`: a vow that asks no who is asked for no one. One reads kept files, which a revert of `src/` does not touch: the request S1 exports against the measure's arm (`decidesPlanNote.test.js`).
 
 *Issue #415 slice 1 (7e024750):* under the revert, 3 new tests pass both ways, all in `cutawayWhereabouts.test.js`: the record marks the closing cutaway as the module files it (the record's shape, which the fix does not change), and two controls — the dockhand in a played scene was last with the characters at Bleakhold, and a person drafted in a played scene came into the story at that scene's place. `cutawayHeldToTheRecord.test.js` is shown by injection; 14 of its 24 tests fail with none of the seven defects. Eleven are named `control: …` or keep a case that must keep working (no recorded place: the label as it was, no sentence, a closing with no record of her; a settlement shown for itself; the kept closings that named her place; a location naming no recorded place; a short form not read; a reply with no fact block; a draft set within her place; a request that named no place; a frame naming no recorded place). The other three pin `cutawayPlaceOf`'s reading of the record, which no patch breaks: the composed closing fails when no place is handed on.
 
@@ -21332,3 +21359,135 @@ Test files: `tests/unit/situationCutawayElsewhere.test.js`.
 | Fails with the defect | First failure line |
 | --- | --- |
 | tests/unit/situationCutawayElsewhere.test.js › S27 — A closing cutaway on a person the record has at another place (issue #405, depth 1) played through End and Begin, its contract holds: the closing is held to Hollow Spire, and her LAST SEEN does not move | AssertionError: S27.request.place — the closing is told where the record has her — where the characters were last with her, not where they are now (issue #415,  |
+
+### ef3092fe — fix: the character's own connection, met alone, is not offered as a who-vow's culprit (issue #415, slice 2)
+
+Test files: `tests/unit/decideNowNote.test.js`, `tests/unit/decidesPlanNote.test.js`, `tests/unit/situationCutawayElsewhere.test.js`, `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowCulpritFromTheStory.test.js`, `tests/unit/whoVowDecidedAtFirstMilestone.test.js`, `tests/unit/whoVowHeldConnection.test.js`, `tests/unit/whoVowNamesSomeone.test.js`. Source restored: 5 file(s).
+
+- With the fix: 85 passed, 0 failed.
+- Without it: 21 failed (12 new; 8 only for a missing export); 64 still pass (5 new).
+- Verdict: **sensitive** — 13 assertion(s) fail without the fix; 5 new test(s) pass both ways (controls — check each is meant to).
+
+| Fails without the fix | First failure line |
+| --- | --- |
+| tests/unit/decideNowNote.test.js › the note for a plan that is no who-vow's a who-vow's plan beside others: one paragraph, the vow's asked for by its id | AssertionError: expected 'This narration also decides 2 plans: …' to be 'This narration also decides 2 plans: …' // Object.is equality |
+| (new) tests/unit/decideNowNote.test.js › the note for a plan that is no who-vow's a who-vow's plan alone is said as issue #410's D3 measured it, in issue #415 D2's words, listed or not | AssertionError: expected 'This narration also decides a plan: D…' to be 'This narration also decides a plan: D…' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › the note names the plan by the id DECIDE NOW lists it under | AssertionError: expected 'This narration also decides a plan: D…' to be 'This narration also decides a plan: D…' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › the note names each of several, a round's | AssertionError: expected 'This narration also decides 2 plans: …' to be 'This narration also decides 2 plans: …' // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › where it is said: last a move's request ends with it | AssertionError: expected false to be true // Object.is equality |
+| tests/unit/decidesPlanNote.test.js › where it is said: last a round's request ends with it | AssertionError: expected false to be true // Object.is equality |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| (new) tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+| tests/unit/whoVowCulpritFromTheStory.test.js › the one behind a who-vow: one met, or a stranger shown first DECIDE NOW lists the people met for a who-vow, and prefers them | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one responsible f…' |
+| tests/unit/whoVowDecidedAtFirstMilestone.test.js › on the table the first milestone decides it its request carries the plan under DECIDE NOW, offering the person met in play and not the flashback's draft — and no clue | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/whoVowDecidedAtFirstMilestone.test.js › on the table a plan of the vow filed earlier with its rolls alone is not listed under DECIDE NOW on a beat of play, though its vow is the scene's — a milestone on the vow decides it | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain '- id sk-ahiyuRQUYxX1MKlb: Vow — Find …' |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, held: no one is offered, and the plan takes a new name | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, not held — a person only recorded — is offered, as before | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) beside someone else — a person drafted in play, or another connection held — both are offered | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) no one met: no one offered, and nothing held to keep out | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the listing cap shortens the offer, not who is met: two met, one listed, is no one met alone | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) says it the same way whoever is offered | TypeError: (0 , whoVowNaming) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | TypeError: (0 , culpritOffer) is not a function |
+| (new) (API) tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with someone else met beside her: both are offered | TypeError: (0 , culpritOffer) is not a function |
+| tests/unit/whoVowNamesSomeone.test.js › DECIDE NOW tells a who-vow's plan to name the one behind it a vow request that asks who is told; one that does not is not | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain 'Its truth names the one responsible f…' |
+
+- New test passing with and without the fix (a control?): tests/unit/decidesPlanNote.test.js › the measure it was built on the request situation S1 exports is the measured arm's — less the bare [milestone] line, with the connection's rank said and with D2's words, each changed since on a measure of its own
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) reads the kept run (setup): a35 offered the one person met, the character's own connection, and its plan named her and no culprit
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: with someone else met — a person drafted in play, by name — she is offered beside them
+- New test passing with and without the fix (a control?): tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before
+- New test passing with and without the fix (a control?): tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) a vow that asks no who is asked for no one
+
+### `scripts/defects/i415-held-connection-offered-alone.patch` — issue #415 D1 (slice 2) undone where it is decided — culpritOffer offers the people met whoever they are, so the character's own connection, the one person met, is offered alone, as round 14's a35 offered Tamsin Vey.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowHeldConnection.test.js`.
+
+- On HEAD: 15 passed, 0 failed.
+- With the defect: 5 failed (0 only for a missing export); 10 still pass.
+- Verdict: **sensitive** — 5 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+| tests/unit/whoVowHeldConnection.test.js › culpritOffer: the character's own connection, only alongside someone else (D1) the one person met, held: no one is offered, and the plan takes a new name | AssertionError: expected { met: [ 'Tamsin Vey' ], …(1) } to deeply equal { met: [], newOnly: true } |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- id plan-nar-1-vow: Vow — what is re…' |
+
+### `scripts/defects/i415-held-read-from-no-sheet.patch` — issue #415 D1 (slice 2) — storyPeople reads no sheet: no recorded person is held, so the connection the character holds a bond with is offered alone as a person only recorded is.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 3 failed (0 only for a missing export); 3 still pass.
+- Verdict: **sensitive** — 3 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+
+### `scripts/defects/i415-severed-bond-held.patch` — issue #415 D1 (slice 2) — connectionHeld counts a severed bond (`lost`) as held, so a connection the character has lost is kept out of the offer.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) control: a person only recorded — no bond on the sheet, or a bond severed — is offered alone, as before | AssertionError: {"lost":true}: expected [] to deeply equal [ 'Tamsin Vey' ] |
+
+### `scripts/defects/i415-unkeyed-bond-not-held.patch` — issue #415 D1 (slice 2) — connectionHeld finds a bond by the record's id alone, so a bond made on the sheet by hand, keyed to no record, is not read as held.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected [ 'Tamsin Vey' ] to deeply equal [] |
+
+### `scripts/defects/i415-reask-offers-the-old-list.patch` — issue #415 D1 (slice 2) — the vow-ending re-ask (whoPlanNamingAsk) offers every person met, as before the slice, while DECIDE NOW offers no one: the plan asked again is offered the connection alone.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 1 failed (0 only for a missing export); 5 still pass.
+- Verdict: **sensitive** — 1 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+
+### `scripts/defects/i415-new-only-not-sent.patch` — issue #415 D1 (slice 2) — the narrator does not hand DECIDE NOW the offer's `newOnly`: with the connection kept out, the request says "someone the story has met, or a new name", not that the plan takes a new name.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`.
+
+- On HEAD: 6 passed, 0 failed.
+- With the defect: 2 failed (0 only for a missing export); 4 still pass.
+- Verdict: **sensitive** — 2 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a bond made on the sheet by hand, with no key, is matched by her name: she is held | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'a person, by name: a new name, someon…' |
+
+### `scripts/defects/i415-d2-behind-it.patch` — issue #415 D2 (slice 2) undone — whoVowNaming asks for "the one behind it", as the request did before the slice: read as whoever set the job, round 14's plan named the connection and no culprit.
+
+Test files: `tests/unit/situationWhoVowAllyAlone.test.js`, `tests/unit/whoVowHeldConnection.test.js`.
+
+- On HEAD: 15 passed, 0 failed.
+- With the defect: 4 failed (0 only for a missing export); 11 still pass.
+- Verdict: **sensitive** — 4 assertion(s) fail with the defect.
+
+| Fails with the defect | First failure line |
+| --- | --- |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) played through the pipeline, its contract holds: she is not offered, the plan takes a new name, and the request asks for the one responsible | AssertionError: expected '### DECIDE NOW\nEach of these has ent…' to contain 'what is really behind the vow "Find w…' |
+| tests/unit/situationWhoVowAllyAlone.test.js › S29 — A who-vow's first milestone with the character's own connection the only person met (issue #405, depth 1) a plan that names no one is asked for once more, in the same words: a new name, not the connection | AssertionError: expected '## MOVE OUTCOME\n\n[MOVE: Reach a Mil…' to match /NAMES NO ONE\. Write this narration a…/ |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) says it the same way whoever is offered | AssertionError: expected 'names the one behind it — a person, b…' to be 'names the one responsible for what th…' // Object.is equality |
+| tests/unit/whoVowHeldConnection.test.js › whoVowNaming: the one responsible for what the vow sets out to answer (D2) DECIDE NOW, with the connection the one person met: a new name, and she is not named | AssertionError: expected '## UNREVEALED — FOR THE NARRATOR ONLY…' to contain '- id plan-nar-1-vow: Vow — what is re…' |

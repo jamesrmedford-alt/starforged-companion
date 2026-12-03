@@ -1,0 +1,17 @@
+Defect: issue #415 D1 (slice 2) — connectionHeld counts a severed bond (`lost`) as held, so a connection the character has lost is kept out of the offer.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js
+Catches: control: a person only recorded — no bond on the sheet, or a bond severed — is offered alone
+
+diff --git a/src/character/actorBridge.js b/src/character/actorBridge.js
+index d6ea0424..b354d406 100644
+--- a/src/character/actorBridge.js
++++ b/src/character/actorBridge.js
+@@ -1989,7 +1989,7 @@ function bondItemsFor({ connectionId = null, name = null } = {}) {
+  */
+ export function connectionHeld({ connectionId = null, name = null } = {}) {
+   try {
+-    return bondItemsFor({ connectionId, name }).some(({ item }) => item.flags?.[MODULE_ID]?.lost !== true);
++    return bondItemsFor({ connectionId, name }).length > 0;
+   } catch (err) {
+     console.debug?.(`${MODULE_ID} | connectionHeld: the sheets were not read:`, err?.message ?? err);
+     return false;

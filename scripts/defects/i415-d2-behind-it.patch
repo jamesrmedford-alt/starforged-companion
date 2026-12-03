@@ -1,0 +1,18 @@
+Defect: issue #415 D2 (slice 2) undone — whoVowNaming asks for "the one behind it", as the request did before the slice: read as whoever set the job, round 14's plan named the connection and no culprit.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js tests/unit/whoVowHeldConnection.test.js
+Catches: its contract holds: she is not offered
+Catches: says it the same way whoever is offered
+
+diff --git a/src/narration/narratorPrompt.js b/src/narration/narratorPrompt.js
+index 441363be..98bb922c 100644
+--- a/src/narration/narratorPrompt.js
++++ b/src/narration/narratorPrompt.js
+@@ -3354,7 +3354,7 @@ export function whoVowNaming({ met = [], newOnly = false } = {}) {
+   const from = people.length ? `one of the people the story has met if one fits (${people.join(', ')}), else a new name`
+     : newOnly ? 'a new name, someone the story has not met yet'
+       : 'someone the story has met, or a new name';
+-  return `names the one responsible for what the vow sets out to answer — a person, by name: ${from}`;
++  return `names the one behind it — a person, by name: ${from}`;
+ }
+ 
+ /**

@@ -1,0 +1,16 @@
+Defect: issue #415 D1 (slice 2) — the narrator does not hand DECIDE NOW the offer's `newOnly`: with the connection kept out, the request says "someone the story has met, or a new name", not that the plan takes a new name.
+Tests: tests/unit/situationWhoVowAllyAlone.test.js
+Catches: its contract holds: she is not offered
+
+diff --git a/src/narration/narrator.js b/src/narration/narrator.js
+index ee3df0a2..2a95c3f0 100644
+--- a/src/narration/narrator.js
++++ b/src/narration/narrator.js
+@@ -947,7 +947,6 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
+   const story = storyPeople(campaignState);
+   const offer = culpritOffer(story, { max: STORY_PEOPLE_LISTED });
+   extras.storyPeople = offer.met;
+-  extras.storyPeopleNewOnly = offer.newOnly;
+   extras.strangers = strangersOfWhoPlans(extras.unrevealed, story);
+   // A who-vow's plan this beat reveals, checked before it is handed over
+   // (issue #402, change 3a's R3): one culprit, someone the story has met —
