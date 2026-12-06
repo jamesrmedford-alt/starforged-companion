@@ -15,7 +15,7 @@
  *   by applyNarratorSidecar (narrator.js:7716, :7723).
  */
 import { describe, it, expect } from 'vitest';
-import { withoutEchoedQuote } from '../../../src/narration/proseVariety.js';
+import { withoutEchoedQuote } from '../../src/narration/proseVariety.js';
 
 describe('NARP05.1 — a closing line is dropped only when the prose quoted it', () => {
   it('control: a true echo of an earlier quote is mended', () => {

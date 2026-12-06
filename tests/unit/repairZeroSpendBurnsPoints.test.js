@@ -18,7 +18,7 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { applyRepairSpends } from '../../../src/moves/repair.js';
+import { applyRepairSpends } from '../../src/moves/repair.js';
 
 const MODULE_ID = 'starforged-companion';
 const GM_CTX = { requesterId: 'gm-1', requester: { id: 'gm-1', isGM: true }, requesterIsGM: true, local: true };
@@ -67,7 +67,16 @@ describe('CONT05.1 — a Repair card is stamped spent only when something was sp
   it('nothing allocated: the card is not stamped spent', async () => {
     installShip({ integrity: 2 });
     await applyRepairSpends(payload({}), GM_CTX);
-    expect(ChatMessage._created.at(-1).content, 'setup: card said nothing allocated').toContain('No spends allocated.');
+    expect(ChatMessage._created.at(-1).content, 'setup: card said nothing was spent').toContain('Nothing was spent');
+    expect(stamped()).toBe(false);
+  });
+
+  it('a trade with nothing allocated: no supply is asked for and the card is not stamped spent', async () => {
+    installShip({ integrity: 2 });
+    // No payer is named: a payment tried would answer "unpaid".
+    const res = await applyRepairSpends({ ...payload({}), extra: 3 }, GM_CTX);
+    expect(res).toEqual({ applied: false, reason: 'nothing' });
+    expect(ChatMessage._created.at(-1).content).toContain('Nothing was spent');
     expect(stamped()).toBe(false);
   });
 

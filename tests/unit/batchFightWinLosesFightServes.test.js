@@ -8,18 +8,18 @@
  * narration input as `narrationInputFrom(resolution, relevance)`.
  *
  * Correct: the narration input carries `fightServes` (as it does
- * `endingTrackIds`), so roundWhoVowDecisions -> vowPlanOwedFor(e.input) sees
+ * `endingTrackIds`), so roundVowPlansOwed -> vowPlanOwedFor(e.input) sees
  * the winning blow as the vow's first milestone and asks for the plan.
  * Today:   narrationInputFrom copies a fixed field list with no `fightServes`;
  * the entry's input loses it and vowPlanOwedFor's `served` is null.
  *
  * Real path: batch/driver.js rolledInfoFrom / acceptRoundUpgrade / joinSheetRoll
- * -> movePipeline.narrationInputFrom -> narrator.js roundWhoVowDecisions
+ * -> movePipeline.narrationInputFrom -> narrator.js roundVowPlansOwed
  * -> vowPlanOwedFor (resolution?.fightServes).
  */
 
 import { describe, it, expect } from 'vitest';
-import { narrationInputFrom } from '../../../src/moves/movePipeline.js';
+import { narrationInputFrom } from '../../src/moves/movePipeline.js';
 
 const winningBlow = (over = {}) => ({
   _id: 'res-1', moveId: 'take_decisive_action', moveName: 'Take Decisive Action',

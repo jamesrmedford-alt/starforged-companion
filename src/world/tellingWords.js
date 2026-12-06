@@ -36,12 +36,100 @@ const TRUTH_COMMON = new Set([
  * decision (narratorPrompt.js DECIDE NOW) and its filing (secrets.js); words
  * only, so its readers read no plan.
  *
+ * A "who" that only says which known people a vow is about does not ask
+ * (bug audit 15, AD05 WHO-VOW-RELATIVE-PRONOUN-FALSE-POSITIVE): "Protect the
+ * miners who work Kessan Deep" and "Escort the pilgrim whose ship was lost"
+ * are won by no name. So a who-word asks unless it plainly follows the people
+ * it tells of: a comma ("Repay Captain Reyes, who…"), a name, a word for
+ * everyone ("Help anyone who asks"), a noun with its determiner ("the miners
+ * who…") or a bare plural ("settlers who…"). And it asks even then when the
+ * vow opens with a word for finding out ("Find the man who…"), when it
+ * follows one or a word for telling ("Avenge Kael by finding who…", "Make
+ * the broker tell me who…"), "about", "of" or "into", or a word that stands
+ * for someone unnamed ("Punish the one who sold us out"), or a colon or a
+ * dash ("Beat it out of the smuggler: who hired them"). Where the words
+ * read both ways the vow asks: a who-vow read as an ordinary one is fulfilled
+ * with no name, and the other mistake only moves a plan's deciding to the
+ * vow's first milestone.
+ *
  * @param {string} name
  * @returns {boolean}
  */
 export function vowAsksWho(name) {
-  return /\b(?:who|whom|whose)\b|\b(?:unmask|identify)\b/i.test(String(name ?? ""));
+  const said = String(name ?? "");
+  if (/\b(?:unmask|identify)\b/i.test(said)) return true;
+  // The vow's words as written — a name keeps its capital — with its commas,
+  // and "|" where a colon, a dash or a full stop begins something new.
+  const raw = (said.replace(/’/g, "'").match(/[A-Za-z0-9][A-Za-z0-9']*|[,:;.?!—–]/g) ?? []).map(t => (/^[:;.?!—–]$/.test(t) ? "|" : t));
+  const w = raw.map(t => t.toLowerCase());
+  const stop = (t) => t === "," || t === "|";
+  const opens = inAnyForm(FINDING_OUT, w[0] ?? "");
+  for (let at = 0; at < w.length; at += 1) {
+    if (!/^(?:who|whom|whose)(?:'[a-z]+)?$/.test(w[at])) continue;
+    if (at === 0 || opens || w[at - 1] === "|") return true;
+    // Back from it over the little words: a word for finding out or telling asks.
+    let before = at - 1;
+    for (; before >= 0 && !stop(w[before]); before -= 1) {
+      if (inAnyForm(FINDING_OUT, w[before]) || inAnyForm(TELLING, w[before])) return true;
+      if (!WHO_LITTLE.has(w[before])) break;
+    }
+    const last = w[at - 1];
+    if (last === ",") continue;
+    if (ASKED_ABOUT.has(last) && !w[at].startsWith("whom")) return true;
+    if (SOMEONE_UNNAMED.has(w[before] ?? "")) return true;
+    // The people it tells of, plainly: it only says which.
+    if (EVERYONE.has(last)) continue;
+    if (at > 1 && /^[A-Z]/.test(raw[at - 1]) && !/^[A-Z]/.test(raw[at])) continue;
+    const led = w.slice(Math.max(0, at - 4), at - 1);
+    if (led.slice(led.findLastIndex(stop) + 1).some(x => DETERMINERS.has(x) || /^\d+$/.test(x))) continue;
+    if (last.length > 3 && /[^s]s$/.test(last)) continue;
+    return true;
+  }
+  return false;
 }
+
+/** Whether a word is one of a list's, in any of its forms ("find", "finds", "finding"). */
+function inAnyForm(list, word) {
+  if (list.has(word)) return true;
+  const stem = word.replace(/(?:ing|s)$/, "");
+  return stem !== word && (list.has(stem) || list.has(`${stem}e`));
+}
+
+/** The words of finding something out: a "who" after one is the question ("… find out who", "Learn whose…"), and so is any "who" in a vow that opens with one ("Find the man who killed my father", "Ask the council who signed it"). */
+const FINDING_OUT = new Set([
+  "find", "learn", "discover", "uncover", "expose", "reveal", "determine", "prove", "name", "know",
+  "track", "trace", "hunt", "seek", "catch", "establish", "ascertain", "root", "ferret", "confirm",
+  "figure", "investigate", "solve", "ask",
+]);
+
+/** Words of telling or seeing: a "who" asks when it follows one ("Make Vex tell me who…", "Look into who…", "Wait and see who…"). A vow that opens with one need not ask ("Look after the children who lost their parents"). */
+const TELLING = new Set(["look", "tell", "say", "admit", "confess", "spill", "disclose", "divulge", "see", "show", "guess"]);
+
+/** Words that may stand between a "who" a vow asks and the word for finding out it follows ("Find out for certain who…", "… tell me who…"). */
+const WHO_LITTLE = new Set([
+  "a", "an", "the", "of", "to", "for", "by", "from", "with", "on", "at", "in", "into", "about", "around", "and", "or", "out", "down", "up",
+  "just", "exactly", "certain", "sure", "truth", "name", "names", "identity", "question", "answer", "matter", "secret",
+  "mystery", "bottom", "proof", "word", "why", "how", "what", "where", "when", "me", "us",
+]);
+
+/** What a "who" is asked after: "… about who attacked them", "the bottom of who…", "Look into who…". ("… many of whom are sick" tells of the many.) */
+const ASKED_ABOUT = new Set(["about", "of", "into", "regarding", "over"]);
+
+/** Words that stand for someone a vow does not name: the "who" after one asks who they are. */
+const SOMEONE_UNNAMED = new Set([
+  "one", "ones", "person", "people", "man", "woman", "men", "women", "someone", "somebody",
+  "those", "party", "parties", "hand", "hands", "soul", "killer", "killers", "murderer", "thief", "traitor", "culprit", "culprits",
+  "saboteur", "spy", "assassin", "betrayer", "attacker", "attackers", "poisoner", "kidnapper", "informant", "mole",
+]);
+
+/** Words for everyone of a kind: the "who" after one only says which ("Help anyone who asks"). */
+const EVERYONE = new Set(["everyone", "everybody", "anyone", "anybody", "all", "others", "many", "each", "both", "some", "none", "few", "any"]);
+
+/** What leads a noun the vow already knows ("the miners who…", "my brother who…"). */
+const DETERMINERS = new Set([
+  "the", "a", "an", "my", "our", "your", "his", "her", "its", "their", "this", "that", "these", "every", "each", "all", "any", "some",
+  "no", "both", "many", "few", "several", "other", "another", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+]);
 
 /**
  * What asks for a who-vow's plan (issue #410, D3) — a plan request's

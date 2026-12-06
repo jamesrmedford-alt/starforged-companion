@@ -17,7 +17,7 @@
  * Real path: offerForcedMove, readingFailed, submitEntry, withdrawEntry, takeCardMoves.
  */
 import { describe, it, expect } from 'vitest';
-import * as R from '../../../src/batch/round.js';
+import * as R from '../../src/batch/round.js';
 
 const NOW = '2026-01-01T00:00:00.000Z';
 const U = 'u1';

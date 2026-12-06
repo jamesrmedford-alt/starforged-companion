@@ -2,6 +2,8 @@
 
 Probe tests from the fifteenth bug audit of `0fc58c2` (`main`, latest tag v1.8.3) — a whole-tree audit after the session record, the contracts gate, the who-vow plans, the long-haul fixes and the other work since the fourteenth audit. The report is `docs/testing/bug-audit-15-2026-12-05.md`: 115 findings AD01–AD115 and 14 decisions.
 
+The fifteen medium findings (AD01–AD15) were fixed on 2026-12-06 and their seventeen probes moved to `tests/unit/` as regression tests under the same names (`<name>.test.js`). One low finding went with them: AD16 (a punctuated name, "Dr. Chen", never found by its own words) was mended by AD01's fix, and its probe is `tests/unit/personSaidInPunctuation.test.js`. What is left here is the other ninety-nine low findings, AD17–AD115 (issue #417 lists all hundred).
+
 Each probe asserts the **correct** behaviour, so it fails while its finding is open and passes once the finding is fixed. Tests named `control: …` pass today by design. The files are named `*.probe.js` so `npm test` never collects them.
 
 ## Running
@@ -12,7 +14,7 @@ All probes:
 npx vitest run --config tests/probes/vitest.probes.config.js
 ```
 
-Add `tests/probes/<area>/`, or one file, to run part of them (127 files; 171 tests fail as designed, 161 controls pass; every file fails on its finding's own assertion). No probe needs the vendored system data.
+Add `tests/probes/<area>/`, or one file, to run part of them (109 files; 133 tests fail as designed, 135 controls pass; every file fails on its finding's own assertion). No probe needs the vendored system data.
 
 The directory names are the audit's reading areas (`idx` is `src/index.js`, `nar` `narrator.js`, `narp` the narrator prompt, `cont` the contracts gate, `rly` the relay handlers, `flw` the flow maps, `fix` the recently fixed rows, `lead` the lead's own sweeps, and so on); the report's coverage appendix lists what each area read.
 
@@ -24,24 +26,6 @@ Turn its probe into a regression test: move it to `tests/unit/` as a `*.test.js`
 
 | Probe | Finding | Fails / controls |
 |---|---|---|
-| `fcb/whereaboutsSharedNameWord.probe.js` | AD01 NAME-WORD-TAKEN-FOR-THE-PERSON | 2 / 2 |
-| `extr/personSaidInFiller.probe.js` | AD01 NAME-WORD-TAKEN-FOR-THE-PERSON | 3 / 1 |
-| `flw/rosterPersonSeenBySharedWord.probe.js` | AD01 NAME-WORD-TAKEN-FOR-THE-PERSON | 2 / 1 |
-| `skel/nameMentionedPossessive.probe.js` | AD02 NAMEMENTIONED-POSSESSIVE-NAME-NEVER-MATCHES | 2 / 2 |
-| `cont/ownShotAnothersVerb.probe.js` | AD03 OWNSHOT-READS-ANOTHERS-SHOT | 4 / 2 |
-| `narp/echoedQuoteDropsRealLine.probe.js` | AD04 ECHOED-QUOTE-DROPS-REAL-LINE | 2 / 2 |
-| `skel/whoVowRelativePronoun.probe.js` | AD05 WHO-VOW-RELATIVE-PRONOUN-FALSE-POSITIVE | 2 / 2 |
-| `flw/worldbuildPromptsNoSafety.probe.js` | AD06 WORLDBUILD-PROMPTS-NO-SAFETY | 2 / 1 |
-| `flw/factionAttitudeUnknownOverwrites.probe.js` | AD07 FACTION-ATTITUDE-UNKNOWN-OVERWRITES | 3 / 1 |
-| `flw/vignetteStruckByOwnPlanPacing.probe.js` | AD08 VIGNETTE-STRUCK-BY-OWN-PLAN-PACING | 1 / 1 |
-| `batch/roundSubmitDropsCardMove.probe.js` | AD09 ROUND-SUBMIT-DROPS-CARD-MOVE | 1 / 2 |
-| `flw/batchRoundDropsVowPlanOwed.probe.js` | AD10 BATCH-ROUND-DROPS-VOW-PLAN-OWED | 2 / 1 |
-| `flw/batchFightWinLosesFightServes.probe.js` | AD11 BATCH-FIGHT-WIN-LOSES-FIGHTSERVES | 2 / 1 |
-| `flw/roundUpgradeEntryCardsUnread.probe.js` | AD12 ROUND-UPGRADE-ENTRY-CARDS-UNREAD | 2 / 2 |
-| `flw/batchRoundPickNeverTold.probe.js` | AD13 BATCH-ROUND-PICK-NEVER-TOLD | 1 / 1 |
-| `movx/combatDocOrphanedByPanelEnd.probe.js` | AD14 COMBAT-DOC-ORPHANED-BY-PANEL-END | 2 / 2 |
-| `cont/repairZeroSpendBurnsPoints.probe.js` | AD15 REPAIR-ZERO-SPEND-BURNS-POINTS | 2 / 1 |
-| `extr/personSaidInPunctuation.probe.js` | AD16 PERSON-SAID-IN-NAME-NOT-NORMALISED | 3 / 1 |
 | `cont/stateNamedInGenericWord.probe.js` | AD17 STATE-NAMEDIN-GENERIC-WORD | 2 / 2 |
 | `cont/notAtAPcNamesakeNpc.probe.js` | AD18 NOT-AT-A-PC-FIRSTNAME-NPC | 2 / 2 |
 | `skel/sameQuestionSubstring.probe.js` | AD19 SAMEQUESTION-SUBSTRING-MERGES-DISTINCT-MYSTERIES | 2 / 1 |

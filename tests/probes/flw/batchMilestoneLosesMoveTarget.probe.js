@@ -8,13 +8,13 @@
  *
  * Correct: the round's narration is asked to DECIDE NOW the plan of the vow
  *   the milestone named, as a single move's narration is.
- * Today:   narrationInputFrom keeps no moveTarget, so roundWhoVowDecisions
+ * Today:   narrationInputFrom keeps no moveTarget, so roundVowPlansOwed
  *   calls vowPlanOwedFor with no target; selectMilestoneVow(vows, null) is
  *   ambiguous and two vows are owed, so no vow is chosen and no plan is
  *   asked for. The vow is marked but its first milestone decides nothing.
  *
  * Real path: narrationInputFrom (movePipeline.js) -> narrateRound ->
- *   roundWhoVowDecisions -> vowPlanOwedFor (narrator.js).
+ *   roundVowPlansOwed -> vowPlanOwedFor (narrator.js).
  *   control: narrateResolution with options.moveTarget, same vows.
  */
 

@@ -35,7 +35,7 @@ import { readRecord } from '../record/read.js';
 import { resolveEntityById } from '../entities/registry.js';
 import { collectAllEntities } from '../context/relevanceResolver.js';
 import { placeNamedBy } from './sceneLifecycle.js';
-import { personSaidIn, nameKey, personNameMatch } from '../entities/nameMatch.js';
+import { personSaidIn, personNamedBy, nameKey, personNameMatch } from '../entities/nameMatch.js';
 import { pendingDraftRows } from '../entities/pendingDrafts.js';
 import { getPlayerActors } from '../character/actorBridge.js';
 
@@ -67,10 +67,12 @@ const lower = (s) => clean(s).toLowerCase();
 const idOf = (e) => e?.journalId ?? e?._id ?? e?.id ?? null;
 
 /**
- * Whether a person's name is said in a text: the whole name, or — unless
- * `exact`, a person not yet on record — a word of it of three letters or more
- * ("Tamsin" for Tamsin Okoro), as a whole word, the possessive too
- * (nameMatch.js personSaidIn, the one matcher). Pure.
+ * Whether a person's name is said in a text — a player's line: the whole
+ * name, or — unless `exact`, a person not yet on record — a word of it that is
+ * theirs, of three letters or more ("Tamsin" for Tamsin Okoro; never "the",
+ * never the title the name leads with), as a whole word, the possessive too
+ * (nameMatch.js personSaidIn). A frame's "present" entry is read by
+ * nameInFrame below. Pure.
  *
  * @param {string} text
  * @param {string} name
@@ -80,6 +82,14 @@ const idOf = (e) => e?.journalId ?? e?._id ?? e?.id ?? null;
 export function nameSaidIn(text, name, { exact = false } = {}) {
   return personSaidIn(text, name, { exact });
 }
+
+/**
+ * Whether an entry of a frame's "present" names a person (nameMatch.js
+ * personNamedBy, the one matcher for who a frame holds): the entry is itself
+ * a name, so "Mira Kestrel" is not Ilse Kestrel and "Captain Vance" not
+ * Captain Reyes (bug audit 15, AD01). Pure.
+ */
+const nameInFrame = (entry, name, exact = false) => personNamedBy(entry, name, { exact });
 
 /** Whether a place's whole name is said in a text, as whole words, any case. */
 function placeSaidIn(text, name) {
@@ -115,7 +125,7 @@ const cutawayScene = (sc) => sc?.cause === 'cutaway';
 export function lastSeenWith(read, name, { exact = false } = {}) {
   if (!clean(name)) return null;
   const sessions = Array.isArray(read?.sessions) ? read.sessions : [];
-  const present = (frame) => (Array.isArray(frame?.present) ? frame.present : []).some(p => nameSaidIn(p, name, { exact }));
+  const present = (frame) => (Array.isArray(frame?.present) ? frame.present : []).some(p => nameInFrame(p, name, exact));
   for (let s = sessions.length - 1; s >= 0; s--) {
     const session = sessions[s];
     const scenes = Array.isArray(session?.scenes) ? session.scenes : [];
@@ -343,7 +353,7 @@ export function elsewhereOf(line, campaignState, { read = undefined, underway = 
     }
 
     const frame = campaignState.sceneFrame;
-    const presentNow = (name, exact) => (Array.isArray(frame?.present) ? frame.present : []).some(p => nameSaidIn(p, name, { exact }))
+    const presentNow = (name, exact) => (Array.isArray(frame?.present) ? frame.present : []).some(p => nameInFrame(p, name, exact))
       && (frame?.sceneId ?? null) === (campaignState.currentSceneId ?? null);
     // The roster's people, and those not yet on record (whole names only).
     const named = [
@@ -482,7 +492,7 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
       const record = read === undefined ? readRecord({ session: 'campaign' }) : read;
       const leftWith = arriving ? departedWith(record) : [];
       for (const e of named) {
-        if (leftWith.some(p => nameSaidIn(p, e.name, { exact: e.exact === true }))) continue;
+        if (leftWith.some(p => nameInFrame(p, e.name, e.exact === true))) continue;
         const w = whereaboutsOf(e, { campaignState, read: record });
         if (!w?.placeId || !places.some(p => p.id === w.placeId)) continue;
         people.push({ name: e.name, where: w.where, placeName: w.placeName ?? null, ...(e.exact ? { exact: true } : {}) });

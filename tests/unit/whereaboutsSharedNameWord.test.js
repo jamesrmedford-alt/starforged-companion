@@ -16,7 +16,7 @@
  *   entityUnit); nameSaidIn -> nameMatch.js personSaidIn.
  */
 import { describe, it, expect } from 'vitest';
-import { lastSeenWith, withCardWhereabouts } from '../../../src/factContinuity/whereabouts.js';
+import { lastSeenWith, withCardWhereabouts } from '../../src/factContinuity/whereabouts.js';
 
 const read = (present) => ({
   sessions: [{

@@ -33,6 +33,7 @@ import { PORTRAIT_BLOCK_RE } from "../art/notesPortrait.js";
 import { deleteEntityArtAssets } from "../art/storage.js";
 import { serialiseCampaignStateWrite } from "../multiplayer/campaignStateChain.js";
 import { isCanonicalGM } from "../multiplayer/gmGate.js";
+import { withTableSafety } from "../context/safety.js";
 
 const MODULE_ID  = "starforged-companion";
 const FLAG_KEY   = "connection";
@@ -1301,7 +1302,7 @@ async function generateConnectionIntroProse({ name, role, goal, firstLook, descr
     "anthropic-version": "2023-06-01",
   };
 
-  const data = await apiPost("https://api.anthropic.com/v1/messages", headers, body, { label: "connectionIntro" });
+  const data = await apiPost("https://api.anthropic.com/v1/messages", headers, withTableSafety(body), { label: "connectionIntro" });
   const text = (data?.content ?? [])
     .filter(b => b.type === "text")
     .map(b => b.text)

@@ -52,8 +52,8 @@ const tracks = () => journal.getFlag(MODULE_ID, 'tracks');
 const gmCtx = { requesterIsGM: true, requesterId: 'gm-1' };
 
 beforeAll(async () => {
-  store = await import('../../../src/ui/progressTracks.js');
-  tracker = await import('../../../src/moves/combatTracker.js');
+  store = await import('../../src/ui/progressTracks.js');
+  tracker = await import('../../src/moves/combatTracker.js');
 });
 
 beforeEach(() => {

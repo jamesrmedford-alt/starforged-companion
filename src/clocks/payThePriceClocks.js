@@ -12,6 +12,7 @@
 
 import { newNarrationId } from "../factContinuity/ledgers.js";
 import { proseToHtml } from "../audio/segments.js";
+import { pacedByOneOf } from "./planClockPacing.js";
 
 const MODULE_ID = "starforged-companion";
 
@@ -78,16 +79,21 @@ export function noteRewindDuringVignette(clockId, info = {}) {
  * the card live, and the rewind's own supersede skipped it (it was in
  * flight). Re-check the clock, and strike the card when the rewind's note is
  * here or the clock is no longer full (TRIGGER-VIGNETTE-POST-WINDOW, the
- * proposal). Never throws.
+ * proposal). A plan's clock this vignette's own narration emptied is no
+ * rewind: playing the plan's step paces its clock for the next one (clocks.js
+ * pacePlanClock, stamped `pacedBy` with the narration), and the card it posted
+ * was struck as taken back by a burn no one made (bug audit 15, AD08
+ * VIGNETTE-STRUCK-BY-OWN-PLAN-PACING). Never throws.
  *
  * @param {Object} card — the posted ChatMessage
  * @param {Object} entry — the advanced-clock entry it narrates
  * @param {string|null} clockId
+ * @param {string|null} [narrationId] — the vignette's own narration
  */
-async function strikeIfRewoundWhilePosting(card, entry, clockId) {
+async function strikeIfRewoundWhilePosting(card, entry, clockId, narrationId = null) {
   if (!card) return;
   try {
-    const stillFull = await clockStillTriggered(entry);
+    const stillFull = await clockStillTriggered(entry) || pacedByItsOwnVignette(entry, narrationId);
     const note = _rewoundDuringVignette.get(clockId) ?? null;
     if (stillFull && !note) return;
     _rewoundDuringVignette.delete(clockId);
@@ -96,6 +102,13 @@ async function strikeIfRewoundWhilePosting(card, entry, clockId) {
   } catch (err) {
     console.warn(`${MODULE_ID} | Pay the Price: re-checking a trigger vignette's clock after its card posted failed:`, err?.message ?? err);
   }
+}
+
+/** Whether a tension clock stands emptied by this narration's own pacing of its plan (`pacedBy` — clocks.js pacePlanClock). */
+function pacedByItsOwnVignette(entry, narrationId) {
+  if (!narrationId || entry?.type === "vow") return false;
+  const clock = (game.settings.get(MODULE_ID, "campaignState")?.clocks ?? []).find(c => c?._id === entry?._id) ?? null;
+  return pacedByOneOf(clock, [narrationId]);
 }
 
 /**
@@ -224,7 +237,7 @@ export async function advanceClocksOnPayThePrice({ skipClockIds = [] } = {}) {
                 },
               });
               // Still in flight: a rewind meanwhile has noted itself for this.
-              await strikeIfRewoundWhilePosting(card, cd, clockId);
+              await strikeIfRewoundWhilePosting(card, cd, clockId, narrationId);
             }
           } finally {
             trackVignetteInFlight(clockId, -1);

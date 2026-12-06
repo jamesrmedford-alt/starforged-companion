@@ -19,11 +19,11 @@
  *   pacePlanClock; then strikeIfRewoundWhilePosting -> clockStillTriggered.
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
-import { simulateTable, USERS } from '../../helpers/multiClient.js';
+import { simulateTable, USERS } from '../helpers/multiClient.js';
 import {
   MODULE_ID, resetSkeletonTable, gmOf, plansOf, onGm, moveResolution, narrateMoveOn,
-} from '../../helpers/skeletonTable.js';
-import { withPayThePriceSeed } from '../../../src/moves/resolver.js';
+} from '../helpers/skeletonTable.js';
+import { withPayThePriceSeed } from '../../src/moves/resolver.js';
 
 let table;
 let restore;

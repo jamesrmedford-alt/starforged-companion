@@ -20,9 +20,9 @@
  * driver.js acceptRoundUpgrade, unansweredCardsFor (obligations.js).
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { unansweredCardsFor } from '../../../src/moves/contracts/obligations.js';
-import { narrationInputFrom } from '../../../src/moves/movePipeline.js';
-import { mapConsequences } from '../../../src/moves/resolver.js';
+import { unansweredCardsFor } from '../../src/moves/contracts/obligations.js';
+import { narrationInputFrom } from '../../src/moves/movePipeline.js';
+import { mapConsequences } from '../../src/moves/resolver.js';
 
 const MODULE_ID = 'starforged-companion';
 const sp = mapConsequences('heal', 'weak_hit', false).sufferPrompt;
@@ -33,7 +33,9 @@ const upgradedResolution = {
   consequences: mapConsequences('heal', 'weak_hit', false),
 };
 // exactly as driver.js acceptRoundUpgrade builds it
-const roundInput = () => ({ ...narrationInputFrom(upgradedResolution, null), relevance: null, resolutionId: 'R1' });
+const roundInput = () => ({ ...narrationInputFrom(upgradedResolution, null), relevance: null, resolutionId: 'R1', upgradeOf: 'R1' });
+// …and as driver.js rolledInfoFrom builds an entry no upgrade replaced: the original resolution's
+const originalInput = () => narrationInputFrom({ ...upgradedResolution, _id: 'R1', upgradeOf: undefined }, null);
 const freeFlowInput = () => ({ ...upgradedResolution });
 
 const card = (over = {}) => ({ flags: { [MODULE_ID]: {
@@ -54,7 +56,12 @@ describe('FLW21.1 — a round entry replaced by an upgrade is narrated with its 
 
   it('control: an un-upgraded round entry finds its own open choice card', () => {
     setCards(card({ upgraded: false }));
-    expect(unansweredCardsFor({ ...roundInput() }).openChoice).toBeDefined();
+    expect(originalInput().upgradeOf).toBeUndefined();
+    expect(unansweredCardsFor(originalInput()).openChoice).toBeDefined();
+  });
+
+  it('narrationInputFrom carries the result an upgrade replaced', () => {
+    expect(narrationInputFrom(upgradedResolution, null).upgradeOf).toBe('R1');
   });
 
   it('the round entry upgraded input is told the cost is still open', () => {

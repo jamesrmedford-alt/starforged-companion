@@ -1616,6 +1616,7 @@ export async function applyProgressTrackEditFromRelay(payload = {}, ctx = {}) {
         return refusedEdit('clock', payload);
       }
       if (track) await closeTrackPlans(track.id, 'resolved');
+      if (track) await endFightTracker(track);
       return editOutcome(track, payload);
     }
     case 'remove': {
@@ -1638,10 +1639,32 @@ export async function applyProgressTrackEditFromRelay(payload = {}, ctx = {}) {
         return refusedEdit('clock', payload);
       }
       if (removed) await closeTrackPlans(removed.id, 'retired');
+      if (removed) await endFightTracker(removed);
       return editOutcome(removed, payload);
     }
     default:
       return refusedEdit('invalid', payload);
+  }
+}
+
+/**
+ * A fight closed by hand closes its Combat too: the Combat document mirrors
+ * the fight's track and is deleted with it (combat-flow.md; combatTracker.js
+ * endCombatTracker — a no-op with the tracker setting off, or with no Combat
+ * linked). The move that ends a fight did this; the panel's Complete and
+ * Remove did not, and left the Combat running in the tracker with no fight
+ * behind it (bug audit 15, AD14 COMBAT-DOC-ORPHANED-BY-PANEL-END). Never
+ * throws: the track's edit stands either way.
+ *
+ * @param {Object} track — the track just completed or removed
+ */
+async function endFightTracker(track) {
+  if (track?.type !== 'combat') return;
+  try {
+    const { endCombatTracker } = await import('../moves/combatTracker.js');
+    await endCombatTracker(track.id);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | progressTracks: the fight's Combat was not closed with its track:`, err?.message ?? err);
   }
 }
 

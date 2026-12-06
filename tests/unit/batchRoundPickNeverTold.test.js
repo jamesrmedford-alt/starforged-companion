@@ -20,10 +20,10 @@
  * choicesChosenSince (obligations.js).
  */
 import { describe, it, expect, beforeEach } from 'vitest';
-import { postSufferChoiceCard, applySufferPickFromRelay } from '../../../src/moves/sufferCard.js';
-import { postRoundNarrationCard } from '../../../src/narration/narrator.js';
-import { choicesChosenSince } from '../../../src/moves/contracts/obligations.js';
-import { invalidateActorCache } from '../../../src/character/actorBridge.js';
+import { postSufferChoiceCard, applySufferPickFromRelay } from '../../src/moves/sufferCard.js';
+import { postRoundNarrationCard } from '../../src/narration/narrator.js';
+import { choicesChosenSince } from '../../src/moves/contracts/obligations.js';
+import { invalidateActorCache } from '../../src/character/actorBridge.js';
 
 const MODULE_ID = 'starforged-companion';
 const GM = { requesterId: 'gm-1', requesterIsGM: true, requester: { id: 'gm-1', isGM: true } };

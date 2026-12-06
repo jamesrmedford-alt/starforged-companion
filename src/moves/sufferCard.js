@@ -227,12 +227,21 @@ function anySufferBlocked(prompt, sufferId, ctx) {
   return sufferId === "sacrifice_resources" && isUnprepared(ctx?.actor ?? null);
 }
 
-/** Whether a resolution's narration card is on the table already. */
+/**
+ * Whether a resolution's narration card is on the table already: its own, or
+ * the Batch Mode round's that told it — a round's one card carries no
+ * resolution of its own, and names each entry's under `roundEntries`
+ * (narrator.js roundEntriesFlag). Read by the card's own id alone, a cost
+ * picked after its round was narrated was never stamped, so no later beat
+ * told it (bug audit 15, AD13 BATCH-ROUND-PICK-NEVER-TOLD).
+ */
 function narratedAlready(resolutionId) {
   if (typeof resolutionId !== "string" || !resolutionId) return false;
   return (globalThis.game?.messages?.contents ?? []).some((m) => {
     const f = m?.flags?.[MODULE_ID];
-    return f?.narratorCard === true && f.resolutionId === resolutionId && f.xCarded !== true;
+    if (f?.narratorCard !== true || f.xCarded === true) return false;
+    return f.resolutionId === resolutionId
+      || (Array.isArray(f.roundEntries) && f.roundEntries.some(e => e?.resolutionId === resolutionId));
   });
 }
 

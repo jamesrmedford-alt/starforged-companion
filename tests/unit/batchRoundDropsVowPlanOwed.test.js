@@ -8,24 +8,24 @@
  * Correct: the round's narration is asked for the plan's next clue (TELL
  *   [clue]) exactly as a single move's is, and the clue is marked shown
  *   (revealedBy) when the narration is applied.
- * Today:   narrateRound's roundWhoVowDecisions keeps only decide/request from
+ * Today:   narrateRound's roundVowPlansOwed keeps only decide/request from
  *   vowPlanOwedFor and discards `lines` and `reveals`; narrationInputFrom
  *   carries no planOwed. The round's user message has no [clue] line and the
  *   clue stays unshown.
  *
- * Real path: narrateRound -> roundWhoVowDecisions -> vowPlanOwedFor (narrator.js);
+ * Real path: narrateRound -> roundVowPlansOwed -> vowPlanOwedFor (narrator.js);
  *   control: narrateResolution -> vowPlanOwedFor -> obligations.resultObligations.
  */
 
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { extractSidecar } from '../../../src/factContinuity/sidecarParser.js';
-import { simulateTable, USERS } from '../../helpers/multiClient.js';
-import { MODULE_ID, resetSkeletonTable, gmOf, plansOf, onGm, narrationCallsOf } from '../../helpers/skeletonTable.js';
+import { extractSidecar } from '../../src/factContinuity/sidecarParser.js';
+import { simulateTable, USERS } from '../helpers/multiClient.js';
+import { MODULE_ID, resetSkeletonTable, gmOf, plansOf, onGm, narrationCallsOf } from '../helpers/skeletonTable.js';
 
 const VOW = 'Find who is raiding the Cinder Expanse lanes';
-const RUN = fileURLToPath(new URL('../../../test/ci/playwright/explorations/long-haul-live-20261127-202557/replay.json', import.meta.url));
+const RUN = fileURLToPath(new URL('../../test/ci/playwright/explorations/long-haul-live-20261127-202557/replay.json', import.meta.url));
 const A3 = (() => {
   const exchanges = JSON.parse(readFileSync(RUN, 'utf8')).recording.exchanges;
   const reply = exchanges.find(e => e.step === 'a3' && e.kind === 'callNarratorAPI>call');

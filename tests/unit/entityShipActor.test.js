@@ -589,7 +589,9 @@ describe("seedStarshipActor — the Notes prose is grounded in the ship's module
 
     const body = proseRequest();
     expect(body.messages[0].content).toContain("Installed modules: Research Lab");
-    expect(body.system[0].text).toContain("The installed modules are what the ship can actually do");
+    // The request's own prompt follows the table's safety block (bug audit 15, AD06).
+    expect(body.system[0].text).toContain("SAFETY CONFIGURATION");
+    expect(body.system.at(-1).text).toContain("The installed modules are what the ship can actually do");
     expect(getCanonicalAsset).not.toHaveBeenCalled();   // a ship with a module keeps it
   });
 
@@ -618,7 +620,7 @@ describe("seedStarshipActor — the Notes prose is grounded in the ship's module
 
     warn.mockRestore();
     expect(proseRequest().messages[0].content).not.toContain("Installed modules");
-    expect(proseRequest().system[0].text).not.toContain("installed modules");
+    expect(proseRequest().system.at(-1).text).not.toContain("installed modules");
   });
 });
 

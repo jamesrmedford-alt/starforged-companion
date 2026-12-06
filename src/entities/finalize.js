@@ -27,6 +27,7 @@
  */
 
 import { apiPost } from "../api-proxy.js";
+import { withTableSafety } from "../context/safety.js";
 import { generatePortrait } from "../art/generator.js";
 import { getShip,       updateShip }       from "./ship.js";
 import { getSettlement, updateSettlement } from "./settlement.js";
@@ -345,7 +346,7 @@ async function generateEntityFlavor(typeKey, record) {
     "anthropic-version": "2023-06-01",
   };
 
-  const data = await apiPost(ANTHROPIC_URL, headers, body, { label: "entityFlavor" });
+  const data = await apiPost(ANTHROPIC_URL, headers, withTableSafety(body), { label: "entityFlavor" });
   const text = (data?.content ?? [])
     .filter(b => b.type === "text")
     .map(b => b.text)

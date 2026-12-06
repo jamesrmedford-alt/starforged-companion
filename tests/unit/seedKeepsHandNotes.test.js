@@ -26,7 +26,7 @@ const SHIP_PROSE = 'Your hauler hangs in the dark, hull plates scarred by a hund
 
 vi.mock('../../src/api-proxy.js', () => ({
   apiPost: vi.fn(async (_url, _headers, body) => ({
-    content: [{ type: 'text', text: /starship/i.test(String(body?.system?.[0]?.text ?? '')) ? SHIP_PROSE : PROSE }],
+    content: [{ type: 'text', text: /starship/i.test(String(body?.system?.at?.(-1)?.text ?? '')) ? SHIP_PROSE : PROSE }],
   })),
 }));
 vi.mock('../../src/oracles/roller.js', async (importOriginal) => ({

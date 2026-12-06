@@ -104,6 +104,35 @@ export function formatNarratorSafetyContext(campaignState) {
 }
 
 /**
+ * A model request with the table's safety configuration first in its system
+ * prompt — for the prose the module writes outside the narrator's own prompt
+ * (bug audit 15, AD06 WORLDBUILD-PROMPTS-NO-SAFETY): a ship envisioned or its
+ * history, a ship's or a connection's introduction, an entity's description,
+ * a sector's settlement paragraphs and the lore recap. Each was sent with no
+ * Lines or Veils, so a table that drew a Line at something could be handed it
+ * in a ship's history. The block is shared narration's
+ * (formatNarratorSafetyContext): this prose is posted to the whole table. The
+ * campaign state is read from the stored setting when the caller holds none.
+ * Never throws; the request's own system prompt follows the block.
+ *
+ * @param {Object} body — an Anthropic messages request (`system`: blocks, a string, or absent)
+ * @param {Object} [campaignState] — CampaignStateSchema (default: the stored one)
+ * @returns {Object} — a copy of `body`, its `system` an array led by the safety block
+ */
+export function withTableSafety(body, campaignState = undefined) {
+  let state = campaignState;
+  if (state === undefined) {
+    try { state = globalThis.game?.settings?.get?.(MODULE_ID, "campaignState") ?? null; } catch { state = null; }
+  }
+  let text = "";
+  try { text = formatNarratorSafetyContext(state ?? {}); }
+  catch (err) { console.warn(`${MODULE_ID} | safety: the table's safety configuration was not read for a request:`, err?.message ?? err); }
+  const system = body?.system;
+  const own = Array.isArray(system) ? system : (typeof system === "string" && system.trim() ? [{ type: "text", text: system }] : []);
+  return { ...(body ?? {}), system: [...(text ? [{ type: "text", text }] : []), ...own] };
+}
+
+/**
  * The safety block of a request built for one user alone: the campaign's
  * Lines and Veils and that user's own Private Lines, never another user's —
  * the Private Channel (buildPrivateContext, src/private-channel/context.js)

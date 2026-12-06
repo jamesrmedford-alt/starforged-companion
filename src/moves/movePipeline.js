@@ -2212,6 +2212,11 @@ export function narrationInputFrom(resolution, relevance = null) {
   return jsonCopy(withoutHiddenRolls({
     kind:              "move",
     resolutionId:      resolution?._id ?? null,
+    // The result it upgraded, for a Burn Momentum's or an Improve Result's
+    // outcome: its choice card carries that id and `upgraded` (obligations.js
+    // choiceCardsOf reads the card by it — bug audit 15, AD12
+    // ROUND-UPGRADE-ENTRY-CARDS-UNREAD).
+    ...(typeof resolution?.upgradeOf === "string" && resolution.upgradeOf ? { upgradeOf: resolution.upgradeOf } : {}),
     moveId:            resolution?.moveId ?? null,
     moveName:          resolution?.moveName ?? (resolution?.moveId ? moveDisplayName(resolution.moveId) : null),
     statUsed:          resolution?.statUsed ?? null,
@@ -2231,6 +2236,13 @@ export function narrationInputFrom(resolution, relevance = null) {
     // the track it finished (issue #353 Phase 3) — the round narrates them.
     skeletonRequests:  Array.isArray(resolution?.skeletonRequests) ? resolution.skeletonRequests : [],
     endingTrackIds:    Array.isArray(resolution?.endingTrackIds) ? resolution.endingTrackIds : [],
+    // The vow a won fight served (index.js, the fight's finish): the round's
+    // narration tells that vow's milestone clue, as a single move's does
+    // (issue #404 FIRST-MILESTONE-UNTOLD; bug audit 15, AD11
+    // BATCH-FIGHT-WIN-LOSES-FIGHTSERVES — the field was not on this list, so
+    // a fight won in a round told no clue and asked for no who-vow plan).
+    ...(resolution?.fightServes && (resolution.fightServes.vowId || resolution.fightServes.vowName)
+      ? { fightServes: { vowId: resolution.fightServes.vowId ?? null, vowName: resolution.fightServes.vowName ?? null } } : {}),
     relevance: relevance ? {
       resolvedClass: relevance.resolvedClass ?? "embellishment",
       entityIds:     Array.isArray(relevance.entityIds) ? relevance.entityIds : [],

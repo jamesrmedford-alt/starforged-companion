@@ -282,9 +282,15 @@ export function normaliseAllocation({ situation, outcome, extra, spends } = {}) 
  * Order matters: battered is cleared BEFORE integrity, because a battered
  * vehicle cannot gain integrity (repairIntegrity refuses).
  *
+ * A press that spends nothing leaves the roll's points unspent (bug audit 15,
+ * AD15 REPAIR-ZERO-SPEND-BURNS-POINTS): nothing allocated, or only
+ * command-vehicle spends none of which could land (integrity on a battered
+ * ship, battered cleared on one that is not, no command vehicle). The card
+ * says so, the roll's card keeps its button, and no choice is recorded.
+ *
  * @param {{ situation, outcome, earned, extra, spends, actorId, sourceMessageId? }} payload
  * @param {{ requester?: User|null, requesterIsGM?: boolean }} [ctx]
- * @returns {Promise<{ applied: boolean, reason?: "rejected"|"unpaid" }>} — nothing applied: no choice is recorded
+ * @returns {Promise<{ applied: boolean, reason?: "rejected"|"unpaid"|"nothing" }>} — nothing applied: no choice is recorded
  */
 export async function applyRepairSpends(payload = {}, ctx = {}) {
   const alloc = normaliseAllocation(payload);
@@ -294,6 +300,16 @@ export async function applyRepairSpends(payload = {}, ctx = {}) {
   }
   const { extra, spends } = alloc;
   const actions = [];
+  // What the press spent: a trade paid, a repair that landed, or a spend the
+  // card records for the table to apply by hand.
+  let spent = 0;
+
+  // A press that allocates no spend spends nothing — and pays for no trade:
+  // the supply would buy points this press leaves unspent (bug audit 15, AD15).
+  if (!Object.values(spends).some(n => n > 0)) {
+    await postRepairCard(alloc, ["Nothing was spent — the repair points are still there to spend."]);
+    return { applied: false, reason: "nothing" };
+  }
 
   // 1. Sacrifice Resources — debit the repairing player's PC (payload.actorId,
   //    resolved on their own client), never the GM's game.user.character.
@@ -309,17 +325,21 @@ export async function applyRepairSpends(payload = {}, ctx = {}) {
       return { applied: false, reason: "unpaid" };
     }
     actions.push(payment.line);
+    spent += 1;   // supply is paid: the points it bought are this press's
   }
 
   // 2 + 3. Command-vehicle spends — through the canonical ship record.
   if (spends.clear_battered > 0 || spends.integrity > 0) {
-    actions.push(...await applyVehicleSpends(spends));
+    const vehicle = await applyVehicleSpends(spends);
+    actions.push(...vehicle.lines);
+    spent += vehicle.landed;
   }
 
   // 4. Companion +health. We don't have a picker; surface the spend
   //    as advisory so the player can manually apply via the Companion
   //    asset's track. Future enhancement: enumerate companions and let
   //    the player pick.
+  spent += spends.companion_health + spends.fix_module + spends.other_device + spends.other_device_cx;
   if (spends.companion_health > 0) {
     actions.push(`+${spends.companion_health} health on a mechanical companion (apply manually via the Companion asset's track).`);
   }
@@ -335,8 +355,10 @@ export async function applyRepairSpends(payload = {}, ctx = {}) {
     actions.push(`Repaired ${spends.other_device_cx} other device${spends.other_device_cx === 1 ? "" : "s"} with complication (recorded only).`);
   }
 
-  if (actions.length === 0) {
-    actions.push("No spends allocated.");
+  if (spent === 0) {
+    actions.push("Nothing was spent — the repair points are still there to spend.");
+    await postRepairCard(alloc, actions);
+    return { applied: false, reason: "nothing" };
   }
   await postRepairCard(alloc, actions);
   // The roll's points are spent: its card's button says so, and is spent
@@ -467,6 +489,7 @@ async function paySupplyTrade(actorId, extra, ctx) {
  */
 async function applyVehicleSpends(spends) {
   const out = [];
+  let landed = 0;
   const campaignState = game.settings.get(MODULE_ID, "campaignState") ?? {};
   const vehicleId     = getCommandVehicleActorId(campaignState);
   const ship          = vehicleId ? getShip(vehicleId) : null;
@@ -474,7 +497,7 @@ async function applyVehicleSpends(spends) {
     console.warn(`${MODULE_ID} | repair: no command vehicle record found — vehicle spends recorded only.`);
     if (spends.clear_battered > 0) out.push(`<em>No command vehicle found — battered-clear not applied.</em>`);
     if (spends.integrity > 0)      out.push(`<em>No command vehicle found — +${spends.integrity} integrity not applied.</em>`);
-    return out;
+    return { lines: out, landed };
   }
   const name = `<strong>${escapeHtml(ship.name ?? "the command vehicle")}</strong>`;
   // The native system.debility.battered is canonical (the starship sheet's
@@ -488,6 +511,7 @@ async function applyVehicleSpends(spends) {
       try {
         await clearBattered(vehicleId);
         battered = false;
+        landed += 1;
         out.push(`Cleared <strong>battered</strong> on ${name}.`);
       } catch (err) {
         console.error(`${MODULE_ID} | repair: clear-battered failed:`, err);
@@ -508,6 +532,7 @@ async function applyVehicleSpends(spends) {
         const after   = Number(updated?.integrity ?? before);
         const max     = Number(updated?.integrityMax ?? ship.integrityMax ?? 5);
         const gained  = after - before;
+        if (gained > 0) landed += 1;
         if (gained < spends.integrity) {
           out.push(`+${gained} integrity on ${name} — integrity capped at ${max} (now ${after}).`);
         } else {
@@ -519,7 +544,7 @@ async function applyVehicleSpends(spends) {
       }
     }
   }
-  return out;
+  return { lines: out, landed };
 }
 
 

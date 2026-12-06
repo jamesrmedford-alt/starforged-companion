@@ -15,8 +15,8 @@
  *   handleJournalCommand -> parseJournalCommand -> executeJournalCommand.
  */
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
-import { simulateTable, USERS, MODULE_ID } from '../../helpers/multiClient.js';
-import { CampaignStateSchema } from '../../../src/schemas.js';
+import { simulateTable, USERS, MODULE_ID } from '../helpers/multiClient.js';
+import { CampaignStateSchema } from '../../src/schemas.js';
 
 let table;
 let savedJournalEntry;

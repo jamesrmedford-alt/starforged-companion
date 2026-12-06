@@ -109,7 +109,8 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, nameSaidIn, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
+import { personNamedBy } from '../entities/nameMatch.js';
 import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
 import { withoutPlaceClaims } from '../factContinuity/placeClaims.js';
@@ -886,7 +887,7 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
       // [here] people are those — by their names now, as the plan's subject
       // is read by the name it goes by now (a rename does not reach the plan).
       const away = (extras.here?.people ?? []).map(p => p?.name).filter(Boolean);
-      const canAppear = (r) => r?.kind !== 'npcAgenda' || !away.some(n => sameSubjectName(n, nameOf(r)) || nameSaidIn(nameOf(r), n));
+      const canAppear = (r) => r?.kind !== 'npcAgenda' || !away.some(n => sameSubjectName(n, nameOf(r)) || personNamedBy(nameOf(r), n));
       const quiet = BEAT_VARIETY_MODES.has(mode) ? quietestPlan(allPlans, { cards: narrationCardTimes(), canAppear }) : null;
       extras.quietThread = quiet ? { id: quiet.plan.id, subject: nameOf(quiet.plan), scenes: quiet.scenes, clue: quiet.clue } : null;
       // A who-vow's plan is decided by a milestone on its vow, or by the beat
@@ -2113,31 +2114,54 @@ function roundPlanRequests(entries, refBase) {
 }
 
 /**
- * The who-vow plans a round's narration is asked to decide (issue #410, D3):
- * each entry that is a vow's first milestone, or a fulfilment of a who-vow
- * with no one decided behind it (vowPlanOwedFor — its request and what the
- * reply is held to; the lines a decided plan owes a beat are narrateResolution's
- * alone). A vow two entries name is asked for once. A round entry keeps no
- * target, so its milestone's vow is the roller's one open vow, or the one that
- * has or waits for a plan.
+ * What the vows a round's entries mark or miss owe its narration from their
+ * hidden plans (vowPlanOwedFor, each entry's — narrateResolution's rule):
+ *   - the who-vow plans it is asked to decide (issue #410, D3): each entry
+ *     that is a vow's first milestone, or a fulfilment of a who-vow with no
+ *     one decided behind it — its request and what the reply is held to. A
+ *     vow two entries name is asked for once;
+ *   - the lines a decided plan owes an entry's beat — a milestone's next
+ *     clue, a stranger culprit's first showing, a missed fulfilment's
+ *     escalation, a search's name — by the entry's place in the round, with
+ *     the reveals they force and the plan a [named] line rewrites (bug audit
+ *     15, AD10 BATCH-ROUND-DROPS-VOW-PLAN-OWED: a round asked for none of
+ *     them, so a milestone reached in Batch Mode showed no clue and marked
+ *     none shown). A line two entries owe is told once. One plan's truth is
+ *     rewritten by a narration (`named` — the first entry's that owes it).
+ * A round entry keeps no target, so its milestone's vow is the roller's one
+ * open vow, or the one that has or waits for a plan.
  *
  * @param {Object[]} entries — roundNarrationEntries'
  * @param {string} refBase — unique to the narration (its id)
  * @param {Object|null} campaignState
- * @returns {{ requests: Object[], decides: Array<{ id: string, vowName: string }>, planIds: string[] }}
+ * @returns {{ requests: Object[], decides: Array<{ id: string, vowName: string }>, planIds: string[],
+ *   lines: Array<Array<{ kind: string, text: string }>>, reveals: Object[], named: { planId: string, story: Object }|null }}
  */
-function roundWhoVowDecisions(entries, refBase, campaignState) {
-  const out = { requests: [], decides: [], planIds: [] };
+function roundVowPlansOwed(entries, refBase, campaignState) {
+  const out = { requests: [], decides: [], planIds: [], lines: entries.map(() => []), reveals: [], named: null };
+  const told = new Set();
+  const forced = new Set();
   entries.forEach((e, i) => {
     if (e.input?.kind !== 'move') return;
     const owed = vowPlanOwedFor(e.input, { actorId: e.actorId ?? null, campaignState, refBase: `${refBase}-${i + 1}` });
+    if (owed.plan && owed.lines.length) {
+      const fresh = owed.lines.filter(l => !told.has(`${l?.kind}\u0000${l?.text}`));
+      for (const l of fresh) told.add(`${l?.kind}\u0000${l?.text}`);
+      out.lines[i] = fresh;
+      if (fresh.length && !out.planIds.includes(owed.plan.id)) out.planIds.push(owed.plan.id);
+      for (const r of owed.reveals ?? []) {
+        const key = JSON.stringify(r);
+        if (!forced.has(key)) { forced.add(key); out.reveals.push(r); }
+      }
+      out.named = out.named ?? namedPlanOf({ lines: fresh }, campaignState);
+    }
     if (!owed.decide) return;
     const subject = owed.request?.subject ?? null;
     const same = (q) => (subject?.id && q.subject?.id === subject.id) || sameSubjectName(q.subject?.name, subject?.name);
     if (owed.request && out.requests.some(same)) return;
     if (!owed.request && out.decides.some(d => d.id === owed.decide.id)) return;
     if (owed.request) out.requests.push(owed.request);
-    if (owed.plan) out.planIds.push(owed.plan.id);
+    if (owed.plan && !out.planIds.includes(owed.plan.id)) out.planIds.push(owed.plan.id);
     out.decides.push(owed.decide);
   });
   return out;
@@ -2354,8 +2378,11 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
   // The tracks and vows the round's moves end (issue #362 D4; narrateResolution's rule).
   const endingTrackIds = entries.flatMap(e => (Array.isArray(e.input?.endingTrackIds) ? e.input.endingTrackIds : []));
   // A who-vow's plan, decided by its first milestone or by its fulfilment
-  // (issue #410, D3; narrateResolution's rule): each such entry's.
-  const whoVows = roundWhoVowDecisions(entries, narrationId, campaignState);
+  // (issue #410, D3; narrateResolution's rule): each such entry's. And what a
+  // decided plan owes an entry's beat (issue #402, change 4), on that entry's
+  // lines — for the message and its check, never the entry that is posted.
+  const whoVows = roundVowPlansOwed(entries, narrationId, campaignState);
+  const toldEntries = entries.map((e, i) => (whoVows.lines[i].length ? { ...e, input: { ...e.input, planOwed: whoVows.lines[i] } } : e));
   const extras = await buildNarratorExtras('round_resolution', campaignState, {
     playerNarration: entries.map(e => e.text).filter(Boolean).join('\n'),
     character:       null,
@@ -2385,7 +2412,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
       Math.min(MOVE_RING_CARDS, getNarratorContextCards()),
       { scene: ringSceneOf(extras.sceneLedger ?? campaignState) },
     ),
-    entries,
+    entries: toldEntries,
     sentenceTarget,
     audio: extras.audioMarkupEnabled === true,
     sceneObligations: sceneObligationsOf(extras.sceneLedger, campaignState),
@@ -2396,7 +2423,7 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
   // What the round's narration must tell and must not — every entry's block
   // and the round's own, as buildRoundUserMessage puts them under it — for
   // the check before it posts (overhaul 4: checks.js narrateKeepingObligations).
-  const roundObligations = [...roundObligationsFor(entries, roundChosenSince, roundLines), ...sceneObligationsOf(extras.sceneLedger, campaignState)];
+  const roundObligations = [...roundObligationsFor(toldEntries, roundChosenSince, roundLines), ...sceneObligationsOf(extras.sceneLedger, campaignState)];
   // Asked after the call's long wait: is this narration still the round's?
   const superseded = () => {
     if (typeof stillNarrating !== 'function' || stillNarrating()) return false;
@@ -2454,6 +2481,9 @@ export async function narrateRound({ round, campaignState, stillNarrating = null
         endingTrackIds, mode: 'round_resolution', ground: groundOf({ lines: entries.map(e => e.text) }),
         // What each entry's dice decided, filed with the round's narration (issue #402, D1).
         decidedFacts: entries.flatMap(e => (e.input?.kind === 'move' ? moveDiceFacts(e.input) : [])),
+        // What the entries' vow plans owed it, marked played with this narration (narrateResolution's rule).
+        reveals: whoVows.reveals,
+        named:   whoVows.named,
       });
       if (!narration?.trim()) {
         failure = EMPTY_REPLY_REASON;

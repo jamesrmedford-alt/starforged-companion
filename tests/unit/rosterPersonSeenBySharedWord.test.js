@@ -15,9 +15,9 @@
  * collectEntityCards and worldSnapshot.js entityUnit), over readRecord.
  */
 import { describe, it, expect, beforeEach } from 'vitest';
-import { lastSeenWith, withCardWhereabouts } from '../../../src/factContinuity/whereabouts.js';
-import { readRecord } from '../../../src/record/read.js';
-import { recordedEvent, recordSourceOf } from '../../helpers/sessionRecordSeed.js';
+import { lastSeenWith, withCardWhereabouts } from '../../src/factContinuity/whereabouts.js';
+import { readRecord } from '../../src/record/read.js';
+import { recordedEvent, recordSourceOf } from '../helpers/sessionRecordSeed.js';
 
 const MODULE_ID = 'starforged-companion';
 const BLEAK = { id: 'act-bleak', type: 'settlement', name: 'Bleakhold Station' };

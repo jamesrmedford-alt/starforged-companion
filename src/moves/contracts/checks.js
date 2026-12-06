@@ -63,7 +63,7 @@ import { touchesLetGo } from "../../factContinuity/provenance.js";
 import { tellingStems } from "../../world/tellingWords.js";
 import { MOVES } from "../../schemas.js";
 import { moveDisplayName } from "../../system/i18n.js";
-import { personSaidIn } from "../../entities/nameMatch.js";
+import { personSaidIn, personNamedBy } from "../../entities/nameMatch.js";
 import { placeWordsOf, atPlaceIn } from "../../factContinuity/oracleTelling.js";
 import { quotedLinesOf } from "../../narration/proseVariety.js";
 import { splitOfferLine } from "../../narration/closingOfferLine.js";
@@ -607,9 +607,9 @@ function placeIn(text, places) {
   return null;
 }
 
-/** Whether a person's name is said in a text — the whole name, or (unless `exact`, a person not yet on record) a word of it of three letters or more (nameMatch.js personSaidIn, the one matcher). */
-function personIn(text, name, exact = false) {
-  return personSaidIn(text, name, { exact });
+/** Whether an entry of the fact block's "present" or "remote" names a person — their whole name, or (unless `exact`, a person not yet on record) part of it and no one else's ("Tamsin" for Tamsin Okoro, never "Mira Kestrel" for Ilse Kestrel — nameMatch.js personNamedBy, the one matcher for who a frame holds). */
+function personIn(entry, name, exact = false) {
+  return personNamedBy(entry, name, { exact });
 }
 
 // The characters reaching a place, in the prose: a verb of arriving or going

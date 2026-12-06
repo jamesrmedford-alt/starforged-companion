@@ -14,8 +14,8 @@
  *   (lastSeenWith, hereOf, elsewhereOf), checks.js, sceneLifecycle.js.
  */
 import { describe, it, expect } from 'vitest';
-import { personSaidIn } from '../../../src/entities/nameMatch.js';
-import { nameSaidIn } from '../../../src/factContinuity/whereabouts.js';
+import { personSaidIn } from '../../src/entities/nameMatch.js';
+import { nameSaidIn } from '../../src/factContinuity/whereabouts.js';
 
 describe('EXTR04.1 — a punctuated person name is found by its whole name', () => {
   it('control: a plain name is found whole, exact mode', () => {

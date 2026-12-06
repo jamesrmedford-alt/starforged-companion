@@ -14,7 +14,7 @@
  *   from the narrator context builder; also metPeopleIn, secrets.js, oracleConsult.js.
  */
 import { describe, it, expect } from 'vitest';
-import { nameMentioned, selectRelevantSkeletons, normaliseSkeleton } from '../../../src/world/skeletons.js';
+import { nameMentioned, selectRelevantSkeletons, normaliseSkeleton } from '../../src/world/skeletons.js';
 
 function plan(over = {}) {
   return normaliseSkeleton({
