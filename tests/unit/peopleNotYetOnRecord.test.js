@@ -133,14 +133,23 @@ describe('tracked as a recorded person is, and matched whole', () => {
 
   it('a frame that names them whole is a sighting; one that shares a word of a description is not', () => {
     expect(lastSeenWith(readOf(), 'Station Clerk', { exact: true })).toMatchObject({ place: { id: BLEAK.id } });
-    // "the station guard" says "station": a word of a recorded person's name would do, a draft's never.
+    // "the station guard" says "station" and is someone else — for a draft, and (bug audit 15, AD01) for a
+    // recorded person too: a frame's entry is itself a name, so a shared word is not enough.
     const guardOnly = readRecord({ session: 'campaign' }, recordSourceOf('sess-3', [
       at('session.begun', null, T, { d: { number: 3, table: {} } }),
       at('scene.started', 'sc-x', T + 1_000, { d: { sceneId: 'sc-x', reason: 'first', cause: 'first', what: 'x', place: BLEAK } }),
       at('frame', 'sc-x', T + 1_500, { d: { location: 'the berth', present: ['Mira Kestrel', 'the station guard'] } }),
     ], { number: 3 }));
     expect(lastSeenWith(guardOnly, 'Station Clerk', { exact: true })).toBeNull();
-    expect(lastSeenWith(guardOnly, 'Station Clerk')).not.toBeNull();
+    expect(lastSeenWith(guardOnly, 'Station Clerk')).toBeNull();
+    // "the clerk" is part of a recorded Station Clerk's name and no one else's: a recorded person's would do, a draft's never.
+    const clerkOnly = readRecord({ session: 'campaign' }, recordSourceOf('sess-3', [
+      at('session.begun', null, T, { d: { number: 3, table: {} } }),
+      at('scene.started', 'sc-x', T + 1_000, { d: { sceneId: 'sc-x', reason: 'first', cause: 'first', what: 'x', place: BLEAK } }),
+      at('frame', 'sc-x', T + 1_500, { d: { location: 'the berth', present: ['Mira Kestrel', 'the clerk'] } }),
+    ], { number: 3 }));
+    expect(lastSeenWith(clerkOnly, 'Station Clerk', { exact: true })).toBeNull();
+    expect(lastSeenWith(clerkOnly, 'Station Clerk')).not.toBeNull();
   });
 
   it('[here] at Hollow Spire holds them to Bleakhold: a frame with them present is asked again', () => {

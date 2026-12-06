@@ -587,8 +587,15 @@ about a subject that already has a plan, the same vow sworn again, files no
 second one, issue #362 AC14).
 
 **A vow that asks who is decided at its first milestone (issue #410, D3).**
-A vow that asks who (`tellingWords.vowAsksWho` — "Find who…", "whose",
-"unmask", "identify") is won by a name (VOW-FULFILLED-UNANSWERED, five live
+A vow that asks who (`tellingWords.vowAsksWho` — "Find who…", "Learn
+whose…", "Punish the one who…", "unmask", "identify"; a who-word that only
+says which known people the vow is about, "Protect the miners who work Kessan
+Deep", does not ask — it is passed over when it plainly follows those people:
+a comma, a name, a word for everyone, a noun with its determiner, a bare
+plural; and it asks even then when the vow opens with a finding-out word or
+it follows one, a telling word, "about" / "of" / "into", a word for someone
+unnamed, or a colon; a vow that reads both ways asks: bug audit 15 AD05,
+`decisions.md`) is won by a name (VOW-FULFILLED-UNANSWERED, five live
 rounds running). At its oath the story has met almost no one, and the plan
 decided there was the opening vignette retold in 7 of 9 kept runs. So:
 - **The oath asks for nothing and files nothing.** `narrateAndPostVowSwearing`
@@ -615,7 +622,7 @@ decided there was the opening vignette retold in 7 of 9 kept runs. So:
   same narration carries no [clue] — and no line of its own under TELL: the
   bare [milestone] line was measured and cut (issue #410 D2,
   `measures/milestone-line`). A Batch Mode round's
-  milestone entry asks the same way (`roundWhoVowDecisions`). The victory
+  milestone entry asks the same way (`roundVowPlansOwed`). The victory
   card's ⚑ and the milestone picker narrate nothing and decide nothing.
 - **"First" is read from the store.** No counter is kept. A milestone whose
   reply decided nothing, whose narration failed, or which the X-Card took
@@ -1225,7 +1232,8 @@ summary lives in the `known-issues.md` table and the code.
 
 - **The culprit is someone met, by name.** A draft named by its role (`storyPeople.js namedByRole`) is no one the story has met: the oath's DECIDE NOW is not offered it, and R3 (`blockCheck.js revealFault`) reports a plan whose only culprit is one. Since long haul 12 (2026-11-29; round 12's cutaway drafted "Spire priest" for "A priest of the Spire's dry cisterns", which the role test read as a name), whether a draft's name was given is read where it is drafted — `entityExtractor.js` runCombinedDetectionPass, `nameMatch.js` nameGivenIn: the whole name written as is in the narration or the player's line, not straight after an article — and kept on its card row as `named`; the role test reads only a draft with no reading.
 - **The reveal's facts bind.** A fulfilment's narration's facts about whom the revealed truth names are the GM's (`narrator.js` basisOf).
-- **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own.
+- **A won fight's milestone tells its clue.** The fight's end (`index.js`) stamps `resolution.fightServes` with the fight's linked vow. A Take Decisive Action or Battle hit that serves it owes the milestone's next clue (`vowPlanOwedFor` as for Reach a Milestone), so the winning blow's narration tells it: the victory card's milestone posts no narration of its own. `movePipeline.js` `narrationInputFrom` carries `fightServes`, so a fight won in a Batch Mode round owes the same (bug audit 15, AD11).
+- **A Batch Mode round owes a vow's plan what a single move owes it.** `narrator.js` `roundVowPlansOwed` asks `vowPlanOwedFor` for each entry: the who-vow decision, and the owed lines — a milestone's [clue], a missed fulfilment's [escalation], a fulfilment's [culprit], a search's [named]. Each entry's lines ride a copy of the entries (`input.planOwed`) used for the round's request and its obligations only, never the stored round or the card; the plans are put in play, and the reveals and the named plan go to the round's `applyNarratorSidecar`, so a clue told is marked shown. A line two entries owe is told once: two milestones on one plan in one round show one clue (bug audit 15, AD10; `decisions.md`).
 
 ### Issue #410, slice 7 (2026-12-01)
 

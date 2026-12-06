@@ -151,7 +151,10 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   `SPOTLIGHT_MODES`). The user message (`buildRoundUserMessage`) is RECENT
   SCENE, then THIS ROUND — each acting entry in confirm order with its move,
   stat, outcome, outcome text and price, the stakes shown before its roll
-  (`narrationInputFrom`'s `stakes`, issue #353 R1), oracle seeds (the
+  (`narrationInputFrom`'s `stakes`, issue #353 R1; the same builder carries
+  `upgradeOf` for an entry a burn or an Improve Result replaced, so its open
+  or chosen cost card is read, and `fightServes` for a fight won, bug audit
+  15 AD11–AD12), oracle seeds (the
   round — a world setting every client holds — keeps no hidden plan roll: a
   new enemy's role, goal and disposition and an expedition plan's rolls are
   rolled as the round is narrated, on the GM — `withHiddenRolls`, issue #362
@@ -443,7 +446,13 @@ rewrote the cached standing block, issue #362 AC67); on a
 player's client — narrating only with no keyed GM online — that player's own,
 read from their client setting, never another player's. Before 2026-10 the
 shared prompt passed no user id and carried no Private Line at all
-(SAFETY-PRIVATE-LINES-SHARED). The Private Channel builds its player's block
+(SAFETY-PRIVATE-LINES-SHARED). The same block leads every other request
+that writes story for the table (`safety.js` `withTableSafety`, first in the
+request's system prompt): a ship envisioned or given a history, a ship's and
+a connection's introduction, an entity's description, a sector's settlement
+paragraphs, the lore recap, and the rewards proposed when a vow is sworn —
+they carried no Line or Veil before bug audit 15 (AD06; `decisions.md`
+says which requests are left without it, and why). The Private Channel builds its player's block
 the way a player's client does (`formatOwnSafetyContext`, from
 `src/private-channel/context.js` `buildPrivateContext`): their own lines,
 read from their client setting. It read the campaignState copy, so a line
@@ -759,7 +768,14 @@ is still full when its reply comes in (`narrateClockAdvancement`'s
 `stillTriggered`, `payThePriceClocks.js` `clockStillTriggered`, all three
 post sites), so it posts nothing and its sidecar is never applied — and the
 reversal strikes no earlier trigger's card of that clock in its place
-(`triggerVignetteInFlight`; TRIGGER-VIGNETTE-LATE-POST). A trigger the world
+(`triggerVignetteInFlight`; TRIGGER-VIGNETTE-LATE-POST). The Pay the Price
+post site checks once more after its card posts
+(`strikeIfRewoundWhilePosting`), and there a plan clock its own vignette
+paced back to empty still stands (`pacedByItsOwnVignette`: the clock's
+`pacedBy` names this narration, `planClockPacing.js` `pacedByOneOf`) — the
+emptied clock was read as rewound and the card struck as taken back by a burn
+no one made (bug audit 15, AD08); a real burn deletes the stamp, so its
+rewind still strikes. A trigger the world
 refused to save at Begin a Session is owed, not rewound: Begin narrates none
 for it, and the GMs' Retry narrates it when its fill lands
 (`clocks.applyClockAdvances`, issue #342 Z63 — Begin's vignette was dropped as
@@ -1356,7 +1372,9 @@ is held to the party as a whole, not one meter.
 slice 5; D10 — CHOSEN-COST-NEVER-TOLD: two Endure Stress costs chosen after
 the roll's narration were never told). The pick stamps its choice card
 `pickedAfterNarration` when its result's narration card is on the table
-(`sufferCard.js`); the next narration that is a beat of play — a move's, a
+(`sufferCard.js` `narratedAlready`: a move's own card, or a Batch Mode
+round's card that names the result among its `roundEntries` — a cost picked
+after a round was narrated was never stamped, bug audit 15 AD13); the next narration that is a beat of play — a move's, a
 paced line's, a round's — carries TELL [chosen-since] for each such pick no
 narration has told (`obligations.choicesChosenSince`, any roller's, never
 its own result's), and once its card posts the canonical GM stamps the
@@ -1542,7 +1560,9 @@ made, and that the move decides the fight begun and who has the upper hand,
 `obligations.js` `OFFER_MADE`); TELL `[made]` (issue #410): sent when the
 line's own "I", "we" or character fires or strikes and the sheet holds no fight
 (`ownShotIn`, its own reader of the line: [state]'s FIGHTING word rule takes a
-Repair's "the cutter's fire damaged" for fighting) — "A shot or a blow the player's own line makes is
+Repair's "the cutter's fire damaged" for fighting; the clause is read in
+parts, so "I take cover as the cutter strikes" makes no shot of the player's,
+bug audit 15 AD03) — "A shot or a blow the player's own line makes is
 made, in this narration: narrate it happening — the guns firing, the blow thrown
 — before anything else the line does. What it hits and what it does are not
 decided: leave them open." The three clauses above said it only at the end of

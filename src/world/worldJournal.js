@@ -889,7 +889,13 @@ export async function recordFactionIntelligence(name, entry, campaignState) {
   const existing  = existingPage?.flags?.[MODULE_ID]?.[FLAG_KEYS.factions];
   const now       = new Date().toISOString();
   const sessionId = entry?.sessionId ?? campaignState?.currentSessionId ?? "";
-  const attitude  = entry?.attitude ?? existing?.attitude ?? "unknown";
+  // A mention that takes no stance — "unknown", or none given — leaves an
+  // established one alone, in the journal as on the record (bug audit 15,
+  // AD07 FACTION-ATTITUDE-UNKNOWN-OVERWRITES: the record was guarded and the
+  // journal entry was not, so a detector's "unknown" turned a hostile
+  // faction's journal stance back to unknown while its record stayed hostile).
+  const given     = typeof entry?.attitude === "string" ? entry.attitude.trim() : "";
+  const attitude  = (given && given.toLowerCase() !== "unknown" ? given : null) ?? existing?.attitude ?? "unknown";
 
   const encounters = Array.isArray(existing?.encounters) ? [...existing.encounters] : [];
   if (entry?.encounter !== false) {

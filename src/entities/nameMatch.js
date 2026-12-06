@@ -330,15 +330,41 @@ export function placeNameAndLittleElse(label, placeName, kind, { journey = false
   return false;
 }
 
+/** A text for finding a person's name in: lower case, a possessive's "'s" dropped, punctuation read as a space. */
+function saidText(text) {
+  return String(text ?? "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^\p{L}\p{N}'’\s-]+/gu, " ").replace(/\s+/g, " ").trim();
+}
+
+/**
+ * The words of a person's name that are theirs to be found by (bug audit 15,
+ * AD01 NAME-WORD-TAKEN-FOR-THE-PERSON): never a small word ("the" of "Tam the
+ * Fence", "of" of "Tarn of the Spire" — decisions.md: a recorded person is
+ * met by a word of their name, never by its filler), and never the title the
+ * name leads with ("Captain" of "Captain Reyes" is every captain's). A name
+ * that is a title and nothing more ("the Captain"), or a title and what it is
+ * over ("Warden of the Gate"), keeps the title: little else names them.
+ *
+ * @param {string} name
+ * @returns {string[]}
+ */
+function ownWords(name) {
+  const raw = saidText(name).split(" ").filter(Boolean);
+  const at = raw.length > 1 && ARTICLES.has(raw[0]) ? 1 : 0;
+  const titled = raw.length - at > 1 && PERSON_TITLES.has(raw[at]) && !SMALL_WORDS.has(raw[at + 1]);
+  return raw.filter((w, i) => !SMALL_WORDS.has(w) && !(titled && i === at));
+}
+
 /**
  * Whether a text says a person's name: the whole name, or — unless `exact` —
- * a word of it of three letters or more ("Tamsin" for Tamsin Okoro), as a
- * whole word, the possessive too. The one matcher for where people are: the
- * record's sightings (factContinuity/whereabouts.js nameSaidIn), the [here]
- * check (moves/contracts/checks.js) and the frame a narration keeps
- * (sceneLifecycle.js framedAtThePlace). A person not yet on record goes by
- * the draft card's description of them ("Unknown Hatchway Figure", "Station
- * Clerk"), whose words are anyone's: they are matched whole (`exact`). Pure.
+ * a word of it that is theirs (ownWords: never a small word, never the title
+ * the name leads with) of three letters or more ("Tamsin" for Tamsin Okoro),
+ * as a whole word, the possessive too. The matcher for a person named in
+ * prose: the player's line (factContinuity/whereabouts.js nameSaidIn) and a
+ * narration (moves/contracts/checks.js, the culprit check). A label that
+ * names someone — an entry of a scene frame's "present" — is read by
+ * personNamedBy below. A person not yet on record goes by the draft card's
+ * description of them ("Unknown Hatchway Figure", "Station Clerk"), whose
+ * words are anyone's: they are matched whole (`exact`). Pure.
  *
  * @param {string} text
  * @param {string} name
@@ -346,10 +372,43 @@ export function placeNameAndLittleElse(label, placeName, kind, { journey = false
  * @returns {boolean}
  */
 export function personSaidIn(text, name, { exact = false } = {}) {
-  const t = ` ${String(text ?? "").toLowerCase().replace(/['’]s\b/g, "").replace(/[^\p{L}\p{N}'’\s-]+/gu, " ").replace(/\s+/g, " ").trim()} `;
-  const n = String(name ?? "").toLowerCase().replace(/\s+/g, " ").trim();
-  if (!n || !t.trim()) return false;
-  return (exact ? [n] : [n, ...n.split(" ").filter(w => w.length >= 3)]).some(w => t.includes(` ${w} `));
+  const t = saidText(text);
+  const n = saidText(name);
+  if (!n || !t) return false;
+  const said = ` ${t} `;
+  if (said.includes(` ${n} `)) return true;
+  return !exact && ownWords(name).some(w => w.length >= 3 && said.includes(` ${w} `));
+}
+
+/**
+ * Whether a label that names someone names this person — an entry of a scene
+ * frame's "present" or "remote", or of who the characters left with: "Tamsin",
+ * "Tamsin Okoro (she/her)" and "Okoro" for Tamsin Okoro. Unlike prose, the
+ * label is itself a name, so a word in common is not enough (bug audit 15,
+ * AD01): "Mira Kestrel" is not Ilse Kestrel, "Tamsin Vey" not Tamsin Okoro,
+ * "Captain Vance" not Captain Reyes, "Tamsin's bodyguard" not Tamsin. The
+ * label names the person when it holds their whole name, or — unless `exact`
+ * — when the two share a word that is theirs (ownWords) of three letters or
+ * more and one's words are all the other's. The one matcher for who a frame
+ * holds: the record's sightings (factContinuity/whereabouts.js), the [here]
+ * check (moves/contracts/checks.js) and the frame a narration keeps
+ * (sceneLifecycle.js framedAtThePlace). Pure.
+ *
+ * @param {string} label
+ * @param {string} name
+ * @param {{ exact?: boolean }} [opts]
+ * @returns {boolean}
+ */
+export function personNamedBy(label, name, { exact = false } = {}) {
+  const l = saidText(String(label ?? "").replace(/\s*\([^)]*\)\s*$/, ""));
+  const n = saidText(name);
+  if (!l || !n) return false;
+  if (` ${l} `.includes(` ${n} `)) return true;
+  if (exact) return false;
+  const mine = ownWords(name);
+  const theirs = ownWords(l);
+  if (!mine.some(w => w.length >= 3 && theirs.includes(w))) return false;
+  return theirs.every(w => mine.includes(w)) || mine.every(w => theirs.includes(w));
 }
 
 /** A name for comparing whole: lower case, single spaces, no leading article. */

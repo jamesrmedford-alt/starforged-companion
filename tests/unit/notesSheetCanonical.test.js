@@ -26,7 +26,7 @@ const NPC_PROSE = 'Vex meets your eye and does not look away.';
 
 vi.mock('../../src/api-proxy.js', () => ({
   apiPost: vi.fn(async (_url, _headers, body) => ({
-    content: [{ type: 'text', text: /introduction to an NPC/.test(body?.system?.[0]?.text ?? '') ? NPC_PROSE : PROSE }],
+    content: [{ type: 'text', text: (body?.system ?? []).some(b => /introduction to an NPC/.test(b?.text ?? '')) ? NPC_PROSE : PROSE }],
   })),
 }));
 vi.mock('../../src/oracles/roller.js', async (importOriginal) => ({

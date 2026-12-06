@@ -1702,7 +1702,11 @@ export async function acceptRoundUpgrade(upgradeOf, resolution, kind) {
   // closed when it began; the round tells the result it began with.
   if (round.phase === ROUND_PHASE.NARRATING) return true;
   const relevance = round.entries[userId].rolled?.narrationInput?.relevance ?? null;
-  const narrationInput = { ...narrationInputFrom(resolution, null), relevance, resolutionId: upgradeOf };
+  // `upgradeOf`: the entry's cards are the upgraded outcome's from here on —
+  // its open cost choice, or the cost chosen on it, is read by that mark
+  // (obligations.js choiceCardsOf; bug audit 15, AD12: without it the round
+  // looked for the original's card, found none, and told no choice).
+  const narrationInput = { ...narrationInputFrom(resolution, null), relevance, resolutionId: upgradeOf, upgradeOf };
   const decision = kind === "improve" ? "improve" : "burn";
   try {
     await queueRoundWrite(r => decideUpgrade(r, { userId, decision, narrationInput, now: nowIso() }));

@@ -1011,7 +1011,12 @@ burned to a strong hit is taken back, never more than it filled).
 The panel's edits — add, +, −, ✓, ✕ and the position toggle — are written by
 the canonical GM for every user (gmRelay `progressTrack.edit` →
 `applyProgressTrackEditFromRelay`, payload checked against what the panel can
-produce; a refusal or a write that throws is reported, never swallowed). The
+produce; a refusal or a write that throws is reported, never swallowed). A
+fight's track completed (✓) or removed (✕) from the panel ends its Combat in
+the tracker too (`progressTracks.js` `endFightTracker` →
+`combatTracker.js` `endCombatTracker`, after the track's plans are closed;
+bug audit 15, AD14 — the Combat used to keep running with no track behind
+it). The
 tracks journal (found by its tracks flag, so a GM may rename it — issue #345
 AA62) is `ownership: NONE`, so a player's own write was refused and
 the click did nothing; reading the panel never creates the journal, only a
@@ -1074,5 +1079,5 @@ and "Enter the Fray's position rides the threshold card"):
 
 - **An upgraded Aid Your Ally in a fight is Gain Ground's.** Burn Momentum and Improve Result pay the move as it was made (`resolver.js` `upgradedConsequences`, `aidAs`): the ally is put in control on the fight the card named, and a gone ally's position is a "Not applied" line in the words of their +1 and momentum (UPGRADED-AID-IN-A-FIGHT-OUT-OF-IT, ALLY-COMBAT-POSITION-GONE-NO-LINE).
 - **A fight offered from a card names its foe.** A forced Enter the Fray whose card named no foe takes it, and the fight's rank, from its line's reading (`statEnrichment.js` `readFrayFoe`): long haul 12's a28 began "the enemy" though the reading named the Ashen Wake (FIGHT-FOE-UNNAMED).
-- **The player's own shot is said once, as what happened.** When the line's own "I" fires or strikes and no fight is under way (`obligations.js` `ownShotIn` — a refused fight move, an Enter the Fray offered, one rolled with its fight still only offered, or a line with no move offered at all) the request carries TELL `[made]`: the shot or blow the line makes is made in this narration, narrated happening before anything else, its effect left open (`obligations.js`). Said only at the end of the lines that forbid, the shot was told in 25 of 45 kept askings, and in 1 of 15 on the rolled Enter the Fray; with the line, 45 of 45 (issue #410, `measures/players-shot-made`).
+- **The player's own shot is said once, as what happened.** When the line's own "I" fires or strikes and no fight is under way (`obligations.js` `ownShotIn`: the clause is read in parts, so another's shot after the "I" — "I take cover as the cutter strikes", "I move in and the cutter strikes" — is not the line's, and a shot that reads as either's — "… before they can react and shoot" — is taken as theirs, bug audit 15 AD03, `decisions.md` — a refused fight move, an Enter the Fray offered, one rolled with its fight still only offered, or a line with no move offered at all) the request carries TELL `[made]`: the shot or blow the line makes is made in this narration, narrated happening before anything else, its effect left open (`obligations.js`). Said only at the end of the lines that forbid, the shot was told in 25 of 45 kept askings, and in 1 of 15 on the rolled Enter the Fray; with the line, 45 of 45 (issue #410, `measures/players-shot-made`).
 - **A refused fight move tells the player's own shot.** `OPEN_FIGHT`'s premise is never a fight already under way, and its `made` tells the line's shot or blow as made, its effect open; the offered Enter the Fray's [offer] says the same (`OFFER_MADE`). Long haul 12's a27 had [premise] "never … a shot fired" beside [state]'s shot made (FIGHT-PREMISE-FORBIDS-THE-SHOT).

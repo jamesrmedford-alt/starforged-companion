@@ -362,6 +362,10 @@ export function cleanSubmissionText(text) {
 /**
  * A player submits (or rewrites) their action. It is read again: a changed
  * entry leaves the confirm order and goes to its end when confirmed again.
+ * A card's move that was the entry is offered beside the new action, as it is
+ * on Withdraw, Edit and Pass (offerKept): its card is spent by the press, and
+ * a rewrite — after its reading failed, say — dropped it, neither rolled nor
+ * held for the next round (bug audit 15, AD09 ROUND-SUBMIT-DROPS-CARD-MOVE).
  *
  * @param {Object} round
  * @param {{ userId: string, text: string, submissionId: string, now: string,
@@ -379,7 +383,7 @@ export function submitEntry(round, { userId, text, submissionId, now, readAs = n
   if (isSheetRollEntry(entry)) refuse("sheet-roll", SHEET_ROLL_MESSAGE);
   return withEntry(round, userId, {
     status: ENTRY_STATUS.SUBMITTED, text: clean, submissionId, submittedAt: now,
-    readyAt: null, reading: null, choices: null, error: null, readAs: readAs ?? null,
+    readyAt: null, reading: null, choices: null, error: null, readAs: readAs ?? null, ...offerKept(entry),
   }, { order: withoutUser(round.order, userId) });
 }
 

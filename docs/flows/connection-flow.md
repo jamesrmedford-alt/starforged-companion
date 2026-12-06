@@ -216,7 +216,8 @@ recorded under its name promoted to it; its bond is §2's.
     dismissed name, a PC's or a recorded person's.
   - They join where people are: [here]'s people, [whereabouts], the frame a
     narration keeps, and a who-vow's people met. Each is matched by its whole
-    name (`nameMatch.js personSaidIn` `exact`).
+    name (`nameMatch.js` `exact`: `personSaidIn` in prose, `personNamedBy`
+    against a frame's entry).
   - THE SCENE lists them, so the fact block names them by the card's name.
   - Confirm keeps them by that name; Dismiss drops them.
   - The detector is told each one by name, pronouns and description, so a

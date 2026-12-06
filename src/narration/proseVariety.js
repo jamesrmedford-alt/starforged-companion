@@ -281,7 +281,7 @@ export function keptShowing(narrations, { names = [] } = {}) {
 
 /**
  * A narration without a last paragraph that only says again a quote its prose
- * already gave (issue #404, STRAY-REPEAT-IN-A-NARRATION): round 11's a17
+ * already gave, in quotation marks (issue #404, STRAY-REPEAT-IN-A-NARRATION): round 11's a17
  * opening ended '"It does that," Tamsin says, not looking up, and the ledger
  * stays shut.' and then, on its own, '<npc>"It does that,"</npc>' — the line,
  * then its voice markup echoed. Mended in code rather than asked again: the
@@ -301,8 +301,11 @@ export function withoutEchoedQuote(prose) {
   if (!/^(?:<npc>)?\s*["“][^"”\n]+["”]\s*(?:<\/npc>)?$/i.test(last)) return prose;
   const said = quoteKey(last.replace(/<\/?npc>/gi, ''));
   if (!said) return prose;
-  const before = quoteKey(body.slice(0, at).replace(/<\/?npc>/gi, ''));
-  return ` ${before} `.includes(` ${said} `) ? body.slice(0, at) : prose;
+  // Said again only when a quotation before it holds its words: the prose
+  // around the quotations is the narration's own ("…told him to go" is no
+  // earlier "Go." — bug audit 15, AD04 ECHOED-QUOTE-DROPS-REAL-LINE).
+  const before = [...body.slice(0, at).replace(/<\/?npc>/gi, '').matchAll(/["“]([^"”\n]{1,600})["”]/g)].map(m => quoteKey(m[1]));
+  return before.some(q => ` ${q} `.includes(` ${said} `)) ? body.slice(0, at) : prose;
 }
 
 /**

@@ -946,11 +946,100 @@ const SHOT = new RegExp("\\b(?:fires? back|return(?:s|ed|ing)? fire|open(?:ed|in
  */
 export function ownShotIn(line, pc = null) {
   const names = String(pc ?? "").split(/\s+/).filter(w => w.length >= 3).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  const subject = new RegExp(`\\b(?:I|i|[Ww]e${names.length ? `|${names.join("|")}` : ""})\\b`);
+  const own = `(?:I|i|[Ww]e${names.length ? `|${names.join("|")}` : ""})`;
+  const subject = new RegExp(`\\b${own}\\b`);
+  const ownLead = new RegExp(`^${own}\\b`);
   return String(line ?? "").split(/[.;!?]+/).some(clause => {
     const from = clause.search(subject);
-    return from >= 0 && SHOT.test(clause.slice(from).replace(subject, "").trimStart());
+    if (from < 0) return false;
+    // The clause from its subject on, in parts: what follows a comma or a word
+    // that opens a clause of its own is the player's only while its subject
+    // is — "… as the cutter strikes", "… while they attack the hull" and "…,
+    // the cutter firing on my berth" are another's doing, not the line's
+    // (bug audit 15, AD03 OWNSHOT-READS-ANOTHERS-SHOT). Inside a part, "and"
+    // and its like join pieces, and a piece with no subject of its own is its
+    // part's subject's — "I move in and the cutter strikes" is the cutter's,
+    // "… until the cutter drifts close then I attack" the player's.
+    let another = null; // the piece another's subject opened, while the clause is theirs
+    const parts = clause.slice(from).replace(subject, "").split(TURN);
+    for (let i = 0; i < parts.length; i += 2) {
+      const turn = i ? parts[i - 1] : "";
+      let first = true;
+      const pieces = parts[i].split(JOINED);
+      for (let j = 0; j < pieces.length; j += 2) {
+        const text = pieces[j].trim();
+        if (!text) continue;
+        const joiner = j ? `${pieces[j - 1]} ` : "";
+        const opens = first;
+        first = false;
+        if (i === 0 && opens) {
+          if (SHOT.test(text)) return true;
+          continue;
+        }
+        if (ownLead.test(text)) {
+          another = null;
+          if (SHOT.test(text.replace(ownLead, "").trimStart())) return true;
+          continue;
+        }
+        if (ANOTHERS.test(text) || A_NAME.test(text)) {
+          // A thing joined on in the player's own doing is no one's clause:
+          // "I grab the rifle and the grenades and fire".
+          if (!opens && !another && A_THING.test(text)) continue;
+          another = text;
+          continue;
+        }
+        // No subject of its own. The piece that opens a part is the player's,
+        // as the line is; one joined on is its part's subject's — and when
+        // that is another, the player's only where the verb cannot be theirs:
+        // fire returned ("… as the pirates shoot and return fire"), a bare
+        // verb after a clause the line waits out ("I wait until the lights go
+        // out and attack"), or one that does not fit a single other ("… as
+        // the cutter drifts close and attack").
+        if (opens || !another) {
+          another = null;
+          if (SHOT.test(`${joiner}${text}`)) return true;
+        } else if (RETURNED.test(text) || (BARE_SHOT.test(text) && !SAID_ABLE.test(another) && (WAITED_OUT.test(turn) || oneAlone(another)))) {
+          return true;
+        }
+      }
+    }
+    return false;
   });
+}
+
+// Where another's doing may begin inside the player's clause.
+const TURN = /(,|\b(?:as|while|whilst|when|before|after|because|since|until|once)\b)/i;
+// A clause the player's own doing waits out: what is joined on after it is the player's again.
+const WAITED_OUT = /^(?:until|once|after)$/i;
+// A "can" or a "will" before another's verb: a verb joined on is governed by it too.
+const SAID_ABLE = /\b(?:can|could|will|would|may|might|must|should|shall|cannot|can['’]t|won['’]t)\b/i;
+// Fire given back: the one fired on makes it, never the one who fired.
+const RETURNED = /^(?:\w+ly\s+)?(?:return fire|fire back|shoot back|strike back|hit back)\b/i;
+// A word that only joins one piece of a part to the piece before.
+const JOINED = /\b(and|then|so|but|or)\b/i;
+// What opens a piece whose subject is not the player's: a determiner or a third person, or a name.
+const ANOTHERS = /^(?:the|an?|they|he|she|it|its|their|his|her|this|that|these|those|another|some|someone|something|everyone|both|each|every|all|many|most|several|nobody|none|no one|one of|two|three|four|five|six)\b/i;
+// A determiner or a number and one word: a thing, with no verb to make it a clause.
+const A_THING = /^(?:the|an?|its|their|his|her|this|that|these|those|another|some|both|each|every|all|many|most|several|two|three|four|five|six)\s+(?:\S+['’]s?\s+)*\S+$/i;
+const A_NAME = /^\p{Lu}[\p{L}'’-]*/u;
+// A shot or a blow in the form "I" takes and one other does not ("attack", never "attacks").
+const BARE_SHOT = /^(?:\w+ly\s+)?(?:fire(?! up\b)|shoot|strike|attack|stab|slash|punch|open fire|return fire|take (?:the|a|my) shot|swing at|lunge at)\b/i;
+
+/**
+ * Whether another's piece of a clause has one subject — so a verb joined on in
+ * the bare form is not theirs ("the cutter drifts close and attack"). More
+ * than one ("they", "the raiders") takes the bare form too, and stays
+ * another's: "I duck as the raiders close in and attack" and the player's own
+ * "… as the guards look away and attack" read alike, and a shot the player
+ * never made is the worse one to tell.
+ */
+function oneAlone(piece) {
+  if (/^(?:they|their|these|those|both|some|everyone|all|many|most|several|two|three|four|five|six)\b/i.test(piece)) return false;
+  const said = piece.split(/\s+/);
+  if (!/^(?:the|an?|his|her|its|this|that|another|each|every)$/i.test(said[0])) return true;
+  // The noun the determiner leads, past whose it is ("the guard's back is turned").
+  const noun = said.slice(1).find(x => !/['’]s?$/.test(x)) ?? "";
+  return !/[^s]s$/i.test(noun);
 }
 
 /** Whether a line's own shot or blow is made before any fight is begun ([made]). */

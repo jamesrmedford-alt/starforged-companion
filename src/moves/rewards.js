@@ -11,6 +11,7 @@
 import { RANK_TICKS, rankName } from "../schemas.js";
 import { legacyRewardTicks } from "./expedition.js";
 import { apiPost } from "../api-proxy.js";
+import { withTableSafety } from "../context/safety.js";
 
 const MODULE_ID     = "starforged-companion";
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
@@ -137,7 +138,8 @@ async function callRewardModel(userPrompt, apiKey) {
   const data = await apiPost(
     ANTHROPIC_URL,
     { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
-    { model: REWARD_MODEL, max_tokens: 520 /* was 400 — Haiku 5.5 counts the same text as about 30% more tokens than Haiku 4.5 */, messages: [{ role: "user", content: userPrompt }] },
+    // A reward is story the table reads on a button: the table's Lines and Veils lead its request too (bug audit 15, AD06).
+    withTableSafety({ model: REWARD_MODEL, max_tokens: 520 /* was 400 — Haiku 5.5 counts the same text as about 30% more tokens than Haiku 4.5 */, messages: [{ role: "user", content: userPrompt }] }),
     { label: "vowRewards" },
   );
   return (data?.content ?? []).filter(b => b?.type === "text").map(b => b.text).join("");

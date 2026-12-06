@@ -49,7 +49,7 @@ import { recordLedgerChanges } from '../record/ledgerDiff.js';
 import { recordEvent } from '../record/record.js';
 import { sceneStores, sceneAnchorOf, anchorFilled, sceneTurnDue, shipPlaceKey, causeText } from './sceneTurns.js';
 import { entryBasis, raisedBasis, binds } from './provenance.js';
-import { personSaidIn } from '../entities/nameMatch.js';
+import { personNamedBy } from '../entities/nameMatch.js';
 import { pronounsFor } from './pronouns.js';
 
 const MODULE_ID = 'starforged-companion';
@@ -921,9 +921,9 @@ export function placeNamedBy(where, campaignState) {
 /** What the characters' place can be: as `!at` names one — never a ship. */
 const WHERE_TYPES = new Set(['settlement', 'planet', 'location']);
 
-/** Whether a frame's present entry names a person — the whole name, or (unless `exact`, a person not yet on record) a word of it of three letters or more (nameMatch.js personSaidIn, the one matcher). */
+/** Whether a frame's present entry names a person — their whole name, or (unless `exact`, a person not yet on record) part of it and no one else's ("Tamsin" for Tamsin Okoro, never "Mira Kestrel" for Ilse Kestrel — nameMatch.js personNamedBy, the one matcher for who a frame holds). */
 function nameInEntry(entry, name, exact = false) {
-  return personSaidIn(entry, name, { exact });
+  return personNamedBy(entry, name, { exact });
 }
 
 /**

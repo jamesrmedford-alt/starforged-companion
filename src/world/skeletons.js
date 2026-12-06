@@ -631,11 +631,15 @@ const NAME_FILLER = new Set(["the", "a", "an", "of", "and", "to", "in", "on", "a
  * "Vuldar Archer" in "Archer's count" is not (a part name is not the name).
  */
 export function nameMentioned(name, passage) {
-  const need = words(name).filter(w => !NAME_FILLER.has(w));
+  // A possessive is dropped from both: "Archer's Rest" is found in its own
+  // words (bug audit 15, AD02 — dropped from the passage alone, a name that
+  // has one was never found), and "Vuldar Archer" in "Vuldar Archer's count".
+  const plain = (text) => words(text).map(w => w.replace(/['’]s$/, "")).filter(w => !NAME_FILLER.has(w));
+  const need = plain(name);
   if (!need.length) return false;
-  // Filler is dropped from both: a name with one inside ("Free the Kessan
+  // Filler is dropped from both too: a name with one inside ("Free the Kessan
   // miners") is found in its own words.
-  const have = words(passage).map(w => w.replace(/'s$/, "")).filter(w => !NAME_FILLER.has(w));
+  const have = plain(passage);
   for (let i = 0; i + need.length <= have.length; i += 1) {
     if (need.every((w, j) => have[i + j] === w)) return true;
   }

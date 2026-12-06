@@ -57,6 +57,7 @@ import { pickStarshipIcon } from "../system/ironswornAssets.js";
 import { readCommandVehicleIntegrity, readCommandVehicleAssetTrack, setCommandVehicleIntegrity, unreconciledRecordIntegrity, readCommandVehicleConditions, setCommandVehicleConditions } from "../character/actorBridge.js";
 import { markSeedIntro, writeSeedIntro } from "./seedIntro.js";
 import { isCanonicalGM } from "../multiplayer/gmGate.js";
+import { withTableSafety } from "../context/safety.js";
 
 const MODULE_ID = "starforged-companion";
 const FLAG_KEY  = "ship";
@@ -1261,7 +1262,7 @@ async function generateStarshipIntroProse({ type, firstLook, mission, name, modu
     "anthropic-version": "2023-06-01",
   };
 
-  const data = await apiPost("https://api.anthropic.com/v1/messages", headers, body, { label: "shipIntro" });
+  const data = await apiPost("https://api.anthropic.com/v1/messages", headers, withTableSafety(body), { label: "shipIntro" });
   const text = (data?.content ?? [])
     .filter(b => b.type === "text")
     .map(b => b.text)

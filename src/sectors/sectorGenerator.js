@@ -22,6 +22,7 @@ import { finalizeEntityArtOnly } from "../entities/finalize.js";
 import { buildSettlementsListHtml } from "./sectorOverview.js";
 import { recordThreat }         from "../world/worldJournal.js";
 import { apiPost }             from "../api-proxy.js";
+import { withTableSafety }     from "../context/safety.js";
 import * as SETTLEMENTS        from "../oracles/tables/settlements.js";
 import * as SPACE              from "../oracles/tables/space.js";
 import * as PLANETS            from "../oracles/tables/planets.js";
@@ -1225,7 +1226,7 @@ async function callStubApi(prompt, maxTokens, apiKey) {
     "x-api-key":         apiKey,
     "anthropic-version": "2023-06-01",
   };
-  const data = await apiPost(ANTHROPIC_URL, headers, body, { label: "sectorStub" });
+  const data = await apiPost(ANTHROPIC_URL, headers, withTableSafety(body), { label: "sectorStub" });
   const stopReason = data.stop_reason;
   const text = (data.content ?? [])
     .filter(b => b.type === "text")
