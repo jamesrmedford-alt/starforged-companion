@@ -9,7 +9,7 @@ How to read a section:
 - **Decision rows (the reader's)** — behaviour the reader thought might be meant. The ones the lead judged worth the maintainer's time are D1–D14 in the report; the rest are here only.
 - **Not covered** — what the reader says it did not finish. A reader that reported any is marked as not having finished everything its brief asked.
 
-Totals: 157 reading tasks, 180 candidates, 947 "sound" lines, 316 reader decision rows, 569 "not covered" lines. 168 candidates were checked: 127 confirmed, 22 refuted, 5 already recorded, 13 a decision, 1 not showable offline. The lead dropped 8 of the confirmed rows and merged the rest into the report's findings.
+Totals: 157 reading tasks, 180 candidates, 947 "sound" lines, 316 reader decision rows, 569 "not covered" lines. 176 candidates were checked: 133 confirmed, 23 refuted, 5 already recorded, 13 a decision, 2 not showable offline. The lead dropped 7 of the confirmed rows and merged the rest into the report's findings.
 
 The readers and checkers were Sonnet subagents. Their text is given as written, apart from the lead's IDs.
 
@@ -57,8 +57,8 @@ Not covered:
 ### IDX03 — `src/index.js` 3493–5238
 
 Candidates:
-- **IDX03.1** SCENE-END-NO-SCENE-REPORTS-SAVED (src/index.js:5102) — A GM typing !scene end when no scene is open gets a 'Scene ended' card and a forced rolling-summary refresh, though nothing ended. → AD95
-- **IDX03.2** RENAME-BOND-ITEM-OLD-NAME-LOST (src/index.js:4094) — After an NPC card is renamed in the sidebar, bond Items with no connection id are looked up by the record's name, which may already be the new name, so they are not renamed. → AD104
+- **IDX03.1** SCENE-END-NO-SCENE-REPORTS-SAVED (src/index.js:5102) — A GM typing !scene end when no scene is open gets a 'Scene ended' card and a forced rolling-summary refresh, though nothing ended. → AD99
+- **IDX03.2** RENAME-BOND-ITEM-OLD-NAME-LOST (src/index.js:4094) — After an NPC card is renamed in the sidebar, bond Items with no connection id are looked up by the record's name, which may already be the new name, so they are not renamed. → AD108
 
 Traced and found sound:
 - claimPendingMoveLock and releasePendingMoveLock: the in-flight marker is cleared in a finally, a claim that times out is released when it lands late, and the write runs on the chain over a copy of the store.
@@ -101,8 +101,8 @@ Not covered:
 ### IDX05 — `src/index.js` 6985–8730
 
 Candidates:
-- **IDX05.1** NATIVE-FORGE-FAILURE-SILENT (src/index.js:7834) — A sheet Forge a Bond whose record write fails part-way is only console-warned. No GM failure card is posted and the bonds legacy is never paid. → AD57
-- **IDX05.2** RETRY-LEGACY-NO-CAUSE-ATTRIBUTION (src/index.js:8419) — A Retry of a failed legacy step re-marks the legacy with no cause and no creditedTo. The original path passes the move, the res and the roller, so the retried mark loses its attribution on the session record and the roller's sheet credit. → AD60
+- **IDX05.1** NATIVE-FORGE-FAILURE-SILENT (src/index.js:7834) — A sheet Forge a Bond whose record write fails part-way is only console-warned. No GM failure card is posted and the bonds legacy is never paid. → AD61
+- **IDX05.2** RETRY-LEGACY-NO-CAUSE-ATTRIBUTION (src/index.js:8419) — A Retry of a failed legacy step re-marks the legacy with no cause and no creditedTo. The original path passes the move, the res and the roller, so the retried mark loses its attribution on the session record and the roller's sheet credit. → AD64
 
 Traced and found sound:
 - payFulfilledVowNative claims the vow synchronously in _nativePayoffsInFlight and releases it in a finally. It sets the durable fulfilPaid flag before paying, and unclaimed work goes to the GM Retry card.
@@ -124,7 +124,7 @@ Not covered:
 ### IDX06 — `src/index.js` 8731–10476
 
 Candidates:
-- **IDX06.1** SHIPMAP-REBUILD-DELETES-BEFORE-GENERATE (src/index.js:10201) — `!shipmap rebuild` deletes the existing deck-plan Scene before the replacement is generated, so a failed generation leaves the ship with no deck plan. → AD71
+- **IDX06.1** SHIPMAP-REBUILD-DELETES-BEFORE-GENERATE (src/index.js:10201) — `!shipmap rebuild` deletes the existing deck-plan Scene before the replacement is generated, so a failed generation leaves the ship with no deck plan. → AD75
 
 Traced and found sound:
 - wireFightVowButtons: closed vows disable both buttons, resolvedActions disables the relay buttons, and an undelivered click re-arms via restore.
@@ -178,9 +178,9 @@ Not covered:
 ### NAR02 — `src/narration/narrator.js` 1596–3190
 
 Candidates:
-- **NAR02.1** NO-KEY-EXIT-FILES-NO-PLAN-REQUESTS (src/narration/narrator.js:1684) — With no Claude key, narrateResolution and narrateRound post a fallback card and file none of the hidden plans the move owes. The X-Card exit does file them. → AD35
+- **NAR02.1** NO-KEY-EXIT-FILES-NO-PLAN-REQUESTS (src/narration/narrator.js:1684) — With no Claude key, narrateResolution and narrateRound post a fallback card and file none of the hidden plans the move owes. The X-Card exit does file them. → AD38
 - **NAR02.2** RELEVANCE-FAIL-DEFAULT-EMBELLISHMENT (src/narration/narrator.js:1716) — When resolveRelevance throws, the class falls back to embellishment for every move. A Make a Connection hit then creates no connection, though the card says one was made. → refuted by its checker — The failure state cannot be produced by the real producers. resolveRelevance's only read is collectAllEntities (src/context/relevanceResolver.js:382). That function wraps every journal getter call in try/catch and continues (lines 398-403), so a journal read error never throws. The rest of the function copes with bad input. fullNameKey filters entities with a bad name before indexing. indexNames filters dismissedEnti
-- **NAR02.3** SIDECAR-APPLIED-CARD-POST-FAILS (src/narration/narrator.js:1873) — applyNarratorSidecar writes the ledgers, truths and plans under narrationId before the narration card is posted. If ChatMessage.create throws, a fallback card carrying no narrationId is posted and the facts stay filed. → AD56
+- **NAR02.3** SIDECAR-APPLIED-CARD-POST-FAILS (src/narration/narrator.js:1873) — applyNarratorSidecar writes the ledgers, truths and plans under narrationId before the narration card is posted. If ChatMessage.create throws, a fallback card carrying no narrationId is posted and the facts stay filed. → AD60
 
 Traced and found sound:
 - narrateResolution X-Card gates: paused exit, interrupted after the reply, and interrupted after the naming re-ask all file the plan requests and post the paused card.
@@ -223,7 +223,7 @@ Not covered:
 ### NAR04 — `src/narration/narrator.js` 4786–6380
 
 Candidates:
-- **NAR04.1** ORACLE-FOLLOWUP-CARD-POST-FAIL-AFTER-SIDECAR (src/narration/narrator.js:4912-4920) — If posting the oracle narration card throws, the sidecar is already applied (a complication's plan step is advanced) but no card exists and the player is told nothing. → AD56
+- **NAR04.1** ORACLE-FOLLOWUP-CARD-POST-FAIL-AFTER-SIDECAR (src/narration/narrator.js:4912-4920) — If posting the oracle narration card throws, the sidecar is already applied (a complication's plan step is advanced) but no card exists and the player is told nothing. → AD60
 
 Traced and found sound:
 - narrateClockAdvancement: the finally re-arms the plan clock on every exit except narrated=true. X-Card, rewound trigger, empty reply, retry failure and throw all reach it.
@@ -246,7 +246,7 @@ Not covered:
 ### NAR05 — `src/narration/narrator.js` 6381–7975
 
 Candidates:
-- **NAR05.1** RELAYED-PLAN-REQUESTS-DROPPED-ON-SCENE-TURN (src/narration/narrator.js:7982) — A relayed narration's plan requests (their oracle rolls) are thrown away when the scene turned or the X-Card fired between the player's call and the GM receiving it, although the local path files them whatever happens to the fact block. → AD37
+- **NAR05.1** RELAYED-PLAN-REQUESTS-DROPPED-ON-SCENE-TURN (src/narration/narrator.js:7982) — A relayed narration's plan requests (their oracle rolls) are thrown away when the scene turned or the X-Card fired between the player's call and the GM receiving it, although the local path files them whatever happens to the fact block. → AD40
 
 Traced and found sound:
 - applyNarratorSidecar fact-continuity-off path: owed plan requests and forced reveals are still filed (applyOwedPlanSideData), and the prose is returned.
@@ -322,8 +322,8 @@ Not covered:
 ### NARP03 — `src/narration/narratorPrompt.js` 3147–4718
 
 Candidates:
-- **NARP03.1** DECIDE-NOW-IDS-VS-BLOCK-VOW-ENDING-MISMATCH (src/narration/narratorPrompt.js:4135) — The ids list for the last-paragraph reminder and the DECIDE NOW block use different tests for a plan whose vow this beat ends. → AD28
-- **NARP03.2** VOW-ENDING-PLAN-TRIMMED-BY-BUDGET (src/narration/narratorPrompt.js:3446) — A decided vow plan that the beat ends can be cut by the UNREVEALED token budget, yet THIS BEAT ENDS A VOW still points at its Truth line. → AD29
+- **NARP03.1** DECIDE-NOW-IDS-VS-BLOCK-VOW-ENDING-MISMATCH (src/narration/narratorPrompt.js:4135) — The ids list for the last-paragraph reminder and the DECIDE NOW block use different tests for a plan whose vow this beat ends. → AD29
+- **NARP03.2** VOW-ENDING-PLAN-TRIMMED-BY-BUDGET (src/narration/narratorPrompt.js:3446) — A decided vow plan that the beat ends can be cut by the UNREVEALED token budget, yet THIS BEAT ENDS A VOW still points at its Truth line. → AD30
 
 Traced and found sound:
 - planSubjectName/planNamedNow/skeletonHeading: the rename is applied before heading construction in formatUnrevealedBlock and formatSnapshotPlan, with a fallback to the stored name when the id lookup fails
@@ -446,7 +446,7 @@ Not covered:
 ### PIPE04 — `src/moves/resultUpgrade.js` 1–1051
 
 Candidates:
-- **PIPE04.1** UPGRADE-STEP-RECORD-DROPS-VIGNETTE-ID (src/moves/resultUpgrade.js:552) — The GMs' Retry of a refused tension-clock rewind loses the trigger vignette id, so a hidden plan's clock is not put back and its vignette is not struck by id. → AD62
+- **PIPE04.1** UPGRADE-STEP-RECORD-DROPS-VIGNETTE-ID (src/moves/resultUpgrade.js:552) — The GMs' Retry of a refused tension-clock rewind loses the trigger vignette id, so a hidden plan's clock is not put back and its vignette is not struck by id. → AD66
 - **PIPE04.2** BURN-REVERT-SKIPS-ALLY-MOMENTUM-REFUND (src/moves/resultUpgrade.js:816) — A burn skips the refund of every PC's momentum loss on the price receipt, although only the burner's momentum is reset. → refuted by its checker — No real producer puts a momentum receipt on a PC other than the roller. ptpMeterReceipts (src/index.js:9218-9246) emits a momentum receipt only for `landed.move` lose_momentum, or for a harm, stress, companion or vehicle overflow. Each carries `actorId: landed.actorId`, which dispatchPayThePriceSufferRoute sets to the PC whose move missed (src/index.js:9543-9546). That PC is the burner, and the burn resets that PC's 
 
 Traced and found sound:
@@ -544,7 +544,7 @@ Not covered:
 ### READ03 — `src/moves/interpreter.js`, `src/moves/reader.js`, `src/moves/readerSituation.js`, `src/moves/readerCatalogue.js`, `src/moves/situation.js`
 
 Candidates:
-- **READ03.1** ROLL-NULL-REPLY-FALLBACK-FACE-DANGER (src/moves/interpreter.js:140) — A roll the player asked for, answered by the model with move null, becomes a low-confidence Face Danger +wits labelled 'API response could not be parsed'. → AD32
+- **READ03.1** ROLL-NULL-REPLY-FALLBACK-FACE-DANGER (src/moves/interpreter.js:140) — A roll the player asked for, answered by the model with move null, becomes a low-confidence Face Danger +wits labelled 'API response could not be parsed'. → AD33
 - **READ03.2** EXPECTED-SLUG-UNKNOWN-SILENTLY-OPEN (src/moves/interpreter.js:132) — A card-chosen move whose slug is not in MOVES is silently read in open mode, so the model picks any move or none. → refuted by its checker — The only production caller of interpretMove with expectedMoveSlug is readStat at src/moves/movePipeline.js:450. It is reached only via enrichForcedMoveStat (src/moves/statEnrichment.js:558-559) and readForcedTravelDestination (src/moves/travel.js:133). enrichForcedMoveStat returns early before calling interpret unless MOVES[moveId].stat is non-empty, so a slug MOVES does not know never reaches interpretMove. travelDe
 
 Traced and found sound:
@@ -632,7 +632,7 @@ Not covered:
 
 Candidates:
 - **CONT01.1** OWNSHOT-READS-ANOTHERS-SHOT (src/moves/contracts/obligations.js:925) — ownShotIn takes a foe's shot or blow written after the player's "I" for the player's own, so the narration is told to fire the player's guns. → AD03
-- **CONT01.2** STATE-NAMEDIN-GENERIC-WORD (src/moves/contracts/obligations.js:882) — namedIn treats any 3-or-more-letter word of a connection's name as naming it, so a connection called "The Broker" or "Old Vey" counts as touched by any line containing "the" or "old". → AD16
+- **CONT01.2** STATE-NAMEDIN-GENERIC-WORD (src/moves/contracts/obligations.js:882) — namedIn treats any 3-or-more-letter word of a connection's name as naming it, so a connection called "The Broker" or "Old Vey" counts as touched by any line containing "the" or "old". → AD17
 
 Traced and found sound:
 - resultObligations -> mendResultLines: R1 and R2 mends swap the stakes line and insert [spend] after it; SPEND_EFFECTS lookup is null-safe.
@@ -653,7 +653,7 @@ Not covered:
 ### CONT02 — `src/moves/contracts/checks.js`
 
 Candidates:
-- **CONT02.1** UNSAID-QUOTE-SPLIT-BEFORE-BLANK (src/moves/contracts/checks.js:542) — [unsaid] splits the prose into sentences before blanking quoted speech, so a quote of two or more sentences by another character is not blanked and an NPC's "you tell/say ..." is read as the PC speaking, re-asking a clean narration. → AD27
+- **CONT02.1** UNSAID-QUOTE-SPLIT-BEFORE-BLANK (src/moves/contracts/checks.js:542) — [unsaid] splits the prose into sentences before blanking quoted speech, so a quote of two or more sentences by another character is not blanked and an NPC's "you tell/say ..." is read as the PC speaking, re-asking a clean narration. → AD28
 
 Traced and found sound:
 - certainViolations/CERTAIN_CHECKS: the 11 obligations.js rows with check "certain" (quote, match, sheet, apparatus, unsaid, arrival, here, answered, person, cutaway, material) each have an entry in CERTAIN_CHECKS, and no entry lacks a row.
@@ -678,7 +678,7 @@ Not covered:
 ### CONT03 — `src/moves/contracts/predicates.js`, `src/moves/contracts/table.js`, `src/moves/contracts/pressGate.js`, `src/moves/contracts/blockCheck.js`, `src/moves/contracts/gate.js`, `src/moves/contracts/available.js`
 
 Candidates:
-- **CONT03.1** NOT-AT-A-PC-FIRSTNAME-NPC (src/moves/contracts/predicates.js:451) — A Compel or Make a Connection aimed at an NPC who shares a first or last name with a fellow PC is refused as 'spoken to a fellow player character' (hard, no override). → AD17
+- **CONT03.1** NOT-AT-A-PC-FIRSTNAME-NPC (src/moves/contracts/predicates.js:451) — A Compel or Make a Connection aimed at an NPC who shares a first or last name with a fellow PC is refused as 'spoken to a fellow player character' (hard, no override). → AD18
 
 Traced and found sound:
 - gate.js checkMove: the reroute pair (strike to clash, gain_ground to react_under_fire) is re-checked once against the twin's own contract, and the one-step limit holds. Soft preconditions are skipped while a fight is open, the reader-settled skip honours readAsNoMove, and a test that throws holds.
@@ -721,8 +721,8 @@ Not covered:
 ### CONT05 — `src/moves/sojournNeed.js`, `src/moves/repair.js`
 
 Candidates:
-- **CONT05.1** REPAIR-ZERO-SPEND-BURNS-POINTS (src/moves/repair.js:338) — Pressing Apply on a Repair card's dialog with nothing allocated (or with the vehicle spends that cannot land) stamps the card repairSpent, so the roll's points are gone and the button disappears. → AD14
-- **CONT05.2** REPAIR-DOUBLE-APPLY-NO-SPENT-CHECK (src/moves/repair.js:289) — The GM-side handler never checks whether the source card is already repairSpent, so one roll's points can be applied twice (integrity and supply paid twice). → AD47
+- **CONT05.1** REPAIR-ZERO-SPEND-BURNS-POINTS (src/moves/repair.js:338) — Pressing Apply on a Repair card's dialog with nothing allocated (or with the vehicle spends that cannot land) stamps the card repairSpent, so the roll's points are gone and the button disappears. → AD15
+- **CONT05.2** REPAIR-DOUBLE-APPLY-NO-SPENT-CHECK (src/moves/repair.js:289) — The GM-side handler never checks whether the source card is already repairSpent, so one roll's points can be applied twice (integrity and supply paid twice). → AD51
 - **CONT05.3** REPAIR-OUTCOME-SITUATION-CLIENT-ASSERTED (src/moves/repair.js:253) — A relayed repair.apply takes situation and outcome from the payload, so a card for a weak hit can be spent as a strong facility repair, and a miss earns no card but !repair can still award points. → dropped by the lead — decision row - the dialog offers the Outcome select by design; whether the GM side should cross-check it against the card is the maintainer's call
 
 Traced and found sound:
@@ -745,7 +745,7 @@ Not covered:
 ### SUFF01 — `src/moves/sufferCard.js`, `src/clocks/payThePriceClocks.js`
 
 Candidates:
-- **SUFF01.1** SUFFER-MULTIANY-REOPEN-KEEPS-PICK (src/moves/sufferCard.js:869) — When a pick of a multi-pick "any" card (two suffer moves) is handed back (no follow-up card could be posted), the pick still counts as made, so the player pays one suffer move fewer than the rules owe. → AD52
+- **SUFF01.1** SUFFER-MULTIANY-REOPEN-KEEPS-PICK (src/moves/sufferCard.js:869) — When a pick of a multi-pick "any" card (two suffer moves) is handed back (no follow-up card could be posted), the pick still counts as made, so the player pays one suffer move fewer than the rules owe. → AD56
 
 Traced and found sound:
 - applySufferPickFromRelay: checks run in order: card exists, resolved or in-flight guard, upgrade supersede, card actor by id, offered pick, requesterOwnsActor, then a try/finally that releases _picksInFlight.
@@ -823,7 +823,7 @@ Not covered:
 ### SUFF05 — `src/moves/cardActions.js` 1190–2378
 
 Candidates:
-- **SUFF05.1** BATTLE-FIGHT-OVER-ON-LOOKUP-ERROR (src/moves/cardActions.js:1644) — A failed track listing is read as "the fight is over", so the Battle button is closed for good without rolling. → AD53
+- **SUFF05.1** BATTLE-FIGHT-OVER-ON-LOOKUP-ERROR (src/moves/cardActions.js:1644) — A failed track listing is read as "the fight is over", so the Battle button is closed for good without rolling. → AD57
 
 Traced and found sound:
 - applyCombatThresholdChoice: the claim and in-flight guard are released in a finally, the claim is cleared when the way-out card post or the track creation fails, and frayTrackId is stamped after creation.
@@ -848,8 +848,8 @@ Not covered:
 ### MOVX01 — `src/moves/combatTracker.js`, `src/moves/combat.js`, `src/moves/combatThreshold.js`, `src/moves/battleStations.js`, `src/moves/sceneChallenge.js`, `src/moves/sceneChallengeOffer.js`, `src/moves/expedition.js`, `src/moves/travel.js`
 
 Candidates:
-- **MOVX01.1** COMBAT-DOC-ORPHANED-BY-PANEL-END (src/ui/progressTracks.js:1599 (with src/moves/combatTracker.js:140)) — Completing or removing a fight's track from the Progress Tracks panel leaves its Foundry Combat document open, with badges, bound to a closed or deleted track. → AD13
-- **MOVX01.2** THRESHOLD-STASH-IGNORES-TAKEN (src/moves/combatThreshold.js:95) — stashPositionOnThresholdCard writes a position onto a threshold card that has already been taken and reports it as applied. → AD50
+- **MOVX01.1** COMBAT-DOC-ORPHANED-BY-PANEL-END (src/ui/progressTracks.js:1599 (with src/moves/combatTracker.js:140)) — Completing or removing a fight's track from the Progress Tracks panel leaves its Foundry Combat document open, with badges, bound to a closed or deleted track. → AD14
+- **MOVX01.2** THRESHOLD-STASH-IGNORES-TAKEN (src/moves/combatThreshold.js:95) — stashPositionOnThresholdCard writes a position onto a threshold card that has already been taken and reports it as applied. → AD54
 
 Traced and found sound:
 - selectCombatTrack / selectExpeditionTrack / selectSceneChallengeTrack: id lookup returns the open track or null, never a same-named sibling; the sole-fallback rungs are gated by soleFallback.
@@ -900,8 +900,8 @@ Not covered:
 ### MOVX03 — `src/moves/shipMapScene.js`, `src/moves/shipMapVision.js`, `src/moves/shipMapArt.js`
 
 Candidates:
-- **MOVX03.1** SHIPMAP-DUPLICATE-SCENE-RACE (src/moves/shipMapScene.js:484) — The deck-plan idempotency check runs before the slow art and vision awaits, so two overlapping runs each create a Scene for the same ship. → AD83
-- **MOVX03.2** SHIPMAP-REBUILD-DELETE-FIRST (src/index.js:10201) — `!shipmap rebuild` deletes the existing deck plan before the new one exists. If the new one fails, the ship has no deck plan. If the delete fails, a duplicate is created. → AD71
+- **MOVX03.1** SHIPMAP-DUPLICATE-SCENE-RACE (src/moves/shipMapScene.js:484) — The deck-plan idempotency check runs before the slow art and vision awaits, so two overlapping runs each create a Scene for the same ship. → AD87
+- **MOVX03.2** SHIPMAP-REBUILD-DELETE-FIRST (src/index.js:10201) — `!shipmap rebuild` deletes the existing deck plan before the new one exists. If the new one fails, the ship has no deck plan. If the delete fails, a duplicate is created. → AD75
 
 Traced and found sound:
 - Vision coordinate validation: required stations must all be present and finite, within 0-1, and spread; optional ids fall back per feature in buildDeckFeatureNoteData.
@@ -923,7 +923,7 @@ Not covered:
 ### MOVX04 — `src/clocks/clocks.js`, `src/clocks/planClockPacing.js`
 
 Candidates:
-- **MOVX04.1** CLOCK-RETRY-ADVANCE-IGNORES-RETIRED (src/clocks/clocks.js:842) — The GM's Retry of a refused Begin a Session clock advance can fill a clock that has been retired since, and fire its trigger vignette. → AD51
+- **MOVX04.1** CLOCK-RETRY-ADVANCE-IGNORES-RETIRED (src/clocks/clocks.js:842) — The GM's Retry of a refused Begin a Session clock advance can fill a clock that has been retired since, and fire its trigger vignette. → AD55
 
 Traced and found sound:
 - Pay the Price tension advance (advanceTensionClocksForPayThePrice) skips retired, full and skipIds clocks inside the queue, on a deepClone copy.
@@ -945,8 +945,8 @@ Not covered:
 ### EXTR01 — `src/entities/entityExtractor.js` 1–1523
 
 Candidates:
-- **EXTR01.1** RENAME-PLACEHOLDER-STALE-LIST (src/entities/entityExtractor.js:1326) — A placeholder NPC the GM confirmed while a move was resolving is shown to the detector as a placeholder, but the rename that names it is then dropped. The real name is drafted as a second NPC beside it. → AD76
-- **EXTR01.2** DISMISSED-STALE-COPY-IN-PARSE (src/entities/entityExtractor.js:726) — The detection parse and the prompt read dismissed names from the move's stale campaignState copy. A name the GM dismissed while the move ran is drafted again on a new card. → AD77
+- **EXTR01.1** RENAME-PLACEHOLDER-STALE-LIST (src/entities/entityExtractor.js:1326) — A placeholder NPC the GM confirmed while a move was resolving is shown to the detector as a placeholder, but the rename that names it is then dropped. The real name is drafted as a second NPC beside it. → AD80
+- **EXTR01.2** DISMISSED-STALE-COPY-IN-PARSE (src/entities/entityExtractor.js:726) — The detection parse and the prompt read dismissed names from the move's stale campaignState copy. A name the GM dismissed while the move ran is drafted again on a new card. → AD81
 
 Traced and found sound:
 - runCombinedDetectionPass: retry loop, empty-detection fallback, and a GM toast on both a thrown API error and an unparseable reply.
@@ -968,7 +968,7 @@ Not covered:
 ### EXTR02 — `src/entities/entityExtractor.js` 1524–3046
 
 Candidates:
-- **EXTR02.1** TIER-WRITE-STALE-ARRAY (src/entities/entityExtractor.js:2544-2552 (persistGenerativeTier) and 2589-2601 (appendMigratedTruthToTier)) — Two tier writers read the whole flag object, await the write, and replace the generativeTier array wholesale, so a concurrent writer's detail is lost. → AD75
+- **EXTR02.1** TIER-WRITE-STALE-ARRAY (src/entities/entityExtractor.js:2544-2552 (persistGenerativeTier) and 2589-2601 (appendMigratedTruthToTier)) — Two tier writers read the whole flag object, await the write, and replace the generativeTier array wholesale, so a concurrent writer's detail is lost. → AD79
 
 Traced and found sound:
 - Draft Confirm/Dismiss/newPerson presses go through relayCardAction to the canonical GM; relayedDraftPress checks requesterIsGM and that the card and row exist.
@@ -985,7 +985,7 @@ Not covered:
 ### EXTR03 — `src/entities/entityExtractor.js` 3047–4567
 
 Candidates:
-- **EXTR03.1** CONFIRM-DRAFT-UNGUARDED-CONCURRENT (src/entities/entityExtractor.js:3582-3583) — A Make a Connection hit confirming a pending row and a GM's Confirm of the same row can both create the NPC, giving two Actors. → AD78
+- **EXTR03.1** CONFIRM-DRAFT-UNGUARDED-CONCURRENT (src/entities/entityExtractor.js:3582-3583) — A Make a Connection hit confirming a pending row and a GM's Confirm of the same row can both create the NPC, giving two Actors. → AD82
 
 Traced and found sound:
 - handleDraftDismiss writes dismissedEntities through serialiseCampaignStateWrite on the latest store and then marks the row, so it does not clobber concurrent campaignState writes.
@@ -1008,7 +1008,7 @@ Not covered:
 ### EXTR04 — `src/entities/nameMatch.js`, `src/entities/pendingDrafts.js`, `src/entities/finalize.js`
 
 Candidates:
-- **EXTR04.1** PERSON-SAID-IN-NAME-NOT-NORMALISED (src/entities/nameMatch.js:349-352) — A person whose name carries punctuation (Dr. Chen, St. Elmo, a possessive) is never found in narration by their whole name, so a pending draft with such a name loses its whereabouts and sightings. → AD15
+- **EXTR04.1** PERSON-SAID-IN-NAME-NOT-NORMALISED (src/entities/nameMatch.js:349-352) — A person whose name carries punctuation (Dr. Chen, St. Elmo, a possessive) is never found in narration by their whole name, so a pending draft with such a name loses its whereabouts and sightings. → AD16
 - **EXTR04.2** PERSON-SAID-IN-FILLER-PART-WORD (src/entities/nameMatch.js:352) — The non-exact name-part rule accepts any name word of 3+ letters, including 'the', 'and' and titles, so a recorded person is 'said' in almost any narration. → AD01
 - **EXTR04.3** FINALIZE-NO-CANONICAL-GATE-DOUBLE-RUN (src/entities/finalize.js:218-253) — The finalize idempotence check is read before an await, and the callers use plain isGM and a per-client guard, so two GMs (or a Begin run plus a panel click) each run the flavour call and the portrait. → dropped by the lead — two GMs pressing the same Finalise button at the same moment; a button press is not a pipeline emitter
 
@@ -1033,7 +1033,7 @@ Not covered:
 ### ENTS01 — `src/entities/connection.js`
 
 Candidates:
-- **ENTS01.1** CONNECTION-UPDATE-STALE-WHOLE-RECORD (src/entities/connection.js:203) — updateConnection writes the whole connection record back from a snapshot read before an async write, so two overlapping updates to different fields (ticks vs lock vs history) can revert each other. → AD73
+- **ENTS01.1** CONNECTION-UPDATE-STALE-WHOLE-RECORD (src/entities/connection.js:203) — updateConnection writes the whole connection record back from a snapshot read before an async write, so two overlapping updates to different fields (ticks vs lock vs history) can revert each other. → AD77
 - **ENTS01.2** CONNECTION-ADOPT-DROPS-NEW-DATA (src/entities/connection.js:74) — createConnection returns an earlier unlisted same-named card as it was and ignores the fields the caller passed, such as rank, role, description and the vow target data. → a decision, not a defect by its checker — Adopting an unlisted same-name/same-sector card instead of making a second one is deliberate (decisions.md:5003 Y34, registry.js:436-471, pinned by tests/unit/refusedRegistrationOrphan.test.js). The real retry path (a refused draft Confirm, then Confirm again) re-sends the same draft data, so the dropped fields are not visible there. Whether adoption should also merge the caller's new fields is not recorded anywhere,
 
 Traced and found sound:
@@ -1057,7 +1057,7 @@ Not covered:
 ### ENTS02 — `src/entities/ship.js`
 
 Candidates:
-- **ENTS02.1** UPDATESHIP-STALE-WHOLE-RECORD-WRITE (src/entities/ship.js:413) — updateShip reads the whole ship record, awaits item and actor writes, then writes the whole record back. A position or integrity write that lands in between is reverted. → AD74
+- **ENTS02.1** UPDATESHIP-STALE-WHOLE-RECORD-WRITE (src/entities/ship.js:413) — updateShip reads the whole ship record, awaits item and actor writes, then writes the whole record back. A position or integrity write that lands in between is reverted. → AD78
 
 Traced and found sound:
 - createShip and registerEntityId: the id is pushed to campaignState.shipIds only after the store accepted it, and adoptUnlistedEntityActor prevents a duplicate on a retry.
@@ -1079,9 +1079,9 @@ Not covered:
 ### ENTS03 — `src/entities/migrator.js`, `src/entities/registry.js`
 
 Candidates:
-- **ENTS03.1** FLATTEN-STEP2-FOLDER-DOC-COMPARE (src/entities/migrator.js:508) — Legacy Settlements/Planets/Locations folders are never removed on a real v13 world, so the cleanup step is dead and reports 0. → AD108
+- **ENTS03.1** FLATTEN-STEP2-FOLDER-DOC-COMPARE (src/entities/migrator.js:508) — Legacy Settlements/Planets/Locations folders are never removed on a real v13 world, so the cleanup step is dead and reports 0. → AD112
 - **ENTS03.2** MIGRATE-STALE-WHOLE-CAMPAIGNSTATE-WRITE (src/entities/migrator.js:161) — `!migrate-entities` writes back the whole campaignState snapshot it took before many awaits, reverting changes made meanwhile, except the three pendingMove fields. → already recorded by its checker — docs/known-issues.md ~2784-2792 lists MIGRATE-STALE-WRITE as open: "`!migrate-entities` (`migrator.js` writes its whole state after awaits)... Since the eleventh audit's open items the migrator's writes are on the campaignState write chain (CAMPSTATE-CHAIN-REST) but still write its whole snapshot". docs/decisions.md:4328 says "The load-time entity migration still writes a snapshot held across its awaits (known-issues
-- **ENTS03.3** FACTION-RENAME-MIRROR-NEVER-RETRIED (src/entities/migrator.js:807) — The faction record is renamed before the World Journal page, and the page's rename result is ignored, so a failed mirror rename is never retried. → AD70
+- **ENTS03.3** FACTION-RENAME-MIRROR-NEVER-RETRIED (src/entities/migrator.js:807) — The faction record is renamed before the World Journal page, and the page's rename result is ignored, so a failed mirror rename is never retried. → AD74
 
 Traced and found sound:
 - registerEntityId / registerEntityIdInStore: the id is unioned onto the latest store at its turn on the write chain, and the caller's copy is pushed only after the world took it
@@ -1105,7 +1105,7 @@ Not covered:
 ### ENTS04 — `src/entities/shipEnvision.js`, `src/entities/faction.js`, `src/entities/settlement.js`, `src/entities/planet.js`
 
 Candidates:
-- **ENTS04.1** SHIP-HISTORY-TRAILING-NUMBER-NAME (src/entities/shipEnvision.js:525-531) — `!ship history <ship name ending in a number>` reads the number as the beat count and then fails to find the ship. → AD20
+- **ENTS04.1** SHIP-HISTORY-TRAILING-NUMBER-NAME (src/entities/shipEnvision.js:525-531) — `!ship history <ship name ending in a number>` reads the number as the beat count and then fails to find the ship. → AD21
 
 Traced and found sound:
 - createSettlement and createPlanet: adopt-or-create, then register the id first, and push to the caller's copy only when registration succeeded.
@@ -1166,7 +1166,7 @@ Not covered:
 ### FCA02 — `src/factContinuity/sceneLifecycle.js`
 
 Candidates:
-- **FCA02.1** END-SCENE-LATE-FACTS-WINDOW (src/factContinuity/sceneLifecycle.js:454-465) — A narration's truths persisted after endScene's last late-fact re-read but before its final write are cleared unmigrated, which the W24 fix was meant to stop. → AD79
+- **FCA02.1** END-SCENE-LATE-FACTS-WINDOW (src/factContinuity/sceneLifecycle.js:454-465) — A narration's truths persisted after endScene's last late-fact re-read but before its final write are cleared unmigrated, which the W24 fix was meant to stop. → AD83
 - **FCA02.2** ENTITY-TRUTH-DROPPED-WHEN-TIER-WRITE-FAILS (src/factContinuity/sceneLifecycle.js:554-560) — A binding entity-kind scene truth whose entity cannot be resolved at scene end is skipped, not archived to Lore, and is lost with the scene. → a decision, not a defect by its checker — The source reads as the candidate says, but dropping a deleted or unresolvable entity's fact looks like a reasonable choice and nothing records it either way. tests/unit/sceneLifecycle.test.js:235-253 ('still discards ledgers when the migration helpers reject') makes appendMigratedTruthToTier return false for an entity truth and asserts summary.skipped is 2 and the ledgers are cleared. That pins the skip-and-discard 
 - **FCA02.3** TURN-UNSTAMPED-TRUTH-FILED-ON-NEW-PLACE (src/factContinuity/sceneLifecycle.js:885-892) — On a place-change scene turn, an unstamped scene truth is filed on the place the characters arrived at, not the one it was told at. → a decision, not a defect by its checker — decisions.md:7254-7256 deliberately records "An unstamped truth falls back to the end-of-scene place", and tests/unit/scenePlacePerTruth.test.js ("an older truth with no stamp falls back to the place the scene ended at") pins it. No turn-specific rule is recorded. A turn that follows a place change is the one case where "ended at" could mean either place. The trigger is also narrow: it needs an unstamped truth AND an
 
@@ -1208,7 +1208,7 @@ Not covered:
 ### FCB01 — `src/factContinuity/consistencyCheck.js`, `src/factContinuity/nameChanges.js`
 
 Candidates:
-- **FCB01.1** AUDIT-TRUNC-NO-SALVAGE (src/factContinuity/consistencyCheck.js:390) — A max_tokens-truncated audit reply loses every catch, though the code comment says the parse salvages what it can. → AD31
+- **FCB01.1** AUDIT-TRUNC-NO-SALVAGE (src/factContinuity/consistencyCheck.js:390) — A max_tokens-truncated audit reply loses every catch, though the code comment says the parse salvages what it can. → AD32
 
 Traced and found sound:
 - runConsistencyCheck is gated to the GM whose client narrated (narrator.js:4751 and :7835). The per-scene dedup key is claimed before the await and released on failure. The X-Card is re-checked before each card and after the card posts.
@@ -1231,7 +1231,7 @@ Not covered:
 
 Candidates:
 - **FCB02.1** WHEREABOUTS-SHARED-NAME-WORD (src/factContinuity/whereabouts.js:118) — Two recorded people who share a name word (a title like Captain, a first or last name) are taken for each other in the whereabouts reads, so one is placed or kept away because of the other. → AD01
-- **FCB02.2** XCARD-RENAME-CHAIN-REVERT (src/factContinuity/retractions.js:390) — The X-Card puts a renamed placeholder back only one step, and only on the connection record. → AD24
+- **FCB02.2** XCARD-RENAME-CHAIN-REVERT (src/factContinuity/retractions.js:390) — The X-Card puts a renamed placeholder back only one step, and only on the connection record. → AD25
 
 Traced and found sound:
 - propagateRetraction: tier details are dropped by same-session overlap only; pinned and promoted details are kept; lore is matched by subject and fact.
@@ -1249,8 +1249,8 @@ Not covered:
 ### FCB03 — `src/factContinuity/shipPosition.js`, `src/factContinuity/pronouns.js`, `src/factContinuity/correctionDialog.js`, `src/factContinuity/placeClaims.js`, `src/factContinuity/sheetClaims.js`
 
 Candidates:
-- **FCB03.1** METER-CLAIM-YOU-WORD-DROPS-NPC-FACT (src/factContinuity/sheetClaims.js:44-47) — A truth or state change that only mentions an unrelated meter word, a change word and 'you/your' is discarded as if it were the player's meter, so a world fact never reaches the ledger. → AD30
-- **FCB03.2** STRIKE-PROPAGATE-BEFORE-PERSIST (src/factContinuity/correctionDialog.js:264-265) — The dialog Strike takes back the tier details and session Lore before the strike is persisted. If the persist is then refused, the truth stays in the ledger while its copies are gone. → AD80
+- **FCB03.1** METER-CLAIM-YOU-WORD-DROPS-NPC-FACT (src/factContinuity/sheetClaims.js:44-47) — A truth or state change that only mentions an unrelated meter word, a change word and 'you/your' is discarded as if it were the player's meter, so a world fact never reaches the ledger. → AD31
+- **FCB03.2** STRIKE-PROPAGATE-BEFORE-PERSIST (src/factContinuity/correctionDialog.js:264-265) — The dialog Strike takes back the tier details and session Lore before the strike is persisted. If the persist is then refused, the truth stays in the ledger while its copies are gone. → AD84
 
 Traced and found sound:
 - inferShipPosition seed resolution: whole name, then possessive-stripped name, then word scan that reads past non-place hits and stops at destination words (whereSheIsOf), is consistent with its callers
@@ -1291,8 +1291,8 @@ Not covered:
 ### SKEL01 — `src/world/secrets.js`
 
 Candidates:
-- **SKEL01.1** TABLE-VIEW-STALE-ON-JOURNAL-DELETE (src/world/secrets.js:380) — Deleting the whole Secrets journal never refreshes the table's view, so players keep seeing open questions and demands from plans that no longer exist. → AD38
-- **SKEL01.2** REVEAL-NOW-CARD-BEFORE-MARK (src/world/secrets.js:1998) — The GM's Reveal now posts the truth card and files confirmed lore before it marks the plan revealed, so a failed or refused mark leaves the truth public while the plan stays unrevealed. → AD39
+- **SKEL01.1** TABLE-VIEW-STALE-ON-JOURNAL-DELETE (src/world/secrets.js:380) — Deleting the whole Secrets journal never refreshes the table's view, so players keep seeing open questions and demands from plans that no longer exist. → AD41
+- **SKEL01.2** REVEAL-NOW-CARD-BEFORE-MARK (src/world/secrets.js:1998) — The GM's Reveal now posts the truth card and files confirmed lore before it marks the plan revealed, so a failed or refused mark leaves the truth public while the plan stays unrevealed. → AD42
 
 Traced and found sound:
 - Plan reads on a player client: secretPages returns [] unless game.user.isGM, and plansInPlayFor strips undo marks and rolls from the relay payload.
@@ -1314,7 +1314,7 @@ Not covered:
 Candidates:
 - **SKEL02.1** NAMEMENTIONED-POSSESSIVE-NAME-NEVER-MATCHES (src/world/skeletons.js:634-638) — A plan subject, alias or person whose own name contains a possessive ("Mira's Debt", "Archer's Rest") is never found by nameMentioned, even in its own exact words, so the plan is not shown to the narrator and the name is not read as met. → AD02
 - **SKEL02.2** WHO-VOW-RELATIVE-PRONOUN-FALSE-POSITIVE (src/world/tellingWords.js:43) — vowAsksWho treats any vow containing the word "who", "whom" or "whose" as a who-vow, including ordinary relative clauses, so the vow gets the who-vow plan flow. → AD05
-- **SKEL02.3** SAMEQUESTION-SUBSTRING-MERGES-DISTINCT-MYSTERIES (src/world/skeletons.js:1153) — sameQuestion treats one question as the same as another when its words are a character substring of the other's, so a short question can swallow a different, longer one. → AD18
+- **SKEL02.3** SAMEQUESTION-SUBSTRING-MERGES-DISTINCT-MYSTERIES (src/world/skeletons.js:1153) — sameQuestion treats one question as the same as another when its words are a character substring of the other's, so a short question can swallow a different, longer one. → AD19
 
 Traced and found sound:
 - normaliseSkeleton/normalisePlans/normaliseReveals: every field bounded and typed, ids matched against ID_RE, marks kept only while what they mark stands.
@@ -1357,8 +1357,8 @@ Not covered:
 ### WJ01 — `src/world/worldJournal.js` 1–1519
 
 Candidates:
-- **WJ01.1** FACTION-PAGE-RENAME-FLAG-OVERWRITE (src/world/worldJournal.js:932) — A faction page the GM renamed in the journal sidebar has its identity flag rewritten to the new page name on the next mention. The next mention of the old name then starts a duplicate page. → AD21
-- **WJ01.2** NARRATION-HISTORY-CAP-DELETES-OLDER-ENTRY (src/world/worldJournal.js:465) — The provenance history keeps only 3 earlier versions. If four or more removed narrations each rewrote an entry, the X-Card finds no surviving version and deletes the whole entry, even though a pre-narration version once existed. → AD100
+- **WJ01.1** FACTION-PAGE-RENAME-FLAG-OVERWRITE (src/world/worldJournal.js:932) — A faction page the GM renamed in the journal sidebar has its identity flag rewritten to the new page name on the next mention. The next mention of the old name then starts a duplicate page. → AD22
+- **WJ01.2** NARRATION-HISTORY-CAP-DELETES-OLDER-ENTRY (src/world/worldJournal.js:465) — The provenance history keeps only 3 earlier versions. If four or more removed narrations each rewrote an entry, the X-Card finds no surviving version and deletes the whole entry, even though a pre-narration version once existed. → AD104
 
 Traced and found sound:
 - recordThreat and updateThreatSeverity escalation: escalationSeverity compares SEVERITY_ORDER correctly (lower number is more urgent). An immediate threat is never lowered, and a resolved threat that escalates goes to active.
@@ -1376,8 +1376,8 @@ Not covered:
 ### WJ02 — `src/world/worldJournal.js` 1520–3038
 
 Candidates:
-- **WJ02.1** JOURNAL-CMD-DOUBLE-HYPHEN-TEXT (src/world/worldJournal.js:2423) — The documented `--` separator of !journal leaves a stray '- ' at the start of the stored text, so the GM's ruling is filed as '- the fact'. → AD99
-- **WJ02.2** WJ-LAZY-JOURNAL-CREATE-RACE (src/world/worldJournal.js:2723) — Two overlapping first writes to a category whose journal is missing can each create a journal, splitting the record. → AD82
+- **WJ02.1** JOURNAL-CMD-DOUBLE-HYPHEN-TEXT (src/world/worldJournal.js:2423) — The documented `--` separator of !journal leaves a stray '- ' at the start of the stored text, so the GM's ruling is filed as '- the fact'. → AD103
+- **WJ02.2** WJ-LAZY-JOURNAL-CREATE-RACE (src/world/worldJournal.js:2723) — Two overlapping first writes to a category whose journal is missing can each create a journal, splitting the record. → AD86
 
 Traced and found sound:
 - revertFactionStances: newest-first undo only reverts a stance the record still holds, so a later GM edit stands
@@ -1547,7 +1547,7 @@ Not covered:
 ### SESS05 — `src/safety/sessionDialogs.js`, `src/private-channel/app.js`, `src/private-channel/narrate.js`, `src/private-channel/context.js`, `src/private-channel/transcript.js`, `src/private-channel/publish.js`, `src/private-channel/index.js`
 
 Candidates:
-- **SESS05.1** PRIVATE-CURRENT-LINE-SENT-TWICE (src/private-channel/app.js:258) — Every private-channel narrator call carries the player's current line twice: once as the last transcript turn and again as PLAYER MESSAGE. → AD33
+- **SESS05.1** PRIVATE-CURRENT-LINE-SENT-TWICE (src/private-channel/app.js:258) — Every private-channel narrator call carries the player's current line twice: once as the last transcript turn and again as PLAYER MESSAGE. → AD34
 
 Traced and found sound:
 - Take a Break: DialogV2.wait uses rejectClose:false, so closing with X resolves null and the dialog returns without a request. 'Move on' goes through the GM relay and a throw becomes an honest not-recorded note.
@@ -1572,8 +1572,8 @@ Not covered:
 
 Candidates:
 - **REC01.1** READ-MUTATES-STORED-SNAPSHOT (src/record/read.js:406) — The read rewrites names inside the stored session.begun / session.ended objects in memory, so a rename that is later undone still shows the new name until the client reloads. → dropped by the lead — checker refuted the visible effect; only an in-memory in-place write with no wrong output
-- **REC01.2** RESUMED-OPEN-MARKED-BEFORE-WRITE (src/record/record.js:231) — The session is marked as opened before the batch lands, so if the first write fails the mid-session-upgrade session.begun is never retried and the session's record never opens. → AD69
-- **REC01.3** DID-DEDUPE-KEY-TOO-COARSE (src/record/read.js:104) — The shared-vow copy dedupe key is kind + vow + to + how + connectionName, so a later, genuinely separate change to the same vow with the same values is dropped from the read. → AD92
+- **REC01.2** RESUMED-OPEN-MARKED-BEFORE-WRITE (src/record/record.js:231) — The session is marked as opened before the batch lands, so if the first write fails the mid-session-upgrade session.begun is never retried and the session's record never opens. → AD73
+- **REC01.3** DID-DEDUPE-KEY-TOO-COARSE (src/record/read.js:104) — The shared-vow copy dedupe key is kind + vow + to + how + connectionName, so a later, genuinely separate change to the same vow with the same values is dropped from the read. → AD96
 
 Traced and found sound:
 - Append path (record.js queueEvents, flush, store.js appendRecordEvents): one dotted update a page, seq taken from max(stored seq, _seqSeen), serial on _chain, and onRecordChain orders the X-Card blank after the narration.removed event.
@@ -1624,7 +1624,7 @@ Not covered:
 Candidates:
 - **REC03.1** CHRONICLE-AUTO-ENTRY-DOWNGRADED-ON-PLAYER-RELAY (src/character/chronicle.js:336) — An automatic Chronicle entry requested from a non-GM client reaches the canonical GM as a plain player annotation: its type, narrationId, eventId and sourceHash are dropped, so X-Card, strike and supersede cannot take it back. → refuted by its checker — The scribe can never run on a player's client. It is scheduled only from a record listener that starts with `if (!isCanonicalGM()) return;` (src/record/chronicleView.js:206). `writeChronicleEntry` also refuses non-GM clients with `if (!globalThis.game?.user?.isGM) return null;` (src/character/chronicleWriter.js:171). The relay therefore always carries `requesterIsGM` true for the writer's adds, and `addableEntry` kee
 - **REC03.2** CHRONICLE-WRITER-RELAYED-ADD-REPORTED-WRITTEN (src/character/chronicle.js:271) — On a non-canonical client requestChronicleEdit resolves {ok:true, relayed:true} with no result, so the writer treats a refused or never-applied add as written. → refuted by its checker — The only production path to writeChronicleEntry is registerChronicleScribe (src/record/chronicleView.js:206), which starts with `if (!isCanonicalGM()) return;`. On the canonical GM, requestGmAction (gmRelay.js:655-658) runs the action locally and returns {ok:true, relayed:false, result}, so a refusal shows as applied:false and is caught at chronicleWriter.js:241. The relayed:true branch (gmRelay.js:676) is never reac
-- **REC03.3** PROGRESS-BOXES-HIDE-TICK-MOVE (src/record/phrasing.js:155) — A progress mark of fewer than 4 ticks is worded as 'progress on X 1 → 1 boxes', which says nothing moved. → AD93
+- **REC03.3** PROGRESS-BOXES-HIDE-TICK-MOVE (src/record/phrasing.js:155) — A progress mark of fewer than 4 ticks is worded as 'progress on X 1 → 1 boxes', which says nothing moved. → AD97
 
 Traced and found sound:
 - chronicle writeChronicle per-actor promise chain: a failed write never wedges the chain, and the tail is cleaned up
@@ -1685,9 +1685,9 @@ Not covered:
 ### CHAR02 — `src/character/actorBridge.js` 1295–2587
 
 Candidates:
-- **CHAR02.1** BOND-RANK-NUMERIC-MIRROR (src/character/actorBridge.js:2238-2249 (and :2317-2319 on create)) — The bond rank mirror writes the rank name into a field the code elsewhere says the vendor stores as a number, and its equality guard can never match. → AD105
+- **CHAR02.1** BOND-RANK-NUMERIC-MIRROR (src/character/actorBridge.js:2238-2249 (and :2317-2319 on create)) — The bond rank mirror writes the rank name into a field the code elsewhere says the vendor stores as a number, and its equality guard can never match. → AD109
 - **CHAR02.2** BOND-MIRROR-COUNT-ON-FAILURE (src/character/actorBridge.js:2015-2019) — The bond mirror writers count and cache-invalidate an item whose write was refused, so the return value claims it was updated. → dropped by the lead — no caller reads the count (checker); no visible effect
-- **CHAR02.3** VOW-LINK-CLEAR-HALF-WRITE (src/character/actorBridge.js:1721-1727) — clearVowLinksToConnection clears the name and the id in two separate writes, so a refusal between them leaves a vow with an id and no name. → AD67
+- **CHAR02.3** VOW-LINK-CLEAR-HALF-WRITE (src/character/actorBridge.js:1721-1727) — clearVowLinksToConnection clears the name and the id in two separate writes, so a refusal between them leaves a vow with an id and no name. → AD71
 
 Traced and found sound:
 - applyCompanionHealthChange and applyVehicleAssetIntegrityChange: clamped to the track min..max, no-op without a write, refused writes returned and not thrown
@@ -1732,9 +1732,9 @@ Not covered:
 ### CHAR04 — `src/art/generator.js`, `src/art/storage.js`, `src/art/promptBuilder.js`, `src/art/openRouterImage.js`, `src/art/portraitRouting.js`, `src/art/notesPortrait.js`
 
 Candidates:
-- **CHAR04.1** AUTH-ERROR-SUBSTRING-MATCH (src/art/generator.js:540) — Any OpenRouter error whose body text contains the digits 401 or 403 anywhere is reported to the GM as a permanent auth/billing error and skips the content-moderation retry. → AD106
+- **CHAR04.1** AUTH-ERROR-SUBSTRING-MATCH (src/art/generator.js:540) — Any OpenRouter error whose body text contains the digits 401 or 403 anywhere is reported to the GM as a permanent auth/billing error and skips the content-moderation retry. → AD110
 - **CHAR04.2** REGEN-CLAIM-NOT-RECHECKED (src/art/generator.js:413) — Two GMs pressing Regenerate at nearly the same time both claim and both buy a regenerated image, because the regeneration claim is a blind whole-asset write with no read-back check. → dropped by the lead — two GMs pressing the same button inside one round trip
-- **CHAR04.3** FIRST-PORTRAIT-STORE-THROW-LOSES-IMAGE (src/art/generator.js:189) — If storeArtAsset throws on a first portrait, the bought image is discarded and the error propagates uncaught, so the next Generate buys it again. → AD68
+- **CHAR04.3** FIRST-PORTRAIT-STORE-THROW-LOSES-IMAGE (src/art/generator.js:189) — If storeArtAsset throws on a first portrait, the bought image is discarded and the error propagates uncaught, so the next Generate buys it again. → AD72
 
 Traced and found sound:
 - First-portrait claim/release flow: the in-flight slot is released in a finally, the record claim is released in a finally, and a stale own claim is ignored.
@@ -1756,7 +1756,7 @@ Not covered:
 ### CHAR05 — `src/audio/index.js`, `src/audio/playback.js`, `src/audio/cache.js`, `src/audio/elevenlabs.js`, `src/audio/segments.js`
 
 Candidates:
-- **CHAR05.1** AUTOPLAY-GESTURE-OVERLAY-ONE-SHOT (src/audio/index.js:1067) — With Auto-play on and no click yet, only the first narrator card gets a gesture callback. Every later card is marked played anyway and never auto-plays. → AD107
+- **CHAR05.1** AUTOPLAY-GESTURE-OVERLAY-ONE-SHOT (src/audio/index.js:1067) — With Auto-play on and no click yet, only the first narrator card gets a gesture callback. Every later card is marked played anyway and never auto-plays. → AD111
 
 Traced and found sound:
 - Keyless player synth path: resolveSegmentSrc -> requestGmSynthesis -> handleSynthRequest (hash check, narrator-card check, synthesiseToCacheOnce) -> audio.synth.done -> relayedClipPath/isCachePathFor. The in-flight map is cleared in a finally, the timeout always settles, and a forged path is ignored.
@@ -1779,7 +1779,7 @@ Not covered:
 ### BATCH01 — `src/batch/driver.js` 1–1546
 
 Candidates:
-- **BATCH01.1** ROUND-LINE-RECORDED-TWICE-ON-RETRY (src/batch/driver.js:1174) — An entry whose roll failed before its dice is rolled again on Send now or recovery, and its action line goes onto the session record a second time. → AD43
+- **BATCH01.1** ROUND-LINE-RECORDED-TWICE-ON-RETRY (src/batch/driver.js:1174) — An entry whose roll failed before its dice is rolled again on Send now or recovery, and its action line goes onto the session record a second time. → AD46
 
 Traced and found sound:
 - queueRoundWrite: the read, the pure transition and the set run with no await between them, on one chain, and a stale page throws instead of writing.
@@ -1802,7 +1802,7 @@ Not covered:
 ### BATCH02 — `src/batch/driver.js` 1547–3092
 
 Candidates:
-- **BATCH02.1** RECOVERY-CLOSE-SKIPS-MODE-OFF-AND-HELD-MOVES (src/batch/driver.js:2866) — A resolving round closed by recovery because its session ended never turns Batch Mode off when a GM had chosen 'Send now, then turn off', and never drains the free-flow moves it held, so the mode stays on and held moves wait for some later round. → AD44
+- **BATCH02.1** RECOVERY-CLOSE-SKIPS-MODE-OFF-AND-HELD-MOVES (src/batch/driver.js:2866) — A resolving round closed by recovery because its session ended never turns Batch Mode off when a GM had chosen 'Send now, then turn off', and never drains the free-flow moves it held, so the mode stays on and held moves wait for some later round. → AD47
 
 Traced and found sound:
 - keepUpgrades -> applyUpgradeReceipts -> upgradeReceiptOf/decideUpgrade: receipted entries are excluded from the keep, so a committed Burn is never kept as the result it replaced.
@@ -1824,7 +1824,7 @@ Not covered:
 
 Candidates:
 - **BATCH03.1** ROUND-SUBMIT-DROPS-CARD-MOVE (src/batch/round.js:380) — Rewriting and re-submitting after a card-move entry's reading failed discards the card move: it is neither rolled nor held, and its card stays claimed. → AD09
-- **BATCH03.2** ROUND-PARTICIPANTS-SAME-PC-TWICE (src/batch/round.js:199) — Two connected users resolving to the same PC each get their own entry, so one character acts twice in a round. → AD45
+- **BATCH03.2** ROUND-PARTICIPANTS-SAME-PC-TWICE (src/batch/round.js:199) — Two connected users resolving to the same PC each get their own entry, so one character acts twice in a round. → AD48
 
 Traced and found sound:
 - Collecting -> rolling -> upgrading -> narrating transitions (beginResolution, fixActing, beginUpgrades, beginNarration, claimNarration) each return a new round and refuse out-of-phase calls.
@@ -1845,7 +1845,7 @@ Not covered:
 ### BATCH04 — `src/batch/relay.js`, `src/multiplayer/gmRelay.js`, `src/multiplayer/settleWithin.js`, `src/multiplayer/connectionWatch.js`
 
 Candidates:
-- **BATCH04.1** STALE-GM-UNKNOWN-TO-LATE-CLIENT (src/multiplayer/gmRelay.js:311 (hasActiveGM) with src/multiplayer/gmGate.js:154 (gmPageCanAct)) — A player who loads or reloads after the sole GM's page went stale never learns it is stale, so a relay is accepted ({ok:true, relayed:true}) and dropped with no warning. → AD72
+- **BATCH04.1** STALE-GM-UNKNOWN-TO-LATE-CLIENT (src/multiplayer/gmRelay.js:311 (hasActiveGM) with src/multiplayer/gmGate.js:154 (gmPageCanAct)) — A player who loads or reloads after the sole GM's page went stale never learns it is stale, so a relay is accepted ({ok:true, relayed:true}) and dropped with no warning. → AD76
 
 Traced and found sound:
 - Queue release: enqueueGmAction releases in a finally and clears _queueTail only when it is still the tail; a rejecting handler cannot poison the chain.
@@ -1886,7 +1886,7 @@ Not covered:
 ### UI01 — `src/ui/settingsPanel.js` 1–1495
 
 Candidates:
-- **UI01.1** PACING-FIELD-EMPTY-SAVES-ZERO (src/ui/settingsPanel.js:2309) — Clearing a pacing dial or the ship-token snap radius field and saving stores 0 rather than keeping the default or current value. → AD101
+- **UI01.1** PACING-FIELD-EMPTY-SAVES-ZERO (src/ui/settingsPanel.js:2309) — Clearing a pacing dial or the ship-token snap radius field and saving stores 0 rather than keeping the default or current value. → AD105
 
 Traced and found sound:
 - Safety list add and remove: removeSafetyItem looks the item up by text (data-item) at the edit's turn on the queueSafetyEdit chain. The ✕ is disabled and re-enabled in a finally, and copies are written, never the cached array.
@@ -1907,7 +1907,7 @@ Not covered:
 ### UI02 — `src/ui/settingsPanel.js` 1496–2990
 
 Candidates:
-- **UI02.1** NARRATOR-INSTRUCTIONS-TEXTAREA-UNESCAPED (src/ui/settingsPanel.js:1755) — The GM's custom narrator instructions go into the textarea body unescaped, so text containing `</textarea>` or an HTML entity is cut off or changed, and Save Narrator Settings writes the damaged text back. → AD102
+- **UI02.1** NARRATOR-INSTRUCTIONS-TEXTAREA-UNESCAPED (src/ui/settingsPanel.js:1755) — The GM's custom narrator instructions go into the textarea body unescaped, so text containing `</textarea>` or an HTML entity is cut off or changed, and Save Narrator Settings writes the damaged text back. → AD106
 
 Traced and found sound:
 - Narrator, pacing and fact-continuity saves are GM-gated, and every control they read is rendered on the same pane as the Save button, so no hidden field is reset to a default.
@@ -1974,7 +1974,7 @@ Not covered:
 ### UI05 — `src/ui/roundWindow.js`, `src/ui/sessionPanel.js`
 
 Candidates:
-- **UI05.1** ROUND-ENTER-IME-SUBMIT (src/ui/roundWindow.js:240) — Pressing Enter to confirm an IME composition (Japanese, Chinese, Korean) in the round textarea submits the half-composed action. → AD46
+- **UI05.1** ROUND-ENTER-IME-SUBMIT (src/ui/roundWindow.js:240) — Pressing Enter to confirm an IME composition (Japanese, Chinese, Korean) in the round textarea submits the half-composed action. → AD49
 
 Traced and found sound:
 - sessionPanel renderOpenThreads: every user or model string (vow, track, clock, demand and question text, and the joined meta text including vowName) goes through escapeHtml, and quotes are escaped.
@@ -2057,8 +2057,8 @@ Not covered:
 ### SECT03 — `src/sectors/siteDiscovery.js`, `src/sectors/precursorSites.js`, `src/sectors/sectorOverview.js`, `src/sectors/sectorArt.js`, `src/sectors/sectorMap.js`
 
 Candidates:
-- **SECT03.1** SITE-KIND-RUNG-SUBSTRING (src/sectors/precursorSites.js:422) — An expedition to a settlement or station whose name merely contains 'vault', 'wreck' or 'ghost' is linked to, and on finish reveals, the sector's one unexplored site of that type. → AD19
-- **SECT03.2** SECTOR-ART-DEAD-TROUBLE-MODIFIERS (src/sectors/sectorArt.js:61) — Two of the six trouble visual modifiers are keyed to strings the sector trouble oracle never produces, so they never apply. → AD109
+- **SECT03.1** SITE-KIND-RUNG-SUBSTRING (src/sectors/precursorSites.js:422) — An expedition to a settlement or station whose name merely contains 'vault', 'wreck' or 'ghost' is linked to, and on finish reveals, the sector's one unexplored site of that type. → AD20
+- **SECT03.2** SECTOR-ART-DEAD-TROUBLE-MODIFIERS (src/sectors/sectorArt.js:61) — Two of the six trouble visual modifiers are keyed to strings the sector trouble oracle never produces, so they never apply. → AD113
 
 Traced and found sound:
 - revealSectorSite/clearSectorSite/saveSiteDiscovered: the flag is written by site id on the latest stored state through serialiseCampaignStateWrite, as a copy. It does not revert concurrent writes, and a refused write rejects.
@@ -2108,7 +2108,7 @@ The reader reported it did not finish everything its brief asked (see "Not cover
 
 Candidates:
 - **RLY01.1** BOND-APPLY-NO-CARD-GUARD (src/moves/bondCommand.js:187) — bond.apply pays a bonded roll's ticks and momentum every time it runs; nothing on the GM side checks that the roll's card was already spent, or reads the outcome from the card. → refuted by its checker — No real producer sends bond.apply twice for one roll. The only caller is the !bond handler (bondCommand.js:157). It makes a new card for every roll, then calls requestGmAction once. requestGmAction (gmRelay.js:671) is a single fire-and-forget socket.emit. It has no timeout, retry or resend, so the "timeout or reconnect re-send" has no code behind it. !bond is a typed chat command, not a card button, so there are no "
-- **RLY01.2** BEGIN-VOW-DOUBLE-SWORN (src/safety/sessionLifecycleDialogs.js:476) — A repeated session.begin (double press or re-send) on an already-begun session still swears the dialog's vow again, so the character gets a duplicate vow item. → AD84
+- **RLY01.2** BEGIN-VOW-DOUBLE-SWORN (src/safety/sessionLifecycleDialogs.js:476) — A repeated session.begin (double press or re-send) on an already-begun session still swears the dialog's vow again, so the character gets a duplicate vow item. → AD88
 - **RLY01.3** BOND-MOMENTUM-FIRST-PC-FALLBACK (src/moves/bondCommand.js:207) — When the payload's actorId is null or no longer resolves to an actor, the weak-hit momentum goes to the first player actor instead of being refused. → already recorded by its checker — decisions.md (~line 10685) says the first-PC fallback applies when no speaker is resolved (solo-GM). tests/unit/bondCommand.test.js:222 is named 'falls back to the first PC when the roller is unknown (GM requester)' and asserts exactly the behaviour the candidate calls a defect. Non-GM requesters are refused at bondCommand.js:211 unless they own that PC.
 
 Traced and found sound:
@@ -2133,7 +2133,7 @@ Not covered:
 ### RLY02 — relay handlers `factContinuity.command`, `oracle.narrate`, `oracle.forgetResult`, `repair.apply`, `payThePrice.advanceClocks`, `payThePrice.suffer`, `forcedMove.hold`
 
 Candidates:
-- **RLY02.1** REPAIR-APPLY-NO-GM-SPENT-CHECK (src/moves/repair.js:289) — Repair points can be spent twice from one Repair card, because only the pressing client checks repairSpent and the GM handler never does. → not checked — a duplicate: the same defect as CONT05.2 (AD47)
+- **RLY02.1** REPAIR-APPLY-NO-GM-SPENT-CHECK (src/moves/repair.js:289) — Repair points can be spent twice from one Repair card, because only the pressing client checks repairSpent and the GM handler never does. → not checked — a duplicate: the same defect as CONT05.2 (AD51)
 - **RLY02.2** REPAIR-OUTCOME-FROM-PAYLOAD (src/moves/repair.js:290) — The GM handler trusts the situation and outcome the player's dialog sends, even though the source card holds the real outcome, so a weak-hit Repair can be spent as a strong hit. → not checked — a duplicate: the same question as CONT05.3 (decision D1)
 
 Traced and found sound:
@@ -2182,7 +2182,7 @@ Not covered:
 ### RLY04 — relay handlers `draft.makeConnection`, `move.burnMomentum`, `move.improveResult`, `move.keepResult`, `sojourn.need`, `milestone.pick`, `connection.pick`
 
 Candidates:
-- **RLY04.1** DRAFT-MAKECONN-STAMP-NEVER-RELEASED (src/entities/entityExtractor.js:3033) — The 🤝 Make a Connection press is stamped on the draft row for good, but if the pipeline never rolls the forced move, nothing hands the press back and that PC loses the button. → AD103
+- **RLY04.1** DRAFT-MAKECONN-STAMP-NEVER-RELEASED (src/entities/entityExtractor.js:3033) — The 🤝 Make a Connection press is stamped on the draft row for good, but if the pipeline never rolls the forced move, nothing hands the press back and that PC loses the button. → AD107
 
 Traced and found sound:
 - move.burnMomentum: the GM side re-checks burn.consumed and the in-flight set, then pressBlocker, then ownership from ctx.requester, then claimResultUpgrade; handleBurnClick re-reads consumed and claims the card (claimUpgradeCard) before any effect; the claim is released in a finally. The acting actor comes from burn.actorId.
@@ -2270,8 +2270,8 @@ Not covered:
 ### RLY08 — relay handlers `paced.roll`, `notRolled.narrate`, `notRolled.rollAnyway`, `whichFight.pick`, `expedition.recommit`, `vow.recommit`, `bond.recommit`
 
 Candidates:
-- **RLY08.1** RECOMMIT-CLAIM-LEAKS-ON-THROW (src/moves/cardActions.js:1470) — A vow/bond/expedition recommit that throws after the claim lands leaves the offer permanently claimed: the player's card is dead and no recommit happened. → AD63
-- **RLY08.2** VOW-RECOMMIT-TWIN-DRIFT-REPORTED-OK (src/index.js:6206) — When the Item copy is written but the journal twin write fails, the recommit still reports success and the journal vow track keeps its old ticks and rank. → AD64
+- **RLY08.1** RECOMMIT-CLAIM-LEAKS-ON-THROW (src/moves/cardActions.js:1470) — A vow/bond/expedition recommit that throws after the claim lands leaves the offer permanently claimed: the player's card is dead and no recommit happened. → AD67
+- **RLY08.2** VOW-RECOMMIT-TWIN-DRIFT-REPORTED-OK (src/index.js:6206) — When the Item copy is written but the journal twin write fails, the recommit still reports success and the journal vow track keeps its old ticks and rank. → AD68
 
 Traced and found sound:
 - applyCardRollerFollowup (paced.roll, notRolled.narrate, notRolled.rollAnyway, whichFight.pick) checks the stored card flag on the GM (`f[claim]`) and the `_inFlight` key before the first await. It claims before the post and releases the claim and `_inFlight` in `finally` when the post fails, so a double press or two clients cannot spend one card twice.
@@ -2334,7 +2334,7 @@ Not covered:
 ### FLW01 — flow map `docs/flows/combat-flow.md` 267–571
 
 Candidates:
-- **FLW01.1** ACTOR-COMBAT-POSITION-MIRROR-NEVER-CLEARED (src/moves/combatTracker.js:289) — A fight's end never clears the PC's sheet combatPosition mirror, so the next fight's badge opens on the old fight's position while the track holds none. → AD48
+- **FLW01.1** ACTOR-COMBAT-POSITION-MIRROR-NEVER-CLEARED (src/moves/combatTracker.js:289) — A fight's end never clears the PC's sheet combatPosition mirror, so the next fight's badge opens on the old fight's position while the track holds none. → AD52
 
 Traced and found sound:
 - Threshold card claim: applyCombatThresholdChoice claims thresholdTaken behind _inFlight and releases the claim on failure of the way-out post or track creation; the in-flight key is released in finally (cardActions.js:1766-1849).
@@ -2362,7 +2362,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW02.1** TDA-POSITION-LEAKS-FROM-OTHER-FIGHT (src/moves/movePipeline.js:1275) — A Take Decisive Action aimed at fight B, where the roller has no recorded position, takes the roller's bad spot from fight A and is downgraded. → AD49
+- **FLW02.1** TDA-POSITION-LEAKS-FROM-OTHER-FIGHT (src/moves/movePipeline.js:1275) — A Take Decisive Action aimed at fight B, where the roller has no recorded position, takes the roller's bad spot from fight A and is downgraded. → AD53
 
 Traced and found sound:
 - tda.attempt: wireTakeDecisiveActionButton -> wireRollerFollowup -> applyTakeDecisiveActionAttempt -> applyCardRollerFollowup. It claims the card (decisiveActionAttempted) before posting and releases the claim in a catch if the post fails. It checks isPlayerCharacterActor and requesterOwnsActor, and it posts forcedMoveTargetId from the combatTrackId that postMoveResult stamped. All of this matches the map.
@@ -2416,7 +2416,7 @@ Not covered:
 Candidates:
 - **FLW04.1** BATCH-ROUND-DROPS-VOW-PLAN-OWED (src/narration/narrator.js:2129-2141 (roundWhoVowDecisions); src/moves/movePipeline.js:2233 (narrationInputFrom)) — In a Batch Mode round the vow plan's owed lines (the TELL [clue], [escalation], [culprit] and [named] lines) and forced reveals are never computed. The round keeps only `decide`/`request` from vowPlanOwedFor. A Reach a Milestone entry for a vow whose plan is already decided therefore tells no clue and marks none shown. → AD10
 - **FLW04.2** BATCH-FIGHT-WIN-LOSES-FIGHTSERVES (src/moves/movePipeline.js:2211-2239 (narrationInputFrom); src/narration/narrator.js:8153-8154) — A fight win that serves a vow is narrated with the vow's first milestone (the who-vow plan decision, or the clue). Batch Mode round entries and burn/improve upgrades drop `resolution.fightServes`, so that narration never asks for the plan. → AD11
-- **FLW04.3** BATCH-MILESTONE-LOSES-MOVETARGET (src/narration/narrator.js:2133 and 8164) — The round path calls vowPlanOwedFor with no `moveTarget`, and the entry input has none. A Reach a Milestone that names one of two open vows with plans picks by the fallback only, so the wrong vow's plan or none is chosen. → AD42
+- **FLW04.3** BATCH-MILESTONE-LOSES-MOVETARGET (src/narration/narrator.js:2133 and 8164) — The round path calls vowPlanOwedFor with no `moveTarget`, and the entry input has none. A Reach a Milestone that names one of two open vows with plans picks by the fallback only, so the wrong vow's plan or none is chosen. → AD45
 
 Traced and found sound:
 - Sheet-rolled Fulfill Your Vow gets endingTrackIds by vowId: sheetRolledVowIds -> resolveVowItemCopies(ownOnly) -> rollerVowEntry, which falls back to the roller's completed own[0], so a vow already closed by the payoff hook still resolves (index.js:4241, 7214-7223).
@@ -2440,7 +2440,7 @@ Not covered:
 ### FLW05 — flow map `docs/flows/vow-flow.md` 802–1160
 
 Candidates:
-- **FLW05.1** PIPELINE-LEGACY-IGNORES-LEDGER-WHEN-UNCLAIMED (src/moves/movePipeline.js:1635) — The pipeline's Quests-legacy double-pay guard reads only the `fulfilPaid` flag. A sheet fulfilment whose claim was refused and whose legacy was paid by the GM's Retry has the `fulfilPayoff.legacy` ledger entry but no `fulfilPaid`, so a later typed fulfilment pays the legacy again. → AD59
+- **FLW05.1** PIPELINE-LEGACY-IGNORES-LEDGER-WHEN-UNCLAIMED (src/moves/movePipeline.js:1635) — The pipeline's Quests-legacy double-pay guard reads only the `fulfilPaid` flag. A sheet fulfilment whose claim was refused and whose legacy was paid by the GM's Retry has the `fulfilPayoff.legacy` ledger entry but no `fulfilPaid`, so a later typed fulfilment pays the legacy again. → AD63
 
 Traced and found sound:
 - Which-vow pick: applyFulfilVowPick checks the card, the pick is one of its choices, and the requester owns the roller's PC. It claims `resolved`, posts the forced fulfil with `forcedMoveTargetId`, and releases the claim on a failed post inside a finally for _inFlight. It matches the map.
@@ -2460,7 +2460,7 @@ Not covered:
 ### FLW06 — flow map `docs/flows/connection-flow.md` 37–448
 
 Candidates:
-- **FLW06.1** BURN-IMPROVE-MAKE-CONNECTION-TARGET-LOST (src/index.js:876) — A Make a Connection hit reached by Burn Momentum or Improve Result no longer knows which NPC the move was with, so with two known NPCs in the narration no connection is made and the GMs are only whispered. → AD86
+- **FLW06.1** BURN-IMPROVE-MAKE-CONNECTION-TARGET-LOST (src/index.js:876) — A Make a Connection hit reached by Burn Momentum or Improve Result no longer knows which NPC the move was with, so with two known NPCs in the narration no connection is made and the GMs are only whispered. → AD90
 - **FLW06.2** DRAFT-MAKE-CONNECTION-RELAY-READ-AS-SILENT (src/entities/entityExtractor.js:3022) — Pressing Make a Connection on a pending draft row whose name the person rule reads as someone known does nothing the user can see. → a decision, not a defect by its checker — The code path is real, but the press is not silent. confirmDraft flips the row to 'known', and the card then renders "Read as <strong>Vuldar Archer</strong>" with a "No — a new person" button (entityExtractor.js ~2783-2791), so the player sees the row change. The Make a Connection button is removed on a known row. That matches the settled #362 D10 design, where a row read as a known person is not made or offered a bo
 
 Traced and found sound:
@@ -2485,7 +2485,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW07.1** FORGE-PIPELINE-FORGEBOND-FAILURE-SWALLOWED (src/moves/movePipeline.js:1424) — A typed or paced Forge a Bond hit whose record write fails still marks the bonds legacy and posts the 'Bond Forged' card, so the connection stays un-bonded and can be forged and paid again. → AD58
+- **FLW07.1** FORGE-PIPELINE-FORGEBOND-FAILURE-SWALLOWED (src/moves/movePipeline.js:1424) — A typed or paced Forge a Bond hit whose record write fails still marks the bonds legacy and posts the 'Bond Forged' card, so the connection stays un-bonded and can be forged and paid again. → AD62
 - **FLW07.2** BOND-COMMAND-MOMENTUM-FIRST-PC-FALLBACK (src/moves/bondCommand.js:207) — The GM-side handler for a relayed !bond weak hit credits the +2 momentum to the first player character when the payload names no roller (or a stale one). The flow map says the momentum goes to the roller's PC. → a decision, not a defect by its checker — The first-PC fallback is pinned as intended by an existing unit test, tests/unit/bondCommand.test.js:222 ('falls back to the first PC when the roller is unknown (GM requester)'). The header comment at line 9 also mentions the first PC. Nothing in decisions.md or known-issues.md records it as deliberate or as an open defect. The comment at bondCommand.js:153-156 says the momentum never goes to "the first PC in the wor
 
 Traced and found sound:
@@ -2508,9 +2508,9 @@ Not covered:
 ### FLW08 — flow map `docs/flows/exploration-flow.md` 23–375
 
 Candidates:
-- **FLW08.1** ARRIVAL-RETRY-STALE-OVERWRITE-NO-RECORD (src/index.js:8516) — The GM's Retry of a refused arrival writes the old place over wherever the crew is now, and never records the arrival on the session record. → AD65
-- **FLW08.2** EXPEDITION-SITE-LINK-SILENT (src/index.js:2985) — If the track's siteId write fails after the uncharted site is recorded, the expedition is left unlinked and nobody is told. → AD66
-- **FLW08.3** COURSE-REROUTED-NOT-ON-UPGRADE (src/index.js:2911) — An upgrade of a Set a Course that was read as an expedition asks its label with the journey words that the original pipeline run left out. → AD87
+- **FLW08.1** ARRIVAL-RETRY-STALE-OVERWRITE-NO-RECORD (src/index.js:8516) — The GM's Retry of a refused arrival writes the old place over wherever the crew is now, and never records the arrival on the session record. → AD69
+- **FLW08.2** EXPEDITION-SITE-LINK-SILENT (src/index.js:2985) — If the track's siteId write fails after the uncharted site is recorded, the expedition is left unlinked and nobody is told. → AD70
+- **FLW08.3** COURSE-REROUTED-NOT-ON-UPGRADE (src/index.js:2911) — An upgrade of a Set a Course that was read as an expedition asks its label with the journey words that the original pipeline run left out. → AD91
 
 Traced and found sound:
 - setOut and shipSetsOut: a Set a Course miss clears currentLocationId on the working copy and moves the ship under way only when her record names the place left, and only on a GM client. Matches map section 1.
@@ -2558,7 +2558,7 @@ The reader reported it did not finish everything its brief asked (see "Not cover
 
 Candidates:
 - **FLW10.1** WORLDBUILD-PROMPTS-NO-SAFETY (src/entities/shipEnvision.js:598) — The `!ship envision`/`!ship history` prompts, `generateNarratorStubs` and `generateLoreRecap` send no Lines, Veils, Private Lines or X-Card gate to the model, while the map says every other narrator call carries [1]. → AD06
-- **FLW10.2** ROUND-CARD-POST-FAIL-FACTS-ORPHANED (src/narration/narrator.js:2462) — If posting a round narration card throws after its sidecar was applied, a fallback card is posted and the narration's truths and state changes stay stamped with a narrationId that no card carries. → AD56
+- **FLW10.2** ROUND-CARD-POST-FAIL-FACTS-ORPHANED (src/narration/narrator.js:2462) — If posting a round narration card throws after its sidecar was applied, a fallback card is posted and the narration's truths and state changes stay stamped with a narrationId that no card carries. → AD60
 
 Traced and found sound:
 - Relayed narrator sidecar (relayNarratorSidecar -> 'narrator.sidecar' -> applyRelayedNarratorSidecar): re-normalised and bounded, drops on scene mismatch and on X-Card'd narrationId, reveals stripped, plans filtered to the request refs, ensureCurrentScene is canonical-GM-gated. Matches the map.
@@ -2582,7 +2582,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW11.1** UPGRADE-RETRY-DROPS-VIGNETTE-NARRATION-ID (src/moves/resultUpgrade.js:552) — A GM's Retry of a refused tension-clock rewind loses the price's trigger-vignette id, so a plan clock whose trigger was later repeated strikes the wrong vignette or none, and rewinds the wrong clock state. → AD62
+- **FLW11.1** UPGRADE-RETRY-DROPS-VIGNETTE-NARRATION-ID (src/moves/resultUpgrade.js:552) — A GM's Retry of a refused tension-clock rewind loses the price's trigger-vignette id, so a plan clock whose trigger was later repeated strikes the wrong vignette or none, and rewinds the wrong clock state. → AD66
 
 Traced and found sound:
 - X-Card pause write: suppressScene -> applyXCardToNarratorMemory sets xCardedNarrationIds, recentOracles, clocks, xCardRedirect in one write on the canonical GM's write chain. finishXCardRemoval runs the record first, then flags the cards, restores the ship, undoes the capture, withdraws review cards, retracts chronicle entries, connections and bonds, restores dismissals and propagates retractions. Each step is fail-open.
@@ -2649,8 +2649,8 @@ Not covered:
 ### FLW14 — flow map `docs/flows/narrator-context-flow.md` 1849–2220
 
 Candidates:
-- **FLW14.1** ORACLE-FOLLOWUP-XCARD-INTERRUPT-DROPS-PLAN-REQUESTS (src/narration/narrator.js:4911) — An X-Card played while a Pay the Price oracle follow-up is being written discards the reply and files none of the plan requests it was asked to decide, so the new enemy's hidden rolls are lost. → AD36
-- **FLW14.2** RELAYED-SIDECAR-SCENE-MISMATCH-DROPS-OWED-PLAN-REQUESTS (src/narration/narrator.js:7982) — A relayed narrator side-data payload whose scene has ended is dropped whole, including the plan requests the code owes (a price's new enemy, an expedition's plan) that carry no scene dependence. → AD37
+- **FLW14.1** ORACLE-FOLLOWUP-XCARD-INTERRUPT-DROPS-PLAN-REQUESTS (src/narration/narrator.js:4911) — An X-Card played while a Pay the Price oracle follow-up is being written discards the reply and files none of the plan requests it was asked to decide, so the new enemy's hidden rolls are lost. → AD39
+- **FLW14.2** RELAYED-SIDECAR-SCENE-MISMATCH-DROPS-OWED-PLAN-REQUESTS (src/narration/narrator.js:7982) — A relayed narrator side-data payload whose scene has ended is dropped whole, including the plan requests the code owes (a price's new enemy, an expedition's plan) that carry no scene dependence. → AD40
 
 Traced and found sound:
 - applyNarratorSidecar ordering: withoutUntoldTruths, then withoutMeterClaims, then withoutPlaceClaims (only while the frame is on), then endingDecisionReveals, with forced reveals placed first (narrator.js:7751-7766). This matches the map.
@@ -2692,8 +2692,8 @@ Not covered:
 ### FLW16 — flow map `docs/flows/narrator-consistency-flow.md` 1–421
 
 Candidates:
-- **FLW16.1** DIALOG-STRIKE-SKIPS-NAME-CORRECTION (src/factContinuity/correctionDialog.js:260) — Striking a name truth from the Narrative Review correction dialog never records the name change that `!truth strike` records, so the struck name keeps reaching later prompts and sessions. → AD96
-- **FLW16.2** SIDECAR-APPLIED-THEN-CARD-FAILS-LEAVES-ORPHAN-IDS (src/narration/narrator.js:1891) — If the narration card's ChatMessage.create rejects after applyNarratorSidecar has run, the fallback card carries no narrationId but the truths, state, frame and plans were already filed under that id, and the audit is already in flight. → AD56
+- **FLW16.1** DIALOG-STRIKE-SKIPS-NAME-CORRECTION (src/factContinuity/correctionDialog.js:260) — Striking a name truth from the Narrative Review correction dialog never records the name change that `!truth strike` records, so the struck name keeps reaching later prompts and sessions. → AD100
+- **FLW16.2** SIDECAR-APPLIED-THEN-CARD-FAILS-LEAVES-ORPHAN-IDS (src/narration/narrator.js:1891) — If the narration card's ChatMessage.create rejects after applyNarratorSidecar has run, the fallback card carries no narrationId but the truths, state, frame and plans were already filed under that id, and the audit is already in flight. → AD60
 
 Traced and found sound:
 - Review-card path: runConsistencyCheck → applyStateTransition('factContinuity') → postContradictionNotification posts a GM-only whisper with escaped fields, and `reviewOf` is wired to withdrawReviewCards.
@@ -2720,8 +2720,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW17.1** UPGRADE-RECORDED-IN-CURRENT-SESSION-NOT-ITS-MOVES (src/moves/burnMomentum.js:768) — A Burn, Improve or Keep pressed in a later session is recorded on the later session's page. The move's own session never shows the upgrade, and the later page drops it. → AD88
-- **FLW17.2** SHEET-WATCH-OVERLAPPING-WRITES-DOUBLE-ATTRIBUTE (src/record/sheetWatch.js:144) — Two overlapping updates to one PC's sheet each stamp the same before-facts. The second update's event repeats the first update's change and credits it to the second cause. → AD81
+- **FLW17.1** UPGRADE-RECORDED-IN-CURRENT-SESSION-NOT-ITS-MOVES (src/moves/burnMomentum.js:768) — A Burn, Improve or Keep pressed in a later session is recorded on the later session's page. The move's own session never shows the upgrade, and the later page drops it. → AD92
+- **FLW17.2** SHEET-WATCH-OVERLAPPING-WRITES-DOUBLE-ATTRIBUTE (src/record/sheetWatch.js:144) — Two overlapping updates to one PC's sheet each stamp the same before-facts. The second update's event repeats the first update's change and credits it to the second cause. → AD85
 
 Traced and found sound:
 - recordEvent / applyRecordAppendFromRelay: a GM-only gate, an event rebuilt against its row, the relay requester must be a GM, one write chain, and a stale page writes nothing. This matches the map.
@@ -2747,7 +2747,7 @@ Not covered:
 
 Candidates:
 - **FLW18.1** FACTION-ATTITUDE-UNKNOWN-OVERWRITES (src/world/worldJournal.js:892) — A faction mention that carries attitude "unknown" (or an empty string) wipes the faction's established hostile, neutral or allied attitude on its World Journal page. → AD07
-- **FLW18.2** FACTION-ATTITUDE-FREE-TEXT (src/entities/entityExtractor.js:532) — The detector is never given the attitude vocabulary, and the attitude it returns is stored on the World Journal page unvalidated, so the stance silently fails to reach the faction record. → AD26
+- **FLW18.2** FACTION-ATTITUDE-FREE-TEXT (src/entities/entityExtractor.js:532) — The detector is never given the attitude vocabulary, and the attitude it returns is stored on the World Journal page unvalidated, so the stance silently fails to reach the faction record. → AD27
 
 Traced and found sound:
 - factionNameKey / findFactionByName / findFactionPage: article, case and spacing variants resolve to one record and one page; recordFactionIntelligence adopts the matching record's name for a new page.
@@ -2817,7 +2817,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX01.1** ANSWERED-OWED-MET-BY-A-CUTAWAY-FRAME (src/narration/narrator.js:277) — The oracle's YES survivor stops being owed once a cutaway narration shows someone present at the place, though the characters never met them. → AD34
+- **FIX01.1** ANSWERED-OWED-MET-BY-A-CUTAWAY-FRAME (src/narration/narrator.js:277) — The oracle's YES survivor stops being owed once a cutaway narration shows someone present at the place, though the characters never met them. → AD35
 
 Traced and found sound:
 - SIDECAR-CLOSED-FENCE-ONLY: trailingBareSidecar is reached only when no fenced block exists, and its lone-fence strip fires in both the parse and the cut-off paths. I found no sibling reader of the sidecar left on the old behaviour.
@@ -2904,8 +2904,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX05.1** REPAIR-CARD-SPEND-NOT-IDEMPOTENT (src/moves/repair.js:289) — A Repair roll's points can be spent more than once, because the GM handler never checks whether the card is already stamped repairSpent. → AD47
-- **FIX05.2** ROLL-ANYWAY-LOSES-THE-OFFER-LINE (src/index.js:1987) — 'Roll anyway (GM)' on a refused offer Roll reposts the move with the 'rolled from the offer above' text as the player's line, and without offerLine or fromOffer. → AD90
+- **FIX05.1** REPAIR-CARD-SPEND-NOT-IDEMPOTENT (src/moves/repair.js:289) — A Repair roll's points can be spent more than once, because the GM handler never checks whether the card is already stamped repairSpent. → AD51
+- **FIX05.2** ROLL-ANYWAY-LOSES-THE-OFFER-LINE (src/index.js:1987) — 'Roll anyway (GM)' on a refused offer Roll reposts the move with the 'rolled from the offer above' text as the player's line, and without offerLine or fromOffer. → AD94
 
 Traced and found sound:
 - Row 142 (CHOSEN-COST-TOLD-TWICE): sufferDialog.js:1042 passes sufferCardId into the oracle follow-up spec. The relayed handler oracleFollowup.js:137 carries it. runOracleFollowup:233 turns it into toldCardId, and narrator.js:4923/4939 calls markChosenCostsTold. The relayed path matches the local path.
@@ -2930,7 +2930,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX06.1** VOW-LINK-ID-BACKFILL-RECORDED-AS-A-TIE (src/record/sheetWatch.js:221) — Giving an older name-only vow link its card id at world load is logged as a new 'tied the vow ... to X', so the recap says the vow was tied again. → AD94
+- **FIX06.1** VOW-LINK-ID-BACKFILL-RECORDED-AS-A-TIE (src/record/sheetWatch.js:221) — Giving an older name-only vow link its card id at world load is logged as a new 'tied the vow ... to X', so the recap says the vow was tied again. → AD98
 - **FIX06.2** SHIP-DESTINATION-PHRASE-KEPT-AS-POSITION (src/factContinuity/shipPosition.js:150) — A ship-position seed that names only a destination (nothing before 'bound for') is still kept whole as the ship's free-text position. → refuted by its checker — The free-text fallback is deliberate and pinned by a test. tests/unit/shipBoundForIsNoPosition.test.js asserts that a31's phrase 'leaving the clipped hauler, bound for Bleakhold Station' gives `{ nearestSettlementId: null, freeText: A31 }` and that the formatted line does not match /near Bleakhold/. Its header says "a place after a destination's words ... is no position there, and the phrase is kept as its words". Th
 
 Traced and found sound:
@@ -2954,8 +2954,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX07.1** WAYPOINT-UPGRADE-REOFFERS-STRIPPED-PROGRESS-PICK (src/moves/burnMomentum.js:719) — An Explore a Waypoint at a site with no expedition, weak hit then Burn Momentum or Improve Result to a strong hit, offers the "Mark expedition progress" pick that the fix removes on the first roll. The pick lands on nothing. → AD89
-- **FIX07.2** BEGIN-REPLAY-RESWEARS-VOW (src/safety/sessionLifecycleDialogs.js:476) — A second Begin a Session for the same session swears the dialog's vow again, so the character gets a duplicate vow Item and a second "New vow recorded" card. → AD84
+- **FIX07.1** WAYPOINT-UPGRADE-REOFFERS-STRIPPED-PROGRESS-PICK (src/moves/burnMomentum.js:719) — An Explore a Waypoint at a site with no expedition, weak hit then Burn Momentum or Improve Result to a strong hit, offers the "Mark expedition progress" pick that the fix removes on the first roll. The pick lands on nothing. → AD93
+- **FIX07.2** BEGIN-REPLAY-RESWEARS-VOW (src/safety/sessionLifecycleDialogs.js:476) — A second Begin a Session for the same session swears the dialog's vow again, so the character gets a duplicate vow Item and a second "New vow recorded" card. → AD88
 
 Traced and found sound:
 - PHANTOM-FIGHT-FROM-A-MARK: applyCombatProgress creates a track only when beginsFight is true, and the soleFallback and reason none/ambiguous/gone branches all return before createTrack. The index.js:3275 caller does not pass beginsFight.
@@ -2981,8 +2981,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX08.1** CONNECTION-PICKER-OFFERS-FULL-TRACK (src/index.js:8997) — The Develop Your Relationship connection picker still offers a connection whose relationship track is full, and its press is refused after the picker has been claimed. The 2026-11-29 fix covered only the milestone picker and the won-fight card. → AD55
-- **FIX08.2** SHEET-MISS-RECOMMIT-OFFER-BY-NAME-NOT-GATED-ID (src/index.js:7745) — The sheet-miss recommit offer picks the vow Item by first exact name match, not by the id the gate was asked of. With two same-named vows, one closed, the offer can name the closed one and its press is refused. → AD23
+- **FIX08.1** CONNECTION-PICKER-OFFERS-FULL-TRACK (src/index.js:8997) — The Develop Your Relationship connection picker still offers a connection whose relationship track is full, and its press is refused after the picker has been claimed. The 2026-11-29 fix covered only the milestone picker and the won-fight card. → AD59
+- **FIX08.2** SHEET-MISS-RECOMMIT-OFFER-BY-NAME-NOT-GATED-ID (src/index.js:7745) — The sheet-miss recommit offer picks the vow Item by first exact name match, not by the id the gate was asked of. With two same-named vows, one closed, the offer can name the closed one and its press is refused. → AD24
 
 Traced and found sound:
 - Fight victory card (index.js:6779-6845): the ⚑ and 🤝 buttons are gated through offerable with the same readings the presses use, and a card with no vow still offers the picker route.
@@ -3007,7 +3007,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX09.1** LEGACY-MARK-CAUSE-LOST-ON-CREDITED-SHEET-SKIP-OR-REFUSAL (src/multiplayer/sharedLegacies.js:84) — A move's legacy mark is told on the session record only if the single credited sheet's write lands; if that sheet is refused or already holds the value, every other sheet is written as a mirror and no view shows the mark. → AD61
+- **FIX09.1** LEGACY-MARK-CAUSE-LOST-ON-CREDITED-SHEET-SKIP-OR-REFUSAL (src/multiplayer/sharedLegacies.js:84) — A move's legacy mark is told on the session record only if the single credited sheet's write lands; if that sheet is refused or already holds the value, every other sheet is written as a mirror and no view shows the mark. → AD65
 
 Traced and found sound:
 - Legacy mark pipeline: addLegacyTicks defers XP until the copy's write lands, then payLegacyMark mirrors to all PCs; writeLegacyTicks reads and writes campaignState on the serialised chain, so the mark itself is sound.
@@ -3028,7 +3028,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX10.1** READY-RENAME-REPAIR-NOT-TOLD (src/entities/migrator.js:852) — A card or journal renamed while no canonical GM was connected is repaired at the next ready, but the rename is never recorded in nameChanges. The narrator is never told the old name is not an alias, and a renamed connection's bond Items and vow links keep the old name. → AD97
+- **FIX10.1** READY-RENAME-REPAIR-NOT-TOLD (src/entities/migrator.js:852) — A card or journal renamed while no canonical GM was connected is repaired at the next ready, but the rename is never recorded in nameChanges. The narrator is never told the old name is not an alias, and a renamed connection's bond Items and vow links keep the old name. → AD101
 
 Traced and found sound:
 - Move gate (HEAL-ROLLED-AT-FULL-HEALTH): checkMove is called at the pacing offer (readAndRoute.js:221), at read and roll (movePipeline.js:414, 500, 1117), at the pressed card (pressGate.js:41) and in Batch (batch/driver.js:1422), so the sibling paths are covered.
@@ -3045,7 +3045,7 @@ Not covered:
 ### FIX11 — fixed rows, `docs/known-issues.md` 276–290
 
 Candidates:
-- **FIX11.1** VOW-LINK-REFRESH-SKIPPED-ON-ADOPTED-CONNECTION (src/entities/connection.js:76) — A connection card adopted by createConnection never refreshes the open vow cards' Link rows, so a vow recorded before it still has no Link. → AD98
+- **FIX11.1** VOW-LINK-REFRESH-SKIPPED-ON-ADOPTED-CONNECTION (src/entities/connection.js:76) — A connection card adopted by createConnection never refreshes the open vow cards' Link rows, so a vow recorded before it still has no Link. → AD102
 
 Traced and found sound:
 - VOW-DEEPEN-BONDED-MARKS-TRACK: all three deepen callers (fulfilment at index.js:7567, won-fight deepenVowConnectionOnce at 7047, payoff Retry runPayoffStep at 8424) go through deepenLinkedConnection and its bonded check at 6976, and each passes a roller actorId.
@@ -3092,7 +3092,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX13.1** PLAN-CLOCK-STUCK-FULL-LOOP-ABORT (src/clocks/payThePriceClocks.js:201) — When two plan clocks fill on one price and the first vignette's card post throws, the second clock is never narrated, never re-armed and stays full. → AD40
+- **FIX13.1** PLAN-CLOCK-STUCK-FULL-LOOP-ABORT (src/clocks/payThePriceClocks.js:201) — When two plan clocks fill on one price and the first vignette's card post throws, the second clock is never narrated, never re-armed and stays full. → AD43
 
 Traced and found sound:
 - AC01: heldResult.payHeldPrice and movePipeline heldPrice both pass stated only for a miss, so the held-keep and burn/improve paths agree.
@@ -3120,7 +3120,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX14.1** ENTITY-AND-ART-FOLDERS-FOUND-BY-NAME (src/entities/folder.js:72) — AC48 stamped and found the World Journal folder by flag, but the Starforged Entities folder and the Art Cache folder are still found only by their names. A GM who renames either one gets a second, empty folder. → AD22
+- **FIX14.1** ENTITY-AND-ART-FOLDERS-FOUND-BY-NAME (src/entities/folder.js:72) — AC48 stamped and found the World Journal folder by flag, but the Starforged Entities folder and the Art Cache folder are still found only by their names. A GM who renames either one gets a second, empty folder. → AD23
 
 Traced and found sound:
 - AC55 persistResolution: STORE_OWNED_FIELDS now includes crewSupply, deletedChatMessages and sessionPerspective. No other campaignState field has a writer outside the pipeline and is missing from the list. sceneBegan is covered by SCENE_FIELDS in mergeSceneLedgers.
@@ -3161,7 +3161,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX16.1** PROGRESS-ROLL-BRIDGE-GATE-IGNORES-IDLE-OVER (src/ui/progressTracks.js:406) — The Progress Roll button on a track decides between the pipeline bridge and a display roll with the old session-active flag, so in a session that is over after four idle hours it posts a pipeline line that the chat gate drops. → AD54
+- **FIX16.1** PROGRESS-ROLL-BRIDGE-GATE-IGNORES-IDLE-OVER (src/ui/progressTracks.js:406) — The Progress Roll button on a track decides between the pipeline bridge and a display roll with the old session-active flag, so in a session that is over after four idle hours it posts a pipeline line that the chat gate drops. → AD58
 
 Traced and found sound:
 - D10(a)/DELETED-NPC-NAME-REFERENCES: the sidebar delete (connection.js:624 onConnectionActorDeleted -> tearDownDeletedConnection) and the X-Card delete share clearDeletedConnectionReferences. It is gated on isCanonicalGM and clears vows by id, or by name only when no namesake remains.
@@ -3229,7 +3229,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX19.1** AID-ALLY-GONE-FIRST-RESOLUTION-MOMENTUM-TO-ROLLER (src/moves/persistResolution.js:109) — On the first resolution of Aid Your Ally, if the named ally was deleted after the move was interpreted, the ally's momentum goes to the roller. The fix covered the choice-card, Retry and upgrade paths but not this one. → AD91
+- **FIX19.1** AID-ALLY-GONE-FIRST-RESOLUTION-MOMENTUM-TO-ROLLER (src/moves/persistResolution.js:109) — On the first resolution of Aid Your Ally, if the named ally was deleted after the move was interpreted, the ally's momentum goes to the roller. The fix covered the choice-card, Retry and upgrade paths but not this one. → AD95
 
 Traced and found sound:
 - XCARD withheld truth: formatSkeletonEntry (narratorPrompt.js:3212) leaves the truth out for the unrevealed block and the world snapshot. oracleConsult.js:57 filters withheld plans. secrets.js:189, :1156, :1566 and skeletons.js:517, :562 all test truthWithheldBy.
@@ -3247,7 +3247,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FIX20.1** AID-ALLY-GONE-FIRST-HIT-MOMENTUM-TO-ROLLER (src/moves/persistResolution.js:109) — An Aid Your Ally hit whose ally is deleted between the roll and the write still gives the hit's momentum to the roller. The Burn, Improve and next-bonus paths were fixed to give it to nobody. → AD91
+- **FIX20.1** AID-ALLY-GONE-FIRST-HIT-MOMENTUM-TO-ROLLER (src/moves/persistResolution.js:109) — An Aid Your Ally hit whose ally is deleted between the roll and the write still gives the hit's momentum to the roller. The Burn, Improve and next-bonus paths were fixed to give it to nobody. → AD95
 
 Traced and found sound:
 - WON-FIGHT-REWARD-DELETED-VOW-SOLE-OPEN: applyWonFightPayoff and payWonFightDifference both go through wonFightRewardCopies. The Battle-lost-then-upgraded branch and the retry 'reward' step also refuse another vow's reward when the id-linked vow is gone.
@@ -3312,7 +3312,7 @@ Not covered:
 ### FLW23 — flow map `docs/flows/narrator-context-flow.md` 481–710
 
 Candidates:
-- **FLW23.1** SHIP-POSITION-WRITE-NOT-XCARD-GUARDED (src/narration/narrator.js:9518) — The ship-position write a narration's sidecar makes has no X-Card check, unlike every other capture write the map lists. A card played around the card's post can leave the removed destination as SHIP POSITION. → AD85
+- **FLW23.1** SHIP-POSITION-WRITE-NOT-XCARD-GUARDED (src/narration/narrator.js:9518) — The ship-position write a narration's sidecar makes has no X-Card check, unlike every other capture write the map lists. A card played around the card's post can leave the removed destination as SHIP POSITION. → AD89
 
 Traced and found sound:
 - suppressScene -> removeXCardedNarration -> applyXCardToNarratorMemory in one chained write, then finishXCardRemoval. The pause write lands first and each finish step is try/caught, so 'if that part fails the pause is still written' holds (safety.js:193-452).
@@ -3338,7 +3338,7 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW24.1** UPGRADE-RETRY-DROPS-VIGNETTE-NARRATION-ID (src/moves/resultUpgrade.js:552) — The GMs' Retry of a refused tension-clock rewind loses the id of the trigger vignette the price fired. A hidden plan's clock that was turned by a later price is then not put back or struck correctly. → not checked — a duplicate: the same defect as PIPE04.1 and FLW11.1 (AD62)
+- **FLW24.1** UPGRADE-RETRY-DROPS-VIGNETTE-NARRATION-ID (src/moves/resultUpgrade.js:552) — The GMs' Retry of a refused tension-clock rewind loses the id of the trigger vignette the price fired. A hidden plan's clock that was turned by a later price is then not put back or struck correctly. → not checked — a duplicate: the same defect as PIPE04.1 and FLW11.1 (AD66)
 - **FLW24.2** VIGNETTE-STRUCK-BY-OWN-PLAN-PACING (src/clocks/payThePriceClocks.js:90) — A hidden plan clock's trigger vignette can be struck as 'rewound' straight after it posts. The cause is that its own sidecar paced the clock back to empty, and the post-window check reads that as a rewind. → AD08
 
 Traced and found sound:
@@ -3363,8 +3363,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW25.1** NAMEDBYROLE-UNESCAPED-REGEXP (src/world/storyPeople.js:67) — A pending draft whose name has a regex metacharacter makes the role test throw, and every later pending draft is dropped from who-vow DECIDE NOW's list of people met. → AD25
-- **FLW25.2** QUIET-THREAD-READS-LIVE-CHAT-ONLY (src/narration/narrator.js:3368) — The thread-gone-quiet count reads only live chat, so a GM deleting or clearing narration cards makes plans look quieter than they are. → AD41
+- **FLW25.1** NAMEDBYROLE-UNESCAPED-REGEXP (src/world/storyPeople.js:67) — A pending draft whose name has a regex metacharacter makes the role test throw, and every later pending draft is dropped from who-vow DECIDE NOW's list of people met. → AD26
+- **FLW25.2** QUIET-THREAD-READS-LIVE-CHAT-ONLY (src/narration/narrator.js:3368) — The thread-gone-quiet count reads only live chat, so a GM deleting or clearing narration cards makes plans look quieter than they are. → AD44
 
 Traced and found sound:
 - Beat shape: postNarrationCard, postRoundNarrationCard and postPacedNarrativeCard stamp `beatShape` through beatShapeFlag. DELETED_RECORD_FLAGS keeps it on a deleted card's stored record. lastBeatShapeId reads chatAsItWas, and the live claim set (narrateWithBeatClaim) covers all three narrators.
@@ -3382,8 +3382,8 @@ Not covered:
 ### FLW26 — flow map `docs/flows/narrator-context-flow.md` 1171–1400
 
 Candidates:
-- **FLW26.1** BATCH-ROUND-PICK-NEVER-TOLD (src/moves/sufferCard.js:231-237 and :847; src/narration/narrator.js:2764) — A cost the player picks after a Batch Mode round has been narrated is never stamped pickedAfterNarration, so no later narration tells it. This is the exact bug CHOSEN-COST-NEVER-TOLD was meant to fix, left in place on the round path. → not checked
-- **FLW26.2** SUFFER-FOLLOWUP-CARD-DROPS-RESOLUTIONID (src/moves/sufferCard.js:859-862) — The follow-up picker card for a needs-any, needs-amount, which-companion or which-vehicle choice is posted without the resolutionId, so the cost the player finally chooses on it is never marked as chosen after narration. → not checked
+- **FLW26.1** BATCH-ROUND-PICK-NEVER-TOLD (src/moves/sufferCard.js:231-237 and :847; src/narration/narrator.js:2764) — A cost the player picks after a Batch Mode round has been narrated is never stamped pickedAfterNarration, so no later narration tells it. This is the exact bug CHOSEN-COST-NEVER-TOLD was meant to fix, left in place on the round path. → AD13
+- **FLW26.2** SUFFER-FOLLOWUP-CARD-DROPS-RESOLUTIONID (src/moves/sufferCard.js:859-862) — The follow-up picker card for a needs-any, needs-amount, which-companion or which-vehicle choice is posted without the resolutionId, so the cost the player finally chooses on it is never marked as chosen after narration. → AD36
 
 Traced and found sound:
 - Rolling summary relay (SUMMARY-KEYLESS-GM): registerRollingSummaryRefreshHook -> summaryFallsToThisClient (author, key, GM connected, no keyed GM) -> getRollingSessionSummary({relay}) -> relaySessionSummary -> gmRelay 'narrator.summary' -> applyRelayedSessionSummary. It re-hashes the span (summarySourceThrough), refuses stale and keyed-GM cases and bounds the payload, as the map says.
@@ -3406,7 +3406,7 @@ Not covered:
 ### FLW27 — flow map `docs/flows/narrator-context-flow.md` 1401–1625
 
 Candidates:
-- **FLW27.1** ROUND-FOE-LINE-SKIPPED (src/narration/narrator.js:2378) — A Batch Mode round never tells the narrator that the open fight is not over, so a Strike or Gain Ground entry gets no [foe] line while the same move made alone does. → not checked
+- **FLW27.1** ROUND-FOE-LINE-SKIPPED (src/narration/narrator.js:2378) — A Batch Mode round never tells the narrator that the open fight is not over, so a Strike or Gain Ground entry gets no [foe] line while the same move made alone does. → AD50
 
 Traced and found sound:
 - [answered] chain: toldFact filed by applySidecarSideData (narrator.js:8577), fileDiceFact keeps basis 'dice' and the full fact, toldAnswerOf reads it back, diceFactsOf gates it by answeredOwed and lineGoesTo, obligationsFor.decided makes the 'answered' line, answeredViolations checks the frame. The paced, move and round callers all pass it, and a button move correctly passes [].
@@ -3431,7 +3431,7 @@ Not covered:
 ### FLW28 — flow map `docs/flows/narrator-context-flow.md` 1626–1848
 
 Candidates:
-- **FLW28.1** RELAYED-FRAME-NO-AWAY-GUARD (src/narration/narrator.js:8620) — A player-client narration, relayed to the GM, loses the beat's [here]/[arrival] people. The GM then lets the fact block put people the record has elsewhere into the scene frame's present list. → not checked
+- **FLW28.1** RELAYED-FRAME-NO-AWAY-GUARD (src/narration/narrator.js:8620) — A player-client narration, relayed to the GM, loses the beat's [here]/[arrival] people. The GM then lets the fact block put people the record has elsewhere into the scene frame's present list. → AD37
 
 Traced and found sound:
 - Session mint: world-load `ready` → `noteSessionBeingReplaced` → `serialiseSessionMint(initSessionId)` → `rollSessionIfDue` (keep held results, forced summary, endScene under the closing id, mintSession) → merge of SESSION_MINT_FIELDS only. Matches the map.
@@ -3454,9 +3454,9 @@ Not covered:
 ### FLW29 — flow map `docs/flows/session-record-flow.md` 1–155
 
 Candidates:
-- **FLW29.1** RETRIED-ARRIVAL-NOT-ON-THE-RECORD (src/index.js:8499-8520 (retryPayoffStep case "arrival"), compare src/moves/persistResolution.js:155 and src/index.js:2784) — A move's arrival whose first save the world refused is applied by the GM's Retry button, but that path never records place.arrived, so the session record and every view built from it (Session Log, recap, chronicle, summary) never show the crew arriving. → not checked — a duplicate: the same defect as FLW08.1 (AD65), which also covers the missing record
-- **FLW29.2** HELD-FORCED-MOVE-LINE-RECORDED-TWICE (src/index.js:1051 (recordLine) before the lock claim at 1139-1156; replay at src/index.js:1398 and 2202) — A card button's forced move that is held because another move holds the lock is put on the record as a `line` when first seen and again when the drain replays it through onMessage, so one press yields two line events for one message id. → not checked
-- **FLW29.3** CHOICE-RES-READ-AFTER-HANDLER (src/multiplayer/gmRelay.js:445-449 and 558-565) — The pressed button's label is read before the handler runs, but the card's resolutionId that ties the choice to its move is read after it, so a handler that deletes or rewrites its card leaves the choice with no res and it falls onto a table beat. → not checked
+- **FLW29.1** RETRIED-ARRIVAL-NOT-ON-THE-RECORD (src/index.js:8499-8520 (retryPayoffStep case "arrival"), compare src/moves/persistResolution.js:155 and src/index.js:2784) — A move's arrival whose first save the world refused is applied by the GM's Retry button, but that path never records place.arrived, so the session record and every view built from it (Session Log, recap, chronicle, summary) never show the crew arriving. → not checked — a duplicate: the same defect as FLW08.1 (AD69), which also covers the missing record
+- **FLW29.2** HELD-FORCED-MOVE-LINE-RECORDED-TWICE (src/index.js:1051 (recordLine) before the lock claim at 1139-1156; replay at src/index.js:1398 and 2202) — A card button's forced move that is held because another move holds the lock is put on the record as a `line` when first seen and again when the drain replays it through onMessage, so one press yields two line events for one message id. → AD114
+- **FLW29.3** CHOICE-RES-READ-AFTER-HANDLER (src/multiplayer/gmRelay.js:445-449 and 558-565) — The pressed button's label is read before the handler runs, but the card's resolutionId that ties the choice to its move is read after it, so a handler that deletes or rewrites its card leaves the choice with no res and it falls onto a table beat. → refuted by its checker — The code order is as described, but no real handler removes the card or drops its resolutionId flag. The handlers I grepped in src/moves, src/session and src/entities do not delete chat messages. The only delete in src/moves is combatTracker.js:143, which deletes a Combat, not a message. cardActions.js and sufferCard.js write to their cards with dotted-path `message.update({ [`flags.${MODULE_ID}.thresholdTaken`]: ...
 
 Traced and found sound:
 - recordEvent -> buildEvent -> queueEvents -> flush -> appendRecordEvents: events are dropped per row fields and refs, the page is get-or-create by session, seq is monotonic per client, and the write goes out as one dotted update with the recordWrite option. Matches the map.
@@ -3483,8 +3483,8 @@ Not covered:
 The reader reported it did not finish everything its brief asked (see "Not covered").
 
 Candidates:
-- **FLW30.1** RELAY-SUMMARY-PLAYER-CANNOT-READ-RECORD (src/narration/narrator.js:4225) — At a table whose GMs hold no Claude key, the keyed player's client may find the session record empty, so it never makes or relays the session summary (STORY SO FAR, LAST SESSION) the map says it does. → not checked
-- **FLW30.2** RECAP-BEAT-ID-COLLISION-SHARED-SESSION-NUMBER (src/record/recapView.js:164) — Two sessions that share a session number get the same recap citation ids (sN-k), so one cited sentence can resolve to either session's beat. → not checked
+- **FLW30.1** RELAY-SUMMARY-PLAYER-CANNOT-READ-RECORD (src/narration/narrator.js:4225) — At a table whose GMs hold no Claude key, the keyed player's client may find the session record empty, so it never makes or relays the session summary (STORY SO FAR, LAST SESSION) the map says it does. → dropped by the lead — rests on whether Foundry sends an ownership-NONE journal's pages to a player's client; decisions.md:2509 and :2706 already record that as never checked live
+- **FLW30.2** RECAP-BEAT-ID-COLLISION-SHARED-SESSION-NUMBER (src/record/recapView.js:164) — Two sessions that share a session number get the same recap citation ids (sN-k), so one cited sentence can resolve to either session's beat. → AD115
 
 Traced and found sound:
 - Summary view validity: summaryState/summarySourceThrough hash the source as read through `through`, so a correction made after `through` makes it stale. Both the GM writer (narrator.js:4275) and the relay handler (4427) re-check the hash before storing.
@@ -3513,7 +3513,7 @@ Run over the whole of `src/` at `0fc58c2`, by script or grep, not by a reader:
 
 - **Raw `fetch`** — the only `fetch(` calls in `src/` (outside the Quench file) are inside `src/net/fetchWithTimeout.js`, the wrapper the API, image and audio clients go through.
 - **`insertAdjacentHTML`** — 7 sites; each inserts a constant, an escaped string or the module's own rendered markup. (`innerHTML` assignments were left to the readers of each file.)
-- **Patterns built from a non-literal** (`new RegExp(` with an interpolated value, 67 sites) — every one whose input is a name or other free text escapes it, except `storyPeople.js:70` (AD25).
+- **Patterns built from a non-literal** (`new RegExp(` with an interpolated value, 67 sites) — every one whose input is a name or other free text escapes it, except `storyPeople.js:70` (AD26).
 - **Relay kinds** — 70 kinds registered; each has a handler and a sender, and no sender names a kind that is not registered.
 - **Settings** — 94 registered keys; no key is read that is not registered.
 - **Hook names and deprecated calls** — the hook names the module registers and the Foundry calls `rules/foundry-api.md` marks as changed in v13 were grepped; nothing stood out.
