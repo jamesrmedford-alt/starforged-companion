@@ -2116,9 +2116,14 @@ spot within the characters' place (issue #393 D4): while they are at a
 recorded place, a `where` naming another recorded settlement, planet or
 location keeps the scene's last `where` (`sceneLifecycle.js
 framedAtThePlace`, before `applySceneFrame`; between places it is taken
-whole; a cutaway's is taken as written, issue #415 slice 1), and no beat walks the characters anywhere (D3 — overhaul 2 §6.4's
-walk is retired: only an arrival, `!at` and the Entities panel write the
-current location). Every beat is then counted
+whole; a cutaway's is taken as written, issue #415 slice 1; and a `where` naming a place that shares the characters' settlement is a spot
+within the place and is taken). A beat walks the characters only within their
+settlement (D3, built 2026-12-10 — `whereabouts.js placeWalkedTo`: the line
+goes to a place sharing it and the frame names it; the current location moves
+in the frame's persist, `place.arrived` `how: "line"`); anywhere else only an
+arrival, `!at` and the Entities panel write the current location. THE SCENE
+says "Place: ‹location›, within ‹settlement›" and an "In reach:" line of the
+places a walk away (`extras.inReach`, `withinReachOf`). Every beat is then counted
 against the question the frame keeps (`countSceneQuestionBeat` →
 `sceneFrame.questionBeats`; at `SCENE_QUESTION_BEATS` the question is let go:
 onto the frame's code-kept `letGo` list — its text and telling stems — and

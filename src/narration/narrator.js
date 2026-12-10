@@ -109,7 +109,8 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, withCardWhereabouts, cutawayPlaceOf, lineGoesTo, placeWalkedTo, withinReachOf } from '../factContinuity/whereabouts.js';
+import { recordPlaceArrival } from '../record/tableSnapshot.js';
 import { personNamedBy } from '../entities/nameMatch.js';
 import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
@@ -713,6 +714,12 @@ export async function buildNarratorExtras(mode, campaignState, opts = {}) {
   // play's alone.
   extras.elsewhere = (mode === 'move_resolution' || mode === 'paced_narrative' || mode === 'round_resolution')
     ? withTripWords(elsewhereOf(playerNarration, sceneState ?? campaignState, { underway: expeditionUnderway(extras.progressTracks) }))
+    : null;
+  // What is a walk from where they are (issue #393 D3): the settlement their
+  // place is within and the places that share it — THE SCENE's Place and In
+  // reach lines. A beat of play's alone, as a walk is.
+  extras.inReach = (mode === 'move_resolution' || mode === 'paced_narrative' || mode === 'round_resolution')
+    ? withinReachOf(sceneState ?? campaignState)
     : null;
   // Where the record has the characters, the other places and the people at
   // one — the beat's certain [here] (CHARACTERS-MOVED-BY-THE-NARRATION, round
@@ -8507,6 +8514,8 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
   // new position from the Ship Actor on the next turn.
   const shipPositionChanges = [];
   const otherChanges = [];
+  // The place a line walked the characters to, within their settlement (issue #393 D3).
+  let walked = null;
   for (const c of sidecar.stateChanges ?? []) {
     const subject   = typeof c?.subject === 'string' ? c.subject.trim().toLowerCase() : '';
     const attribute = typeof c?.attribute === 'string' ? c.attribute.trim().toLowerCase() : '';
@@ -8643,8 +8652,8 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
       const about = noEvidence;
       const line = !bookend && QUESTION_MODES.has(ctx.mode) ? (ctx.ground?.line ?? '') : '';
       // Its where is a spot within the characters' place, never another place
-      // (issue #393 D4); no line walks them to one (D3) — only travel, `!at`
-      // and the Entities panel move them.
+      // (issue #393 D4). A line walks them only within their settlement (D3,
+      // below); travel, `!at` and the Entities panel move them anywhere else.
       // Nor is anyone present in person whom the record has at another place
       // — the beat's [here] people (CHARACTERS-MOVED-BY-THE-NARRATION, round 7).
       const away = (Array.isArray(ctx.obligations) ? ctx.obligations : []).find(o => o?.kind === 'here' || o?.kind === 'arrival')?.people ?? [];
@@ -8652,13 +8661,28 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
       // has just acted (issue #397, Code fix 5 — round 8's lists left Mira out
       // of 40 of 68, and each change of `present` is a new frame event).
       const told = !bookend && QUESTION_MODES.has(ctx.mode) ? withTheOnePlayerCharacter(sidecar.sceneFrame, playerNamesOf()) : sidecar.sceneFrame;
-      const framed = framedAtThePlace(playersFrame(bookend ? bookendFrame(told) : told, prior, {
+      const played = playersFrame(bookend ? bookendFrame(told) : told, prior, {
         sceneId: campaignState.currentSceneId ?? null, line, about,
-      }), prior, campaignState, { elsewhere: away.filter(p => p?.name).map(p => (p.exact ? { name: p.name, exact: true } : p.name)),
+      });
+      // A line that walks them to a place sharing their settlement (issue #393
+      // D3): the line goes there and the frame names it (whereabouts.js
+      // placeWalkedTo). The frame is read with them there, and once it is
+      // applied the current location moves with it, on this copy and in its
+      // persist (below). Never a journey's move, rolled or offered: its
+      // arrival is the move's own. Never a cutaway, set where they are not.
+      const journey = JOURNEY_MOVES.has(String(ctx.moveId ?? '')) || JOURNEY_MOVES.has(String(ctx.offer ?? ''));
+      const walkedTo = line && !journey && ctx.cutaway !== true ? placeWalkedTo(played, line, campaignState) : null;
+      const placed = walkedTo ? { ...campaignState, currentLocationId: walkedTo.id, currentLocationType: walkedTo.type } : campaignState;
+      const framed = framedAtThePlace(played, prior, placed, { elsewhere: away.filter(p => p?.name).map(p => (p.exact ? { name: p.name, exact: true } : p.name)),
         // A cutaway is set where the characters are not: its where is not held to their place (issue #415, D6).
         cutaway: ctx.cutaway === true });
       if (framed && applySceneFrame(framed, campaignState, { narrationId })) {
         campaignState.sceneFrame = countSceneQuestionBeat(campaignState.sceneFrame, prior, { bookend, about });
+        if (walkedTo) {
+          walked = walkedTo;
+          campaignState.currentLocationId   = walked.id;
+          campaignState.currentLocationType = walked.type;
+        }
       }
     }
 
@@ -8669,7 +8693,21 @@ function applySidecarSideData(sidecar, campaignState, ctx = {}) {
     // ledgers whole dropped a mid-narration `!truth` correction or oracle
     // truth and resurrected a scene End a Session had just closed — so the
     // ledgers are unioned by id, and skipped when the scene changed.
-    persisted = persistSceneLedgerFields(campaignState, SIDECAR_FIELDS, 'narrator sidecar').catch(err =>
+    // A walk is written onto the store's state in the same persist, while the
+    // scene it was read in is still the store's; once landed, it is on the
+    // session record (`place.arrived`, `how: "line"`).
+    const walkedIn = campaignState.currentSceneId ?? null;
+    let arrived = false;
+    const onto = walked ? (target) => {
+      if ((target.currentSceneId ?? null) !== walkedIn) return;
+      target.currentLocationId   = walked.id;
+      target.currentLocationType = walked.type;
+      arrived = true;
+    } : null;
+    persisted = persistSceneLedgerFields(campaignState, SIDECAR_FIELDS, 'narrator sidecar', { onto }).then(written => {
+      if (walked && arrived && written) void recordPlaceArrival(campaignState, { how: 'line' });
+      return written;
+    }).catch(err =>
       console.warn(`${MODULE_ID} | factContinuity: campaignState persist failed:`, err),
     );
   } catch (err) {

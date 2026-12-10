@@ -34,6 +34,7 @@ const SAMPLES = {
   '!sector':           '!sector Veil',
   '!x':                '!x',
   '!at':               '!at Bleakhold',
+  '!within':           '!within Tamsin\'s Stall = Bleakhold',
   '!journal':          '!journal lore The forge burns cold',
   '!scene':            '!scene start',
   '!truth / !state':   '!truth strike abc123',

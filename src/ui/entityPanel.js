@@ -441,7 +441,8 @@ export class EntityPanelApp extends ApplicationV2 {
       case 'settlement':  text = [d.location, d.population].filter(Boolean).join(' · '); break;
       case 'faction':     text = [d.type, d.goal].filter(Boolean).join(' · '); break;
       case 'planet':      text = [d.type, d.biomes].filter(Boolean).join(' · '); break;
-      case 'location':    text = [d.type, d.status].filter(Boolean).join(' · '); break;
+      // The settlement it is within (issue #393 D3 — `!within`, a confirmed draft).
+      case 'location':    text = [d.type, d.status, d.settlementId ? `within ${getEntityDocument('settlement', d.settlementId)?.name ?? 'a settlement no longer on record'}` : ''].filter(Boolean).join(' · '); break;
       case 'creature':    text = [d.scale, d.environment].filter(Boolean).join(' · '); break;
     }
     // Escaped: a name or field holding markup ran as HTML in every client

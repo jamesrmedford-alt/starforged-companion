@@ -518,12 +518,26 @@ BARE-PREFIX-TWO-SITES-PHANTOM).
   as the site ladder does (U48): generated site names repeat across sectors,
   and the older sector's derelict became the current location, the ship's
   position and its token's place on that sector's map (issue #342 Z15).
-  No narration writes the current location (issue #393, overhaul 8 — D3):
+  **A walk within a settlement writes it (issue #393 D3, built 2026-12-10).**
+  A location may record the settlement it is within (`settlementId` — written
+  by a confirmed draft, `entityExtractor.js confirmDraft` →
+  `whereabouts.js settlementAtTime`, never for a derelict or a vault; and by
+  the GM's `!within`, `entities/withinCommand.js`; read only through
+  `location.js settlementOfPlace`). A beat of play whose line goes to a place
+  sharing the characters' settlement (`lineGoesTo`), and whose frame `where`
+  names it, makes it the current location in the frame's persist and records
+  `place.arrived` `how: "line"` (`whereabouts.js placeWalkedTo`, applied in
+  `narrator.js applySidecarSideData`; never on a journey's move or a cutaway).
+  The ship's record stays. What shares the settlement is told as "In reach"
+  to the narrator and the reader (`withinReachOf`) and is never "elsewhere"
+  (`elsewhereOf`, `hereOf`, `framedAtThePlace`). The next beat turns the scene
+  (cause `place`). Everything below is what it was for any other place.
+  Before that, no narration wrote the current location (overhaul 8's D3 as first built):
   overhaul 2's walk (§6.4: a frame and a line both naming a recorded place,
   "I take the lift down to Hollow Spire", moved it there) is retired — the
   sixth live long haul's a64 walked the characters between two stations. A
-  location records no settlement (its `settlementId` has no writer), so
-  "within the settlement" cannot be read: a line moves nobody, and the
+  location recorded no settlement then, so
+  "within the settlement" could not be read: outside a settlement a line still moves nobody, and the
   frame's `where` is a spot within the place — a frame naming another
   recorded place keeps the scene's last `where` (D4, `sceneLifecycle.js
   framedAtThePlace`); between places it is taken whole. Since round 7 the

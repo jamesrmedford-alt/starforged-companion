@@ -51,6 +51,7 @@ import { sceneStores, sceneAnchorOf, anchorFilled, sceneTurnDue, shipPlaceKey, c
 import { entryBasis, raisedBasis, binds } from './provenance.js';
 import { personNamedBy } from '../entities/nameMatch.js';
 import { pronounsFor } from './pronouns.js';
+import { settlementOfPlace } from '../entities/location.js';
 
 const MODULE_ID = 'starforged-companion';
 
@@ -936,8 +937,13 @@ function nameInEntry(entry, name, exact = false) {
  * when the scene has none). The sixth live long haul's frame said "Tamsin's
  * ledger stall, Hollow Spire docks" for twelve narrations while the record
  * said Bleakhold Station. Between places (no place recorded) the frame is
- * taken whole. A line no longer walks the characters to another place (D3):
- * only travel, the GM's `!at` and the Entities panel move them. Never throws.
+ * taken whole. A `where` that names a place sharing the characters'
+ * settlement (D3 — the settlement that holds their place, or a location
+ * within it: entities/location.js settlementOfPlace) is a spot within the
+ * place, and is taken; the record moves there only by a line's walk
+ * (whereabouts.js placeWalkedTo, applied by the caller before this). Another
+ * settlement, a planet or a place of its own is reached only by travel, the
+ * GM's `!at` and the Entities panel. Never throws.
  *
  * Nor does its present hold, in person, someone the record has at another
  * place (`elsewhere` — the beat's [here] people, whereabouts.js hereOf): a
@@ -981,6 +987,9 @@ export function framedAtThePlace(frame, prior, campaignState, { elsewhere = [], 
     if (!frame || !here || !where) return frame;
     const named = placeNamedBy(where, campaignState);
     if (!named || !WHERE_TYPES.has(named.type) || named.id === here) return frame;
+    // Within the characters' settlement: a spot within the place (D3).
+    const within = settlementOfPlace(here, campaignState);
+    if (within && settlementOfPlace(named.id, campaignState) === within) return frame;
     const sameScene = !!prior && typeof prior === 'object' && (prior.sceneId ?? null) === (campaignState.currentSceneId ?? null);
     const kept = sameScene && typeof prior.location === 'string' ? prior.location : '';
     console.debug?.(`${MODULE_ID} | sceneLifecycle: the frame's "${where}" names another place than the characters' — `

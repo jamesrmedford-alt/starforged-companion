@@ -181,6 +181,7 @@ configuration.
 | `!reveal-site <name>` | Discover an unexplored precursor vault or derelict, charting it on the sector map; with no name, the sole unexplored site (GM) |
 | `!clear-site <name>` | Mark a discovered vault or derelict fully explored; with no name, the sole discovered site (GM) |
 | `!at <name>` / `!at` | Set / clear the current location for narrator context (GM) |
+| `!within <location>` / `!within <location> = <settlement>` / `!within <location> = none` | Record which settlement a location is within — the one the characters are at, a named one, or none. A place within the characters' settlement is a walk away, not a journey (GM) |
 | `!truths` | Open the World Truths dialog (GM) |
 | `!lore` | Post a narrator-generated World Truths recap card (GM) |
 | `!journal faction "Name" attitude — summary` | Record faction intelligence (GM) |
