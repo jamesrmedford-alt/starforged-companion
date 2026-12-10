@@ -28,6 +28,13 @@
  *     their whole name — a draft's name is often a description, "Station
  *     Clerk", whose words are anyone's.
  *
+ *   - A place may be within a settlement (D3 — a location's `settlementId`,
+ *     entities/location.js settlementOfPlace): the settlement and the places
+ *     within it are a walk from each other, never elsewhere. A line that goes
+ *     to one, narrated there, walks the characters to it (placeWalkedTo —
+ *     narrator.js applySidecarSideData); the narrator and the reader are told
+ *     what is in reach (withinReachOf).
+ *
  * The characters' own place is `currentLocationId` alone (D1).
  */
 
@@ -38,6 +45,7 @@ import { placeNamedBy } from './sceneLifecycle.js';
 import { personSaidIn, personNamedBy, nameKey, personNameMatch } from '../entities/nameMatch.js';
 import { pendingDraftRows } from '../entities/pendingDrafts.js';
 import { getPlayerActors } from '../character/actorBridge.js';
+import { settlementOfPlace, locationsWithin } from '../entities/location.js';
 
 const MODULE_ID = 'starforged-companion';
 
@@ -312,6 +320,19 @@ export function departedWith(read) {
  * @returns {string|null} the place's name
  */
 export function placeAtTime(read, at) {
+  return placeRecordAtTime(read, at)?.name || null;
+}
+
+/**
+ * placeAtTime's place as the record has it — `{ id, type, name }` — for the
+ * settlement a place a narration introduced is within (issue #393 D3;
+ * settlementAtTime). Null as placeAtTime is. Pure.
+ *
+ * @param {Object|null} read — readRecord({ session: 'campaign' })
+ * @param {number|null} at
+ * @returns {{ id: string, type: string|null, name: string }|null}
+ */
+export function placeRecordAtTime(read, at) {
   const t = Number(at);
   if (!Number.isFinite(t)) return null;
   let found = null;
@@ -320,7 +341,74 @@ export function placeAtTime(read, at) {
       if (Number(sc?.startedAt) <= t && (sc.endedAt == null || t <= Number(sc.endedAt))) found = sc;
     }
   }
-  return cutawayScene(found) ? null : (clean(found?.place?.name) || null);
+  if (cutawayScene(found) || !found?.place?.id) return null;
+  return { id: found.place.id, type: found.place.type ?? null, name: clean(found.place.name) };
+}
+
+/**
+ * The settlement the characters were within at a moment (issue #393 D3): the
+ * settlement of the place the record's scene had then (placeRecordAtTime) —
+ * the settlement itself, or the one a location there is within. A place a
+ * narration introduces in that scene is recorded within it (entityExtractor.js
+ * confirmDraft): the stall, the cantina, the records office the characters
+ * were shown. With no scene on record for the moment, the settlement of the
+ * place they are at now. Null between places, at a planet or at a place of
+ * its own (a derelict, a vault), and for a cutaway's scene. Never throws.
+ *
+ * @param {number|null} at — when the place was introduced (its draft card's time)
+ * @param {Object} campaignState
+ * @param {{ read?: Object|null }} [opts] — the campaign's record (default: read here)
+ * @returns {string|null} the settlement's id
+ */
+export function settlementAtTime(at, campaignState, { read = undefined } = {}) {
+  try {
+    if (!campaignState) return null;
+    const record = read === undefined ? readRecord({ session: 'campaign' }) : read;
+    const t = Number(at);
+    const sceneThen = Number.isFinite(t) && (Array.isArray(record?.sessions) ? record.sessions : [])
+      .some(se => (Array.isArray(se?.scenes) ? se.scenes : []).some(sc => Number(sc?.startedAt) <= t && (sc.endedAt == null || t <= Number(sc.endedAt))));
+    const placeId = sceneThen ? placeRecordAtTime(record, t)?.id ?? null : campaignState.currentLocationId ?? null;
+    return settlementOfPlace(placeId, campaignState);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: the settlement a new place is within was not read — recorded within none:`, err?.message ?? err);
+    return null;
+  }
+}
+
+/** At most this many places in reach are told a beat. */
+const REACH_MAX = 6;
+
+/**
+ * What is a walk from where the characters are (issue #393 D3): the
+ * settlement their place is within — their place itself, or the one that
+ * holds it — and the other recorded places that share it: the settlement,
+ * when they are at a place within it, and its other places. Going to one is
+ * no journey: the narrator's THE SCENE and the reader's situation say so, and
+ * a line that goes there walks them (placeWalkedTo). Null when their place is
+ * within no settlement, or between places. Never throws.
+ *
+ * @param {Object} campaignState
+ * @returns {{ settlement: { id: string, name: string }, held: boolean,
+ *   places: Array<{ id: string, type: 'settlement'|'location', name: string }> }|null} — `held`: the characters are at
+ *   a place within the settlement, not the settlement itself; `places`: at most REACH_MAX
+ */
+export function withinReachOf(campaignState) {
+  try {
+    const hereId = campaignState?.currentLocationId ?? null;
+    const within = settlementOfPlace(hereId, campaignState);
+    if (!within) return null;
+    const name = placeNameOf(within, campaignState);
+    if (!name) return null;
+    const held = within !== hereId;
+    const places = [
+      ...(held ? [{ id: within, type: 'settlement', name }] : []),
+      ...locationsWithin(within, campaignState).filter(p => p.id !== hereId).map(p => ({ id: p.id, type: 'location', name: p.name })),
+    ];
+    return { settlement: { id: within, name }, held, places: places.slice(0, REACH_MAX) };
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: what is in reach of the characters was not read — told nothing:`, err?.message ?? err);
+    return null;
+  }
 }
 
 /**
@@ -375,9 +463,13 @@ export function elsewhereOf(line, campaignState, { read = undefined, underway = 
     const entities = collectAllEntities(campaignState);
     const here = hereId ? clean(entities.find(e => idOf(e) === hereId)?.name) || null : null;
 
+    // A place that shares the characters' settlement is a walk away, never
+    // elsewhere (D3): neither it nor anyone at it is told as another place.
+    const hereWithin = settlementOfPlace(hereId, campaignState);
+    const inReach = (id) => !!hereWithin && settlementOfPlace(id, campaignState) === hereWithin;
     const places = [];
     for (const e of entities) {
-      if (!WHERE_TYPES.has(e?.entityType) || idOf(e) === hereId || !clean(e.name)) continue;
+      if (!WHERE_TYPES.has(e?.entityType) || idOf(e) === hereId || !clean(e.name) || inReach(idOf(e))) continue;
       if (placeSaidIn(said, e.name) && !places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name: clean(e.name) });
     }
 
@@ -397,7 +489,7 @@ export function elsewhereOf(line, campaignState, { read = undefined, underway = 
         // Elsewhere: at another recorded place, by LAST KNOWN or the record. A
         // whereabouts naming no recorded place ("in the medbay") may be here:
         // it is not told.
-        if (!w?.placeId || w.placeId === hereId) continue;
+        if (!w?.placeId || w.placeId === hereId || inReach(w.placeId)) continue;
         people.push({ name: e.name, where: w.where, placeId: w.placeId, ...(e.exact ? { exact: true } : {}) });
         if (w.placeId && w.placeName && !places.some(p => p.id === w.placeId)) places.push({ id: w.placeId, name: w.placeName });
       }
@@ -410,7 +502,13 @@ export function elsewhereOf(line, campaignState, { read = undefined, underway = 
   }
 }
 
-/** What another place is for [here]'s certain check: a settlement or a planet. A location records no settlement (D3 as built), so it may be a spot within the characters' own. */
+/**
+ * What another place is for [here]'s certain check: a settlement or a planet.
+ * A location may be within the characters' own settlement (D3 — its
+ * `settlementId`), and one that records none may still be a spot within it;
+ * a person at a location within another settlement is read as at that
+ * settlement (hereOf).
+ */
 const OTHER_PLACE_TYPES = new Set(['settlement', 'planet']);
 
 /** At most this many places and people ride on a beat's [here]. */
@@ -430,9 +528,10 @@ function placeCore(name) {
  * @param {Object[]} entities — collectAllEntities
  * @param {string|null} id — the place's id
  * @param {string|null} name — its name (null between places: every recorded place is another)
+ * @param {string|null} [held] — the settlement the place is within (D3): it is not another place either
  * @returns {Array<{ id: string, name: string }>}
  */
-function placesApartFrom(entities, id, name) {
+function placesApartFrom(entities, id, name, held = null) {
   const own = name ? placeCore(name) : '';
   const within = (n) => {
     if (!own) return false;
@@ -442,7 +541,7 @@ function placesApartFrom(entities, id, name) {
   const places = [];
   for (const e of entities) {
     const n = clean(e?.name);
-    if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === id || !n || within(n)) continue;
+    if (!OTHER_PLACE_TYPES.has(e?.entityType) || idOf(e) === id || (held && idOf(e) === held) || !n || within(n)) continue;
     if (!places.some(p => p.id === idOf(e))) places.push({ id: idOf(e), name: n });
   }
   return places;
@@ -475,7 +574,8 @@ export function cutawayPlaceOf(name, campaignState, { read = undefined } = {}) {
     const record = read === undefined ? readRecord({ session: 'campaign' }) : read;
     const w = whereaboutsOf({ name: clean(person.name), entityId: idOf(person) }, { campaignState, read: record });
     if (!w?.placeId || !w.placeName) return null;
-    return { name: clean(person.name), place: w.placeName, placeId: w.placeId, places: placesApartFrom(entities, w.placeId, w.placeName) };
+    return { name: clean(person.name), place: w.placeName, placeId: w.placeId,
+      places: placesApartFrom(entities, w.placeId, w.placeName, settlementOfPlace(w.placeId, campaignState)) };
   } catch (err) {
     console.warn(`${MODULE_ID} | whereabouts: where the record has ${name ?? 'the cutaway\'s person'} was not read — the cutaway is not held to it:`, err?.message ?? err);
     return null;
@@ -510,7 +610,7 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
     const here = hereId ? clean(entities.find(e => idOf(e) === hereId)?.name) || null : null;
     const way = here ? null : (clean(underway) || null);
     if (!here && !way) return null;
-    const places = placesApartFrom(entities, hereId, here);
+    const places = placesApartFrom(entities, hereId, here, settlementOfPlace(hereId, campaignState));
     const people = [];
     // The roster's people, and those not yet on record (whole names only).
     const named = [
@@ -523,7 +623,9 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
       for (const e of named) {
         if (leftWith.some(p => nameInFrame(p, e.name, e.exact === true))) continue;
         const w = whereaboutsOf(e, { campaignState, read: record });
-        if (!w?.placeId || !places.some(p => p.id === w.placeId)) continue;
+        // At another settlement or planet — or at a place within another settlement (D3).
+        const at = w?.placeId && !places.some(p => p.id === w.placeId) ? settlementOfPlace(w.placeId, campaignState) : w?.placeId;
+        if (!at || !places.some(p => p.id === at)) continue;
         people.push({ name: e.name, where: w.where, placeName: w.placeName ?? null, ...(e.exact ? { exact: true } : {}) });
         if (people.length >= HERE_MAX) break;
       }
@@ -703,4 +805,60 @@ export function lineGoesTo(line, names) {
     }
   }
   return false;
+}
+
+// ── A line that walks within a settlement (issue #393, D3) ───────────────────
+
+/** A name's words a line may go to it by: four letters or more, as lineGoesTo reads them. */
+const walkWords = (name) => lower(name).replace(/['’]s\b/g, '').split(/[^\p{L}\p{N}-]+/u).filter(w => w.length >= 4 && !NAME_STOP.has(w));
+
+/**
+ * The recorded place a beat of play's line walked the characters to (issue
+ * #393 D3 — a walk stays within a settlement), or null. The place shares the
+ * characters' settlement (withinReachOf: the settlement itself, or a location
+ * whose `settlementId` is it), and both the line and the narration took them
+ * there:
+ *   - the player's line goes to it (lineGoesTo) by a word of its name that is
+ *     its own — not one of the name of the place they are at, nor, for a
+ *     place within the settlement, of the settlement's ("I cross to Tamsin's
+ *     stall"; "the Hollow Spire docks" is not gone to by "Hollow Spire"). A
+ *     line that only names it goes nowhere;
+ *   - the narration's frame `where` names it whole ("Tamsin's ledger stall,
+ *     Hollow Spire"). For the settlement itself the `where` no longer names
+ *     the place they were at.
+ * Several such places: the one with the longest name. The caller makes it the
+ * current location in the same persist as the frame, and records the arrival
+ * (`place.arrived`, `how: "line"`). Another settlement, a planet or a place of
+ * its own is never walked to: that is a journey (D7), and the frame's guard
+ * (sceneLifecycle.js framedAtThePlace) keeps such a `where` out. The ship
+ * stays where its record says. Never throws.
+ *
+ * @param {Object|null} frame — the beat's frame, as the beat's rules made it (before framedAtThePlace)
+ * @param {string} line — the beat's player words
+ * @param {Object} campaignState
+ * @returns {{ id: string, type: 'settlement'|'location', name: string }|null}
+ */
+export function placeWalkedTo(frame, line, campaignState) {
+  try {
+    const where = clean(frame?.location);
+    const said = clean(line);
+    if (!where || !said || !campaignState) return null;
+    const reach = withinReachOf(campaignState);
+    if (!reach?.places.length) return null;
+    const hereName = placeNameOf(campaignState.currentLocationId, campaignState) ?? '';
+    const hereWords = new Set(walkWords(hereName));
+    const settlementWords = new Set(walkWords(reach.settlement.name));
+    const gone = reach.places.filter((p) => {
+      if (!placeSaidIn(where, p.name)) return false;
+      if (p.type === 'settlement' && hereName && placeSaidIn(where, hereName)) return false;
+      const own = walkWords(p.name).filter(w => !hereWords.has(w) && (p.type === 'settlement' || !settlementWords.has(w)));
+      const words = own.length ? own : (p.type === 'settlement' ? walkWords(p.name) : []);
+      return words.length > 0 && lineGoesTo(said, [words.join(' ')]);
+    });
+    if (!gone.length) return null;
+    return gone.reduce((a, b) => (b.name.length > a.name.length ? b : a));
+  } catch (err) {
+    console.warn(`${MODULE_ID} | whereabouts: the line's walk was not read — the characters stay where the record has them:`, err?.message ?? err);
+    return null;
+  }
 }

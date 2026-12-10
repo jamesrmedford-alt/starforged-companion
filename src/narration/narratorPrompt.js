@@ -594,9 +594,16 @@ export function buildLedgerBlock(campaignState, options = {}) {
     : 'THE SCENE';
   const vehicle = commandVehicleLines(campaignState);
   const placeLines = [];
-  if (read.place?.name) placeLines.push(`  Place:    ${read.place.name} — where the characters are, by the table's record`);
+  // The settlement their place is within, and what shares it (issue #393 D3 —
+  // whereabouts.js withinReachOf): a walk away, no journey's move.
+  const reach = read.place?.name && options?.inReach?.settlement?.name ? options.inReach : null;
+  if (read.place?.name) placeLines.push(`  Place:    ${read.place.name}${reach?.held ? `, within ${reach.settlement.name}` : ''} — where the characters are, by the table's record`);
   else if (read.between) placeLines.push(`  Place:    none — the characters are between places, ${read.between}, until it arrives`);
   if (read.ship) placeLines.push(`  Ship:     ${read.ship}`);
+  if (reach?.places?.length) {
+    placeLines.push(`  In reach: ${reach.places.map(p => p.name).join(', ')} — within ${reach.settlement.name}, a walk from here and no journey: `
+      + 'when the player\'s line goes to one, narrate them there and name it in the fact block\'s "where"');
+  }
   // What the player's line names elsewhere (issue #393 D5): another place, and
   // the people whose whereabouts are one.
   for (const p of options?.elsewhere?.people ?? []) placeLines.push(`  Elsewhere: ${p.name} — ${p.where}, not here`);
@@ -2112,7 +2119,7 @@ function formatEntityCardsBlock(entityCards) {
  */
 function formatLedgerSection(campaignState, settings = {}, {
   matchedEntityIds = [], entityNamesById = null, shipPositionOnly = false, askSceneQuestion = '', sceneNarrations = null, playerLine = '',
-  nameChanges = null, progressTracks = [], elsewhere = null, pendingPeople = [], cardPronouns = [],
+  nameChanges = null, progressTracks = [], elsewhere = null, inReach = null, pendingPeople = [], cardPronouns = [],
 } = {}) {
   const {
     factContinuityEnabled         = true,
@@ -2136,6 +2143,7 @@ function formatLedgerSection(campaignState, settings = {}, {
     nameChanges,
     underway: expeditionUnderway(progressTracks),
     elsewhere,
+    inReach,
     pendingPeople,
     cardPronouns,
   });
@@ -2883,6 +2891,8 @@ export function buildNarratorSystemBlocks(
     nameChanges: extras?.nameChanges ?? null,
     progressTracks,
     elsewhere: extras?.elsewhere ?? null,
+    // What is a walk from the characters' place (whereabouts.js withinReachOf).
+    inReach: extras?.inReach ?? null,
     // The people met whom the table has not yet confirmed (whereabouts.js pendingPeopleOf).
     pendingPeople: Array.isArray(extras?.pendingPeople) ? extras.pendingPeople : [],
     // The recorded people's pronouns, from their cards: they win over the frame's (issue #402, change 2).

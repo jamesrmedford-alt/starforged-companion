@@ -406,9 +406,11 @@ layers. This file is the never-break list.
    is told nothing more of her berth than THE SCENE's Ship line: the NOT SO
    [place] line its opening beat carried was cut on its measure (issue #410
    D2, `test/ci/playwright/measures/place-line`). No code infers
-   undocking (D9 — a crew may fight on the dock). No line walks the
-   characters to another recorded place (issue #393 D3 — overhaul 2's
-   `placeWalkedTo` is retired): within their place the frame's `location`
+   undocking (D9 — a crew may fight on the dock). A line walks the
+   characters only to a place that shares their settlement (issue #393 D3,
+   built 2026-12-10 — `whereabouts.js placeWalkedTo`: the line goes there
+   and the frame names it; `location.js settlementOfPlace` is the one read
+   of "within the settlement"): within their place the frame's `location`
    names the spot, and a frame naming another place keeps the scene's last
    (`sceneLifecycle.js framedAtThePlace`, D4; a cutaway's is taken as
    written — issue #415 slice 1 — and no reader of who was where reads it).

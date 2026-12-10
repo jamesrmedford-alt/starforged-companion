@@ -58,6 +58,11 @@ export const LocationSchema = {
 
   // Optional parent links — sectorId drives per-sector folder placement
   sectorId:     null,
+  // The settlement this place is within (issue #393 D3): a stall, a cantina,
+  // a records office — a walk from the settlement and from its other places,
+  // no journey's move. Written when a narration's draft of it is confirmed
+  // (entityExtractor.js confirmDraft) and by the GM's `!within`; read by
+  // settlementOfPlace, below. Null for a place of its own (a derelict, a vault).
   settlementId: null,
 
   // Narrator entity-discovery flags
@@ -148,6 +153,55 @@ export function getCurrentSiteKind(campaignState) {
     return { kind, name: loc.name ?? "", status: loc.status ?? "" };
   } catch {
     return null;
+  }
+}
+
+const listed = (ids, id) => Array.isArray(ids) && ids.includes(id);
+
+/**
+ * The settlement a recorded place is within (issue #393 D3): a settlement is
+ * its own; a location's is its record's `settlementId`, while that settlement
+ * is still on record (a deleted settlement holds nothing). Null for a planet,
+ * a location of its own, and anything unrecorded. The one read of "within the
+ * settlement": the walk, the whereabouts and the frame's guard all ask here.
+ * Never throws.
+ *
+ * @param {string|null} placeId — a place's host document id (as `currentLocationId` holds one)
+ * @param {Object} campaignState
+ * @returns {string|null} the settlement's id
+ */
+export function settlementOfPlace(placeId, campaignState) {
+  try {
+    if (typeof placeId !== "string" || !placeId || !campaignState) return null;
+    if (listed(campaignState.settlementIds, placeId)) return placeId;
+    if (!listed(campaignState.locationIds, placeId)) return null;
+    const within = getLocation(placeId)?.settlementId;
+    return typeof within === "string" && within && listed(campaignState.settlementIds, within) ? within : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The recorded locations within a settlement (settlementOfPlace's read, the
+ * other way): `{ id, name }` of each, by its host document id. Never throws.
+ *
+ * @param {string|null} settlementId
+ * @param {Object} campaignState
+ * @returns {Array<{ id: string, name: string }>}
+ */
+export function locationsWithin(settlementId, campaignState) {
+  try {
+    if (typeof settlementId !== "string" || !settlementId || !listed(campaignState?.settlementIds, settlementId)) return [];
+    const out = [];
+    for (const id of campaignState.locationIds ?? []) {
+      const record = getLocation(id);
+      const name = String(record?.name ?? "").replace(/\s+/g, " ").trim();
+      if (record?.settlementId === settlementId && name) out.push({ id, name });
+    }
+    return out;
+  } catch {
+    return [];
   }
 }
 

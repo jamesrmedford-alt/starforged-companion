@@ -3305,10 +3305,20 @@ async function confirmDraft(message, draftIndex, opts = {}) {
       // A place the narration called a derelict or a vault is made as one
       // (issue #354 P2-18): its sheet's Location type was blank.
       const siteType = draft.type === "location" ? detectedSiteType(draft) : null;
+      // A place the narration introduced while the characters were within a
+      // settlement is recorded within it (issue #393 D3 — a stall, a cantina,
+      // a records office: a walk away, whereabouts.js placeWalkedTo), by the
+      // place the record's scene had when its card was posted. Never a
+      // derelict or a vault, a place of its own; the GM's `!within` sets it
+      // right where the narration only spoke of somewhere else.
+      const settlementId = draft.type === "location" && !siteType
+        ? await draftedWithinSettlement(message, campaignState)
+        : null;
       record = await creator({
         name:                      draft.name,
         description:               draft.description ?? "",
         ...(siteType ? { type: siteType } : {}),
+        ...(settlementId ? { settlementId } : {}),
         // Seed the portrait source from the detected description so the entity
         // can generate art immediately instead of showing "Awaiting description".
         portraitSourceDescription: draft.description ?? "",
@@ -3354,6 +3364,25 @@ async function confirmDraft(message, draftIndex, opts = {}) {
     });
   }
   return record;
+}
+
+/**
+ * The settlement a drafted place is within (confirmDraft): the one the
+ * characters were within when its draft card was posted
+ * (whereabouts.js settlementAtTime), or null. Never throws.
+ *
+ * @param {ChatMessage} message — the draft card
+ * @param {Object} campaignState
+ * @returns {Promise<string|null>} the settlement's id
+ */
+async function draftedWithinSettlement(message, campaignState) {
+  try {
+    const { settlementAtTime } = await import("../factContinuity/whereabouts.js");
+    return settlementAtTime(message?.timestamp ?? null, campaignState);
+  } catch (err) {
+    console.warn(`${MODULE_ID} | draft confirm: the settlement the place is within was not read:`, err?.message ?? err);
+    return null;
+  }
 }
 
 /**

@@ -237,6 +237,7 @@ import { grantNextMoveBonus } from "./moves/nextMoveAdd.js";
 import { registerSharedSupplyHook } from "./multiplayer/sharedSupply.js";
 import { recordEvent } from "./record/record.js";
 import { recordPlaceArrival } from "./record/tableSnapshot.js";
+import { isWithinCommand, handleWithinCommand } from "./entities/withinCommand.js";
 import { registerRecordCardHook, registerSceneStampHook } from "./record/cards.js";
 import { registerSheetWatch, recordCause } from "./record/sheetWatch.js";
 import { registerSessionLogView } from "./record/sessionLogView.js";
@@ -689,6 +690,8 @@ export const CHAT_COMMAND_ROUTES = [
   { name: "!sector",           match: isSectorCommand,           runOn: RUN_ON.AUTHOR,       run: handleSectorCommand },
   { name: "!x",                match: isXCardCommand,            runOn: RUN_ON.CANONICAL_GM, run: handleXCardCommand },
   { name: "!at",               match: isAtCommand,               runOn: RUN_ON.AUTHOR,       run: handleAtCommand },
+  // The settlement a location is within (issue #393 D3): the GM's word, on the GM's client.
+  { name: "!within",           match: isWithinCommand,           runOn: RUN_ON.AUTHOR,       run: handleWithinCommand },
   // !journal assigns the in-flight work synchronously (before any await) so
   // callers that grab it right after `ChatMessage.create()` resolves can await
   // the full journal write chain. See getLastJournalCommandPromise().

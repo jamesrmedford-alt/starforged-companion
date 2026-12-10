@@ -50,7 +50,7 @@ import { getCommandVehicle } from "../entities/ship.js";
 import { formatShipPositionLine } from "../factContinuity/shipPosition.js";
 import { getCurrentSiteKind } from "../entities/location.js";
 import { sceneForReading, formatSceneForReading } from "../narration/narratorPrompt.js";
-import { elsewhereOf } from "../factContinuity/whereabouts.js";
+import { elsewhereOf, withinReachOf } from "../factContinuity/whereabouts.js";
 
 const MODULE_ID = "starforged-companion";
 
@@ -108,7 +108,7 @@ export function readLineSituation(actor, { campaignState = null, line = "" } = {
     sheet: isPc ? readSituation(actor, { campaignState }) : null,
     party: [], othersVows: [], vehicles: [], companions: [],
     fights: [], position: null, challenges: [], expeditions: [],
-    place: null, ship: null, frame: null, scene: null, site: null, elsewhere: null, xCard: campaignState?.xCardActive === true,
+    place: null, ship: null, frame: null, scene: null, site: null, elsewhere: null, inReach: null, xCard: campaignState?.xCardActive === true,
     charted: { shown: [], more: 0 },
     unread: [],
   };
@@ -180,6 +180,8 @@ export function readLineSituation(actor, { campaignState = null, line = "" } = {
   try { situation.charted = chartedPlaces(campaignState); } catch (err) { unread("the charted places", err); }
   // What the line names elsewhere (issue #393 D5, D7): another place, or a person at one.
   situation.elsewhere = elsewhereOf(line, campaignState, { underway: situation.expeditions[0]?.label ?? "" });
+  // What is a walk from where they are (issue #393 D3): going there is no journey.
+  situation.inReach = withinReachOf(campaignState);
 
   return situation;
 }
@@ -344,6 +346,12 @@ export function buildReaderSituationBlock(situation) {
       ...(away.places ?? []).map(p => `${p.name} is another place — reached only by a journey`),
     ];
     lines.push(`- Elsewhere: ${parts.join("; ")}.`);
+  }
+  // The places that share the characters' settlement (issue #393 D3): a walk,
+  // never Set a Course or an expedition, whatever the charted places list.
+  const reach = s.inReach ?? null;
+  if (reach?.settlement?.name && (reach.places ?? []).length) {
+    lines.push(`- In reach, within ${reach.settlement.name}: ${reach.places.map(p => p.name).join(", ")} — a walk from here. Going to one is no journey's move.`);
   }
   if (s.xCard) lines.push("- The X-Card is active: the scene is paused.");
   return lines.join("\n");

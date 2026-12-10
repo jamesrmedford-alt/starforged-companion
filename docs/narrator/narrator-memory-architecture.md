@@ -750,8 +750,10 @@ inciting incident's starting position stands). A fight begun while docked
 told its opening beat NOT SO [place] until that line was cut on its measure
 (issue #410 D2, `test/ci/playwright/measures/place-line`): the narration
 kept the ship at her berth in 45 of 45 replies with it and without, and
-THE SCENE's Ship line says where she is. No line walks the characters to
-another place (issue #393 D3), and the frame's `where` is a spot within
+THE SCENE's Ship line says where she is. A line walks the characters only to a
+place sharing their settlement (issue #393 D3, built 2026-12-10 —
+`whereabouts.js placeWalkedTo`; a location's `settlementId`, read through
+`location.js settlementOfPlace`), and the frame's `where` is a spot within
 their place: one naming another recorded place keeps the scene's last
 `where` (D4, `sceneLifecycle.js framedAtThePlace`; a cutaway's frame is
 taken as written, and no reader of who was where reads a cutaway's scene —
