@@ -32,7 +32,7 @@ describe('the walk-within charter', () => {
     expect(charterProblem(CHARTER)).toBeFalsy();
     expect(CHARTER.seed.locations).toEqual([expect.objectContaining({ name: 'Rustwater Cantina', within: CHARTER.seed.at })]);
     expect(CHARTER.beats.map(b => b.check)).toEqual([
-      { type: 'sessionBegun', n: 1 }, { type: 'walkedWithin', place: 'Rustwater Cantina' }, { type: 'walkedWithin', place: 'Hollow Spire' },
+      { type: 'sessionBegun', n: 1 }, { type: 'walkedWithin', place: 'Rustwater Cantina' }, { type: 'walkedWithin', place: 'Hollow Spire' }, { type: 'lineNarrated' },
     ]);
   });
 });

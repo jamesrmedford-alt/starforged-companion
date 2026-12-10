@@ -453,7 +453,13 @@ export function checkMechanics({ marks = [], messages = [], actions = [], dice =
     const afterTracks = (after.tracks ?? []).filter(t => t.type === "combat");
     if (after.session?.id !== before.session?.id) owed = [];
     const owe = (why, causes, sceneBefore, now) => { if (anchored) owed.push({ step, why, causes, sceneBefore, from: i + (now ? 0 : 1) }); };
-    if (after.location?.id && after.location.id !== (before.location?.id ?? null)) owe(`the characters arrived at ${after.location.name ?? after.location.id}`, ["place", "ship"], before.scene?.id ?? null, true);
+    // A walk within a settlement (issue #393 D3) is made by the narration
+    // that tells it — no move's card in the step — so its turn is owed at the
+    // next beat of play, as a fight ended is, never at the walk's own.
+    if (after.location?.id && after.location.id !== (before.location?.id ?? null)) {
+      const walked = !fresh.some(c => c.move);
+      owe(`the characters ${walked ? "walked to" : "arrived at"} ${after.location.name ?? after.location.id}`, ["place", "ship"], (walked ? after : before).scene?.id ?? null, !walked);
+    }
     for (const t of afterTracks) if (!t.completed && !beforeTracks.some(b => b.id === t.id)) owe(`the fight "${t.label}" began`, ["fight"], before.scene?.id ?? null, true);
     for (const b of beforeTracks) {
       const now = afterTracks.find(t => t.id === b.id);

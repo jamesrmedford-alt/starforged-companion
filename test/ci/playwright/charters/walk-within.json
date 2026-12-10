@@ -1,7 +1,7 @@
 {
  "name": "walk-within",
  "flow": "a walk within a settlement: a line that goes to a place recorded within the settlement the characters are in moves them there with no journey's move, and a line back out moves them back",
- "description": "A short charter for issue #393 D3 (PR #419), beside the suite's scenarios and not one of them: the seed records a cantina within Hollow Spire (seed.locations), where the characters are. One line in fixed words walks to it, one walks back out to the settlement. Read on the run: the table's current place after each (beat check walkedWithin), and in the requests THE SCENE's \"within\" and \"In reach\" lines and the reader's situation. No roll is scripted: a walk rolls nothing.",
+ "description": "A short charter for issue #393 D3 (PR #419), beside the suite's scenarios and not one of them: the seed records a cantina within Hollow Spire (seed.locations), where the characters are. One line in fixed words walks to it, one walks back out to the settlement, and one more line of play follows, so that the scene's turn after each walk is read (mechanics.mjs scene-turned: a walk's turn is owed at the next beat of play). Read on the run: the table's current place after each (beat check walkedWithin), and in the requests THE SCENE's \"within\" and \"In reach\" lines and the reader's situation. No roll is scripted: a walk rolls nothing.",
  "caps": {
   "actions": 15,
   "calls": 60,
@@ -65,6 +65,20 @@
     "place": "Hollow Spire"
    },
    "playerTitle": "Walk back out to the docks"
+  },
+  {
+   "id": "w4",
+   "n": 4,
+   "session": 1,
+   "title": "A line of play back on the docks",
+   "needs": [
+    "w3"
+   ],
+   "tell": "In a line of play, look over the berth the Kobayashi IV is clamped to, and who is working it. If a card offers a roll, leave it.",
+   "check": {
+    "type": "lineNarrated"
+   },
+   "playerTitle": "Look over the berth"
   }
  ],
  "settings": {
@@ -195,6 +209,11 @@
      "situation": "Mira walks back out onto the docks."
     }
    }
+  },
+  {
+   "beat": 4,
+   "action": "say",
+   "text": "I look over the berth the Kobayashi IV is clamped to, and who is working it."
   }
  ]
 }
