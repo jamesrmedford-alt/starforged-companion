@@ -154,6 +154,43 @@ describe('issue #393 D3 — a walk within a settlement, on the table', () => {
     expect(walk('Tamsin\'s Ledger Stall, Bleakhold Station', 'I step back out into Bleakhold Station.')).toBeNull();
   });
 
+  // WALK-BACK-OUT-REFUSED — the first live walk (2026-12-10, walk-within-live-20261210-115315, a4–a10): the
+  // lines went back out onto the docks, every frame read "the Hollow Spire docks, outside the Rustwater
+  // Cantina", and the characters stayed in the cantina. Its lines and frames, on this table's names.
+  it('the walk back out, as a live narrator frames it: the settlement named before the place just left', async () => {
+    const { placeWalkedTo } = await whereabouts();
+    const walk = (location, line) => gm().run(() => placeWalkedTo({ location }, line, game.settings.get(MODULE_ID, 'campaignState')))?.id ?? null;
+    await at(ANCHOR, 'location');
+    const FRAME = 'the Bleakhold Station docks, outside the Rusted Anchor';
+    expect(walk(FRAME, 'I finish the cup and walk back out onto the Bleakhold Station docks.')).toBe(BLEAKHOLD);
+    expect(walk(FRAME, 'I pocket the scrap unread, push out through the cantina door, and step onto the Bleakhold Station docks.')).toBe(BLEAKHOLD);
+    // a4's frame: still at the door of the place, the settlement unnamed.
+    expect(walk('the doorway of the Rusted Anchor', 'I finish the cup and walk back out onto the Bleakhold Station docks.')).toBeNull();
+    // The place first: they have not left it.
+    expect(walk('The Rusted Anchor, Bleakhold Station', 'I walk back out onto the Bleakhold Station docks.')).toBeNull();
+    // A line that goes nowhere.
+    expect(walk(FRAME, 'I wonder who is out on the Bleakhold Station docks.')).toBeNull();
+  });
+
+  it('through a paced narration: in to the Rusted Anchor and back out — [here] says the settlement is no other place', async () => {
+    table.replies = reply();
+    await narrateLine('I wait at the lock.');
+    table.replies = reply({ location: 'The Rusted Anchor, at the counter' });
+    await narrateLine('I leave the berth and walk to the Rusted Anchor for something hot to drink.');
+    expect(stored()).toMatchObject({ currentLocationId: ANCHOR, currentLocationType: 'location' });
+
+    table.replies = reply({ location: 'the Bleakhold Station docks, outside the Rusted Anchor' });
+    const events = await recorded(() => narrateLine('I finish the cup and walk back out onto the Bleakhold Station docks.'));
+    expect(narrationCallsOf(table).at(-1).userText).toContain('- [here] The characters are at The Rusted Anchor, within Bleakhold Station: '
+      + 'they go to another place only by a journey\'s move — never narrate them reaching one — and the fact block\'s "location" is a spot within '
+      + 'The Rusted Anchor, or, when the player\'s line walks them out of it, a spot in Bleakhold Station.');
+    expect(stored()).toMatchObject({ currentLocationId: BLEAKHOLD, currentLocationType: 'settlement' });
+    expect(stored().sceneFrame.location).toBe('the Bleakhold Station docks, outside the Rusted Anchor');
+    expect(events.filter(e => e.k === 'place.arrived')).toEqual([
+      expect.objectContaining({ ref: expect.objectContaining({ place: BLEAKHOLD }), d: expect.objectContaining({ type: 'settlement', how: 'line' }) }),
+    ]);
+  }, 90_000);
+
   it('through a paced narration: "I cross to Tamsin\'s stall" — the place is the stall, the arrival is on the record, the ship stays', async () => {
     table.replies = reply();
     await narrateLine('I wait at the lock.');
@@ -223,7 +260,7 @@ describe('issue #393 D3 — a walk within a settlement, on the table', () => {
     const { hereOf } = await whereabouts();
     await at(STALL, 'location');
     const here = gm().run(() => hereOf(game.settings.get(MODULE_ID, 'campaignState'), { read: null }));
-    expect(here).toMatchObject({ here: 'Tamsin\'s Ledger Stall', hereId: STALL });
+    expect(here).toMatchObject({ here: 'Tamsin\'s Ledger Stall', hereId: STALL, within: 'Bleakhold Station' });
     expect(here.places).toEqual([{ id: HOLLOW, name: 'Hollow Spire' }]);
   });
 
