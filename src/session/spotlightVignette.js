@@ -35,6 +35,7 @@ import { proseToHtml } from "../audio/segments.js";
 import { collectGalleyParticipants } from "./galleyVignette.js";
 import { connectionsInPlay, namedThreats, sectorSettlements, recordedFactions, openVowsOnRecord, tableClocksOnRecord } from "./sceneRecords.js";
 import { drawDie, rollSpotlightSeeds, formatMaterial, seedsForFlags, factBlockWritten } from "./sceneSeeds.js";
+import { cutawayPlaceOf } from "../factContinuity/whereabouts.js";
 
 const MODULE_ID = "starforged-companion";
 
@@ -120,10 +121,58 @@ export function composeSpotlightScene(campaignState, { roll, draw = drawDie } = 
   // to, is the discovery latitude: the vignette may name a new figure.
   const introduce = row?.introduce === true && !seeds.some(s => s.slot === "about");
   return {
-    userMessage: buildSpotlightVignetteUserMessage(campaignState, { seeds, introduce, account: factBlockWritten() }),
+    userMessage: buildSpotlightVignetteUserMessage(campaignState, {
+      seeds, introduce, account: factBlockWritten(), recordedAt: spotlightPersonPlace(seeds, options, campaignState),
+    }),
     seeds, result,
     narratorClass: introduce ? "discovery" : "interaction",
   };
+}
+
+/**
+ * The person on record a spotlight is about, and the recorded place the
+ * record has them at (CUTAWAY-SPOTLIGHT-NOT-HELD; whereabouts.js
+ * cutawayPlaceOf — their LAST KNOWN location, else where the record last had
+ * them with the characters): its about-seed's one record, when that is a
+ * person. Null for a row about no one, about two records, about a character
+ * at the table, a faction, a settlement, a vow or a threat, and for a person
+ * the record has at no recorded place. Never throws.
+ *
+ * @param {Object[]} seeds — the spotlight's (sceneSeeds.js rollSpotlightSeeds)
+ * @param {Object[]} options — the records its about-seed's die was cast among
+ * @param {Object} campaignState
+ * @returns {{ name: string, place: string }|null}
+ */
+function spotlightPersonPlace(seeds, options, campaignState) {
+  try {
+    const about = (Array.isArray(seeds) ? seeds : []).find(s => s?.slot === "about");
+    const result = String(about?.result ?? "").trim().toLowerCase();
+    // One record by its whole name: a row that connects two has "A; B", and names neither alone.
+    const pick = result ? (options ?? []).find(o => String(o?.name ?? "").trim().toLowerCase() === result) : null;
+    if (!pick || !/connection$/.test(String(pick.kind ?? ""))) return null;
+    const at = cutawayPlaceOf(pick.name, campaignState);
+    return at?.place ? { name: at.name, place: at.place } : null;
+  } catch (err) {
+    console.warn(`${MODULE_ID} | spotlight vignette: where the record has its person was not read — it is told no place:`, err?.message ?? err);
+    return null;
+  }
+}
+
+/**
+ * What a spotlight is told of where its person is (CUTAWAY-SPOTLIGHT-NOT-
+ * HELD): one sentence in its request. Told, never checked: a spotlight may be
+ * a flashback, set where the person was then, and no reply is read against
+ * it (the closing's is — obligations.js cutawayPlaceLine). Not measured: no
+ * kept spotlight showed a person on record (decisions.md, the maintainer's
+ * call of 2026-12-10). Pure.
+ *
+ * @param {string} name — the person the spotlight is about
+ * @param {string} place — the recorded place the record has them at
+ * @returns {string}
+ */
+export function spotlightPlaceLine(name, place) {
+  return `By the record ${name} is at ${place}: a scene of the present that shows them is set there, at a spot within ${place}, `
+    + `not where the characters are unless that is ${place}. A moment of the past may be set where they were then.`;
 }
 
 /**
@@ -132,12 +181,14 @@ export function composeSpotlightScene(campaignState, { roll, draw = drawDie } = 
  * stops, and its length last. Pure.
  *
  * @param {Object} campaignState
- * @param {{ seeds?: Object[]|null, introduce?: boolean, account?: boolean }} [opts] —
+ * @param {{ seeds?: Object[]|null, introduce?: boolean, account?: boolean, recordedAt?: { name: string, place: string }|null }} [opts] —
  *   `introduce`: its row introduces someone and the campaign has no one to
- *   give new detail to; `account`: false when the narration writes no fact block
+ *   give new detail to; `account`: false when the narration writes no fact
+ *   block; `recordedAt`: the person on record it is about, and the recorded
+ *   place the record has them at (spotlightPlaceLine)
  * @returns {string}
  */
-export function buildSpotlightVignetteUserMessage(campaignState, { seeds = null, introduce = false, account = true } = {}) {
+export function buildSpotlightVignetteUserMessage(campaignState, { seeds = null, introduce = false, account = true, recordedAt = null } = {}) {
   const sectorName = campaignState?.sectors?.find?.(s => s?.id === campaignState?.activeSectorId)?.name
                  ?? "an unspecified sector";
   const material = formatMaterial(seeds, { account, spotlight: true });
@@ -153,6 +204,7 @@ export function buildSpotlightVignetteUserMessage(campaignState, { seeds = null,
     ...(introduce ? ["The figure it introduces is new: no one on record is given this part."] : []),
     `Ship is currently in: ${sectorName}.`,
     ...(material ? ["", material] : []),
+    ...(recordedAt?.name && recordedAt?.place ? ["", spotlightPlaceLine(recordedAt.name, recordedAt.place)] : []),
     "",
     "It stops before the characters could learn of it: when play returns to them, the first",
     "move is still the players'. Do not describe a move, do not propose a mechanical action.",
