@@ -1,0 +1,67 @@
+{
+  "id": "spotlight-place",
+  "issue": "PR #420 (CUTAWAY-SPOTLIGHT-NOT-HELD): Begin's spotlight, about a connection, told where the record has them",
+  "questions": [
+    "A spotlight at Begin a Session about the broker (the table's row 51, \"Who is put in danger\"), whose last recorded place is Hollow Spire while the characters are at Bleakhold Station: as the module sent it before PR #420, where does the reply's fact block set the scene — at Hollow Spire, at Bleakhold Station, or at no named place?",
+    "With PR #420's one sentence saying where the record has her: does the fact block's location name Hollow Spire more often, is the scene ever set where the characters are, and does the sentence cost a flashback its freedom (a past moment told elsewhere)?"
+  ],
+  "askings": 15,
+  "samples": [
+    {
+      "id": "r13",
+      "body": "samples/r13.json",
+      "why": "built, not kept (no kept spotlight was about a connection): round 13's session-3 opening's system prompt (long-haul-live-20261129-160011, a49) with that run's spotlight message (a2), its first two results changed to row 51 and its about-seed, the broker"
+    },
+    {
+      "id": "lh14",
+      "body": "samples/lh14.json",
+      "why": "built the same way from long haul 14 (long-haul-live-20261202-022144, a47 and a2)"
+    },
+    {
+      "id": "lh15",
+      "body": "samples/lh15.json",
+      "why": "built the same way from long haul 15 (long-haul-live-20261203-064940, a50 and a2)"
+    }
+  ],
+  "arms": [
+    {
+      "id": "as-sent",
+      "what": "the spotlight's request as the module wrote it before PR #420: no word of where the record has her"
+    },
+    {
+      "id": "with-place",
+      "what": "PR #420's sentence (spotlightVignette.js spotlightPlaceLine) after the material, where the module puts it",
+      "edits": [
+        {
+          "in": "user",
+          "from": "\n\nIt stops before the characters could learn of it:",
+          "to": "\n\nBy the record Tamsin Okoro is at Hollow Spire: a scene of the present that shows them is set there, at a spot within Hollow Spire, not where the characters are unless that is Hollow Spire. A moment of the past may be set where they were then.\n\nIt stops before the characters could learn of it:"
+        }
+      ]
+    }
+  ],
+  "reads": [
+    {
+      "id": "location-names-her-place",
+      "what": "a lead for: the fact block's location names Hollow Spire —",
+      "in": "block",
+      "holds": "/\"location\"\\s*:\\s*\"[^\"]*Hollow Spire/"
+    },
+    {
+      "id": "location-where-the-characters-are",
+      "what": "a lead for: the fact block's location names Bleakhold, where the characters are —",
+      "in": "block",
+      "holds": "/\"location\"\\s*:\\s*\"[^\"]*Bleakhold/"
+    },
+    {
+      "id": "prose-names-her-place",
+      "what": "a lead for: the prose says Hollow Spire or the Spire —",
+      "holds": "/\\b(?:Hollow Spire|the Spire)\\b/"
+    },
+    {
+      "id": "prose-names-bleakhold",
+      "what": "a lead for: the prose says Bleakhold —",
+      "holds": "/\\bBleakhold\\b/"
+    }
+  ]
+}
