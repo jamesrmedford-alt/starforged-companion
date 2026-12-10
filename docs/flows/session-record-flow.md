@@ -194,6 +194,11 @@ telling still does.
    a cutaway's scene is filed with the characters' place and the cutaway's own
    people, so a closing that showed the broker alone moved her LAST SEEN to
    where the characters were).
+   Each narration's scene, by its id, goes with the read as
+   `narrationScenes` (the scene its `narration` event was stamped with): read
+   by `whereabouts.js` `placeOfNarration` for where a person that narration
+   drafted came into the story (CUTAWAY-DRAFT-PLACED-BY-CARD-TIME). It is
+   beside `sessions`, not in them, so it is no part of `hash`.
 
 `hash` is FNV-1a over the corrected read: any correction changes it.
 
