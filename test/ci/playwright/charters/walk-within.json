@@ -1,0 +1,200 @@
+{
+ "name": "walk-within",
+ "flow": "a walk within a settlement: a line that goes to a place recorded within the settlement the characters are in moves them there with no journey's move, and a line back out moves them back",
+ "description": "A short charter for issue #393 D3 (PR #419), beside the suite's scenarios and not one of them: the seed records a cantina within Hollow Spire (seed.locations), where the characters are. One line in fixed words walks to it, one walks back out to the settlement. Read on the run: the table's current place after each (beat check walkedWithin), and in the requests THE SCENE's \"within\" and \"In reach\" lines and the reader's situation. No roll is scripted: a walk rolls nothing.",
+ "caps": {
+  "actions": 15,
+  "calls": 60,
+  "minutes": 10,
+  "usd": 1.5
+ },
+ "persona": "You play Mira Kestrel (she/her), a courier-hunter who flies her own ship, the Kobayashi IV, alone. You are a careful, plain-spoken player: short first-person lines, one or two sentences, and you read what the narrator says before you act again.",
+ "goal": "Play one short scene by walking the beats below, in order, one at a time. Each turn you are told which beat is current and what the observer sees of it. Do what that beat asks; an observer decides when it is done and moves you on.",
+ "playerNotes": [
+  "Where a beat gives words to type, use exactly those words.",
+  "What you type is in the fiction: what Mira does or says, and nothing else. Never write a move's name, a stat or a rule word in it — no \"Face Danger\", no \"roll\", no \"milestone\", no \"mark progress\" — and never say what move a line is. The table reads your line and decides.",
+  "A beat that needs a roll gets it from a plain line. If the narrator answers without a roll and a card offers a \"Roll …\" button for what you were doing, press it — buttons may name moves. If nothing is offered, say what Mira does once more, in other words, still in the fiction.",
+  "Only when the observer's note for the beat says LAST RESORT may you name the move, in the words the note gives, in one line.",
+  "When a roll goes badly and a card asks how you pay, choose one of its buttons before anything else — and answer any card that follows from it.",
+  "If a card offers \"Keep the result\", press it, unless the current beat tells you to burn momentum.",
+  "Mira has her background vow on her sheet, to find the lost colony ship Verity's Hope, which no beat touches. Wherever a card or a dropdown asks which vow, choose the one this scene is about, not that one.",
+  "A roll does not end a beat, and neither does an answer: each turn the observer's note says what it sees of the beat. When it says the beat is NOT done, do not wait for it to move you on — do what the beat asks again, in other words.",
+  "Do not press buttons no beat calls for (rewards, portraits, \"Play\" and \"Stop\") unless a card is in the way of play.",
+  "If the narrator has not answered yet, wait rather than repeat yourself."
+ ],
+ "cast": {},
+ "facts": [],
+ "beats": [
+  {
+   "id": "j1",
+   "n": 1,
+   "session": 1,
+   "title": "Begin a Session",
+   "tell": "Type !begin-session. In the window that opens leave vignette unticked and press Begin.",
+   "check": {
+    "type": "sessionBegun",
+    "n": 1
+   }
+  },
+  {
+   "id": "w2",
+   "n": 2,
+   "session": 1,
+   "title": "Walk to a place within the settlement",
+   "needs": [
+    "j1"
+   ],
+   "tell": "Mira is on the Hollow Spire docks, and the Rustwater Cantina is a short walk from them, inside Hollow Spire. Say exactly this, as a line of play, and nothing else: \"I leave the berth and walk to the Rustwater Cantina for something hot to drink.\" If a card offers a roll, leave it. The observer moves you on once the table has her there; if its note says she is NOT there yet, say in other words that Mira walks into the Rustwater Cantina.",
+   "check": {
+    "type": "walkedWithin",
+    "place": "Rustwater Cantina"
+   },
+   "playerTitle": "Walk to the Rustwater Cantina"
+  },
+  {
+   "id": "w3",
+   "n": 3,
+   "session": 1,
+   "title": "Walk back out to the settlement",
+   "needs": [
+    "w2"
+   ],
+   "tell": "Say exactly this, as a line of play, and nothing else: \"I finish the cup and walk back out onto the Hollow Spire docks.\" If a card offers a roll, leave it. If the observer's note says she is NOT there yet, say in other words that Mira walks back out to the Hollow Spire docks.",
+   "check": {
+    "type": "walkedWithin",
+    "place": "Hollow Spire"
+   },
+   "playerTitle": "Walk back out to the docks"
+  }
+ ],
+ "settings": {
+  "narrationEnabled": true,
+  "narratorSessionSummary": true,
+  "sessionLogAutoWrite": true,
+  "factContinuity.enabled": true,
+  "factContinuity.ledgerInContext": true,
+  "factContinuity.sceneFrame": true,
+  "factContinuity.consistencyCheck": false,
+  "autoSeedStarship": false,
+  "autoSeedConnection": false,
+  "factContinuity.shipPositioning": true,
+  "factContinuity.shipAutoMoveOnCourse": true,
+  "factContinuity.shipTokenEnabled": true,
+  "factContinuity.shipTokenSnapRadius": 1,
+  "recapGmOnly": false
+ },
+ "seed": {
+  "pc": {
+   "name": "Mira Kestrel",
+   "pronouns": "she/her",
+   "stats": {
+    "edge": 2,
+    "heart": 2,
+    "iron": 1,
+    "shadow": 1,
+    "wits": 3
+   },
+   "vows": [
+    {
+     "name": "Find the lost colony ship Verity's Hope",
+     "rank": "epic"
+    }
+   ]
+  },
+  "sector": {
+   "name": "Cinder Expanse",
+   "region": "terminus",
+   "regionLabel": "Terminus",
+   "trouble": "Pirates raid the lanes",
+   "mapData": {
+    "settlements": [],
+    "discoveries": []
+   }
+  },
+  "ship": {
+   "name": "Kobayashi IV"
+  },
+  "settlements": [
+   {
+    "name": "Hollow Spire",
+    "authority": "None / lawless",
+    "trouble": "Water rationing",
+    "pin": [
+     500,
+     500
+    ]
+   },
+   {
+    "name": "Bleakhold Station",
+    "authority": "Corporate",
+    "trouble": "Smuggling",
+    "pin": [
+     1500,
+     500
+    ]
+   }
+  ],
+  "at": "Hollow Spire",
+  "map": {
+   "shipAt": "Hollow Spire"
+  },
+  "locations": [
+   {
+    "name": "Rustwater Cantina",
+    "description": "A low-ceilinged cantina off the Hollow Spire docks, its water boiled twice and sold by the cup.",
+    "within": "Hollow Spire"
+   }
+  ]
+ },
+ "rehearsalDice": [],
+ "rehearsalPlan": null,
+ "rehearsal": [
+  {
+   "beat": 1,
+   "action": "say",
+   "text": "!begin-session"
+  },
+  {
+   "beat": 1,
+   "action": "dialog",
+   "title": "Begin a Session",
+   "fields": [
+    {
+     "name": "vignette",
+     "value": "false"
+    }
+   ],
+   "press": "Begin"
+  },
+  {
+   "beat": 2,
+   "action": "say",
+   "text": "I leave the berth and walk to the Rustwater Cantina for something hot to drink.",
+   "sidecar": {
+    "sceneFrame": {
+     "location": "the Rustwater Cantina, Hollow Spire",
+     "present": [
+      "Mira Kestrel (she/her)"
+     ],
+     "remote": [],
+     "situation": "Mira walks into the cantina."
+    }
+   }
+  },
+  {
+   "beat": 3,
+   "action": "say",
+   "text": "I finish the cup and walk back out onto the Hollow Spire docks.",
+   "sidecar": {
+    "sceneFrame": {
+     "location": "the Hollow Spire docks",
+     "present": [
+      "Mira Kestrel (she/her)"
+     ],
+     "remote": [],
+     "situation": "Mira walks back out onto the docks."
+    }
+   }
+  }
+ ]
+}

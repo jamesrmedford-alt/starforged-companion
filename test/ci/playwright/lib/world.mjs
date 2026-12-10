@@ -382,6 +382,16 @@ export async function setUpWorld(gm, scenario) {
         cs.currentLocationType = "settlement";
       }
     }
+    // Places within a settlement (issue #393 D3): a location recorded with
+    // the settlement it is within (`within`, a seeded settlement's name), as
+    // a confirmed draft or the GM's `!within` records it — a walk away, no
+    // journey's move.
+    if (seed.locations?.length) {
+      const { createLocation } = await import(`${MODULE_SRC}/entities/location.js`);
+      for (const { within, ...data } of seed.locations) {
+        await createLocation({ ...data, sectorId, settlementId: settlementIds[within] ?? null }, cs, { persist: false });
+      }
+    }
     await writeState(cs, "playthrough seed");
 
     // The sector map: a pin per settlement and the command vehicle's token

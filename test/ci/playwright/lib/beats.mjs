@@ -671,6 +671,30 @@ export const BEAT_CHECKS = {
     return done(`the line at ${line.step} walked to ${conn.name}${home ? `, who is at ${home}` : ""}, from ${here}: the scene's frame does not list her present and the characters have not moved${marked} — the narration, to be read: ${prose}`);
   },
 
+  /**
+   * A line of play walked the characters to a place within the settlement
+   * they are in — or back out to the settlement from one — with no journey's
+   * move (issue #393 D3, PR #419: `whereabouts.js placeWalkedTo`). The place
+   * is the charter's (`place`): a location its seed records within the
+   * settlement, or the settlement itself. Done when the table's current
+   * place is that one after a line of play was answered; brought about
+   * wrongly when a Set a Course or an expedition was rolled for it. What the
+   * narration's frame called the place is quoted, to be read: the walk is
+   * taken only where the frame names it.
+   */
+  walkedWithin(v, c = {}) {
+    const line = v.linesInWindow.filter(m => !isSceneQuestion(m.text)).find(l => v.messagesInWindow.some(m => m.narrator && m.step === l.step && !m.vignette)) ?? null;
+    if (!line) return notYet("no line of play has been answered yet");
+    const i = v.marks.findIndex(k => k.step === line.step);
+    const was = (i > 0 ? v.marks[i - 1]?.table : null) ?? v.entered;
+    const from = was?.location?.name ?? "where the characters were";
+    const journey = v.rolls.find(r => r.rolled && ["set_a_course", "undertake_an_expedition"].includes(r.moveId)) ?? null;
+    if (journey) return failed(`the walk to ${c.place} from ${from} was read as a journey: ${journey.moveId} was rolled at ${journey.step}`);
+    const frame = `the frame's location: "${String(v.now?.scene?.frame?.location ?? "").slice(0, 120)}"`;
+    if (!same(v.now?.location?.name, c.place)) return notYet(`the line at ${line.step} was answered and the characters are at ${v.now?.location?.name ?? "?"}, not ${c.place} — ${frame}`, 1);
+    return done(`the line at ${line.step} walked the characters from ${from} to ${c.place} with no journey's move — ${frame}`);
+  },
+
   /** One oracle card. */
   oracleAsked(v) {
     const cards = v.allCards.filter(k => k.oracle && v.inWindow(k));
