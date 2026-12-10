@@ -735,9 +735,13 @@ export const OBLIGATION_KINDS = Object.freeze({
   }),
   here: Object.freeze({
     list: "NOT SO", check: "certain",
-    text: ({ here = null, underway = null } = {}) => (here
-      ? `The characters are at ${here}: they go to another place only by a journey's move — never narrate them reaching one — `
-        + `and the fact block's "location" is a spot within ${here}.`
+    // At a place within a settlement (issue #393 D3 — `within`, whereabouts.js
+    // hereOf), the settlement is no other place: the first live walk's [here]
+    // said "a spot within Rustwater Cantina" beside THE SCENE's "In reach:
+    // Hollow Spire", and the narration kept to neither (WALK-BACK-OUT-REFUSED).
+    text: ({ here = null, underway = null, within = null } = {}) => (here
+      ? `The characters are at ${here}${within ? `, within ${within}` : ""}: they go to another place only by a journey's move — never narrate them reaching one — `
+        + `and the fact block's "location" is a spot within ${here}${within ? `, or, when the player's line walks them out of it, a spot in ${within}` : ""}.`
       : `The characters are between places, on the expedition ${underway}: they reach a place only by the journey's move — `
         + "never narrate them arriving at one."),
   }),

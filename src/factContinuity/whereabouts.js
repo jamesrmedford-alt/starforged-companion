@@ -599,8 +599,9 @@ export function cutawayPlaceOf(name, campaignState, { read = undefined } = {}) {
  *   name; `arriving`: a journey's arrival — its people are only those not with the characters when they set out
  *   (departedWith): one who was may have come along
  * @returns {{ here: string|null, hereId: string|null, underway: string|null, places: Array<{ id: string, name: string }>,
- *   people: Array<{ name: string, where: string, placeName: string|null, exact?: true }>, markers: string[] }|null} —
- *   `exact`: a person not yet on record, matched by their whole name
+ *   people: Array<{ name: string, where: string, placeName: string|null, exact?: true }>, markers: string[], within?: string }|null} —
+ *   `exact`: a person not yet on record, matched by their whole name; `within`: the settlement that holds their place,
+ *   when they are at a place within one (D3)
  */
 export function hereOf(campaignState, { read = undefined, underway = '', vehicle = null, arriving = false } = {}) {
   try {
@@ -630,7 +631,10 @@ export function hereOf(campaignState, { read = undefined, underway = '', vehicle
         if (people.length >= HERE_MAX) break;
       }
     }
-    return { here, hereId, underway: way, places: places.slice(0, HERE_MAX), people, markers: clean(vehicle) ? [clean(vehicle)] : [] };
+    // The settlement that holds their place (D3): a spot in it is no other place, and [here] says so.
+    const reach = here ? withinReachOf(campaignState) : null;
+    return { here, hereId, underway: way, places: places.slice(0, HERE_MAX), people, markers: clean(vehicle) ? [clean(vehicle)] : [],
+      ...(reach?.held ? { within: reach.settlement.name } : {}) };
   } catch (err) {
     console.warn(`${MODULE_ID} | whereabouts: where the record has the characters was not read — [here] not told:`, err?.message ?? err);
     return null;
@@ -824,8 +828,9 @@ const walkWords = (name) => lower(name).replace(/['’]s\b/g, '').split(/[^\p{L}
  *     stall"; "the Hollow Spire docks" is not gone to by "Hollow Spire"). A
  *     line that only names it goes nowhere;
  *   - the narration's frame `where` names it whole ("Tamsin's ledger stall,
- *     Hollow Spire"). For the settlement itself the `where` no longer names
- *     the place they were at.
+ *     Hollow Spire"). For the settlement itself the `where` does not lead
+ *     with the place they were at: "the Hollow Spire docks, outside the
+ *     Rustwater Cantina" has left it, "Rustwater Cantina, Hollow Spire" has not.
  * Several such places: the one with the longest name. The caller makes it the
  * current location in the same persist as the frame, and records the arrival
  * (`place.arrived`, `how: "line"`). Another settlement, a planet or a place of
@@ -850,7 +855,15 @@ export function placeWalkedTo(frame, line, campaignState) {
     const settlementWords = new Set(walkWords(reach.settlement.name));
     const gone = reach.places.filter((p) => {
       if (!placeSaidIn(where, p.name)) return false;
-      if (p.type === 'settlement' && hereName && placeSaidIn(where, hereName)) return false;
+      // The settlement itself: the `where` names it before the place they
+      // were at, if it names that at all. A live narrator anchors the new spot
+      // to the place just left — "the Hollow Spire docks, outside the
+      // Rustwater Cantina" is out on the docks (WALK-BACK-OUT-REFUSED: the
+      // first live walk stayed in the cantina four narrations running, the
+      // rule refusing any `where` that still named it); "Rustwater Cantina,
+      // Hollow Spire" is still the cantina.
+      if (p.type === 'settlement' && hereName && placeSaidIn(where, hereName)
+        && lower(where).indexOf(lower(hereName)) < lower(where).indexOf(lower(p.name))) return false;
       const own = walkWords(p.name).filter(w => !hereWords.has(w) && (p.type === 'settlement' || !settlementWords.has(w)));
       const words = own.length ? own : (p.type === 'settlement' ? walkWords(p.name) : []);
       return words.length > 0 && lineGoesTo(said, [words.join(' ')]);
