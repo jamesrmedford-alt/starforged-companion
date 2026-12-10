@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "charter": "long-haul",
+  "mode": "live",
+  "variant": {
+    "name": "bond-walk-to-absent",
+    "title": "One line that walks to the absent broker on purpose, then the bond beats over the comm",
+    "differs": {
+      "added": [
+        "b21w"
+      ],
+      "replaced": [],
+      "changed": [
+        "b22",
+        "b23"
+      ],
+      "removed": []
+    }
+  },
+  "questions": [
+    "PR #420 (a draft placed by its narration): is anyone a spotlight or a closing cutaway introduces told to a later request as having come into the story where the characters were?",
+    "PR #419 (a walk within a settlement): on the fixed line that walks to the broker's stall from another station, does the record keep the characters where they are and the broker where she is, and does any narration move them without a journey?",
+    "PR #419 (never elsewhere): with no location recorded within a settlement, is any request's THE SCENE, its people elsewhere or its In reach line different from long haul 15's in a way that misplaces someone?",
+    "Both PRs together: do the mechanical checks and the fact ledger hold as they did in long hauls 14 and 15?"
+  ],
+  "startedAt": "2026-12-10T11:07:51.363Z",
+  "finishedAt": "2026-12-10T11:47:12.336Z",
+  "commit": "7210f0969960b7e1cbf4a22194462f605ad88765",
+  "versions": {
+    "foundry": "13.351",
+    "system": "foundry-ironsworn 1.28.4",
+    "module": "1.1.1",
+    "browser": "chromium 158.0.8127.88"
+  },
+  "models": {
+    "player": {
+      "model": "claude-sonnet-5-5",
+      "effort": "low",
+      "maxTokens": 6000
+    },
+    "module": [
+      "claude-haiku-5-5",
+      "claude-sonnet-5-5"
+    ]
+  },
+  "prices": {
+    "asOf": "2026-11-23",
+    "notes": "Standard rates, read from Anthropic's price list on the date above. A cache write is charged at 1.25 times input when it is kept five minutes and twice input when it is kept an hour, by the split the response reports (lib/budget.mjs); a write that does not say is priced as an hour's. Haiku 5.5 costs five times these rates on a prompt over 100,000 tokens; the module's prompts are a few thousand.",
+    "usdPerMillionTokens": {
+      "claude-opus-5-5": {
+        "input": 4,
+        "output": 20,
+        "cacheRead": 0.2
+      },
+      "claude-sonnet-5-5": {
+        "input": 2,
+        "output": 10,
+        "cacheRead": 0.1
+      },
+      "claude-haiku-5-5": {
+        "input": 0.1,
+        "output": 0.5,
+        "cacheRead": 0.01
+      }
+    }
+  },
+  "settings": {
+    "narrationEnabled": true,
+    "narratorSessionSummary": true,
+    "sessionLogAutoWrite": true,
+    "factContinuity.enabled": true,
+    "factContinuity.ledgerInContext": true,
+    "factContinuity.sceneFrame": true,
+    "factContinuity.consistencyCheck": true,
+    "autoSeedStarship": false,
+    "autoSeedConnection": false,
+    "factContinuity.shipPositioning": true,
+    "factContinuity.shipAutoMoveOnCourse": true,
+    "factContinuity.shipTokenEnabled": true,
+    "factContinuity.shipTokenSnapRadius": 1,
+    "recapGmOnly": false
+  },
+  "gm": {
+    "draftHolder": "none"
+  },
+  "classification": "walked",
+  "because": "27 of 28 beats done, 1 not exercised; no check violated, no fact lost, refused or recalled only in part",
+  "playerStopped": "every beat has been walked",
+  "goal": {
+    "status": "walked",
+    "reason": "27 of 28 beats done, 0 failed, 1 not exercised",
+    "beats": {
+      "beats": 28,
+      "done": 27,
+      "failed": 0,
+      "notExercised": 1
+    },
+    "checks": {
+      "made": 1534,
+      "violated": 0
+    },
+    "ledger": {
+      "facts": 8,
+      "recalled": 5,
+      "inPart": 0,
+      "carriedUnasked": 2,
+      "lost": 0,
+      "refused": 0,
+      "notProbed": 1,
+      "notPlanted": 0,
+      "probesAsked": 18,
+      "probesCounted": 7,
+      "probesRecalled": 7,
+      "probesInPart": 0,
+      "bands": {
+        "near": 2,
+        "mid": 4,
+        "far": 1
+      },
+      "refusals": 0
+    },
+    "scripted": [
+      {
+        "step": "a6",
+        "beat": 2,
+        "move": "make_a_connection",
+        "faces": [
+          1,
+          2,
+          6
+        ],
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a28",
+        "beat": 8,
+        "move": "finish_an_expedition",
+        "faces": [
+          1,
+          2
+        ],
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a36",
+        "beat": 11,
+        "move": "strike",
+        "faces": [
+          10,
+          9,
+          1
+        ],
+        "price": 78,
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a38",
+        "beat": 12,
+        "move": "clash",
+        "faces": [
+          1,
+          9,
+          1
+        ],
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a40",
+        "beat": 14,
+        "move": "take_decisive_action",
+        "faces": [
+          1,
+          2
+        ],
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a77",
+        "beat": 24,
+        "move": "forge_a_bond",
+        "faces": [
+          1,
+          2
+        ],
+        "rehearsalOnly": false
+      },
+      {
+        "step": "a84",
+        "beat": 26,
+        "move": "fulfill_your_vow",
+        "faces": [
+          1,
+          2
+        ],
+        "rehearsalOnly": false
+      }
+    ],
+    "interruptions": [
+      {
+        "step": "x13",
+        "beat": 13,
+        "did": "the GM's page reloaded",
+        "result": "the page came back and the world went quiet"
+      },
+      {
+        "step": "x15",
+        "beat": 15,
+        "did": "End a Session was opened on the player's screen and closed unanswered",
+        "result": "closed by its close control"
+      },
+      {
+        "step": "x16",
+        "beat": 16,
+        "did": "the X-Card was played from the player's client (!x); the GM resumed (!x clear)",
+        "result": "the X-Card went up and came down"
+      },
+      {
+        "step": "x19",
+        "beat": 19,
+        "did": "the GM renamed Tamsin Vey's card to Tamsin Okoro",
+        "result": "renamed"
+      }
+    ]
+  },
+  "health": {
+    "failures": [],
+    "waitingOnGm": [],
+    "costsOwed": [],
+    "knownFailures": [
+      "PLAYER-CLIENT-ITEM-CREATE-REFUSED"
+    ],
+    "errors": 2,
+    "uncaught": [
+      {
+        "client": "player",
+        "message": "User Playthrough Player lacks permission to create Item [bGxBcaEbclOsZaaV] in parent Actor [iafdV2tggm16st0N]",
+        "stack": "Error: User Playthrough Player lacks permission to create Item [bGxBcaEbclOsZaaV] in parent Actor [iafdV2tggm16st0N]\n    at ServerDatabaseBackend._createDocuments (file:///home/node/resources/app/dist/database/backend/server-backend.mjs:1:3810)\n    at async #try (file:///home/node/resources/app/common/utils/semaphore.mjs:98:17)"
+      }
+    ],
+    "refused": [
+      {
+        "client": "player",
+        "method": "createDocuments",
+        "document": "Item",
+        "message": "User Playthrough Player lacks permission to create Item [bGxBcaEbclOsZaaV] in parent Actor [iafdV2tggm16st0N]",
+        "parent": null,
+        "data": [
+          {
+            "type": "bondset",
+            "name": "bonds",
+            "id": null,
+            "keys": [
+              "type",
+              "name"
+            ]
+          }
+        ],
+        "stack": "    at Object.fn (http://localhost:30000/systems/foundry-ironsworn/ironsworn.js:240846:18)\n    at #call (http://localhost:30000/scripts/foundry.mjs:23832:20)\n    at Hooks.callAll (http://localhost:30000/scripts/foundry.mjs:23791:17)\n    at http://localhost:30000/scripts/foundry.mjs:58663:17\n    at http://localhost:30000/scripts/foundry.mjs:58668:41\n    at Array.map (<anonymous>)\n    at #handleCreateDocuments (http://localhost:30000/scripts/foundry.mjs:58668:31)"
+      }
+    ]
+  },
+  "budget": {
+    "caps": {
+      "actions": 400,
+      "calls": 1600,
+      "minutes": 240,
+      "usd": 15
+    },
+    "stopped": null,
+    "actions": 100,
+    "calls": 440,
+    "minutes": 39.26,
+    "usd": 3.1728,
+    "inFlightUsd": 0,
+    "byRole": {
+      "player": {
+        "calls": 100,
+        "usd": 1.0214,
+        "input": 322492,
+        "output": 28080,
+        "cacheRead": 763686,
+        "cacheWrite": 7714
+      },
+      "module": {
+        "calls": 340,
+        "usd": 2.1513,
+        "input": 884608,
+        "output": 63644,
+        "cacheRead": 958578,
+        "cacheWrite": 153059
+      }
+    }
+  },
+  "replay": "EXPLORE_MODE=replay EXPLORE_REPLAY=artifacts/explore/long-haul-live-20261210-110751 node explore.mjs"
+}
