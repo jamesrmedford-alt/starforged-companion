@@ -109,7 +109,7 @@ import { listSkeletons, skeletonsEnabled, applyPlanSideData, planForClock, planC
 import { selectRelevantSkeletons, planRequestsFromSeeds, normalisePlanRequests, normaliseReveals, normalisePlans, plannedBeings, planFiledFor, seedsWithPlannedEnemy, PLANS_PER_SIDECAR, PLAN_REQUESTS_PER_NARRATION, strangerNamedIn, peopleNamedIn, goBetweensLeftOut, quietestPlan, vowPlanOwed, truthNamesSomeone, sameSubjectName, whoVowPlan, undecidedWhoVowPlan } from '../world/skeletons.js';
 import { resolveWorldSnapshot, noteWorldSnapshotSent } from './worldSnapshotStore.js';
 import { readRecord } from '../record/read.js';
-import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
+import { elsewhereOf, elsewhereWords, lastSeenWith, hereOf, pendingPeopleOf, placeAtTime, placeOfNarration, withCardWhereabouts, cutawayPlaceOf, lineGoesTo } from '../factContinuity/whereabouts.js';
 import { personNamedBy } from '../entities/nameMatch.js';
 import { storyPeople, culpritOffer } from '../world/storyPeople.js';
 import { withoutMeterClaims } from '../factContinuity/sheetClaims.js';
@@ -5270,8 +5270,10 @@ function cardPronounsOf(campaignState) {
  * pendingPeopleOf), as THE SCENE tells them: each one's draft name and
  * description, and where the record last had them with the characters —
  * their name in a scene's frame — else the place of the scene they came into
- * the story in (their draft card's time; a person mentioned there may never
- * have been there, so this is told, never checked). Never throws.
+ * the story in: the scene of the narration that drafted them (whereabouts.js
+ * placeOfNarration), else the one under way at their draft card's time (a
+ * person mentioned there may never have been there, so this is told, never
+ * checked). Never throws.
  *
  * @param {Object|null} campaignState
  * @returns {Array<{ name: string, description: string, pronouns: string, where: string|null }>}
@@ -5284,7 +5286,10 @@ function pendingPeopleTold(campaignState) {
     try { read = readRecord({ session: 'campaign' }); } catch { read = null; }
     return people.map((p) => {
       const seen = read ? lastSeenWith(read, p.name, { exact: true }) : null;
-      const came = seen ? null : placeAtTime(read, p.at);
+      // By the narration that drafted them, where the record holds it; a row
+      // with none, or one the record does not hold, by its card's time.
+      const told = seen ? null : placeOfNarration(read, p.narrationId);
+      const came = seen ? null : (told === undefined ? placeAtTime(read, p.at) : told);
       const where = seen
         ? (seen.place?.name ? `last with the characters at ${seen.place.name}` : 'last with the characters, between places')
         : (came ? `came into the story at ${came}` : null);

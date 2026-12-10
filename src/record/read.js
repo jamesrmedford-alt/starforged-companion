@@ -288,12 +288,14 @@ const moveOf = (d) => ({
  *
  * @param {Object[]} events — the session's, oldest first
  * @param {{ xcarded: Set<string>, superseded: Set<string> }} corrections
- * @returns {{ begun: Object|null, ended: Object|null, beats: Object[], strikes: Object[], renames: Object[], removed: number }}
+ * @returns {{ begun: Object|null, ended: Object|null, beats: Object[], strikes: Object[], renames: Object[], removed: number,
+ *   narScenes: Map<string, string|null> }}
  */
 function sessionBeats(events, { xcarded, superseded }) {
   const beats = [];
   const byRes = new Map();
   const byNar = new Map();
+  const narScenes = new Map();         // a narration id → the scene it was recorded in
   const openLine = new Map();          // actor → the latest line beat with no telling yet
   const truths = new Map();            // truth id → { beat, entry }
   const setTruths = new Set();         // every truth id read so far, on a beat or waiting for one
@@ -523,6 +525,9 @@ function sessionBeats(events, { xcarded, superseded }) {
         for (const b of new Set([beat, ...(round ? beats.filter(x => x.round === round) : [])])) firstTelling(b, e);
         if (res) byRes.set(res, beat);
         if (nar) byNar.set(nar, beat);
+        // The scene it was recorded in — the one current as its card was posted
+        // (record.js stamps it), for where a person it drafted came into the story.
+        if (nar && !narScenes.has(nar)) narScenes.set(nar, e.scene ?? null);
         // What this narration wrote before it was recorded joins it now.
         for (const { join } of (nar && waiting.get(nar)) || []) join(beat);
         if (nar) waiting.delete(nar);
@@ -639,7 +644,7 @@ function sessionBeats(events, { xcarded, superseded }) {
   // A beat with nothing left to say — a table beat whose one truth was struck — is no beat.
   const kept = beats.filter(b => b.removed || b.line || b.move || b.told || b.changes.length || b.established.length
     || b.choices.length || b.did.length);
-  return { begun, ended, beats: kept, strikes, renames, removed, scenes, letGo };
+  return { begun, ended, beats: kept, strikes, renames, removed, scenes, letGo, narScenes };
 }
 
 /**
@@ -743,7 +748,8 @@ const CUTAWAY_MODES = new Set(['vignette_close', 'vignette_spotlight']);
  * @param {Object} [source] — what to read (default: the stored pages — pages.js recordSource)
  * @returns {{ sessions: Array<{ sessionId: string, number: number|null, name: string, begun: Object|null, ended: Object|null,
  *   legacy: boolean, resumed: boolean, story: string, beats: Object[], corrections: Object[],
- *   open: { established: Object[] }, through: number }>, hash: string }}
+ *   open: { established: Object[] }, through: number }>, hash: string, narrationScenes: Object<string, string|null> }}
+ *   — `narrationScenes`: the scene each narration was recorded in, by its id (whereabouts.js placeOfNarration)
  */
 export function readRecord(scope = {}, source = recordSource()) {
   const pages = [...(Array.isArray(source?.pages) ? source.pages : [])]
@@ -762,12 +768,16 @@ export function readRecord(scope = {}, source = recordSource()) {
   const inSpan = (e) => (e.seq ?? 0) <= through || CORRECTION_KINDS.has(e.k);
 
   const sessions = [];
+  // Each narration's scene, by its id — beside the sessions, not in them: the
+  // read's hash keys the views, and is of the sessions alone.
+  const narrationScenes = {};
   for (const page of pages) {
     if (wanted !== 'campaign' && page.sessionId !== wanted) continue;
     const all = eventsOf(page.record);
     const events = through === null ? all : all.filter(inSpan);
     const legacy = !page.record;
     const read = sessionBeats(events, corrections);
+    for (const [nar, scene] of read.narScenes) narrationScenes[nar] = scene;
     const session = {
       sessionId: page.sessionId,
       number: Number.isFinite(read.begun?.number) ? read.begun.number : (page.number ?? null),
@@ -797,5 +807,5 @@ export function readRecord(scope = {}, source = recordSource()) {
   }
   // The folded names and the names in play go with the read: a view whose own
   // text a model wrote is corrected by the same rule (recapView.js).
-  return { sessions, hash: recordHash(sessions), names: corrections.names, otherNames: naming.otherNames };
+  return { sessions, hash: recordHash(sessions), names: corrections.names, otherNames: naming.otherNames, narrationScenes };
 }

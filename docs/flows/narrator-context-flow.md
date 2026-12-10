@@ -381,7 +381,11 @@ GM (§2), so every narrator call runs exactly once, on one chosen client:
   factions, open quest vows, named threats, the table's clocks — no hidden
   plan's — `sceneRecords.js`; two of them for a row that connects two
   situations; none for "peril lies ahead"), Action + Theme, Descriptor +
-  Focus. It runs at the interaction latitude (`narratorClass`), discovery
+  Focus. About one person on record (a connection its die picked),
+  its request also says where the record has them — `spotlightPlaceLine`,
+  the place `whereabouts.js cutawayPlaceOf` gives the closing: a scene of
+  the present is set there, a moment of the past may be set where they were
+  then. Told, never checked, and not measured (CUTAWAY-SPOTLIGHT-NOT-HELD). It runs at the interaction latitude (`narratorClass`), discovery
   when its row introduces someone and nobody is on record; its capture runs
   detection (`detect`, as a clock vignette's). Its scene is its own: ended
   with its card (`spotlight_vignette`), unless the table already had one
@@ -1658,8 +1662,13 @@ met who are not yet on record (`Not yet on record —`, at most four):
 - **Each entry.** The draft's name, its pronouns as the detector read them
   (UNNAMED-FIGURE-PRONOUN-DRIFT), its description, and where they are: "last
   with the characters at X" from a frame that named them, else "came into the
-  story at X", the place of their card's scene (`placeAtTime`; none for a
-  cutaway's scene, issue #415 slice 1).
+  story at X", the place of the scene of the narration that drafted them
+  (`placeOfNarration`, by the draft card's `narrationId` and the record's
+  `narrationScenes` — CUTAWAY-DRAFT-PLACED-BY-CARD-TIME: the card is posted
+  after the narration, and the scene may have turned by then), else of the
+  scene under way at their card's time (`placeAtTime`, for a card with no
+  narration or one the record does not hold). None for a cutaway's scene
+  (issue #415 slice 1).
 - **Why.** The fact block names them by the card's name, so their whereabouts
   can be kept.
 - **Who `present` holds** (issue #397, Code fix 5). The frame rule asks for

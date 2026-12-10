@@ -242,7 +242,7 @@ function placeNameOf(id, campaignState) {
  *
  * @param {Object} campaignState
  * @param {{ entities?: Object[]|null, messages?: Object[] }} [opts] — the roster, when the caller has read it; the chat log
- * @returns {Array<{ name: string, description: string, pronouns: string, named: boolean|null, at: number|null, cardId: string|null, exact: true }>}
+ * @returns {Array<{ name: string, description: string, pronouns: string, named: boolean|null, at: number|null, narrationId: string|null, cardId: string|null, exact: true }>}
  *   — `named`: whether the narration gave them this name, as read when they were drafted (null: not read; storyPeople reads it)
  */
 export function pendingPeopleOf(campaignState, { entities = null, messages = undefined } = {}) {
@@ -259,7 +259,7 @@ export function pendingPeopleOf(campaignState, { entities = null, messages = und
       if (!key || seen.has(key) || dismissed.has(key)) continue;
       seen.add(key);
       if ([...recorded, ...pcs].some(n => nameKey(n) === key || personNameMatch(n, row.name))) continue;
-      out.push({ name: clean(row.name), description: row.description, pronouns: row.pronouns ?? '', named: row.named ?? null, at: row.at, cardId: row.cardId, exact: true });
+      out.push({ name: clean(row.name), description: row.description, pronouns: row.pronouns ?? '', named: row.named ?? null, at: row.at, narrationId: row.narrationId ?? null, cardId: row.cardId, exact: true });
       if (out.length >= PENDING_PEOPLE_MAX) break;
     }
     return out;
@@ -321,6 +321,35 @@ export function placeAtTime(read, at) {
     }
   }
   return cutawayScene(found) ? null : (clean(found?.place?.name) || null);
+}
+
+/**
+ * The place of the scene the record filed a narration in — for where a
+ * person that narration drafted came into the story (CUTAWAY-DRAFT-PLACED-BY-
+ * CARD-TIME). Their draft card is posted by the capture, after the narration,
+ * and the scene may have turned by then: Begin's spotlight ends its scene
+ * right after its card, and the opening starts the session's — long haul
+ * 14's quartermaster, drafted from the spotlight, "came into the story at
+ * Hollow Spire", where the characters were. The narration's own scene does
+ * not move with the card. Undefined when the record holds no such narration
+ * (the caller reads the card's time, placeAtTime); null for a cutaway's
+ * scene (cutawayScene) and for one begun between places. Pure.
+ *
+ * @param {Object|null} read — readRecord({ session: 'campaign' })
+ * @param {string|null} narrationId — the draft row's (pendingDrafts.js)
+ * @returns {string|null|undefined} the place's name
+ */
+export function placeOfNarration(read, narrationId) {
+  const id = typeof narrationId === 'string' ? narrationId : '';
+  const scenes = read?.narrationScenes;
+  if (!id || !scenes || !Object.hasOwn(scenes, id)) return undefined;
+  const sceneId = scenes[id];
+  if (!sceneId) return null;
+  for (const session of Array.isArray(read?.sessions) ? read.sessions : []) {
+    const sc = (Array.isArray(session?.scenes) ? session.scenes : []).findLast(x => x?.sceneId === sceneId);
+    if (sc) return cutawayScene(sc) ? null : (clean(sc.place?.name) || null);
+  }
+  return undefined;
 }
 
 /**
